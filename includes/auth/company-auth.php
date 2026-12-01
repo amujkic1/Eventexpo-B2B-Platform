@@ -74,17 +74,17 @@ add_action(
 );
 
 /** UM validates before creating the WordPress account; whitespace is not a name. */
-function b2b_validate_organizer_signup( $submitted, $form_data ) {
+function b2b_validate_company_signup( $submitted, $form_data ) {
     if ( empty( $form_data['custom_fields']['company_name'] ) ) { return; }
     $name = $submitted['company_name'] ?? '';
     if ( ! is_string( $name ) || '' === sanitize_text_field( $name ) ) {
         UM()->form()->add_error( 'company_name', 'Company name is required.' );
     }
 }
-add_action( 'um_submit_form_errors_hook__registration', 'b2b_validate_organizer_signup', 20, 2 );
+add_action( 'um_submit_form_errors_hook__registration', 'b2b_validate_company_signup', 20, 2 );
 
 /** Native wp-login.php remains usable; UM's own redirect is configured per role. */
-function b2b_organizer_login_redirect( $redirect, $requested_redirect, $user ) {
+function b2b_company_login_redirect( $redirect, $requested_redirect, $user ) {
     if ( ! $user instanceof WP_User || user_can( $user, 'manage_options' ) ) { return $redirect; }
     $company_id = (int) get_user_meta( $user->ID, 'company_id', true );
     $company = $company_id ? get_post( $company_id ) : null;
@@ -93,7 +93,7 @@ function b2b_organizer_login_redirect( $redirect, $requested_redirect, $user ) {
     }
     return $redirect;
 }
-add_filter( 'login_redirect', 'b2b_organizer_login_redirect', 10, 3 );
+add_filter( 'login_redirect', 'b2b_company_login_redirect', 10, 3 );
 
 
 /**

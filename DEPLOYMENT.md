@@ -44,3 +44,13 @@ Feature folders under `includes` and `templates`, and the `assets/css` and
 last so that newly referenced files are present before switching the bootstrap.
 After the folder reorganization, legacy files at the old paths remain on the
 server but are no longer loaded by the plugin.
+
+## Administrator-only cleanup release
+
+Follow [docs/cleanup.md](docs/cleanup.md) for staging checks and the exact list of
+obsolete remote files to remove after upload. This release makes company profiles
+non-public and pauses public event registration. It preserves existing data and
+requires a rewrite-rule refresh, cache purge and removal of old links from
+WordPress/theme menus. Existing external integrations using retired organizer
+functions or template paths must be updated. Deployment is not performed by
+local source changes.

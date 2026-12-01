@@ -167,7 +167,7 @@ function b2b_my_company() {
     return b2b_render_app(
         'companies/company-profile',
         compact( 'company_id', 'company', 'website', 'email', 'phone', 'country', 'city', 'address', 'industries', 'selected_industry', 'message' ),
-        'companies'
+        'company'
     );
 }
 

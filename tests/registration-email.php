@@ -32,7 +32,7 @@ try {
     wp_update_post( array( 'ID' => $other, 'post_status' => 'publish' ) );
     wp_set_current_user( 0 );
     $id = $save( $event, '  Person@Example.com  ' );
-    $check( ! is_wp_error( $id ), 'Anonymous first registration succeeds' );
+    $check( ! is_wp_error( $id ), 'Trusted legacy writer preserves first registration' );
     $check( 'person@example.com' === get_post_meta( $id, '_b2b_attendee_email', true ), 'Email is trimmed and lowercased in dedicated metadata' );
     $check( '  Person@Example.com  ' === get_post_meta( $id, 'registration_answers', true )[ $name ], 'Original answers remain intact' );
     foreach ( array( 'pending', 'approved', 'rejected' ) as $status ) {
@@ -47,8 +47,8 @@ try {
         $check( is_wp_error( $save( $event, $bad ) ), 'Missing, invalid and malformed identity rejected' );
     }
     $check( is_wp_error( b2b_save_event_registration( $event, array( 'unrelated_email' => 'new@example.com' ) ) ), 'Unrelated email cannot substitute for designated identity' );
-    $organizer = get_user_by( 'login', 'organizer' ); wp_set_current_user( $organizer->ID );
-    $check( ! is_wp_error( $save( $event, 'signedin@example.com' ) ), 'Authenticated registration succeeds' );
+    $admin = get_user_by( 'login', 'localadmin' ); wp_set_current_user( $admin->ID );
+    $check( ! is_wp_error( $save( $event, 'signedin@example.com' ) ), 'Trusted legacy writer remains available to internal integrations' );
     $check( true === b2b_mutate_registration_field( $event, 'edit', $name, array( 'label' => 'New label', 'type' => 'email', 'required' => true ) ), 'System email label can be edited' );
     $check( is_wp_error( b2b_mutate_registration_field( $event, 'delete', $name ) ), 'System email cannot be deleted' );
     $check( is_wp_error( b2b_mutate_registration_field( $event, 'edit', $name, array( 'label' => 'Optional', 'type' => 'text', 'required' => false ) ) ), 'System email type and required flag protected' );

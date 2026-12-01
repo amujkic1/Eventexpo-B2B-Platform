@@ -20,7 +20,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 add_action( 'admin_notices', function () {
     if ( ! current_user_can( 'manage_options' ) ) { return; }
     if ( '1' !== get_option( 'b2b_email_migration_version' ) ) {
-        echo '<div class="notice notice-warning"><p>EventExpo registration email protection requires migration. Open <a href="' . esc_url( admin_url( 'tools.php?page=b2b-email-review' ) ) . '">Tools → Registration email review</a> or run <code>wp eventexpo registrations-migrate</code> before accepting registrations.</p></div>';
+        echo '<div class="notice notice-warning"><p>Historical EventExpo registration emails have not been migrated. Review them in <a href="' . esc_url( admin_url( 'tools.php?page=b2b-email-review' ) ) . '">Tools → Registration email review</a>. Public event registration is currently unavailable.</p></div>';
     }
 } );
 

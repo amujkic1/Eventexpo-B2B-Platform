@@ -1,9 +1,10 @@
-"""Local integration checks for the existing company/event HTTP contracts."""
+"""Local HTTP regression checks for the administrator-only cleanup."""
 from html.parser import HTMLParser
 from pathlib import Path
 import base64
 import http.cookiejar
 import json
+import re
 import secrets
 import subprocess
 import urllib.error
@@ -78,37 +79,49 @@ def form_with(html, key):
 
 
 token = secrets.token_hex(6)
+password = secrets.token_urlsafe(24)
 fixture = php('''
 if ('local' !== wp_get_environment_type()) { throw new RuntimeException('Local tests only'); }
-$owner=wp_insert_user(array('user_login'=>%s,'user_email'=>%s,'user_pass'=>'Workflow!12345','role'=>'subscriber'));
-$other=wp_insert_user(array('user_login'=>%s,'user_email'=>%s,'user_pass'=>'Workflow!12345','role'=>'subscriber'));
-if (is_wp_error($owner) || is_wp_error($other)) { throw new RuntimeException('Fixture users failed'); }
-update_user_meta($owner,'company_name','HTTP workflow company');
-update_user_meta($other,'company_name','Other HTTP workflow company');
+$owner=wp_insert_user(array('user_login'=>%s,'user_email'=>%s,'user_pass'=>%s,'role'=>'subscriber'));
+$admin=wp_insert_user(array('user_login'=>%s,'user_email'=>%s,'user_pass'=>%s,'role'=>'administrator'));
+if (is_wp_error($owner) || is_wp_error($admin)) { throw new RuntimeException('Fixture users failed'); }
+update_user_meta($owner,'company_name',%s);
 $company=b2b_create_company_after_registration($owner,array());
-$other_company=b2b_create_company_after_registration($other,array());
-echo wp_json_encode(array('owner'=>$owner,'other'=>$other,'company'=>$company,'other_company'=>$other_company,
+$foreign_company=wp_insert_post(array('post_type'=>'company','post_status'=>'publish','post_title'=>%s,'post_author'=>$admin));
+$event=wp_insert_post(array('post_type'=>'event','post_status'=>'publish','post_title'=>%s,'post_author'=>$admin));
+update_post_meta($event,'organizer_company_id',$company);
+update_post_meta($foreign_company,'email',%s);
+wp_set_current_user($admin);
+$identity=b2b_attendee_email_field_name($event);
+$registration=b2b_save_unique_registration($event,array($identity=>%s));
+if (is_wp_error($registration)) { throw new RuntimeException('Legacy registration fixture failed'); }
+$directory=wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Retired directory fixture','post_name'=>%s,'post_content'=>'[b2b_companies_directory]'));
+wp_set_current_user(0);
+echo wp_json_encode(array('owner'=>$owner,'admin'=>$admin,'company'=>$company,'foreign_company'=>$foreign_company,'event'=>$event,'registration'=>$registration,'identity'=>$identity,'directory'=>$directory,
+ 'directory_url'=>get_permalink($directory),'company_slug'=>get_post_field('post_name',$foreign_company),
  'home'=>home_url('/'),'login'=>wp_login_url(),'profile'=>b2b_page_url('b2b_my_company','my-company'),
- 'events'=>b2b_page_url('b2b_manage_event','manage-event')));
-''' % tuple(json.dumps(value) for value in (
-    'ee-http-' + token, 'ee-http-' + token + '@example.com',
-    'ee-other-' + token, 'ee-other-' + token + '@example.com')))
-event_id = 0
-try:
-    owner = browser()
-    request(owner, fixture['login'])
-    request(owner, fixture['login'], {'log': 'ee-http-' + token, 'pwd': 'Workflow!12345',
-                                     'redirect_to': fixture['events'], 'testcookie': '1'})
-    status, _, html = request(owner, fixture['profile'])
-    assert status == 200
-    profile = form_with(html, 'b2b_company_nonce')
-    status, url, html = request(owner, fixture['profile'], dict(profile, company_description='Preserved description',
-                                                              city='Sarajevo', country='Germany'))
-    assert status == 200 and url == fixture['profile'] and 'Company profile updated successfully.' in html
-    saved = php('echo wp_json_encode(array(get_post_meta(%d,"country",true),get_post_field("post_content",%d)));' % (fixture['company'], fixture['company']))
-    assert saved == ['Germany', 'Preserved description']
-    print('PASS: company POST preserves the response and saves profile data')
+ 'events'=>b2b_page_url('b2b_manage_event','manage-event'),'dashboard'=>b2b_page_url('b2b_dashboard','b2b-dashboard'),
+ 'public'=>get_permalink($event),'manage'=>b2b_get_manage_event_url($event),
+ 'legacy_nonce'=>wp_create_nonce('b2b_submit_registration_'.$event)));
+''' % tuple(json.dumps(v) for v in (
+    'ee-cleanup-' + token, 'ee-cleanup-' + token + '@example.com', password,
+    'ee-admin-' + token, 'ee-admin-' + token + '@example.com', password,
+    'Own Company ' + token, 'Private Company ' + token, 'Cleanup Event ' + token, 'private-' + token + '@example.com',
+    'attendee-' + token + '@example.com', 'retired-directory-' + token)))
 
+try:
+    anonymous, owner, admin = browser(), browser(), browser()
+    for client, login in [(owner, 'ee-cleanup-' + token), (admin, 'ee-admin-' + token)]:
+        request(client, fixture['login'])
+        request(client, fixture['login'], {'log': login, 'pwd': password, 'testcookie': '1'})
+
+    # Keep the profile persistence and real media-upload regression checks.
+    status, _, html = request(owner, fixture['profile'])
+    assert status == 200 and 'View public profile' not in html
+    profile = form_with(html, 'b2b_company_nonce')
+    _, _, html = request(owner, fixture['profile'], dict(profile, company_description='Preserved description'))
+    assert 'Company profile updated successfully.' in html
+    assert php('echo wp_json_encode(get_post_field("post_content",%d));' % fixture['company']) == 'Preserved description'
     boundary = 'ee-upload-' + token
     parts = []
     for key, value in form_with(html, 'b2b_company_nonce').items():
@@ -119,78 +132,127 @@ try:
     _, _, html = request(owner, fixture['profile'], b''.join(parts), {'Content-Type': 'multipart/form-data; boundary=' + boundary})
     assert 'Company profile updated successfully.' in html
     assert php('echo wp_json_encode((bool)get_post_thumbnail_id(%d));' % fixture['company'])
-    print('PASS: the existing WordPress media upload still saves the company logo')
+    print('PASS: company owner can save their profile and upload a logo without public-profile links')
 
-    _, _, html = request(owner, fixture['events'])
-    create = form_with(html, 'b2b_create_event')
-    _, url, html = request(owner, fixture['events'], dict(create, event_title='HTTP workflow event'))
-    event_id = int(urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)['event_id'][0])
-    manage = php('echo wp_json_encode(b2b_get_manage_event_url(%d));' % event_id)
-    details = form_with(html, 'b2b_save_event')
-    details.update(event_description='Keep event description', start_date='2030-06-01', end_date='2030-06-02', country='France')
-    _, _, html = request(owner, manage, details)
-    assert 'Event updated successfully.' in html
-    _, _, invalid = request(owner, manage, dict(details, end_date='2030-05-01'))
-    assert 'End date cannot be before the start date.' in invalid and 'data-ee-tabs' in invalid
-    _, _, invalid = request(owner, manage, dict(details, b2b_event_nonce='invalid'))
-    assert 'Security check failed.' in invalid and 'data-ee-tabs' not in invalid
-    print('PASS: draft creation, event save and existing validation/security response shapes are preserved')
+    status, _, html = request(owner, fixture['dashboard'])
+    assert status == 200 and 'Profile completeness' in html
+    assert 'Cleanup Event ' + token not in html and 'Event administration' not in html and 'View public profile' not in html
+    for client in [anonymous, owner]:
+        for url in [fixture['events'], fixture['manage']]:
+            status, _, html = request(client, url)
+            assert status == 403 and 'Registration form' not in html and 'attendee-' + token not in html
+    print('PASS: company dashboard contains no organizer tools; guests and companies cannot open event management')
 
-    anonymous = browser()
-    public_query = fixture['home'] + '?post_type=event&p=' + str(event_id)
-    status, _, html = request(anonymous, public_query)
-    assert status == 404 and 'Register for this event' not in html
-    _, _, html = request(owner, manage)
-    submit = form_with(html, 'b2b_submit_event')
-    _, _, html = request(owner, manage, submit)
-    assert 'Pending Approval' in html and 'Event details and registration fields are locked' in html
-    _, _, blocked = request(owner, manage, dict(details, event_title='Blocked overwrite'))
-    assert 'cannot be edited' in blocked
-    assert php('echo wp_json_encode(get_the_title(%d));' % event_id) == 'HTTP workflow event'
-    print('PASS: drafts are private; pending events reject stale edit requests')
+    before = php('echo wp_json_encode(wp_count_posts("event"));')
+    for client in [anonymous, owner, admin]:
+        for action in ['b2b_create_event', 'b2b_submit_event', 'b2b_save_event']:
+            request(client, fixture['manage'], {action: '1', 'event_title': 'FORGED EVENT', 'end_date': '1990-01-01'})
+    assert php('echo wp_json_encode(wp_count_posts("event"));') == before
+    assert php('echo wp_json_encode(array(get_the_title(%d),get_post_status(%d)));' % (fixture['event'], fixture['event'])) == ['Cleanup Event ' + token, 'publish']
+    print('PASS: retired create, submit and frontend detail POSTs have no effect, including for administrators')
 
-    # Core REST cookie authentication uses the native WordPress nonce endpoint.
-    status, _, nonce = request(owner, fixture['home'] + 'wp-admin/admin-ajax.php?action=rest-nonce')
-    assert status == 200 and nonce.strip()
-    status, _, _ = request(owner, fixture['home'] + 'wp-json/wp/v2/event/' + str(event_id),
-                           {'status': 'publish'}, {'X-WP-Nonce': nonce.strip()})
-    assert status == 403
-    php('wp_update_post(array("ID"=>%d,"post_status"=>"draft")); echo "true";' % event_id)
-    _, _, html = request(owner, manage)
-    assert 'Save changes' in html and 'Submit for approval' in html
-    php('wp_update_post(array("ID"=>%d,"post_status"=>"publish")); echo "true";' % event_id)
-    _, _, html = request(owner, manage)
-    details = form_with(html, 'b2b_save_event')
-    request(owner, manage, dict(details, city='Mostar'))
-    assert php('echo wp_json_encode(get_post_status(%d));' % event_id) == 'publish'
-    _, _, html = request(anonymous, public_query)
-    registration = form_with(html, 'b2b_submit_registration')
-    identity = php('echo wp_json_encode(b2b_attendee_email_field_name(%d));' % event_id)
-    _, _, html = request(anonymous, public_query, dict(registration, **{identity: 'http-attendee@example.com'}))
-    assert 'Registration submitted successfully.' in html
-    print('PASS: native REST denies organizer publication; published edits stay published and accept registrations')
+    # Valid old nonces must not revive the retired anonymous registration endpoint.
+    from concurrent.futures import ThreadPoolExecutor
+    legacy = {'b2b_submit_registration': '1', 'b2b_registration_event_id': fixture['event'],
+              'b2b_registration_submit_nonce': fixture['legacy_nonce'], fixture['identity']: 'forged-' + token + '@example.com'}
+    def old_submit(_):
+        return request(browser(), fixture['public'], legacy)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(old_submit, range(8)))
+    for status, _, html in results:
+        assert status == 200 and 'b2b_submit_registration' not in html and 'Registration submitted successfully.' not in html
+        assert 'Registration for this event is currently unavailable.' in html
+        assert 'Private Company ' + token not in html
+    request(owner, fixture['public'], legacy)
+    assert php('echo wp_json_encode(b2b_get_event_registrations(%d)["total"]);' % fixture['event']) == 0  # CLI is a guest.
+    count = php('''
+    global $wpdb; $id=%d;
+    echo wp_json_encode(array(
+      (int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $wpdb->posts p JOIN $wpdb->postmeta m ON m.post_id=p.ID WHERE p.post_type='event_registration' AND m.meta_key='event_id' AND m.meta_value=%%d",$id)),
+      (int)$wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM '.b2b_email_table().' WHERE event_id=%%d',$id))));
+    ''' % fixture['event'])
+    assert count == [1, 1]
+    print('PASS: eight concurrent legacy submissions and a signed-in submission create no registrations or email claims')
 
-    _, _, html = request(owner, manage)
-    actions = Forms(html).forms
-    approve = next(form for form in actions if form.get('new_status') == 'approved')
-    _, _, html = request(owner, manage, approve)
-    assert 'Registration status updated successfully.' in html
-    assert php('echo wp_json_encode(get_post_meta(%d,"registration_status",true));' % int(approve['registration_id'])) == 'approved'
-    assert 'Security check failed.' in request(owner, manage, dict(approve, b2b_status_nonce='invalid'))[2]
-    other = browser()
-    request(other, fixture['login'])
-    request(other, fixture['login'], {'log': 'ee-other-' + token, 'pwd': 'Workflow!12345', 'testcookie': '1'})
-    assert 'Access denied.' in request(other, manage)[2]
-    assert 'Access denied.' in request(other, manage, dict(details, event_title='Other company overwrite'))[2]
-    print('PASS: registration status POSTs keep nonce protection; other companies cannot view or edit the event')
+    for client in [anonymous, owner]:
+        for path in ['?post_type=company&p=' + str(fixture['foreign_company']), 'companies/' + fixture['company_slug'] + '/',
+                     '?s=' + token, '?feed=rss2&post_type=company', '?taxonomy=industry&term=technology',
+                     'wp-json/wp/v2/company', 'wp-json/wp/v2/company/' + str(fixture['foreign_company']),
+                     'wp-json/wp/v2/search?search=' + token, 'wp-sitemap-posts-company-1.xml']:
+            status, _, html = request(client, fixture['home'] + path)
+            assert 'Private Company ' + token not in html and 'private-' + token + '@example.com' not in html, (path, status, html[max(0, html.find('Private Company ' + token)-160):html.find('Private Company ' + token)+200])
+            if path.startswith('wp-json/wp/v2/company'):
+                assert status == 404, path
+        status, _, html = request(client, fixture['directory_url'])
+        assert status == 410 and 'The company directory is no longer available.' in html
+        assert '[b2b_companies_directory]' not in html and 'Private Company ' + token not in html
+    print('PASS: direct company URLs, REST, search, feeds, sitemaps and the retired directory expose no company profiles')
+
+    _, _, html = request(admin, fixture['manage'])
+    assert 'Registrations' in html and 'Registration form' in html and 'Edit in WordPress Admin' in html
+    assert 'b2b_save_event' not in html and 'b2b_submit_event' not in html
+    # Select the add form explicitly; the system email also has an edit form.
+    add = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'add')
+    _, _, html = request(admin, fixture['manage'], dict(add, field_label='Admin-only field', field_type='text'))
+    assert 'Registration field added successfully.' in html
+    edit = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'edit' and f.get('field_label') == 'Admin-only field')
+    fields_before = php('echo wp_json_encode(get_post_meta(%d,"registration_fields",true));' % fixture['event'])
+    request(owner, fixture['manage'], dict(edit, field_label='FORGED FIELD'))
+    assert php('echo wp_json_encode(get_post_meta(%d,"registration_fields",true));' % fixture['event']) == fields_before
+    assert 'Security check failed.' in request(admin, fixture['manage'], dict(edit, b2b_field_nonce='invalid'))[2]
+    _, _, html = request(admin, fixture['manage'], dict(edit, field_label='Renamed admin field'))
+    assert 'Registration field updated successfully.' in html
+    delete = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'delete' and f.get('field_name') == edit['field_name'])
+    assert 'Registration field deleted.' in request(admin, fixture['manage'], dict(delete, confirm_delete='1'))[2]
+    print('PASS: only administrator can add, edit and delete fields; nonce protection remains active')
+
+    _, _, html = request(admin, fixture['manage'])
+    approve = next(f for f in Forms(html).forms if f.get('new_status') == 'approved')
+    request(owner, fixture['manage'], approve)
+    assert php('echo wp_json_encode(get_post_meta(%d,"registration_status",true));' % fixture['registration']) == 'pending'
+    assert 'Security check failed.' in request(admin, fixture['manage'], dict(approve, b2b_status_nonce='invalid'))[2]
+    assert 'Registration status updated successfully.' in request(admin, fixture['manage'], approve)[2]
+    assert php('echo wp_json_encode(get_post_meta(%d,"registration_status",true));' % fixture['registration']) == 'approved'
+    print('PASS: administrator can review and change historical registrations; company cannot replay an admin action')
+
+    for client in [owner, admin]:
+        status, _, nonce = request(client, fixture['home'] + 'wp-admin/admin-ajax.php?action=rest-nonce')
+        assert status == 200 and nonce.strip()
+        status, _, html = request(client, fixture['home'] + 'wp-json/wp/v2/event',
+                                  {'title': 'REST cleanup ' + token, 'status': 'draft'}, {'X-WP-Nonce': nonce.strip()})
+        if client is owner:
+            assert status == 403
+        else:
+            assert status == 201
+            rest_event = json.loads(html)['id']
+            php('wp_delete_post(%d,true); echo "true";' % rest_event)
+    print('PASS: native REST event creation is denied to companies and available to administrators')
+
+    # Test the existing WP Admin meta-box save rather than an obsolete frontend form.
+    edit_url = fixture['home'] + 'wp-admin/post.php?post=' + str(fixture['event']) + '&action=edit'
+    status, _, html = request(admin, edit_url)
+    assert status == 200 and 'Manage historical registrations and registration fields' in html
+    loader = re.search(r'var _wpMetaBoxUrl = (".*?");', html)
+    if loader:
+        # Follow the same native meta-box loader URL used by the block editor.
+        status, _, html = request(admin, json.loads(loader.group(1)))
+        assert status == 200
+    native = form_with(html, 'b2b_event_details_nonce')
+    payload = {key: native[key] for key in ['_wpnonce', 'b2b_event_details_nonce']}
+    payload.update(action='editpost', post_ID=str(fixture['event']), post_type='event', post_status='publish',
+                   post_title='Cleanup Event ' + token, start_date='2030-06-01', end_date='2030-06-02', city='Mostar',
+                   organizer_company_id='999999')
+    save_status, save_url, save_html = request(admin, fixture['home'] + 'wp-admin/post.php', payload)
+    saved = php('echo wp_json_encode(array(get_post_meta(%d,"city",true),(int)get_post_meta(%d,"organizer_company_id",true)));' % (fixture['event'], fixture['event']))
+    assert saved == ['Mostar', fixture['company']], (saved, save_status, save_url, save_html[-1800:])
+    print('PASS: native WP Admin saves event details and preserves historical organizer metadata')
 finally:
     php('''
     require_once ABSPATH.'wp-admin/includes/user.php';
-    foreach(get_posts(array('post_type'=>'event','post_status'=>'any','posts_per_page'=>-1,'author'=>%d)) as $event) {
-        foreach(get_posts(array('post_type'=>'event_registration','post_status'=>'any','posts_per_page'=>-1,'meta_key'=>'event_id','meta_value'=>$event->ID)) as $registration) {wp_delete_post($registration->ID,true);}
-        global $wpdb; $wpdb->delete(b2b_email_table(),array('event_id'=>$event->ID),array('%%d')); wp_delete_post($event->ID,true);
-    }
+    wp_delete_post(%d,true);
+    global $wpdb; $wpdb->delete(b2b_email_table(),array('event_id'=>%d),array('%%d'));
+    wp_delete_post(%d,true); wp_delete_post(%d,true);
     foreach(get_posts(array('post_type'=>'attachment','post_status'=>'inherit','post_parent'=>%d,'posts_per_page'=>-1)) as $attachment) {wp_delete_attachment($attachment->ID,true);}
     wp_delete_post(%d,true); wp_delete_post(%d,true); wp_delete_user(%d); wp_delete_user(%d); echo 'true';
-    ''' % (fixture['owner'], fixture['company'], fixture['company'], fixture['other_company'], fixture['owner'], fixture['other']))
+    ''' % (fixture['registration'], fixture['event'], fixture['event'], fixture['directory'], fixture['company'], fixture['company'], fixture['foreign_company'], fixture['owner'], fixture['admin']))
     print('PASS: disposable HTTP fixtures removed')

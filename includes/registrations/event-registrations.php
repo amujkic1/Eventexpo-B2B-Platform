@@ -21,8 +21,13 @@ function b2b_register_event_registration_cpt() {
         'show_in_menu'       => true,
         'show_in_rest'       => false,
         'supports'           => array( 'title' ),
-        'capability_type'    => 'post',
+        'capability_type'    => array( 'b2b_registration', 'b2b_registrations' ),
         'map_meta_cap'       => true,
+        'capabilities'      => array_fill_keys( array(
+            'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts',
+            'delete_posts', 'delete_private_posts', 'delete_published_posts',
+            'delete_others_posts', 'edit_private_posts', 'edit_published_posts', 'create_posts',
+        ), 'manage_options' ),
         'exclude_from_search'=> true,
 
     ) );
@@ -43,7 +48,6 @@ function b2b_save_event_registration( $event_id, $answers ) {
     if ( ! is_wp_error( $result ) ) {
         // The writer has committed and released its lock before mail is attempted.
         b2b_send_registration_notification( $result, 'received' );
-        b2b_send_registration_notification( $result, 'organizer' );
     }
     return $result;
 }

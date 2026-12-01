@@ -27,7 +27,7 @@ function b2b_register_event_post_type() {
         'has_archive'  => false,
         'rewrite'      => array( 'slug' => 'events' ),
         'menu_icon'    => 'dashicons-calendar-alt',
-        // Organizers use the company-authorized frontend; native editors are admin-only.
+        // Event creation and editing are restricted to administrators.
         'capability_type' => array( 'b2b_event', 'b2b_events' ),
         'map_meta_cap' => true,
         'capabilities' => array_fill_keys( array(
@@ -75,6 +75,7 @@ function b2b_register_event_type_taxonomy() {
         'hierarchical'      => true,
         'show_admin_column' => true,
         'show_in_rest'      => true,
+        'capabilities'      => array_fill_keys( array( 'manage_terms', 'edit_terms', 'delete_terms', 'assign_terms' ), 'manage_options' ),
         'rewrite'           => array( 'slug' => 'event-type' ),
     );
 

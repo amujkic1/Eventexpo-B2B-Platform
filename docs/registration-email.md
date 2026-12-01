@@ -1,4 +1,10 @@
-# Registration email identity and duplicate prevention
+# Historical registration email identity and duplicate prevention
+
+Public event submission is disabled by the administrator-only cleanup. The form
+and HTTP handler described by the original implementation have been removed.
+This document now describes retained **internal legacy storage and migration**;
+it does not document an available public signup flow. Status updates and field
+editing are administrator-only. See [cleanup.md](cleanup.md).
 
 ## Behavior
 
@@ -15,11 +21,11 @@ trims surrounding whitespace, lowercases the address, and validates it with
 WordPress `is_email()`. Dots and plus suffixes are preserved. Submitted answers are
 stored separately without identity normalization replacing their original values.
 Pending, approved and rejected registrations all reserve the address for that
-event. Anonymous and authenticated submissions use the same rules.
+event. Trusted internal writes use the same normalization rules.
 
-There is no public email-lookup endpoint. The required duplicate message still
-reveals that an address is registered when someone submits a valid form; this is
-a deliberate MVP privacy tradeoff. Do not add emails to URLs, analytics or logs.
+There is no public email-lookup or submission endpoint. The retained internal
+writer returns a duplicate error for a reserved address. Do not expose that
+result through a new public endpoint or add emails to URLs, analytics or logs.
 The email hash in the index is deterministic, not anonymization.
 
 ## Atomicity and recovery
@@ -72,8 +78,7 @@ plugin files, and schedule a registration maintenance window first.
 
 1. Pause registration imports and other writers. Deploy all updated plugin files,
    including `includes/registrations/email-identity.php`.
-2. Until migration completes, the new writer fails closed. Normal organizer
-   access to existing records remains available.
+2. Until migration completes, the new writer fails closed. Administrator access to existing records remains available.
 3. Run from the WordPress directory:
 
    ```sh
@@ -84,10 +89,11 @@ plugin files, and schedule a registration maintenance window first.
    Without WP-CLI, an administrator can open **Tools → Registration email review**
    and submit **Run or resume email migration**. Use WP-CLI on large sites to avoid
    web request timeouts.
-4. Inspect the report and records needing review. Test a first registration,
-   a duplicate, a different address, and an organizer status change.
+4. Inspect the report and records needing review. On staging, run the retained
+   internal storage tests and verify an administrator status change.
 5. Clear page/asset caches (including SpeedyCache). Exclude registration POST
-   responses and authenticated pages from shared caching. Resume registration.
+   responses and authenticated pages from shared caching. Public registration
+   remains unavailable; resume only explicitly maintained internal importers.
 
 Schema version and migration completion are stored separately as
 `b2b_email_schema_version` and `b2b_email_migration_version`. Schema v1 is installed
@@ -130,35 +136,13 @@ historical records as part of application rollback.
 
 ## Automated local tests
 
-With the existing Docker WordPress environment running:
+Run the sequential commands in the README. `tests/registration-email.php` covers
+internal normalization, uniqueness, failed-write recovery, repeated migration and
+historical preservation. Administrator-only field editing and historical status
+changes are covered by `tests/mvp-workflows.php` and
+`tests/event-management-http.py`. The HTTP suite also verifies that eight parallel
+old public submissions create no registrations or identity claims.
 
-```sh
-docker compose --env-file .env.local -f compose.local.yaml run --rm cli eventexpo registrations-migrate
-docker compose --env-file .env.local -f compose.local.yaml run --rm -T cli eval-file - < tests/registration-email.php
-python3 tests/registration-email-http.py
-python3 local/smoke.py
-```
-
-The new tests create disposable events and remove their posts and claims on exit.
-The PHP suite covers normalization, all registration statuses, identity tampering,
-protected system fields, failed insert/metadata recovery, repeated migration,
-legacy duplicates, missing/ambiguous emails and historical preservation. The HTTP
-suite sends **eight parallel submissions from eight separate anonymous clients**,
-asserts one post and one claim, checks seven duplicate responses, and tests retries,
-authenticated submissions and field editing/deletion.
-
-## Manual checks
-
-1. Open an existing event's Registration Form tab: its adopted email should appear
-   once and say **System · Required**. A form with no email gains a system email.
-2. Rename that field. Confirm its type/required settings cannot change and Delete
-   is unavailable. Confirm extra custom email fields remain editable/deletable.
-3. As a guest, submit a valid address. Submit it again in a different letter case
-   and with surrounding whitespace: the exact duplicate notice should appear and
-   other entered values should remain in the form.
-4. Change the original registration to approved, then rejected, and repeat. Both
-   should still block. A different event or genuinely different address succeeds.
-5. Check missing/invalid email and crafted requests cannot bypass validation.
-6. Review old submissions, organizer counts, search and pagination. Migration
-   must not change historical records. Inspect **Tools → Registration email review**.
-7. Refresh the success URL: it remains a GET and creates no new registration.
+The former public-registration HTTP suite was removed because that endpoint no
+longer exists. Reuse the storage tests when introducing company participation,
+but do not infer company membership from historical attendee email addresses.
