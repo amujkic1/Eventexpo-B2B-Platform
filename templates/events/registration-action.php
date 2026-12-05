@@ -45,6 +45,9 @@ $labels = array( 'registered' => 'Registered', 'full' => 'Full', 'closed' => 'Cl
             ?>
         </p>
     <?php endif; ?>
+    <?php if ( $detailed && 'registered' === $state && $registration['can_cancel'] ) : ?>
+        <?php echo b2b_render_template( 'registrations/cancel-form', array( 'registration_id' => $registration['registration_id'], 'event_title' => $event['title'], 'return_to' => $return_to ) ); ?>
+    <?php endif; ?>
     <?php if ( null !== $places && in_array( $state, array( 'open', 'registered', 'full', 'admin' ), true ) ) : ?>
         <p class="ee-places"><?php echo esc_html( 0 === $places ? 'No places left' : sprintf( _n( '%s place left', '%s places left', $places ), number_format_i18n( $places ) ) ); ?></p>
     <?php endif; ?>

@@ -89,12 +89,20 @@ function b2b_manage_event_shortcode() {
         );
     }
 
+    $company_status = isset( $_GET['company_status'] ) ? sanitize_key( wp_unslash( $_GET['company_status'] ) ) : 'active';
+    if ( ! in_array( $company_status, array( 'active', 'cancelled', 'all' ), true ) ) { $company_status = 'active'; }
+    $company_rows = b2b_get_event_registration_rows( $event_id, 'all' === $company_status ? '' : $company_status );
+    $company_counts = array(
+        'active'    => b2b_count_active_registrations( $event_id ),
+        'cancelled' => count( b2b_get_event_registration_rows( $event_id, 'cancelled' ) ),
+    );
+
     $can_edit_fields = b2b_user_can_edit_event( get_current_user_id(), $event_id );
     $registration_page_id = isset( $_GET['page_id'] ) ? absint( $_GET['page_id'] ) : null;
 
     return b2b_render_app(
         'events/manage-event',
-        compact( 'event_id', 'event', 'data', 'message', 'registration_fields', 'registration_rows', 'registration_results', 'registration_search', 'registration_status', 'registration_url', 'registration_page_id', 'field_failure', 'can_edit_fields' ),
+        compact( 'event_id', 'event', 'data', 'message', 'company_rows', 'company_status', 'company_counts', 'registration_fields', 'registration_rows', 'registration_results', 'registration_search', 'registration_status', 'registration_url', 'registration_page_id', 'field_failure', 'can_edit_fields' ),
         'manage'
     );
 }

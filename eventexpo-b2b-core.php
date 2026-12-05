@@ -34,9 +34,14 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-identit
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-migration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-tools.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/company-registrations.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/my-registrations.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-admin.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/notifications/notification-center.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/notifications/event-notifications.php';
 
 register_activation_hook( __FILE__, 'b2b_add_company_role' );
 register_activation_hook( __FILE__, 'b2b_install_company_registrations' );
+register_activation_hook( __FILE__, 'b2b_install_notifications' );
 register_deactivation_hook( __FILE__, function () {
     wp_clear_scheduled_hook( 'b2b_cleanup_unverified_accounts' );
 } );

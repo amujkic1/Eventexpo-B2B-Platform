@@ -97,6 +97,10 @@ function b2b_validate_event_before_save( $data, $postarr ) {
         'submitted' => $submitted,
         'details'   => $details,
         'types'     => wp_get_object_terms( $post_id, 'event_type', array( 'fields' => 'ids' ) ),
+        // A valid update of a live event notifies registered companies of what changed.
+        'notify'    => $submitted && $was_live && 'save' === $mode && 'publish' === $data['post_status'],
+        'before'    => $was_live ? array_merge( b2b_stored_event_details( $post_id ), array( 'title' => $previous->post_title ) ) : array(),
+        'title'     => wp_unslash( $data['post_title'] ),
     ) );
     return $data;
 }
@@ -116,10 +120,19 @@ function b2b_save_event_details( $post_id ) {
         b2b_save_event_details_meta( $post_id, $state['details'] );
     }
 
-    if ( $state['submitted'] && ! empty( $_POST['b2b_cancel_event'] ) ) {
+    $cancelling = $state['submitted'] && ! empty( $_POST['b2b_cancel_event'] );
+    if ( $cancelling ) {
         $cancelled = b2b_cancel_event( $post_id );
         if ( is_wp_error( $cancelled ) ) {
             $state['errors']['cancel'] = $cancelled->get_error_message();
+        }
+    }
+    // A cancellation sends its own notice, so changes saved with it are not announced twice.
+    if ( $state['notify'] && ! $cancelling && 'cancelled' !== b2b_get_event_status( $post_id ) ) {
+        $changes = b2b_event_changes( $state['before'], array_merge( $state['details'], array( 'title' => $state['title'] ) ) );
+        if ( $changes ) {
+            /** Registered companies are told by email and in-app (event-notifications.php). */
+            do_action( 'b2b_event_changed', $post_id, $changes );
         }
     }
     $key = 'b2b_event_errors_' . get_current_user_id() . '_' . $post_id;
