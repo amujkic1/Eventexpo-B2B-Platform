@@ -23,6 +23,10 @@ while ( have_posts() ) {
         echo b2b_render_template( 'auth/company-signup', array(
             'registration_content' => apply_filters( 'the_content', get_the_content() ),
         ) );
+    } elseif ( function_exists( 'um_is_core_page' ) && um_is_core_page( 'login' ) ) {
+        echo b2b_render_template( 'auth/company-login', array(
+            'login_content' => apply_filters( 'the_content', get_the_content() ),
+        ) );
     } else {
         the_content();
     }

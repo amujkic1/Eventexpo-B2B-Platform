@@ -8,9 +8,10 @@ WordPress persistence. Templates receive prepared context.
 
 | Module | Responsibility |
 | --- | --- |
-| `auth/company-auth.php` | Existing one-time UM signup settings, company-name validation, company creation hook and company login redirect. |
+| `auth/company-accounts.php` | `company` role, UM email-activation settings, role migration, industry seeds and removal of unverified signups. |
+| `auth/company-auth.php` | Versioned PRD §4.2 signup form, signup validation and tax ID lock, company creation hook with failure recording, company login redirect and login form wording. |
 | `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
-| `companies/company-service.php` | Company creation/link recovery, profile persistence, media uploads and internal reads. |
+| `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
 | `companies/company-profile.php` | Signed-in owner checks, profile validation and rendering. |
 | `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
 | `events/events.php` | Public event CPT with administrator-only native write capabilities; event types. |
@@ -26,7 +27,20 @@ WordPress persistence. Templates receive prepared context.
 | `registrations/registration-tools.php` | Administrator/CLI historical email migration and review. |
 | `registrations/notifications.php` | Best-effort attendee notifications after successful persistence; former organizer delivery removed. |
 | `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
-| `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. |
+| `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |
+
+## Visual theme
+
+`assets/css/global.css` defines the base tokens (`--ee-*`) on `.ee-app`, taken from
+the Furniro UI kit: Poppins (bundled in `assets/fonts`), gold accent `#b88e2f`
+for large type and decoration, darker gold `#8f6d22` for buttons and small text
+(contrast with white), cream surfaces and status colours. `ui.css` holds
+component structure and reads every colour from these tokens.
+
+The login and company signup pages share `templates/auth/layout.php`: public
+header, cream banner with breadcrumb, the UM form beside an aside, and footer.
+UM keeps its form, validation, nonces and honeypot; the `.ee-auth-form` styles
+restyle its markup. Other pages keep their layout and only use the new tokens.
 
 ## Permissions and public surfaces
 

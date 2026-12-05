@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'includes/shared/presentation.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/companies.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/company-service.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/auth/company-accounts.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/auth/company-auth.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/dashboard/dashboard.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/company-profile.php';
@@ -30,3 +31,8 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/event-registr
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-identity.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-migration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-tools.php';
+
+register_activation_hook( __FILE__, 'b2b_add_company_role' );
+register_deactivation_hook( __FILE__, function () {
+    wp_clear_scheduled_hook( 'b2b_cleanup_unverified_accounts' );
+} );

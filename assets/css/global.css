@@ -10,7 +10,7 @@ body.ee-app-page {
   padding: 0;
   width: 100%;
   max-width: none;
-  background: #f6f7f8;
+  background: #fff;
 }
 body.ee-app-page.admin-bar { --ee-admin-bar-height: 32px; }
 body.ee-app-page > .ee-app {
@@ -31,28 +31,43 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 @media (max-width: 782px) {
   body.ee-app-page.admin-bar { --ee-admin-bar-height: 46px; }
 }
+/* Base tokens: the Furniro UI kit palette and type.
+ * --ee-accent is the template gold, for large type, rules and decoration only.
+ * Gold text and gold fills behind white text use --ee-primary (4.8:1 on white).
+ * --ee-line-strong is darkened from the template's #9f9f9f so form borders reach 3:1.
+ */
 .ee-app {
-  --ee-primary: #0f5c5a;
-  --ee-primary-hover: #0a4544;
-  --ee-action: #d93a2b;
-  --ee-action-hover: #b92e21;
-  --ee-tint: #e8f0ef;
-  --ee-page: #f6f7f8;
-  --ee-line: #d5d9dd;
-  --ee-line-strong: #b8bec5;
-  --ee-ink: #14181f;
-  --ee-body: #14181f;
-  --ee-muted: #5b6470;
-  --ee-faint: #5b6470;
-  --ee-warning: #8f5e06;
-  --ee-font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ee-primary: #8f6d22;
+  --ee-primary-hover: #6f5419;
+  --ee-accent: #b88e2f;
+  --ee-action: var(--ee-primary);
+  --ee-action-hover: var(--ee-primary-hover);
+  --ee-tint: #f9f1e7;
+  --ee-cream: #fff3e3;
+  --ee-surface: #f4f5f7;
+  --ee-page: #ffffff;
+  --ee-line: #d9d9d9;
+  --ee-line-strong: #8a8a8a;
+  --ee-ink: #242424;
+  --ee-body: #3a3a3a;
+  --ee-muted: #616161;
+  --ee-faint: #616161;
+  --ee-warning: #6e5418;
+  --ee-danger: #a33535;
+  --ee-danger-tint: #fbe6e6;
+  --ee-success: #17665a;
+  --ee-success-tint: #e0f6f2;
+  --ee-radius: 10px;
+  --ee-radius-button: 15px;
+  --ee-radius-outline: 15px;
+  --ee-font: 'EventExpo Poppins', Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-family: var(--ee-font);
   font-size: 15px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   color-scheme: light;
 }
-.ee-app h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; }
+.ee-app h1 { font-size: 32px; line-height: 1.2; font-weight: 600; }
 .ee-app h2 { font-size: 17px; }
 .ee-app h3 { font-size: 16px; }
 .ee-app a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -62,7 +77,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-header-in, .ee-footer-in { max-width: 1160px; gap: 24px; }
 .ee-header-in { min-height: 80px; }
 .ee-app .ee-brand { font-size: 17px; }
-.ee-mark { background: var(--ee-action); border-radius: 3px; }
+.ee-mark { background: var(--ee-accent); border-radius: 3px; }
 .ee-brand small { background: transparent; padding: 0; letter-spacing: .12em; }
 .ee-nav { align-self: stretch; gap: 24px; }
 .ee-app .ee-nav a {
@@ -71,7 +86,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 }
 .ee-app .ee-nav a:hover { background: transparent; color: var(--ee-ink); text-decoration: none; }
 .ee-app .ee-nav a[aria-current] {
-  background: transparent; color: var(--ee-ink); border-color: var(--ee-primary); font-weight: 600;
+  background: transparent; color: var(--ee-ink); border-color: var(--ee-accent); font-weight: 600;
 }
 .ee-avatar { background: var(--ee-tint); color: var(--ee-primary); }
 .ee-main { max-width: 1160px; padding: 32px 24px 64px; }
@@ -80,7 +95,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-crumb { font-size: 14px; margin-bottom: 16px; }
 .ee-app .ee-button, .ee-app button.ee-button {
   font-family: var(--ee-font); font-size: 14px; line-height: 1.5;
-  min-height: 40px; padding: 8px 14px; border-radius: 3px;
+  min-height: 40px; padding: 8px 16px; border-radius: var(--ee-radius-button);
   background: var(--ee-action); border-color: var(--ee-action); color: #fff;
   box-shadow: none;
 }
@@ -89,12 +104,12 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   color: #fff; text-decoration: none;
 }
 .ee-app .ee-button-outline, .ee-app .ee-button-subtle {
-  background: #fff; color: var(--ee-ink); border-color: var(--ee-line);
+  background: #fff; color: var(--ee-ink); border-color: var(--ee-ink); border-radius: var(--ee-radius-outline);
 }
 .ee-app .ee-button-outline:hover, .ee-app .ee-button-subtle:hover {
   background: #fff; color: var(--ee-ink); border-color: var(--ee-ink);
 }
-.ee-app .ee-icon-button { border-radius: 3px; width: 40px; height: 40px; }
+.ee-app .ee-icon-button { border-radius: var(--ee-radius); width: 40px; height: 40px; }
 .ee-card, .ee-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .ee-card { padding: 0; }
 .ee-panel { overflow: visible; }
@@ -109,7 +124,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-event-list { gap: 0; }
 .ee-event-item {
   padding: 16px 0 16px 16px; border-top: 1px solid var(--ee-line);
-  border-left: 3px solid var(--ee-primary); gap: 20px;
+  border-left: 3px solid var(--ee-accent); gap: 20px;
 }
 .ee-event-item:last-child { border-bottom: 1px solid var(--ee-line); }
 .ee-event-item:hover { background: var(--ee-tint); }
@@ -121,7 +136,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 .ee-badge-publish, .ee-badge-approved { background: transparent; color: var(--ee-primary); }
 .ee-badge-pending, .ee-badge-draft { background: transparent; color: var(--ee-warning); }
-.ee-badge-rejected { background: transparent; color: #a82c21; }
+.ee-badge-rejected { background: transparent; color: var(--ee-danger); }
 .ee-table { font-size: 14px; }
 .ee-table th {
   background: transparent; font-size: 13px; padding: 8px 12px;
@@ -139,13 +154,13 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-tabs .ee-count { background: transparent; font-size: 13px; padding: 0; color: var(--ee-muted); }
 .ee-registration-toolbar { padding: 0 0 16px; border-bottom: 0; flex-wrap: wrap; }
 .ee-stats { gap: 24px; }
-.ee-stat { border-color: var(--ee-primary); padding-left: 16px; }
+.ee-stat { border-color: var(--ee-accent); padding-left: 16px; }
 .ee-stat span { font-size: 13px; }
 .ee-stat strong { font-size: 30px; }
 .ee-app input:where(:not([type=checkbox]):not([type=radio]):not([type=hidden])),
 .ee-app select, .ee-app textarea {
-  font-family: var(--ee-font); font-size: 14px; border-radius: 3px;
-  border-color: var(--ee-line); padding: 10px 12px;
+  font-family: var(--ee-font); font-size: 14px; border-radius: var(--ee-radius);
+  border-color: var(--ee-line-strong); padding: 10px 12px;
 }
 .ee-app input::placeholder, .ee-app textarea::placeholder { color: var(--ee-muted); }
 .ee-app input:focus, .ee-app select:focus, .ee-app textarea:focus {
@@ -158,20 +173,20 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-field > label { font-weight: 400; color: var(--ee-muted); }
 .ee-fields { gap: 16px; }
 .ee-form-actions { border-top: 1px solid var(--ee-line); padding-top: 20px; }
-.ee-logo { width: 44px; height: 44px; border-radius: 3px; background: #fff; color: var(--ee-primary); }
+.ee-logo { width: 44px; height: 44px; border-radius: var(--ee-radius); background: #fff; color: var(--ee-primary); }
 .ee-logo-large { width: 72px; height: 72px; }
 .ee-section > h2 { font-size: 15px; }
 .ee-prose { line-height: 1.6; }
-.ee-notice { border-radius: 0; border: 1px solid var(--ee-line); border-left: 3px solid var(--ee-primary); font-size: 14px; }
-.ee-notice-error { background: #fff5f3; border-color: var(--ee-line); border-left-color: var(--ee-action); color: #8d241b; }
-.ee-app .ee-notice-error a, .ee-field-error { color: #8d241b; }
-.ee-app [aria-invalid=true] { border-color: var(--ee-action); }
+.ee-notice { border-radius: var(--ee-radius); border: 0; background: var(--ee-cream); color: var(--ee-ink); font-size: 14px; }
+.ee-notice-error { background: var(--ee-danger-tint); color: var(--ee-danger); }
+.ee-app .ee-notice-error a, .ee-field-error { color: var(--ee-danger); }
+.ee-app [aria-invalid=true] { border-color: var(--ee-danger); }
 .ee-progress-value { font-size: 30px; }
 .ee-checklist { gap: 0; }
 .ee-checklist li { padding: 8px 0; border-bottom: 1px solid var(--ee-line); font-size: 14px; }
 .ee-empty { padding: 40px 24px; }
 .ee-empty > .ee-icon { color: var(--ee-primary); }
-.ee-event-image { border-radius: 3px; }
+.ee-event-image { border-radius: var(--ee-radius); }
 @media (max-width: 1000px) {
   .ee-header-in { gap: 16px; }
   .ee-nav { gap: 16px; }
@@ -201,62 +216,127 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-field-controls details { min-width: 0; }
 .ee-field-controls details[open] { flex: 1 1 100%; }
 .ee-field-controls summary { cursor: pointer; color: var(--ee-primary); padding: 10px 0; font-size: 14px; font-weight: 500; }
-.ee-field-controls .ee-field-delete summary { color: #a82c21; }
+.ee-field-controls .ee-field-delete summary { color: var(--ee-danger); }
 .ee-field-controls .ee-form { padding: 16px; border: 1px solid var(--ee-line); background: #fff; gap: 16px; }
 .ee-field-controls .ee-form .ee-button { justify-self: start; }
 .ee-app summary:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 3px; }
 
-/* Company signup keeps UM's native form, validation, nonces and honeypot. */
-.ee-view-signup .ee-main { max-width: 1120px; padding: 64px 24px; }
-.ee-signup-form { min-width: 0; padding: 40px; background: #fff; border: 1px solid var(--ee-line); }
-.ee-app .ee-signup-form .um { max-width: none; margin: 32px 0 0 !important; color: var(--ee-body); opacity: 1; }
-.ee-signup-form .um .um-row { margin: 0 !important; }
-.ee-signup-form .um .um-col-1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.ee-signup-form .um .um-field { min-width: 0; padding: 0; }
-.ee-signup-form .um .um-field-company_name { grid-column: 1 / -1; }
-.ee-signup-form .um .um-field-label { margin-bottom: 8px; }
-.ee-signup-form .um .um-field-label label { color: var(--ee-muted); font-family: var(--ee-font); font-weight: 400; }
-.ee-app .ee-signup-form .um input.um-form-field {
-  font-family: var(--ee-font); font-size: 16px !important; min-height: 48px;
-  border: 1px solid var(--ee-line-strong); border-radius: 3px; color: var(--ee-ink); background-color: #fff;
+/* Login and company signup: public header, cream banner, UM form beside an aside.
+ * UM's own forms, validation, nonces and honeypot stay intact; UM's CSS loads
+ * after ours, so form rules are scoped under .ee-auth-form and some need !important.
+ */
+.ee-view-auth .ee-header { border-bottom: 0; }
+.ee-view-auth .ee-header-in { justify-content: space-between; }
+.ee-banner {
+  display: grid; justify-items: center; gap: 8px; padding: 56px 24px;
+  background: var(--ee-tint); text-align: center;
 }
+.ee-app .ee-banner h1 { font-size: 40px; font-weight: 500; color: var(--ee-ink); }
+.ee-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ee-ink); }
+.ee-app .ee-breadcrumb a { color: var(--ee-ink); font-weight: 500; }
+.ee-breadcrumb .ee-icon { width: 16px; height: 16px; }
+.ee-breadcrumb [aria-current] { font-weight: 300; }
+.ee-view-auth .ee-main { max-width: 1160px; padding: 64px 24px 80px; }
+.ee-auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 64px; align-items: start; }
+.ee-view-login .ee-auth-layout { max-width: 920px; margin: 0 auto; grid-template-columns: minmax(0, 480px) minmax(240px, 1fr); }
+.ee-auth-intro { margin: 0 0 8px; color: var(--ee-muted); }
+.ee-auth-aside { display: grid; gap: 16px; padding: 32px; background: var(--ee-cream); border-radius: var(--ee-radius); }
+.ee-app .ee-auth-aside h2 { font-size: 20px; font-weight: 600; color: var(--ee-ink); }
+.ee-auth-aside p { margin: 0; color: var(--ee-body); }
+.ee-auth-aside .ee-button { justify-self: start; }
+.ee-auth-note { font-size: 13px; }
+.ee-auth-aside .ee-auth-note { color: var(--ee-muted); }
+.ee-steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: ee-step; }
+.ee-steps li { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; counter-increment: ee-step; }
+.ee-steps li::before {
+  content: counter(ee-step); grid-row: span 2; display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--ee-accent); color: #fff; font-weight: 600; font-size: 14px;
+}
+.ee-steps strong { color: var(--ee-ink); font-weight: 600; }
+.ee-steps span { color: var(--ee-body); font-size: 14px; }
+.ee-auth-switch-note { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--ee-line); }
+
+.ee-app .ee-auth-form .um { max-width: none !important; margin: 24px 0 0 !important; color: var(--ee-body); opacity: 1; }
+.ee-auth-form .um .um-row { margin: 0 0 32px !important; }
+.ee-auth-form .um .um-row-heading {
+  margin: 0 0 20px; padding: 0 0 12px; border-bottom: 1px solid var(--ee-line);
+  font-family: var(--ee-font); font-size: 22px; font-weight: 600; color: var(--ee-ink);
+}
+.ee-auth-form .um .um-row-heading .um-row-heading-icon { display: none; }
+.ee-auth-form .um .um-col-1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
+.ee-view-login .ee-auth-form .um .um-col-1 { grid-template-columns: minmax(0, 1fr); }
+.ee-auth-form .um .um-field { min-width: 0; padding: 0; }
+.ee-auth-form .um :is(.um-field-company_name, .um-field-company_description, .um-field-b2b_terms) { grid-column: 1 / -1; }
+.ee-auth-form .um .um-field-label { margin-bottom: 10px; }
+.ee-auth-form .um .um-field-label label { color: var(--ee-ink) !important; font-family: var(--ee-font); font-size: 15px !important; font-weight: 500 !important; }
+.ee-auth-form .um .um-field-label .um-req { color: var(--ee-danger); }
+.ee-app .ee-auth-form .um :is(input.um-form-field, textarea),
+.ee-app .ee-auth-form .um .select2-container .select2-selection {
+  font-family: var(--ee-font); font-size: 16px !important; min-height: 56px;
+  border: 1px solid var(--ee-line-strong) !important; border-radius: var(--ee-radius) !important;
+  color: var(--ee-ink) !important; background-color: #fff !important; padding: 0 20px;
+}
+.ee-app .ee-auth-form .um textarea { padding: 14px 20px; min-height: 120px; }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__rendered { line-height: 54px; padding: 0 !important; color: var(--ee-ink); }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__arrow { height: 54px; right: 12px; }
+.ee-auth-form .um .um-field-description, .ee-auth-form .um .um-field-label .um-tip { color: var(--ee-muted); font-size: 13px; }
 /* UM resets outlines with !important; restore visible keyboard focus here. */
-.ee-app .ee-signup-form .um input.um-form-field:focus,
-.ee-app .ee-signup-form .um .um-button:focus-visible {
-  outline: 2px solid var(--ee-primary) !important; outline-offset: 3px;
+.ee-app .ee-auth-form .um :is(input.um-form-field, textarea):focus,
+.ee-app .ee-auth-form .um .select2-container--focus .select2-selection,
+.ee-app .ee-auth-form .um .select2-container--open .select2-selection,
+.ee-app .ee-auth-form .um :is(.um-button, .um-link-alt, .um-field-checkbox):focus-visible {
+  outline: 2px solid var(--ee-primary) !important; outline-offset: 2px; border-color: var(--ee-primary) !important;
 }
-.ee-app .ee-signup-form .um input.um-error,
-.ee-app .ee-signup-form .um input[aria-invalid=true] { border-color: var(--ee-action) !important; }
-.ee-signup-form .um .um-field-error,
-.ee-signup-form .um .um-error-block {
-  background: #fff5f3; color: #8d241b; border-radius: 0;
-  border-left: 3px solid var(--ee-action); font-family: var(--ee-font);
+.ee-app .ee-auth-form .um input.um-error,
+.ee-app .ee-auth-form .um input[aria-invalid=true] { border-color: var(--ee-danger) !important; }
+.ee-app .ee-auth-form .um .um-field:has(.um-field-error) .select2-selection { border-color: var(--ee-danger) !important; }
+/* Field errors are plain red text under the field. */
+.ee-auth-form .um .um-field-error {
+  margin: 6px 0 0; padding: 0 !important; background: none !important; border: 0; border-radius: 0;
+  color: var(--ee-danger) !important; font-family: var(--ee-font); font-size: 14px; line-height: 1.4;
 }
-.ee-signup-form .um .um-field-error a { color: #8d241b !important; }
-.ee-signup-form .um .um-field-arrow { display: none; }
-.ee-signup-form .um .um-col-alt { display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0 0; }
-.ee-signup-form .um-col-alt > .um-half { float: none; width: auto; flex: 1 1 140px; margin: 0; }
-.ee-signup-form .um-col-alt > .um-clear { display: none; }
-.ee-app .ee-signup-form .um .um-button {
-  font-family: var(--ee-font); font-size: 14px; min-height: 48px; min-width: 0 !important;
-  border: 1px solid var(--ee-action) !important; border-radius: 3px;
-  background: var(--ee-action); color: #fff; box-shadow: none;
+.ee-auth-form .um .um-error-block,
+.ee-auth-form .um .um-notice.err {
+  background: var(--ee-danger-tint) !important; color: var(--ee-danger) !important; border-radius: var(--ee-radius);
+  font-family: var(--ee-font); font-size: 14px;
+}
+.ee-auth-form .um .um-field-error a, .ee-auth-form .um .um-notice.err a { color: var(--ee-danger) !important; }
+.ee-auth-form .um .um-field-arrow { display: none; }
+.ee-auth-form .um .um-field-checkbox-option { color: var(--ee-body) !important; font-size: 14px; }
+.ee-auth-form .um .um-field-checkbox-state i { color: var(--ee-primary) !important; }
+.ee-auth-form .um .um-col-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 8px 0 0; }
+.ee-auth-form .um-col-alt > .um-field-c { flex-basis: 100%; padding: 0; }
+.ee-auth-form .um-col-alt > .um-half { float: none; width: auto; margin: 0; }
+.ee-auth-form .um-col-alt > .um-clear { display: none; }
+/* The aside already links to the other form. */
+.ee-auth-form .um-col-alt > .um-right.um-half { display: none; }
+.ee-app .ee-auth-form .um .um-button {
+  font-family: var(--ee-font); font-size: 15px; font-weight: 600; text-transform: none;
+  min-height: 56px; min-width: 220px !important; padding: 0 40px;
+  border: 1px solid var(--ee-action) !important; border-radius: var(--ee-radius-button) !important;
+  background: var(--ee-action) !important; color: #fff !important; box-shadow: none !important;
   transition: background .15s, border-color .15s;
 }
-.ee-app .ee-signup-form .um .um-button:hover { background: var(--ee-action-hover); border-color: var(--ee-action-hover) !important; box-shadow: none; }
-.ee-app .ee-signup-form .um .um-button.um-alt { background: #fff; border-color: var(--ee-line-strong) !important; color: var(--ee-ink); }
-.ee-app .ee-signup-form .um .um-button.um-alt:hover { background: var(--ee-tint); border-color: var(--ee-primary) !important; }
-.ee-signup-form .um-toggle-password { display: none; }
-.ee-app .ee-signup-form .um input[data-key=user_password] { padding-right: 76px !important; }
+.ee-app .ee-auth-form .um .um-button:hover { background: var(--ee-action-hover) !important; border-color: var(--ee-action-hover) !important; }
+.ee-auth-form .um .um-col-alt-b { padding-top: 20px; text-align: left !important; }
+.ee-app .ee-auth-form .um a.um-link-alt { color: var(--ee-primary) !important; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ee-auth-form .um-toggle-password { display: none; }
+.ee-app .ee-auth-form .um input[data-key=user_password] { padding-right: 76px !important; }
 .ee-app .ee-password-toggle {
-  position: absolute; top: 0; right: 8px; min-width: 56px; height: 48px;
+  position: absolute; top: 0; right: 8px; min-width: 56px; height: 56px;
   padding: 0 8px; border: 0; background: transparent; color: var(--ee-primary);
   font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .ee-app .ee-password-toggle:hover { color: var(--ee-primary-hover); }
+@media (max-width: 900px) {
+  .ee-auth-layout, .ee-view-login .ee-auth-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
 @media (max-width: 600px) {
-  .ee-view-signup .ee-main { padding: 24px 16px; }
-  .ee-signup-form { padding: 24px; }
-  .ee-signup-form .um .um-col-1 { grid-template-columns: minmax(0, 1fr); }
-  .ee-signup-form .um-col-alt > .um-half { flex-basis: 100%; }
+  .ee-banner { padding: 40px 16px; }
+  .ee-app .ee-banner h1 { font-size: 32px; }
+  .ee-view-auth .ee-main { padding: 32px 16px 56px; }
+  .ee-auth-aside { padding: 24px; }
+  .ee-auth-form .um .um-col-1 { grid-template-columns: minmax(0, 1fr); }
+  .ee-auth-form .um-col-alt > .um-half, .ee-app .ee-auth-form .um .um-button { width: 100%; min-width: 0 !important; }
+  .ee-view-auth .ee-auth-switch .ee-button-outline { display: none; }
 }

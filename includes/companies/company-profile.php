@@ -47,6 +47,9 @@ function b2b_my_company() {
     $country = $data['country'];
     $city    = $data['city'];
     $address = $data['address'];
+    $tax_id  = $data['tax_id'];
+    $products_services   = $data['products_services'];
+    $business_activities = $data['business_activities'];
 
     $industries = get_terms(
     array(
@@ -134,6 +137,18 @@ function b2b_my_company() {
                 )
                 : '';
 
+            $products_services = isset( $_POST['products_services'] )
+                ? sanitize_textarea_field(
+                    wp_unslash( $_POST['products_services'] )
+                )
+                : '';
+
+            $business_activities = isset( $_POST['business_activities'] )
+                ? sanitize_text_field(
+                    wp_unslash( $_POST['business_activities'] )
+                )
+                : '';
+
             $address = isset( $_POST['address'] )
                 ? sanitize_text_field(
                     wp_unslash( $_POST['address'] )
@@ -147,7 +162,7 @@ function b2b_my_company() {
 
                 $result = b2b_update_company_profile(
                     $company_id,
-                    compact( 'company_name', 'company_description', 'website', 'email', 'phone', 'country', 'city', 'address', 'industry_id' ),
+                    compact( 'company_name', 'company_description', 'website', 'email', 'phone', 'country', 'city', 'address', 'industry_id', 'products_services', 'business_activities' ),
                     ! empty( $_FILES['company_logo']['name'] )
                 );
                 if ( is_wp_error( $result ) ) {
@@ -166,7 +181,7 @@ function b2b_my_company() {
 
     return b2b_render_app(
         'companies/company-profile',
-        compact( 'company_id', 'company', 'website', 'email', 'phone', 'country', 'city', 'address', 'industries', 'selected_industry', 'message' ),
+        compact( 'company_id', 'company', 'tax_id', 'website', 'email', 'phone', 'country', 'city', 'address', 'products_services', 'business_activities', 'industries', 'selected_industry', 'message' ),
         'company'
     );
 }
