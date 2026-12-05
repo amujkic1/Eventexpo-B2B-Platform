@@ -38,6 +38,22 @@ introducing company participation and B2B meetings.
   active registration per company and event. Registrations are stored in
   `{prefix}b2b_event_company_registrations`, created when an administrator opens
   WP Admin. Events saved without a registration deadline stay closed.
+- Companies see their registrations on the `[b2b_my_registrations]` page (My
+  registrations; upcoming first, then past and cancelled) and can cancel one
+  until the event starts. The row is kept as history, the place is freed and
+  `b2b_registration_cancelled` fires.
+- The event page lists participants (search by name, filter by industry, 20 per
+  page) for administrators and companies with an active registration. A
+  participant profile (`?participant=<company ID>` on the event URL) shows
+  business fields only, never email, phone or tax ID; it answers 404 unless both
+  companies hold an active registration for that event.
+- Administrators see the registered companies in the event workspace, filter by
+  status and export them as CSV (formula-like cells are escaped).
+- Notifications: the user who registered gets a confirmation email and in-app
+  notice; every registered company is told when an event's name, dates,
+  deadline, format or location changes, or when it is cancelled. In-app
+  notifications live in `{prefix}b2b_notifications` and show on the
+  `[b2b_notifications]` page and the header bell with an unread count.
 - Company profiles and industry archives are not publicly queryable or exposed
   through REST. The retired `[b2b_companies_directory]` shortcode renders an
   unavailable message; standalone pages containing it return HTTP 410.
@@ -45,8 +61,7 @@ introducing company participation and B2B meetings.
   versions are retained. Internal legacy registration storage and migration tools
   remain available; they are not a public submission API.
 
-My registrations, cancelling a registration, participant lists, the admin list of
-registered companies, notifications and B2B meetings are the next stages. No company membership is inferred from legacy emails.
+B2B meetings are the next stage. No company membership is inferred from legacy emails.
 See [docs/cleanup.md](docs/cleanup.md) for the cleanup scope and rollout checklist.
 
 ## Folder structure
@@ -57,7 +72,8 @@ includes/
   auth/                    Company-account signup and login integration
   companies/               Private company profiles and retired directory response
   events/                  Event CPT, administration, public pages and admin workspace
-  registrations/           Historical answers, fields, statuses, storage and migration
+  registrations/           Company event registrations, participants, admin export; historical answers and fields
+  notifications/           In-app notifications and company emails for event changes
   dashboard/               Company dashboard
   shared/                  Rendering, navigation, assets and display helpers
 templates/                 Views grouped by feature
@@ -112,10 +128,12 @@ Run sequentially (the storage suite temporarily changes migration state):
 ./local/wp.sh eval-file - < tests/mvp-workflows.php
 ./local/wp.sh eval-file - < tests/event-details.php
 ./local/wp.sh eval-file - < tests/company-registration.php
+./local/wp.sh eval-file - < tests/company-participation.php
 DOCKER_CONTEXT=desktop-linux python3 tests/event-management-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-signup-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/event-visibility-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-registration-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/company-participation-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

@@ -75,7 +75,7 @@ function b2b_is_app_page() {
     if ( ! $page instanceof WP_Post ) {
         return false;
     }
-    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events' ) as $shortcode ) {
+    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_notifications' ) as $shortcode ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) {
             return true;
         }
@@ -133,14 +133,22 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
         'dashboard' => array( 'label' => 'Dashboard', 'url' => b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ) ),
         'company' => array( 'label' => 'My company', 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) ),
     );
-    if ( b2b_user_can_view_events( get_current_user_id() ) ) {
+    $user_id = get_current_user_id();
+    if ( b2b_user_can_view_events( $user_id ) ) {
         $navigation['events'] = array( 'label' => 'Events', 'url' => b2b_page_url( 'b2b_events', 'events' ) );
+    }
+    if ( b2b_get_user_company_id( $user_id ) && b2b_user_is_company( $user_id ) ) {
+        $navigation['registrations'] = array( 'label' => 'My registrations', 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );
     }
     if ( current_user_can( 'manage_options' ) ) {
         $navigation['manage'] = array( 'label' => 'Event administration', 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
     }
     $profile_url = b2b_page_url( 'b2b_my_company', 'my-company' );
-    return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active' ) );
+    $notifications = $user_id ? array(
+        'url'    => b2b_page_url( 'b2b_notifications', 'notifications' ),
+        'unread' => b2b_count_unread_notifications( $user_id ),
+    ) : null;
+    return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active', 'notifications' ) );
 }
 
 function b2b_initials( $name ) {
@@ -157,7 +165,7 @@ function b2b_initials( $name ) {
 }
 
 function b2b_icon( $name ) {
-    $icons = array( 'arrow-right', 'arrow-left', 'building-2', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
+    $icons = array( 'arrow-right', 'arrow-left', 'bell', 'building-2', 'download', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
     if ( ! in_array( $name, $icons, true ) ) {
         return '';
     }

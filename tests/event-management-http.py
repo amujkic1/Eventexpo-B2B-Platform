@@ -192,7 +192,7 @@ try:
     print('PASS: direct company URLs, REST, search, feeds, sitemaps and the retired directory expose no company profiles')
 
     _, _, html = request(admin, fixture['manage'])
-    assert 'Registrations' in html and 'Registration form' in html and 'Edit in WordPress Admin' in html
+    assert 'Registered companies' in html and 'Historical registrations' in html and 'Registration form' in html and 'Edit in WordPress Admin' in html
     assert 'b2b_save_event' not in html and 'b2b_submit_event' not in html
     # Select the add form explicitly; the system email also has an edit form.
     add = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'add')

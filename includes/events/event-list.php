@@ -99,34 +99,43 @@ function b2b_events_list() {
 }
 add_shortcode( 'b2b_events', 'b2b_events_list' );
 
-/** Guests opening the list are sent to log in, like event pages. */
+/** Shortcode pages for companies: created once each, and guests are sent to log in. */
+function b2b_company_pages() {
+    return array(
+        'b2b_events'           => array( 'Events', 'events' ),
+        'b2b_my_registrations' => array( 'My registrations', 'my-registrations' ),
+        'b2b_notifications'    => array( 'Notifications', 'notifications' ),
+    );
+}
+
 function b2b_guard_event_list_page() {
     if ( is_user_logged_in() || ! is_page() ) {
         return;
     }
     $page = get_queried_object();
-    if ( $page instanceof WP_Post && has_shortcode( $page->post_content, 'b2b_events' ) ) {
-        wp_safe_redirect( b2b_event_login_url( get_permalink( $page ) ) );
-        exit;
+    foreach ( array_keys( b2b_company_pages() ) as $shortcode ) {
+        if ( $page instanceof WP_Post && has_shortcode( $page->post_content, $shortcode ) ) {
+            wp_safe_redirect( b2b_event_login_url( get_permalink( $page ) ) );
+            exit;
+        }
     }
 }
 add_action( 'template_redirect', 'b2b_guard_event_list_page', 1 );
 
-const B2B_EVENT_LIST_PAGE_VERSION = 1;
+const B2B_EVENT_LIST_PAGE_VERSION = 2;
 
-/** Create the Events page once, unless a page already holds the shortcode. */
+/** Create each company page once, unless a page already holds its shortcode. */
 function b2b_setup_event_list_page() {
     if ( ! current_user_can( 'manage_options' ) || (int) get_option( 'b2b_event_list_page_version' ) >= B2B_EVENT_LIST_PAGE_VERSION ) {
         return;
     }
-    $existing = get_posts( array( 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 's' => '[b2b_events', 'posts_per_page' => -1 ) );
-    $found = array_filter( $existing, static function ( $page ) {
-        return has_shortcode( $page->post_content, 'b2b_events' );
-    } );
-    if ( ! $found ) {
-        $id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Events',
-            'post_name' => 'events', 'post_content' => '[b2b_events]' ), true );
-        if ( is_wp_error( $id ) ) {
+    foreach ( b2b_company_pages() as $shortcode => $page ) {
+        $existing = get_posts( array( 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 's' => '[' . $shortcode, 'posts_per_page' => -1 ) );
+        $found = array_filter( $existing, static function ( $post ) use ( $shortcode ) {
+            return has_shortcode( $post->post_content, $shortcode );
+        } );
+        if ( ! $found && is_wp_error( wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page[0],
+            'post_name' => $page[1], 'post_content' => '[' . $shortcode . ']' ), true ) ) ) {
             return;
         }
     }

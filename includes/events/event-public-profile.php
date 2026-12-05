@@ -16,10 +16,39 @@ function b2b_event_public_profile( $event_id ) {
         return b2b_render_app( 'shared/message', array( 'message' => 'Event not found.' ) );
     }
 
+    // A participant's profile, reached through this event (CMP-08).
+    $participant = b2b_requested_participant();
+    if ( $participant ) {
+        if ( ! b2b_user_can_view_participant( $user_id, $event_id, $participant ) ) {
+            return b2b_render_app( 'shared/message', array( 'message' => 'Company not found.' ), 'events' );
+        }
+        return b2b_render_app( 'events/participant-profile', array(
+            'event_id'    => $event_id,
+            'event_title' => get_the_title( $event_id ),
+            'profile'     => b2b_get_participant_profile( $participant ),
+            'is_own'      => b2b_get_user_company_id( $user_id ) === $participant,
+        ), 'events' );
+    }
+
     $data       = b2b_get_event_data( $event_id );
     $event      = $data['event'];
     $can_manage = b2b_user_can_manage_event( $user_id, $event_id );
     $formats    = b2b_event_formats();
+    $participants = null;
+    if ( b2b_user_can_view_participants( $user_id, $event_id ) ) {
+        $search   = isset( $_GET['participant_search'] ) ? sanitize_text_field( wp_unslash( $_GET['participant_search'] ) ) : '';
+        $industry = isset( $_GET['participant_industry'] ) ? absint( $_GET['participant_industry'] ) : 0;
+        $page     = isset( $_GET['participant_page'] ) ? max( 1, (int) $_GET['participant_page'] ) : 1;
+        $result   = b2b_get_event_participants( $event_id, $search, $industry, $page );
+        $participants = array_merge( $result, array(
+            'search'     => $search,
+            'industry'   => $industry,
+            'page'       => $page,
+            'industries' => get_terms( array( 'taxonomy' => 'industry', 'hide_empty' => false ) ),
+            'own'        => b2b_get_user_company_id( $user_id ),
+            'base_url'   => get_permalink( $event_id ),
+        ) );
+    }
 
     return b2b_render_app(
         'events/event-public',
@@ -38,10 +67,26 @@ function b2b_event_public_profile( $event_id ) {
             'summary'       => b2b_event_summary( $event_id, $user_id ),
             'notice'        => b2b_registration_result_notice(),
             'registered_count' => $can_manage ? b2b_count_active_registrations( $event_id ) : null,
+            'participants'  => $participants,
         ),
         'events'
     );
 }
+
+/** The ?participant=<company ID> of an event URL, or 0. */
+function b2b_requested_participant() {
+    return isset( $_GET['participant'] ) ? absint( $_GET['participant'] ) : 0;
+}
+
+/** Answer 404 before any output when a participant profile is not visible, so nothing confirms the company exists. */
+function b2b_guard_participant_profile() {
+    $participant = b2b_requested_participant();
+    if ( $participant && is_singular( 'event' ) && ! b2b_user_can_view_participant( get_current_user_id(), get_queried_object_id(), $participant ) ) {
+        status_header( 404 );
+        nocache_headers();
+    }
+}
+add_action( 'template_redirect', 'b2b_guard_participant_profile', 2 );
 
 /**
  * Use the custom template for single event pages.

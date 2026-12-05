@@ -28,6 +28,12 @@
         input.after(button);
       });
 
+      app.querySelectorAll('form[data-ee-confirm]').forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!window.confirm(form.dataset.eeConfirm)) event.preventDefault();
+        });
+      });
+
       app.querySelectorAll('[data-ee-tabs]').forEach(group => {
         const tabs = [...group.querySelectorAll('[role="tab"]')];
         const panels = [...group.querySelectorAll('[role="tabpanel"]')];

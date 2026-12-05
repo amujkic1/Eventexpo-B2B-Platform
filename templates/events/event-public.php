@@ -16,6 +16,7 @@
  * @var array  $summary        b2b_event_summary(), including the registration state.
  * @var array|null $notice     Result of the last register action.
  * @var int|null $registered_count Active registrations, for administrators.
+ * @var array|null $participants   The participant list, for registered companies and administrators.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $status = $data['status'];
@@ -45,6 +46,7 @@ $badge  = array( 'draft' => 'draft', 'published' => 'publish', 'in_progress' => 
     <div class="ee-stack">
         <?php if ( has_post_thumbnail( $event_id ) ) : ?><figure class="ee-event-image"><?php echo get_the_post_thumbnail( $event_id, 'large' ); ?></figure><?php endif; ?>
         <section class="ee-section"><h2>About this event</h2><div class="ee-prose"><?php echo $event->post_content ? wp_kses_post( wpautop( $event->post_content ) ) : 'No event description provided.'; ?></div></section>
+        <?php if ( $participants ) : ?><?php echo b2b_render_template( 'events/participants', array( 'event_id' => $event_id, 'participants' => $participants ) ); ?><?php endif; ?>
     </div>
     <aside class="ee-stack">
         <section class="ee-card ee-registration-card" id="ee-event-<?php echo esc_attr( $event_id ); ?>" aria-labelledby="ee-registration-heading">

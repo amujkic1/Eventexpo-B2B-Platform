@@ -103,10 +103,10 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   background: var(--ee-action-hover); border-color: var(--ee-action-hover);
   color: #fff; text-decoration: none;
 }
-.ee-app .ee-button-outline, .ee-app .ee-button-subtle {
+.ee-app .ee-button-outline, .ee-app .ee-button-subtle, .ee-app button.ee-button-outline {
   background: #fff; color: var(--ee-ink); border-color: var(--ee-ink); border-radius: var(--ee-radius-outline);
 }
-.ee-app .ee-button-outline:hover, .ee-app .ee-button-subtle:hover {
+.ee-app .ee-button-outline:hover, .ee-app .ee-button-subtle:hover, .ee-app button.ee-button-outline:hover {
   background: #fff; color: var(--ee-ink); border-color: var(--ee-ink);
 }
 .ee-app .ee-icon-button { border-radius: var(--ee-radius); width: 40px; height: 40px; }
@@ -259,6 +259,38 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-event-card-action { grid-column: 2; text-align: left; }
   .ee-registration { justify-items: start; }
 }
+
+/* Phase 4: notifications, participants and my registrations. */
+.ee-app .ee-bell {
+  position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; color: var(--ee-ink);
+}
+.ee-app .ee-bell:hover, .ee-app .ee-bell[aria-current] { background: var(--ee-tint); text-decoration: none; }
+.ee-bell .ee-icon { width: 20px; height: 20px; }
+.ee-bell-count {
+  position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--ee-danger); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
+}
+.ee-notification-list, .ee-participant-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ee-line); }
+.ee-notification-list li, .ee-participant-list li { border-bottom: 1px solid var(--ee-line); }
+.ee-app .ee-notification-list a {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 12px; color: var(--ee-body);
+}
+.ee-app .ee-notification-list a:hover { background: var(--ee-tint); text-decoration: none; }
+.ee-notification-list .is-unread a { color: var(--ee-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--ee-accent); }
+.ee-notification-list time { color: var(--ee-muted); font-size: 13px; font-weight: 400; }
+.ee-participant-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 14px 0; }
+.ee-app .ee-participant-list a { font-weight: 600; color: var(--ee-ink); }
+.ee-participant-list .ee-meta { flex-basis: 100%; margin: 0; }
+.ee-participants .ee-result-count { margin-top: 16px; }
+.ee-participant-heading .ee-row { display: flex; align-items: center; gap: 20px; }
+.ee-participant-logo { flex: none; width: 80px; height: 80px; border-radius: var(--ee-radius); overflow: hidden; background: var(--ee-tint); }
+.ee-participant-logo img { width: 100%; height: 100%; object-fit: contain; }
+.ee-participant-initials { display: grid; place-items: center; color: var(--ee-primary); font-size: 26px; font-weight: 600; }
+.ee-app .ee-event-card h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.ee-app .ee-event-card h3 a { color: var(--ee-ink); }
+.ee-section + .ee-section { margin-top: 40px; }
+.ee-stack > .ee-section { margin-top: 0; }
 
 /* Login and company signup: public header, cream banner, UM form beside an aside.
  * UM's own forms, validation, nonces and honeypot stay intact; UM's CSS loads
