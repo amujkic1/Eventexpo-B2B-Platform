@@ -13,6 +13,9 @@
  * @var bool   $deadline_passed
  * @var string $location
  * @var array|false|WP_Error $event_types
+ * @var array  $summary        b2b_event_summary(), including the registration state.
+ * @var array|null $notice     Result of the last register action.
+ * @var int|null $registered_count Active registrations, for administrators.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $status = $data['status'];
@@ -32,6 +35,9 @@ $badge  = array( 'draft' => 'draft', 'published' => 'publish', 'in_progress' => 
     </div>
     <?php if ( $can_manage ) : ?><a class="ee-button ee-button-outline" href="<?php echo esc_url( get_edit_post_link( $event_id ) ?: b2b_get_manage_event_url( $event_id ) ); ?>"><?php echo b2b_icon( 'settings-2' ); ?>Edit event</a><?php endif; ?>
 </div>
+<?php if ( $notice ) : ?>
+    <div class="ee-notice<?php echo $notice['error'] ? ' ee-notice-error' : ' ee-notice-success'; ?>" role="<?php echo $notice['error'] ? 'alert' : 'status'; ?>"><?php echo esc_html( $notice['message'] ); ?></div>
+<?php endif; ?>
 <?php if ( 'cancelled' === $status ) : ?>
     <div class="ee-notice ee-notice-error" role="status">This event has been cancelled.</div>
 <?php endif; ?>
@@ -41,18 +47,13 @@ $badge  = array( 'draft' => 'draft', 'published' => 'publish', 'in_progress' => 
         <section class="ee-section"><h2>About this event</h2><div class="ee-prose"><?php echo $event->post_content ? wp_kses_post( wpautop( $event->post_content ) ) : 'No event description provided.'; ?></div></section>
     </div>
     <aside class="ee-stack">
-        <section class="ee-card">
-            <h2>Event registration</h2>
-            <?php if ( 'cancelled' === $status ) : ?>
-                <p>Registration is closed because the event was cancelled.</p>
-            <?php elseif ( 'completed' === $status ) : ?>
-                <p>This event has ended.</p>
-            <?php else : ?>
-                <p>Registration for this event is currently unavailable.</p>
-            <?php endif; ?>
+        <section class="ee-card ee-registration-card" id="ee-event-<?php echo esc_attr( $event_id ); ?>" aria-labelledby="ee-registration-heading">
+            <h2 id="ee-registration-heading">Event registration</h2>
+            <?php echo b2b_render_template( 'events/registration-action', array( 'event' => $summary, 'return_to' => get_permalink( $event_id ), 'detailed' => true ) ); ?>
             <dl class="ee-facts">
                 <?php if ( $deadline ) : ?><dt>Registration deadline</dt><dd><?php echo esc_html( $deadline ); ?><?php echo $deadline_passed ? ' (passed)' : ''; ?></dd><?php endif; ?>
                 <?php if ( $data['max_companies'] ) : ?><dt>Places</dt><dd><?php echo esc_html( number_format_i18n( (int) $data['max_companies'] ) ); ?> companies</dd><?php endif; ?>
+                <?php if ( null !== $registered_count ) : ?><dt>Registered companies</dt><dd><?php echo esc_html( number_format_i18n( $registered_count ) ); ?></dd><?php endif; ?>
                 <?php if ( $data['meetings_in_person'] || $data['meetings_online'] ) : ?>
                     <dt>B2B meetings</dt><dd><?php echo esc_html( implode( ' and ', array_filter( array( $data['meetings_in_person'] ? 'In person' : '', $data['meetings_online'] ? 'Online' : '' ) ) ) ); ?></dd>
                 <?php endif; ?>

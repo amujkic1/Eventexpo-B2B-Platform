@@ -22,7 +22,7 @@ function b2b_manage_event_list() {
     return b2b_render_app(
         'events/manage-event-list',
         compact( 'events', 'event_dates' ),
-        'events'
+        'manage'
     );
 }
 
@@ -95,7 +95,7 @@ function b2b_manage_event_shortcode() {
     return b2b_render_app(
         'events/manage-event',
         compact( 'event_id', 'event', 'data', 'message', 'registration_fields', 'registration_rows', 'registration_results', 'registration_search', 'registration_status', 'registration_url', 'registration_page_id', 'field_failure', 'can_edit_fields' ),
-        'events'
+        'manage'
     );
 }
 

@@ -23,6 +23,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/events/events.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-service.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-access.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-list.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-public-profile.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/manage-event.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-requests.php';
@@ -32,8 +33,10 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/event-registr
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-identity.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/email-migration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-tools.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/company-registrations.php';
 
 register_activation_hook( __FILE__, 'b2b_add_company_role' );
+register_activation_hook( __FILE__, 'b2b_install_company_registrations' );
 register_deactivation_hook( __FILE__, function () {
     wp_clear_scheduled_hook( 'b2b_cleanup_unverified_accounts' );
 } );

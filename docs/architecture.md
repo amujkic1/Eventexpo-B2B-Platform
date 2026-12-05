@@ -18,6 +18,7 @@ WordPress persistence. Templates receive prepared context.
 | `events/event-admin.php` | Event details meta box, validation on save (draft, publish and live-update rules), cancellation, list columns and the no-delete-with-registrations rule. |
 | `events/event-service.php` | Event data in site time with UTC timestamps, validation, lifecycle status, cancellation, registration check, administrator-only access and manageable-event query. |
 | `events/event-access.php` | Who can see events (PRD §9.1): request guard with login redirect, 404s for feeds, embeds and unauthorised users, oEmbed and sitemap exclusion. |
+| `events/event-list.php` | `[b2b_events]` list for companies: upcoming events, type and date filters, 12 per page, guest login redirect and one-time Events page setup. |
 | `events/event-public-profile.php` | Event page for companies and administrators, including status and cancellation. No participant list or submission form. |
 | `events/manage-event.php` | Administrator-only registration/field workspace. No frontend event lifecycle or detail writes. |
 | `registrations/event-registrations.php` | Administrator-only native registration administration, authorized reads/status changes and retained internal writer orchestration. |
@@ -26,6 +27,7 @@ WordPress persistence. Templates receive prepared context.
 | `registrations/email-identity.php` | Retained legacy normalization, identity index and atomic writer. |
 | `registrations/email-migration.php` | Retained legacy inference, migration and result recording. |
 | `registrations/registration-tools.php` | Administrator/CLI historical email migration and review. |
+| `registrations/company-registrations.php` | Company event registration: table (one active registration per company and event by unique key), registration service under a per-event lock (deadline, capacity, duplicate and status checks), registration states for the UI, the admin-post Register action and the no-delete rule for registered events. |
 | `registrations/notifications.php` | Best-effort attendee notifications after successful persistence; former organizer delivery removed. |
 | `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
 | `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |

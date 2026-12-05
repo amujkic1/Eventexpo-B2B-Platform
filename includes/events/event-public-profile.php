@@ -35,6 +35,9 @@ function b2b_event_public_profile( $event_id ) {
             'deadline_passed' => ( b2b_event_timestamp( $event_id, 'deadline' ) ?? PHP_INT_MAX ) <= time(),
             'location'      => 'online' === $data['format'] ? 'Online' : implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ),
             'event_types'   => get_the_terms( $event_id, 'event_type' ),
+            'summary'       => b2b_event_summary( $event_id, $user_id ),
+            'notice'        => b2b_registration_result_notice(),
+            'registered_count' => $can_manage ? b2b_count_active_registrations( $event_id ) : null,
         ),
         'events'
     );

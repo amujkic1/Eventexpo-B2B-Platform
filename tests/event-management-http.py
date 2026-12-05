@@ -165,7 +165,7 @@ try:
         results = list(pool.map(old_submit, range(8)))
     for status, _, html in results:
         assert status == 200 and 'b2b_submit_registration' not in html and 'Registration submitted successfully.' not in html
-        assert 'Registration for this event is currently unavailable.' in html
+        assert 'Registration is not open for this event.' in html
         assert 'Private Company ' + token not in html
     assert php('echo wp_json_encode(b2b_get_event_registrations(%d)["total"]);' % fixture['event']) == 0  # CLI is a guest.
     count = php('''
