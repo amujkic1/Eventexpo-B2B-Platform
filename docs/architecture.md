@@ -1,146 +1,76 @@
 # EventExpo architecture
 
-EventExpo is a procedural, feature-based modular monolith. The bootstrap loads
-modules explicitly, and WordPress supplies persistence, authentication, request
-lifecycle and administration. No autoloader, service container, generic repository
-or new dependency is required.
+EventExpo is a procedural, feature-based WordPress plugin. The bootstrap loads
+modules explicitly. Handlers authorize and parse requests; services use native
+WordPress persistence. Templates receive prepared context.
 
 ## Module map
 
-```text
-eventexpo-b2b-core.php
-includes/
-  auth/organizer-auth.php
-  companies/
-    companies.php
-    company-service.php
-    company-profile.php
-    companies-directory.php
-    company-public-profile.php
-  events/
-    events.php
-    event-admin.php
-    event-service.php
-    manage-event.php
-    event-public-profile.php
-  registrations/
-    event-registrations.php
-    event-registration-fields.php
-    registration-requests.php
-    email-identity.php
-    email-migration.php
-    registration-tools.php
-    notifications.php
-    registration.php              Compatibility loader
-  dashboard/dashboard.php
-  shared/presentation.php
-templates/
-  auth/organizer-signup.php
-  admin/email-review.php
-  companies/, events/, registrations/, dashboard/, shared/
-assets/
-tests/
-```
-
-| Component | Responsibility |
+| Module | Responsibility |
 | --- | --- |
-| Bootstrap | Explicit includes, preserving hook registration order. |
-| Auth | UM validation, existing one-time signup settings, login redirects, and the UM company-creation hook. |
-| Company service | Company creation/link recovery, profile persistence, native media upload and company reads. |
-| Company handlers | Session/ownership/nonce checks, request parsing, directory queries and view preparation. |
-| Event registration | Native CPT and taxonomy definitions in `events.php`. |
-| Event administration | Existing meta boxes and `save_post_event` handling. |
-| Event service | Event queries, company permissions, draft/submission operations and frontend detail persistence. |
-| Event workspace | Existing HTTP behavior, request validation and view preparation. |
-| Registration operations | Native registration CPT/admin details, queries, status changes and save orchestration. |
-| Registration fields | Stable schema identities, field mutation, snapshots, archived fields and answer presentation data. |
-| Registration requests | Public submission, builder POSTs, status POSTs and public form view preparation. |
-| Email identity | Normalization, identity mapping, storage checks and the atomic registration writer. |
-| Email migration | Existing legacy inference, migration and safe result recording. |
-| Registration tools | Existing administrator/CLI entry points; prepares data for `templates/admin/email-review.php`. |
-| Notifications | Existing best-effort `wp_mail()` delivery after successful persistence. |
-| Shared presentation | Template rendering, assets, navigation, country suggestions and general display helpers. |
+| `auth/company-auth.php` | Existing one-time UM signup settings, company-name validation, company creation hook and company login redirect. |
+| `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
+| `companies/company-service.php` | Company creation/link recovery, profile persistence, media uploads and internal reads. |
+| `companies/company-profile.php` | Signed-in owner checks, profile validation and rendering. |
+| `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
+| `events/events.php` | Public event CPT with administrator-only native write capabilities; event types. |
+| `events/event-admin.php` | Native detail meta box and saves; link to historical registration workspace. |
+| `events/event-service.php` | Event reads, administrator-only access and manageable-event query. |
+| `events/event-public-profile.php` | Published event details; administrator preview. No participant list or submission form. |
+| `events/manage-event.php` | Administrator-only registration/field workspace. No frontend event lifecycle or detail writes. |
+| `registrations/event-registrations.php` | Administrator-only native registration administration, authorized reads/status changes and retained internal writer orchestration. |
+| `registrations/event-registration-fields.php` | Admin-only field mutation, stable field identities, snapshots and historical answers. |
+| `registrations/registration-requests.php` | Authorized status POSTs and admin-only field-builder POSTs. |
+| `registrations/email-identity.php` | Retained legacy normalization, identity index and atomic writer. |
+| `registrations/email-migration.php` | Retained legacy inference, migration and result recording. |
+| `registrations/registration-tools.php` | Administrator/CLI historical email migration and review. |
+| `registrations/notifications.php` | Best-effort attendee notifications after successful persistence; former organizer delivery removed. |
+| `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
+| `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. |
 
-Services receive values from handlers rather than reading `$_POST`. The company
-service uses WordPress's `media_handle_upload()` with the existing field name;
-the handler decides whether a file was submitted. The WordPress upload API still
-owns its transport details. Simple operations use WordPress APIs directly; an
-additional repository wrapper would add no useful boundary here.
+## Permissions and public surfaces
 
-The event workspace delegates registration status requests to the registrations
-module. Its existing `b2b_*` entry points remain available. The dashboard remains
-a small composition of company/event reads.
+`b2b_user_can_manage_event()` requires an event and `manage_options`.
+`organizer_company_id` is historical metadata only. A matching company never
+grants event, registration or field-editor permissions. Native event, company and
+registration write capabilities also require `manage_options`.
 
-## Compatibility contract
+Company users edit only their own company through `[b2b_my_company]`. Companies
+and industry terms have no public query, search, REST or archive exposure. The
+former single-company templates and global directory query have been removed.
+Company uploads still use normal WordPress media storage; file URLs are not
+private document storage.
 
-- Preserve existing function signatures, shortcode names, callback names,
-  priorities, accepted argument counts and ordering at equal priorities.
-- Preserve `company`, `event`, `event_registration`, `industry`, `event_type`,
-  native REST exposure, capabilities, metadata keys and table definitions.
-- Preserve the current company-author and event-company ownership checks.
-- Preserve draft/pending/publish behavior, the pending edit lock, and ordinary
-  published edits without reapproval.
-- Preserve each handler's nonce checks, validation, response messages and redirect
-  behavior. Company/event detail POSTs still render their existing responses;
-  lifecycle, builder and successful attendee submissions keep their 303 redirects.
-- Preserve frontend versus WordPress Admin validation differences. Unifying these
-  policies would be a behavior change and requires separate work.
-- Preserve the existing one-time signup marker and migration version options.
-  Moving code does not rerun setup or migrate data.
-- Preserve the unique `(event_id, email_hash)` key, InnoDB checks, transactions,
-  rollback, advisory locks, cache handling and temporary reconnect suppression.
-- Mail remains outside the transaction and write lock. Failed mail does not undo
-  a saved registration/status. There are no queues or automatic retries.
-- `b2b_get_event_registration_fields()` may initialize its stable email mapping;
-  it is not a purely read-only getter.
+The old event create/submit/detail handlers and anonymous registration handler
+are unregistered and removed. Posting old form fields cannot invoke them. The
+internal `b2b_save_event_registration()` and `b2b_save_unique_registration()`
+functions remain for trusted PHP integrations and storage/migration regression
+coverage. They do not establish authenticated company participation.
 
-`includes/registrations/registration.php` remains a small compatibility loader for
-the former account-registration path. The old signup template path delegates to
-`templates/auth/organizer-signup.php`. These contain no duplicated implementation.
-The existing `single_template` fallbacks remain alongside the later app document
-selection; removing them requires checking external theme/filter integrations.
+## Retained data and storage rules
 
-## Verification
+This release does not delete data or introduce a data migration. Existing posts,
+metadata, field snapshots/archives, email claims, setup markers and migration
+versions are preserved. Historical organizer metadata is no longer exposed or
+updated by the event detail box.
 
-See the README for sequential local test commands. The retained tests cover
-storage recovery, legacy migration, eight simultaneous anonymous submissions,
-signup configuration, company ownership, lifecycle permissions, status/mail
-behavior, real HTTP detail saves and validation failures, logo uploads, native
-REST publication denial and cross-company access denial.
+The legacy unique `(event_id, email_hash)` index, InnoDB checks, transactions,
+rollback, advisory locks, cache handling and reconnect suppression remain intact.
+Mail runs after persistence and lock release. A delivery failure does not undo
+an administrator's status change. There is no queue or automatic retry yet.
 
-The local test environment uses seeded `localadmin`/`organizer` accounts and the
-ignored Docker/helper files. It is not yet a self-contained CI environment.
-Notification checks intercept WordPress mail; they do not establish real email
-delivery. Production PHP/WordPress versions and third-party integrations need
-their own acceptance checks. The existing country autocomplete popup still needs
-manual browser verification; this refactor does not change it.
+The account modules/templates are now named `company-auth.php` and
+`company-signup.php`; callbacks use company names. The unused former registration
+compatibility loader and signup template alias have been removed. External PHP
+integrations using retired paths/functions need updating before rollout.
 
-For this refactor, all five README suites passed locally (90 reported checks).
-The original storage, parallel HTTP and signup-setup tests were run before and
-after the changes; the workflow checks also passed before and after moving code.
-The final HTTP workspace/registration checks passed again after extracting the
-remaining template request context. A baseline comparison preserved all 70
-existing function signatures, hook order/priorities/argument counts, CPT and
-taxonomy capabilities, and version markers. Executable-token hashes matched for
-15 critical functions covering transactions, locks, migration, permissions,
-status changes, notifications and registration handlers. The extracted migration
-admin view matched the original HTML in normal, success and failure states.
+## Verification and next stage
 
-## Deployment and remaining work
+Run the four sequential suites documented in the README. Local Docker/helper
+files are ignored and the test environment is not self-contained CI. Tests
+intercept mail and cannot establish external delivery.
 
-This refactor changes files and includes only; it introduces no schema/data
-migration or production configuration step. Keep the plugin entry filename.
-
-The existing deployment uploads `assets`, `includes` and `templates` recursively,
-then the bootstrap. It does not delete remote files and is not atomic: changed
-existing includes can be observed together with older files during upload. Use a
-controlled maintenance window or an atomic release process for the eventual
-production rollout. Do not push to `main` just to preview: that branch triggers
-the existing production workflow.
-
-Remaining debt is intentionally scoped: request error state still uses the
-existing request-local globals; native admin/frontend validation differences
-remain; legacy template fallbacks remain; local setup is not tracked; and company
-directory reads still use the existing unpaginated query. These are separate
-decisions, not prerequisites for the current module boundaries. No Meetings
-module is added because no meeting implementation exists in this repository.
+Company-event participation, scoped participant access and meeting scheduling are
+not implemented in this cleanup. A future membership model must link the event,
+company and authenticated user; historical emails alone must not grant access.
+See [cleanup.md](cleanup.md) for rollout and removed remote paths.

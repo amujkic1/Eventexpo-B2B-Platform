@@ -56,25 +56,9 @@ function b2b_render_event_details_meta_box( $post ) {
         true
     );
 
-    $organizer_company_id = get_post_meta(
-        $post->ID,
-        'organizer_company_id',
-        true
-    );
-
-    $companies = get_posts(
-        array(
-            'post_type'      => 'company',
-            'post_status'    => 'publish',
-            'posts_per_page' => -1,
-            'orderby'        => 'title',
-            'order'          => 'ASC',
-        )
-    );
-
     echo b2b_render_template(
         'admin/event-details',
-        compact( 'start_date', 'end_date', 'location', 'city', 'country', 'organizer_company_id', 'companies' )
+        array_merge( compact( 'start_date', 'end_date', 'location', 'city', 'country' ), array( 'event_id' => $post->ID ) )
     );
 }
 
@@ -126,29 +110,6 @@ function b2b_save_event_details( $post_id ) {
                 $post_id,
                 $field,
                 $value
-            );
-        }
-    }
-
-    if ( isset( $_POST['organizer_company_id'] ) ) {
-
-        $organizer_company_id = absint(
-            $_POST['organizer_company_id']
-        );
-
-        if (
-            $organizer_company_id > 0 &&
-            'company' === get_post_type( $organizer_company_id )
-        ) {
-            update_post_meta(
-                $post_id,
-                'organizer_company_id',
-                $organizer_company_id
-            );
-        } else {
-            delete_post_meta(
-                $post_id,
-                'organizer_company_id'
             );
         }
     }

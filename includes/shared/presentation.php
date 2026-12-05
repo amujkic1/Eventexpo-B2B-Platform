@@ -62,7 +62,7 @@ add_action( 'wp_enqueue_scripts', 'b2b_enqueue_assets' );
 
 /** Identify app routes by their content, so custom page slugs also work. */
 function b2b_is_app_page() {
-    if ( is_singular( array( 'event', 'company' ) ) ) {
+    if ( is_singular( 'event' ) ) {
         return true;
     }
     if ( ! is_page() ) {
@@ -132,9 +132,11 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
     $account = wp_get_current_user();
     $navigation = array(
         'dashboard' => array( 'label' => 'Dashboard', 'url' => b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ) ),
-        'companies' => array( 'label' => 'Companies', 'url' => b2b_page_url( 'b2b_companies_directory', 'companies' ) ),
-        'events' => array( 'label' => 'My events', 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) ),
+        'company' => array( 'label' => 'My company', 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) ),
     );
+    if ( current_user_can( 'manage_options' ) ) {
+        $navigation['events'] = array( 'label' => 'Event administration', 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
+    }
     $profile_url = b2b_page_url( 'b2b_my_company', 'my-company' );
     return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active' ) );
 }
@@ -169,6 +171,6 @@ function b2b_date_parts( $value ) {
 }
 
 function b2b_status_label( $status ) {
-    $labels = array( 'publish' => 'Published', 'pending' => 'Pending Approval', 'draft' => 'Draft' );
+    $labels = array( 'publish' => 'Published', 'pending' => 'Pending', 'draft' => 'Draft' );
     return $labels[ $status ] ?? ucfirst( $status );
 }

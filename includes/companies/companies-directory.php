@@ -1,91 +1,21 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! defined( 'ABSPATH' ) ) {
-    exit;
-}
-
-/**
- * Display the companies directory.
- */
+/** Retired shortcode: keep existing pages from exposing raw shortcode text. */
 function b2b_companies_directory() {
-
-    $search = isset( $_GET['company_search'] )
-        ? sanitize_text_field(
-            wp_unslash( $_GET['company_search'] )
-        )
-        : '';
-
-    $industry = isset( $_GET['industry'] )
-        ? sanitize_text_field(
-            wp_unslash( $_GET['industry'])
-        )
-        : '';
-
-    $args = array(
-        'post_type'      => 'company',
-        'post_status'    => 'publish',
-        'posts_per_page' => -1,
-        's' => $search,
-    );
-
-    $country = isset( $_GET['country'] ) && is_string( $_GET['country'] )
-        ? sanitize_text_field( wp_unslash( $_GET['country'] ) ) : '';
-    if ( '' !== $country ) {
-        $args['meta_query'] = array( array( 'key' => 'country', 'value' => $country ) );
-    }
-    $countries = array();
-    foreach ( get_posts( array( 'post_type' => 'company', 'post_status' => 'publish', 'posts_per_page' => -1 ) ) as $listed_company ) {
-        $listed_country = get_post_meta( $listed_company->ID, 'country', true );
-        if ( is_string( $listed_country ) && '' !== $listed_country ) {
-            $countries[ $listed_country ] = $listed_country;
-        }
-    }
-    natcasesort( $countries );
-
-    if ( ! empty( $industry ) ) {
-
-    $args['tax_query'] = array(
-            array(
-                'taxonomy' => 'industry',
-                'field'    => 'slug',
-                'terms'    => $industry,
-            ),
-        );
-    }
-
-    $companies = new WP_Query( $args );
-
-    $industry_terms = get_terms(
-        array(
-            'taxonomy' => 'industry',
-            'hide_empty' => false,
-        )
-    ); 
-
-    $company_cards = array();
-    while ( $companies->have_posts() ) {
-        $companies->the_post();
-        $company_id = get_the_ID();
-        $company_cards[] = array(
-            'title'      => get_the_title(),
-            'description' => wp_strip_all_tags( get_post( $company_id )->post_content ),
-            'url'        => get_permalink( $company_id ),
-            'logo'       => has_post_thumbnail() ? get_the_post_thumbnail( $company_id, 'medium' ) : '',
-            'country'    => get_post_meta( $company_id, 'country', true ),
-            'city'       => get_post_meta( $company_id, 'city', true ),
-            'industries' => get_the_terms( $company_id, 'industry' ),
-        );
-    }
-    wp_reset_postdata();
-
-    return b2b_render_app(
-        'companies/companies-directory',
-        compact( 'search', 'industry', 'industry_terms', 'company_cards', 'country', 'countries' ),
-        'companies'
-    );
+    return b2b_render_app( 'shared/message', array( 'message' => 'The company directory is no longer available.' ) );
 }
+add_shortcode( 'b2b_companies_directory', 'b2b_companies_directory' );
 
-add_shortcode(
-    'b2b_companies_directory',
-    'b2b_companies_directory'
-);
+add_action( 'template_redirect', function () {
+    $page = get_queried_object();
+    if ( is_page() && $page instanceof WP_Post && has_shortcode( $page->post_content, 'b2b_companies_directory' ) ) {
+        status_header( 410 );
+        nocache_headers();
+    }
+    if ( is_page() && $page instanceof WP_Post && has_shortcode( $page->post_content, 'b2b_manage_event' ) && ! current_user_can( 'manage_options' ) ) {
+        status_header( 403 );
+        nocache_headers();
+    }
+    if ( is_user_logged_in() && b2b_is_app_page() ) { nocache_headers(); }
+} );

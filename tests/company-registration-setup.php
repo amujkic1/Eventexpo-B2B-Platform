@@ -14,7 +14,7 @@ foreach ( array( 0, get_user_by( 'login', 'organizer' )->ID ) as $user_id ) {
         throw new RuntimeException( 'An unauthorized user changed the signup configuration.' );
     }
 }
-echo "PASS: anonymous users and organizers cannot run the setup\n";
+echo "PASS: anonymous users and company accounts cannot run the setup\n";
 
 wp_set_current_user( get_user_by( 'login', 'localadmin' )->ID );
 $conflict_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish',

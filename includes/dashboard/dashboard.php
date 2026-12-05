@@ -21,13 +21,9 @@ function b2b_dashboard() {
         true
     );
 
-    $events = $company_id
-        ? b2b_get_manageable_events( $user->ID )
-        : array();
-
-    $event_dates = array();
-    foreach ( $events as $event ) {
-        $event_dates[ $event->ID ] = get_post_meta( $event->ID, 'start_date', true );
+    $company = $company_id ? get_post( $company_id ) : null;
+    if ( ! $company || 'company' !== $company->post_type || (int) $company->post_author !== (int) $user->ID ) {
+        $company_id = 0;
     }
     $company_title = $company_id ? get_the_title( $company_id ) : '';
     $company_data = $company_id ? b2b_get_company_data( $company_id ) : array();
@@ -39,18 +35,9 @@ function b2b_dashboard() {
         'Location' => ! empty( $company_data['city'] ) && ! empty( $company_data['country'] ),
         'Contact information' => ! empty( $company_data['email'] ) || ! empty( $company_data['phone'] ),
     );
-    $upcoming_events = array_values( array_filter( $events, function ( $event ) use ( $event_dates ) {
-        return 'publish' === $event->post_status && ( $event_dates[ $event->ID ] ?? '' ) >= wp_date( 'Y-m-d' );
-    } ) );
-    usort( $upcoming_events, function ( $left, $right ) use ( $event_dates ) {
-        return strcmp( $event_dates[ $left->ID ], $event_dates[ $right->ID ] );
-    } );
-    $next_event = $upcoming_events[0] ?? null;
-    $next_event_data = $next_event ? b2b_get_event_data( $next_event->ID ) : array();
-
     return b2b_render_app(
         'dashboard/dashboard',
-        compact( 'user', 'company_id', 'events', 'event_dates', 'company_title', 'company_industry', 'profile_checks', 'next_event', 'next_event_data' ),
+        compact( 'user', 'company_id', 'company_title', 'company_industry', 'profile_checks' ),
         'dashboard'
     );
 }

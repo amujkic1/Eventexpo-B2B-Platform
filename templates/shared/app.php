@@ -18,12 +18,12 @@ $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'registe
             <?php if ( is_user_logged_in() ) : ?>
                 <a class="ee-user" href="<?php echo esc_url( $profile_url ); ?>" aria-label="My company profile"><span class="ee-account-name"><?php echo esc_html( $account_name ); ?></span><span class="ee-avatar"><?php echo esc_html( b2b_initials( $account_name ) ); ?></span></a>
             <?php else : ?>
-                <div class="ee-actions"><a class="ee-button ee-button-outline" href="<?php echo esc_url( $login_url ); ?>">Log in</a><?php if ( $signup_url ) : ?><a class="ee-button" href="<?php echo esc_url( $signup_url ); ?>">Organizer signup</a><?php endif; ?></div>
+                <div class="ee-actions"><a class="ee-button ee-button-outline" href="<?php echo esc_url( $login_url ); ?>">Log in</a><?php if ( $signup_url ) : ?><a class="ee-button" href="<?php echo esc_url( $signup_url ); ?>">Register company</a><?php endif; ?></div>
             <?php endif; ?>
         </div>
     </header>
     <div class="ee-main">
         <?php echo $content; ?>
     </div>
-    <footer class="ee-footer"><div class="ee-footer-in"><span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> EventExpo B2B</span><nav aria-label="Footer"><a href="<?php echo esc_url( $navigation['companies']['url'] ); ?>">Companies</a><a href="<?php echo esc_url( $profile_url ); ?>">My company</a><?php if ( get_privacy_policy_url() ) : ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>">Privacy</a><?php endif; ?><?php if ( is_user_logged_in() ) : ?><a href="<?php echo esc_url( wp_logout_url( $login_url ) ); ?>">Log out</a><?php endif; ?></nav></div></footer>
+    <footer class="ee-footer"><div class="ee-footer-in"><span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> EventExpo B2B</span><nav aria-label="Footer"><a href="<?php echo esc_url( $profile_url ); ?>">My company</a><?php if ( get_privacy_policy_url() ) : ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>">Privacy</a><?php endif; ?><?php if ( is_user_logged_in() ) : ?><a href="<?php echo esc_url( wp_logout_url( $login_url ) ); ?>">Log out</a><?php endif; ?></nav></div></footer>
 </div>
