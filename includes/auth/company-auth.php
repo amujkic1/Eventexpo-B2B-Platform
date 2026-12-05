@@ -272,3 +272,22 @@ add_action(
     10,
     3
 );
+
+/**
+ * Login form wording: companies log in with their business email
+ * (UM still accepts a username, for administrators).
+ */
+function b2b_login_username_label( $label ) {
+    return 'Business email';
+}
+add_filter( 'um_edit_label_username', 'b2b_login_username_label' );
+
+function b2b_login_primary_button( $word ) {
+    return 'Log in';
+}
+add_filter( 'um_login_form_button_one', 'b2b_login_primary_button' );
+
+function b2b_login_secondary_button( $word ) {
+    return 'Register company';
+}
+add_filter( 'um_login_form_button_two', 'b2b_login_secondary_button' );

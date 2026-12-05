@@ -10,7 +10,7 @@
         app.classList.toggle('ee-menu-open', open);
       });
 
-      app.querySelectorAll('.ee-signup-form input[data-key="user_password"]').forEach(input => {
+      app.querySelectorAll('.ee-auth-form input[data-key="user_password"]').forEach(input => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'ee-password-toggle';
