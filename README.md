@@ -7,9 +7,13 @@ introducing company participation and B2B meetings.
 ## Current behavior
 
 - Ultimate Member handles company-account signup, login and password reset. The
-  registration hook creates and links the company's profile.
-- Company users can edit their own profile and upload a logo. Their dashboard
-  shows the company and profile completeness.
+  signup form follows PRD §4.2: company details (including a unique company ID /
+  tax number) and the representative's details. Accounts get the `company` role,
+  must activate by email, and log in with their business email. The registration
+  hook creates the company from every signup field.
+- Company users can edit their own profile, products and services, business
+  activities and logo. Their dashboard shows the company and profile
+  completeness, and offers a retry if the company could not be created.
 - Only administrators (`manage_options`) can create or edit events through
   WordPress Admin. Historical `organizer_company_id` values no longer grant rights.
 - `[b2b_manage_event]` remains an administrator-only workspace for historical
@@ -50,12 +54,31 @@ See [docs/architecture.md](docs/architecture.md) for module responsibilities and
 
 ## Company registration
 
-With Ultimate Member active and its registration page assigned, the first
-administrator visit to WordPress Admin applies a one-time signup update. It
-renames the existing page to `/register-company/`, keeps its page and form IDs,
-and configures native account and company fields. New accounts use Subscriber.
-Later administrator form changes are preserved. The existing setup marker is not
-reset by this release. An occupied target slug is left untouched with a notice.
+With Ultimate Member active and its registration page assigned, an administrator
+visit to WordPress Admin applies the signup setup. It is versioned
+(`b2b_company_registration_version`, currently 2): each version runs once.
+
+- Version 1 renamed the page to `/register-company/` (an occupied slug is left
+  untouched with a notice) and added the company name.
+- Version 2 replaces the form's fields with the PRD §4.2 form and assigns new
+  accounts the `company` role. Administrator edits made to the fields before
+  version 2 are replaced once; later edits are preserved. The Industry options
+  follow the Industry taxonomy.
+
+The account setup (`b2b_company_accounts_version`) creates the `company` role,
+turns on Ultimate Member email activation for it, moves existing company owners
+from Subscriber to Company, and seeds a starting industry list when none exists.
+
+Company ID / tax numbers are compared without spaces, punctuation or case and must
+be 5–20 letters or digits. A tax ID is locked from validation until its company is
+saved, so simultaneous signups cannot register it twice. If company creation
+still fails, the account records the error code, administrators are emailed (IDs
+and codes only) and the user can retry from the dashboard. Terms acceptance is
+stored as `b2b_terms_accepted_at` and `b2b_terms_version` user meta.
+
+A daily task removes accounts created by this signup that have not activated
+within 7 days (filter `b2b_unverified_account_days`), with their company.
+Accounts created before this release are never removed.
 
 ## Local regression checks
 
@@ -68,8 +91,10 @@ Run sequentially (the storage suite temporarily changes migration state):
 ```sh
 ./local/wp.sh eval-file - < tests/registration-email.php
 ./local/wp.sh eval-file - < tests/company-registration-setup.php
+./local/wp.sh eval-file - < tests/company-signup.php
 ./local/wp.sh eval-file - < tests/mvp-workflows.php
 DOCKER_CONTEXT=desktop-linux python3 tests/event-management-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/company-signup-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

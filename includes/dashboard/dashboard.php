@@ -14,6 +14,7 @@ function b2b_dashboard() {
     }
 
     $user = wp_get_current_user();
+    $setup_message = b2b_handle_company_setup_retry( $user->ID );
 
     $company_id = get_user_meta(
         $user->ID,
@@ -33,11 +34,13 @@ function b2b_dashboard() {
         'Logo and description' => $company_id && has_post_thumbnail( $company_id ) && ! empty( $company_data['company']->post_content ),
         'Industry' => '' !== $company_industry,
         'Location' => ! empty( $company_data['city'] ) && ! empty( $company_data['country'] ),
+        'Products and services' => ! empty( $company_data['products_services'] ),
         'Contact information' => ! empty( $company_data['email'] ) || ! empty( $company_data['phone'] ),
     );
+    $setup_failed = ! $company_id && '' !== (string) get_user_meta( $user->ID, 'b2b_company_setup_error', true );
     return b2b_render_app(
         'dashboard/dashboard',
-        compact( 'user', 'company_id', 'company_title', 'company_industry', 'profile_checks' ),
+        compact( 'user', 'company_id', 'company_title', 'company_industry', 'profile_checks', 'setup_failed', 'setup_message' ),
         'dashboard'
     );
 }
@@ -46,3 +49,15 @@ add_shortcode(
     'b2b_dashboard',
     'b2b_dashboard'
 );
+
+/** Retry a failed company setup for the signed-in user (POST from their dashboard). */
+function b2b_handle_company_setup_retry( $user_id ) {
+    if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['b2b_retry_company_setup'] ) ) { return ''; }
+    $nonce = isset( $_POST['b2b_setup_nonce'] ) && is_string( $_POST['b2b_setup_nonce'] ) ? wp_unslash( $_POST['b2b_setup_nonce'] ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'b2b_retry_company_setup_' . $user_id ) ) {
+        return 'Security check failed. Reload the page and try again.';
+    }
+    $result = b2b_create_company_after_registration( $user_id );
+    b2b_record_company_setup_result( $user_id, $result );
+    return is_wp_error( $result ) ? $result->get_error_message() : 'Your company profile has been created.';
+}

@@ -8,9 +8,10 @@ WordPress persistence. Templates receive prepared context.
 
 | Module | Responsibility |
 | --- | --- |
-| `auth/company-auth.php` | Existing one-time UM signup settings, company-name validation, company creation hook and company login redirect. |
+| `auth/company-accounts.php` | `company` role, UM email-activation settings, role migration, industry seeds and removal of unverified signups. |
+| `auth/company-auth.php` | Versioned PRD §4.2 signup form, signup validation and tax ID lock, company creation hook with failure recording, and company login redirect. |
 | `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
-| `companies/company-service.php` | Company creation/link recovery, profile persistence, media uploads and internal reads. |
+| `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
 | `companies/company-profile.php` | Signed-in owner checks, profile validation and rendering. |
 | `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
 | `events/events.php` | Public event CPT with administrator-only native write capabilities; event types. |
