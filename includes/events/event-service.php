@@ -1,16 +1,285 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Event information used by public pages and the administrator workspace. */
-function b2b_get_event_data( $event_id ) {
+/*
+ * Event data (PRD §4.4). Dates are entered and stored in the site time zone as
+ * 'Y-m-d H:i' (start_at, end_at, registration_deadline); matching UTC timestamps
+ * (_b2b_*_ts) are kept for comparisons and queries (NFR-13). start_date and
+ * end_date ('Y-m-d') stay in sync for older readers.
+ */
+
+function b2b_event_formats() {
+    return array( 'in_person' => 'In person', 'online' => 'Online', 'hybrid' => 'Hybrid' );
+}
+
+function b2b_event_status_labels() {
     return array(
-        'event'      => get_post( $event_id ),
-        'start_date' => get_post_meta( $event_id, 'start_date', true ),
-        'end_date'   => get_post_meta( $event_id, 'end_date', true ),
-        'location'   => get_post_meta( $event_id, 'location', true ),
-        'city'       => get_post_meta( $event_id, 'city', true ),
-        'country'    => get_post_meta( $event_id, 'country', true ),
+        'draft'       => 'Draft',
+        'published'   => 'Published',
+        'in_progress' => 'In progress',
+        'completed'   => 'Completed',
+        'cancelled'   => 'Cancelled',
     );
+}
+
+/** Parse a site-time date and time ('Y-m-d' plus 'H:i'). Returns null when invalid. */
+function b2b_parse_event_datetime( $date, $time ) {
+    $value = trim( (string) $date ) . ' ' . trim( (string) $time );
+    $parsed = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', $value, wp_timezone() );
+    return $parsed && $parsed->format( 'Y-m-d H:i' ) === $value ? $parsed : null;
+}
+
+/** Split a stored 'Y-m-d H:i' value into its date and time parts. */
+function b2b_split_event_datetime( $value ) {
+    $parts = explode( ' ', (string) $value, 2 );
+    return array( $parts[0] ?? '', $parts[1] ?? '' );
+}
+
+/** Event information used by event pages and the administrator workspace. */
+function b2b_get_event_data( $event_id ) {
+    $meta = static function ( $key ) use ( $event_id ) {
+        return get_post_meta( $event_id, $key, true );
+    };
+    $start_date = $meta( 'start_date' );
+    $end_date   = $meta( 'end_date' );
+    return array(
+        'event'                 => get_post( $event_id ),
+        'start_date'            => $start_date,
+        'end_date'              => $end_date,
+        // Events saved before times existed have a date only.
+        'start_at'              => $meta( 'start_at' ) ?: ( $start_date ? $start_date . ' 00:00' : '' ),
+        'end_at'                => $meta( 'end_at' ) ?: ( $end_date ? $end_date . ' 23:59' : '' ),
+        'registration_deadline' => $meta( 'registration_deadline' ),
+        'short_description'     => $meta( 'short_description' ),
+        'format'                => $meta( 'event_format' ),
+        'location'              => $meta( 'location' ),
+        'city'                  => $meta( 'city' ),
+        'country'               => $meta( 'country' ),
+        'max_companies'         => $meta( 'max_companies' ),
+        'meetings_in_person'    => '1' === $meta( 'meetings_in_person' ),
+        'meetings_online'       => '1' === $meta( 'meetings_online' ),
+        'cancelled_at'          => (int) $meta( 'b2b_cancelled_at' ),
+        'status'                => b2b_get_event_status( $event_id ),
+    );
+}
+
+/** Admin-entered details, as the meta box submits them (unslashed, sanitized, not validated). */
+function b2b_read_event_details_input( array $source ) {
+    $text = static function ( $key ) use ( $source ) {
+        return isset( $source[ $key ] ) ? sanitize_text_field( wp_unslash( $source[ $key ] ) ) : '';
+    };
+    $format = $text( 'event_format' );
+    return array(
+        'short_description'  => isset( $source['short_description'] ) ? sanitize_textarea_field( wp_unslash( $source['short_description'] ) ) : '',
+        'start_date'         => $text( 'start_date' ),
+        'start_time'         => $text( 'start_time' ),
+        'end_date'           => $text( 'end_date' ),
+        'end_time'           => $text( 'end_time' ),
+        'deadline_date'      => $text( 'deadline_date' ),
+        'deadline_time'      => $text( 'deadline_time' ),
+        'format'             => isset( b2b_event_formats()[ $format ] ) ? $format : '',
+        'location'           => $text( 'location' ),
+        'city'               => $text( 'city' ),
+        'country'            => $text( 'country' ),
+        'max_companies'      => $text( 'max_companies' ),
+        'meetings_in_person' => ! empty( $source['meetings_in_person'] ),
+        'meetings_online'    => ! empty( $source['meetings_online'] ),
+    );
+}
+
+/** The same shape as b2b_read_event_details_input(), from what is stored. */
+function b2b_stored_event_details( $event_id ) {
+    $data = b2b_get_event_data( $event_id );
+    list( $start_date, $start_time ) = b2b_split_event_datetime( get_post_meta( $event_id, 'start_at', true ) ?: $data['start_date'] );
+    list( $end_date, $end_time )     = b2b_split_event_datetime( get_post_meta( $event_id, 'end_at', true ) ?: $data['end_date'] );
+    list( $deadline_date, $deadline_time ) = b2b_split_event_datetime( $data['registration_deadline'] );
+    return array(
+        'short_description'  => $data['short_description'],
+        'start_date'         => $start_date,
+        'start_time'         => $start_time,
+        'end_date'           => $end_date,
+        'end_time'           => $end_time,
+        'deadline_date'      => $deadline_date,
+        'deadline_time'      => $deadline_time,
+        'format'             => $data['format'],
+        'location'           => $data['location'],
+        'city'               => $data['city'],
+        'country'            => $data['country'],
+        'max_companies'      => $data['max_companies'],
+        'meetings_in_person' => $data['meetings_in_person'],
+        'meetings_online'    => $data['meetings_online'],
+    );
+}
+
+/**
+ * Date rules (EVT-06): end after start, registration deadline no later than the start.
+ * Arguments are DateTimeImmutable or null; returns messages keyed by field.
+ */
+function b2b_validate_event_dates( $start, $end, $deadline ) {
+    $errors = array();
+    if ( $start && $end && $end <= $start ) {
+        $errors['end'] = 'The event must end after it starts.';
+    }
+    if ( $start && $deadline && $deadline > $start ) {
+        $errors['deadline'] = 'The registration deadline must be before the event starts.';
+    }
+    return $errors;
+}
+
+/**
+ * Everything an event needs before companies can see it (PRD §4.4).
+ * $post holds post_title, post_content and the event type term IDs.
+ * Returns messages keyed by field; empty when the event can be published.
+ */
+function b2b_validate_event_details( array $details, array $post ) {
+    $errors = array();
+    if ( '' === trim( (string) ( $post['post_title'] ?? '' ) ) ) {
+        $errors['title'] = 'Enter the event name.';
+    }
+    if ( '' === trim( wp_strip_all_tags( (string) ( $post['post_content'] ?? '' ) ) ) ) {
+        $errors['content'] = 'Enter the detailed description.';
+    }
+    if ( empty( $post['event_types'] ) ) {
+        $errors['event_type'] = 'Choose an event type.';
+    }
+    if ( '' === trim( $details['short_description'] ) ) {
+        $errors['short_description'] = 'Enter a short description.';
+    } elseif ( mb_strlen( $details['short_description'] ) > 300 ) {
+        $errors['short_description'] = 'Keep the short description to 300 characters.';
+    }
+
+    $dates = array( 'start' => 'start', 'end' => 'end', 'deadline' => 'registration deadline' );
+    $parsed = array();
+    foreach ( $dates as $key => $label ) {
+        $parsed[ $key ] = b2b_parse_event_datetime( $details[ $key . '_date' ], $details[ $key . '_time' ] );
+        if ( ! $parsed[ $key ] ) {
+            $errors[ $key ] = '' === $details[ $key . '_date' ] && '' === $details[ $key . '_time' ]
+                ? 'Enter the ' . $label . ' date and time.'
+                : 'Enter a valid ' . $label . ' date and time.';
+        }
+    }
+    $errors += b2b_validate_event_dates( $parsed['start'], $parsed['end'], $parsed['deadline'] );
+
+    if ( '' === $details['format'] ) {
+        $errors['format'] = 'Choose the event format.';
+    } elseif ( 'online' !== $details['format'] ) {
+        foreach ( array( 'location' => 'venue', 'city' => 'city', 'country' => 'country' ) as $key => $label ) {
+            if ( '' === trim( $details[ $key ] ) ) {
+                $errors[ $key ] = 'Enter the ' . $label . ': it is required unless the event is online.';
+            }
+        }
+    }
+    if ( $details['meetings_in_person'] && 'online' === $details['format'] ) {
+        $errors['meetings_in_person'] = 'In-person meetings need an in-person or hybrid event.';
+    }
+    if ( '' !== $details['max_companies'] && ! preg_match( '/^[1-9][0-9]{0,5}$/', $details['max_companies'] ) ) {
+        $errors['max_companies'] = 'Enter the maximum number of companies as a whole number above zero, or leave it empty.';
+    }
+    return $errors;
+}
+
+/** Store details; invalid or missing dates are stored as entered, without timestamps. */
+function b2b_save_event_details_meta( $event_id, array $details ) {
+    $text = array(
+        'short_description' => $details['short_description'],
+        'event_format'      => $details['format'],
+        'location'          => $details['location'],
+        'city'              => $details['city'],
+        'country'           => $details['country'],
+        'max_companies'     => $details['max_companies'],
+        'meetings_in_person' => $details['meetings_in_person'] ? '1' : '0',
+        'meetings_online'   => $details['meetings_online'] ? '1' : '0',
+        'start_date'        => $details['start_date'],
+        'end_date'          => $details['end_date'],
+    );
+    foreach ( $text as $key => $value ) {
+        update_post_meta( $event_id, $key, $value );
+    }
+    foreach ( array( 'start' => 'start_at', 'end' => 'end_at', 'deadline' => 'registration_deadline' ) as $key => $meta_key ) {
+        $date = b2b_parse_event_datetime( $details[ $key . '_date' ], $details[ $key . '_time' ] );
+        if ( $date ) {
+            update_post_meta( $event_id, $meta_key, $date->format( 'Y-m-d H:i' ) );
+            update_post_meta( $event_id, '_b2b_' . $key . '_ts', $date->getTimestamp() );
+        } else {
+            delete_post_meta( $event_id, $meta_key );
+            delete_post_meta( $event_id, '_b2b_' . $key . '_ts' );
+        }
+    }
+}
+
+/** A UTC timestamp for start, end or deadline; legacy date-only events fall back to their dates. */
+function b2b_event_timestamp( $event_id, $key ) {
+    $stored = get_post_meta( $event_id, '_b2b_' . $key . '_ts', true );
+    if ( '' !== $stored ) {
+        return (int) $stored;
+    }
+    $fallback = array( 'start' => array( 'start_date', '00:00' ), 'end' => array( 'end_date', '23:59' ) );
+    if ( ! isset( $fallback[ $key ] ) ) {
+        return null;
+    }
+    $date = b2b_parse_event_datetime( get_post_meta( $event_id, $fallback[ $key ][0], true ), $fallback[ $key ][1] );
+    return $date ? $date->getTimestamp() : null;
+}
+
+/**
+ * Lifecycle (PRD §4.4): Draft until published; then Published, In progress and
+ * Completed follow the dates; Cancelled is set by an administrator and is final.
+ */
+function b2b_get_event_status( $event_id, $now = null ) {
+    $now = null === $now ? time() : (int) $now;
+    if ( 'publish' !== get_post_status( $event_id ) ) {
+        return 'draft';
+    }
+    if ( get_post_meta( $event_id, 'b2b_cancelled_at', true ) ) {
+        return 'cancelled';
+    }
+    $end = b2b_event_timestamp( $event_id, 'end' );
+    if ( null !== $end && $end <= $now ) {
+        return 'completed';
+    }
+    $start = b2b_event_timestamp( $event_id, 'start' );
+    if ( null !== $start && $start <= $now ) {
+        return 'in_progress';
+    }
+    return 'published';
+}
+
+/** Cancel a published or running event (EVT-10). Returns true or WP_Error. */
+function b2b_cancel_event( $event_id ) {
+    $status = b2b_get_event_status( $event_id );
+    if ( ! in_array( $status, array( 'published', 'in_progress' ), true ) ) {
+        return new WP_Error( 'event_not_cancellable', 'Only a published or running event can be cancelled.' );
+    }
+    update_post_meta( $event_id, 'b2b_cancelled_at', time() );
+    /** Registered companies are notified from here in phase 4. */
+    do_action( 'b2b_event_cancelled', $event_id );
+    return true;
+}
+
+/**
+ * Whether any company or attendee registered. Covers the historical email-keyed
+ * registrations; the company registration module adds its own through the filter.
+ */
+function b2b_event_has_registrations( $event_id ) {
+    $legacy = get_posts( array(
+        'post_type' => 'event_registration', 'post_status' => 'any', 'fields' => 'ids', 'posts_per_page' => 1,
+        'no_found_rows' => true, 'meta_query' => array( array( 'key' => 'event_id', 'value' => (int) $event_id, 'type' => 'NUMERIC' ) ),
+    ) );
+    return (bool) apply_filters( 'b2b_event_has_registrations', ! empty( $legacy ), (int) $event_id );
+}
+
+/** "12 Jun 2030, 09:00 – 17:00", or with both dates when the event spans days. */
+function b2b_format_event_range( $start_at, $end_at ) {
+    $start = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $start_at, wp_timezone() );
+    $end   = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $end_at, wp_timezone() );
+    if ( ! $start ) {
+        return 'Date to be announced';
+    }
+    $label = $start->format( 'j M Y, H:i' );
+    if ( ! $end ) {
+        return $label;
+    }
+    return $label . ' – ' . ( $end->format( 'Y-m-d' ) === $start->format( 'Y-m-d' ) ? $end->format( 'H:i' ) : $end->format( 'j M Y, H:i' ) );
 }
 
 /** Historical organizer metadata never grants event access. */
@@ -33,8 +302,4 @@ function b2b_get_manageable_events( $user_id ) {
         'post_type' => 'event', 'post_status' => array( 'publish', 'draft', 'pending' ),
         'posts_per_page' => -1, 'orderby' => 'date', 'order' => 'DESC',
     ) );
-}
-
-function b2b_validate_event_dates( $start_date, $end_date, $saved_dates ) {
-    
 }

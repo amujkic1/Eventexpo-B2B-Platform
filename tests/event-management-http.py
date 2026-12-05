@@ -101,7 +101,8 @@ echo wp_json_encode(array('owner'=>$owner,'admin'=>$admin,'company'=>$company,'f
  'directory_url'=>get_permalink($directory),'company_slug'=>get_post_field('post_name',$foreign_company),
  'home'=>home_url('/'),'login'=>wp_login_url(),'profile'=>b2b_page_url('b2b_my_company','my-company'),
  'events'=>b2b_page_url('b2b_manage_event','manage-event'),'dashboard'=>b2b_page_url('b2b_dashboard','b2b-dashboard'),
- 'public'=>get_permalink($event),'manage'=>b2b_get_manage_event_url($event),
+ 'public'=>get_permalink($event),'um_login'=>um_get_core_page('login'),
+ 'event_type'=>(int)get_terms(array('taxonomy'=>'event_type','hide_empty'=>false,'number'=>1,'fields'=>'ids'))[0],'manage'=>b2b_get_manage_event_url($event),
  'legacy_nonce'=>wp_create_nonce('b2b_submit_registration_'.$event)));
 ''' % tuple(json.dumps(v) for v in (
     'ee-cleanup-' + token, 'ee-cleanup-' + token + '@example.com', password,
@@ -155,15 +156,17 @@ try:
     from concurrent.futures import ThreadPoolExecutor
     legacy = {'b2b_submit_registration': '1', 'b2b_registration_event_id': fixture['event'],
               'b2b_registration_submit_nonce': fixture['legacy_nonce'], fixture['identity']: 'forged-' + token + '@example.com'}
+    # Guests are sent to log in (PRD §9.1); replay the old form as a signed-in company.
+    status, url, html = request(anonymous, fixture['public'], legacy)
+    assert url.startswith(fixture['um_login']) and 'Cleanup Event ' + token not in html
     def old_submit(_):
-        return request(browser(), fixture['public'], legacy)
+        return request(owner, fixture['public'], legacy)
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(old_submit, range(8)))
     for status, _, html in results:
         assert status == 200 and 'b2b_submit_registration' not in html and 'Registration submitted successfully.' not in html
         assert 'Registration for this event is currently unavailable.' in html
         assert 'Private Company ' + token not in html
-    request(owner, fixture['public'], legacy)
     assert php('echo wp_json_encode(b2b_get_event_registrations(%d)["total"]);' % fixture['event']) == 0  # CLI is a guest.
     count = php('''
     global $wpdb; $id=%d;
@@ -172,7 +175,7 @@ try:
       (int)$wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM '.b2b_email_table().' WHERE event_id=%%d',$id))));
     ''' % fixture['event'])
     assert count == [1, 1]
-    print('PASS: eight concurrent legacy submissions and a signed-in submission create no registrations or email claims')
+    print('PASS: a guest is sent to log in, and eight concurrent signed-in legacy submissions create no registrations or email claims')
 
     for client in [anonymous, owner]:
         for path in ['?post_type=company&p=' + str(fixture['foreign_company']), 'companies/' + fixture['company_slug'] + '/',
@@ -220,13 +223,9 @@ try:
         assert status == 200 and nonce.strip()
         status, _, html = request(client, fixture['home'] + 'wp-json/wp/v2/event',
                                   {'title': 'REST cleanup ' + token, 'status': 'draft'}, {'X-WP-Nonce': nonce.strip()})
-        if client is owner:
-            assert status == 403
-        else:
-            assert status == 201
-            rest_event = json.loads(html)['id']
-            php('wp_delete_post(%d,true); echo "true";' % rest_event)
-    print('PASS: native REST event creation is denied to companies and available to administrators')
+        # Events have no REST routes; administrators edit them in WP Admin.
+        assert status == 404, (client is admin, status)
+    print('PASS: the events REST route does not exist, so no one can create events through the API')
 
     # Test the existing WP Admin meta-box save rather than an obsolete frontend form.
     edit_url = fixture['home'] + 'wp-admin/post.php?post=' + str(fixture['event']) + '&action=edit'
@@ -240,8 +239,11 @@ try:
     native = form_with(html, 'b2b_event_details_nonce')
     payload = {key: native[key] for key in ['_wpnonce', 'b2b_event_details_nonce']}
     payload.update(action='editpost', post_ID=str(fixture['event']), post_type='event', post_status='publish',
-                   post_title='Cleanup Event ' + token, start_date='2030-06-01', end_date='2030-06-02', city='Mostar',
-                   organizer_company_id='999999')
+                   post_title='Cleanup Event ' + token, content='Detailed description', short_description='Summary',
+                   start_date='2030-06-01', start_time='09:00', end_date='2030-06-02', end_time='17:00',
+                   deadline_date='2030-05-25', deadline_time='12:00', event_format='in_person', location='Hall',
+                   city='Mostar', country='Bosnia and Herzegovina', organizer_company_id='999999')
+    payload['tax_input[event_type][]'] = str(fixture['event_type'])
     save_status, save_url, save_html = request(admin, fixture['home'] + 'wp-admin/post.php', payload)
     saved = php('echo wp_json_encode(array(get_post_meta(%d,"city",true),(int)get_post_meta(%d,"organizer_company_id",true)));' % (fixture['event'], fixture['event']))
     assert saved == ['Mostar', fixture['company']], (saved, save_status, save_url, save_html[-1800:])

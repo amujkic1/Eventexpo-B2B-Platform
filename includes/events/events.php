@@ -22,8 +22,13 @@ function b2b_register_event_post_type() {
 
     $args = array(
         'labels'       => $labels,
-        'public'       => true,
-        'show_in_rest' => true,
+        // Single pages are public URLs, guarded in event-access.php (PRD §9.1).
+        'public'              => true,
+        'exclude_from_search' => true,
+        'show_in_nav_menus'   => false,
+        // No REST routes: events are read through the app, never the API.
+        // This also gives events the classic editor, which validates on save.
+        'show_in_rest' => false,
         'has_archive'  => false,
         'rewrite'      => array( 'slug' => 'events' ),
         'menu_icon'    => 'dashicons-calendar-alt',
@@ -71,12 +76,14 @@ function b2b_register_event_type_taxonomy() {
 
     $args = array(
         'labels'            => $labels,
-        'public'            => true,
+        // Admin-only categories: no archive pages, REST routes or menu entries.
+        'public'            => false,
+        'show_ui'           => true,
         'hierarchical'      => true,
         'show_admin_column' => true,
-        'show_in_rest'      => true,
+        'show_in_rest'      => false,
         'capabilities'      => array_fill_keys( array( 'manage_terms', 'edit_terms', 'delete_terms', 'assign_terms' ), 'manage_options' ),
-        'rewrite'           => array( 'slug' => 'event-type' ),
+        'rewrite'           => false,
     );
 
     register_taxonomy(
@@ -91,3 +98,20 @@ add_action(
     'init',
     'b2b_register_event_type_taxonomy'
 );
+
+const B2B_EVENTS_VERSION = 1;
+
+/** Seed the PRD's suggested event types once, only while the list is empty. */
+function b2b_setup_events() {
+    if ( ! current_user_can( 'manage_options' ) || (int) get_option( 'b2b_events_version' ) >= B2B_EVENTS_VERSION ) {
+        return;
+    }
+    if ( ! get_terms( array( 'taxonomy' => 'event_type', 'hide_empty' => false, 'number' => 1, 'fields' => 'ids' ) ) ) {
+        $types = apply_filters( 'b2b_default_event_types', array( 'Trade fair', 'Conference', 'Business forum', 'Workshop', 'Networking event', 'Other' ) );
+        foreach ( $types as $type ) {
+            wp_insert_term( $type, 'event_type' );
+        }
+    }
+    update_option( 'b2b_events_version', B2B_EVENTS_VERSION, false );
+}
+add_action( 'admin_init', 'b2b_setup_events', 5 );

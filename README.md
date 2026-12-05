@@ -14,13 +14,24 @@ introducing company participation and B2B meetings.
 - Company users can edit their own profile, products and services, business
   activities and logo. Their dashboard shows the company and profile
   completeness, and offers a retry if the company could not be created.
-- Only administrators (`manage_options`) can create or edit events through
-  WordPress Admin. Historical `organizer_company_id` values no longer grant rights.
+- Only administrators (`manage_options`) can create or edit events, in WordPress
+  Admin with the classic editor. Events carry the PRD §4.4 data: short
+  description, start and end date and time (site time zone), format, location
+  (required unless online), registration deadline, optional maximum number of
+  companies, and in-person/online B2B meeting switches. Publishing is refused
+  until the data is complete and consistent; a live event keeps its last valid
+  details. Historical `organizer_company_id` values no longer grant rights.
+- Event lifecycle: Draft, Published, In progress and Completed (from the dates),
+  and Cancelled (set by an administrator; final). Events with registrations can
+  be cancelled but not deleted.
 - `[b2b_manage_event]` remains an administrator-only workspace for historical
   registration review, status changes and registration-field editing. Event
   details are edited in WordPress Admin, which links back to this workspace.
-- Published event pages remain public. Event registration is temporarily
-  unavailable: the anonymous submission handler and form have been removed.
+- Published events are visible only to registered companies (the `company` role,
+  or an account that owns its company) and administrators (PRD §9.1). Guests are
+  sent to log in and back; other accounts get a 404. Events have no REST routes
+  and are left out of search, feeds, sitemaps and embeds. Event registration is
+  not available yet: the anonymous submission handler and form have been removed.
 - Company profiles and industry archives are not publicly queryable or exposed
   through REST. The retired `[b2b_companies_directory]` shortcode renders an
   unavailable message; standalone pages containing it return HTTP 410.
@@ -93,15 +104,19 @@ Run sequentially (the storage suite temporarily changes migration state):
 ./local/wp.sh eval-file - < tests/company-registration-setup.php
 ./local/wp.sh eval-file - < tests/company-signup.php
 ./local/wp.sh eval-file - < tests/mvp-workflows.php
+./local/wp.sh eval-file - < tests/event-details.php
 DOCKER_CONTEXT=desktop-linux python3 tests/event-management-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-signup-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/event-visibility-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite
 exercises the retained internal writer and legacy migration, not public signup.
 The HTTP suite covers profile/logo saves, company data privacy, retired POSTs,
-parallel anonymous submission denial, admin-only field/status operations, native
-REST event creation and native WP Admin detail saves. Real email delivery needs
+parallel legacy submission denial, admin-only field/status operations, the
+absent events REST route and native WP Admin detail saves. The event suites cover
+validation, time zones, lifecycle, deletion and who can see which event, by URL,
+REST, feed, embed, sitemap and search. Real email delivery needs
 separate SMTP acceptance checks.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) before rollout. Pushing to `main` deploys to

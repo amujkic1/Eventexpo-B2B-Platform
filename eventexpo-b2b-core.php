@@ -22,6 +22,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/companies/companies-directo
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/events.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-service.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-access.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-public-profile.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/manage-event.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-requests.php';

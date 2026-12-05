@@ -121,6 +121,10 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-date span { background: transparent; color: var(--ee-muted); font-size: 13px; font-weight: 400; }
 .ee-date strong { font-size: 30px; font-weight: 600; padding: 0; line-height: 1.15; letter-spacing: -.03em; }
 .ee-meta { font-size: 14px; }
+.ee-lead { max-width: 720px; margin: 12px 0 0; font-size: 16px; color: var(--ee-body); }
+.ee-facts { display: grid; gap: 4px 0; margin: 16px 0 0; font-size: 14px; }
+.ee-facts dt { color: var(--ee-muted); }
+.ee-facts dd { margin: 0 0 8px; color: var(--ee-ink); font-weight: 500; }
 .ee-event-list { gap: 0; }
 .ee-event-item {
   padding: 16px 0 16px 16px; border-top: 1px solid var(--ee-line);

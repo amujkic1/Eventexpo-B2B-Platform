@@ -14,10 +14,11 @@ WordPress persistence. Templates receive prepared context.
 | `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
 | `companies/company-profile.php` | Signed-in owner checks, profile validation and rendering. |
 | `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
-| `events/events.php` | Public event CPT with administrator-only native write capabilities; event types. |
-| `events/event-admin.php` | Native detail meta box and saves; link to historical registration workspace. |
-| `events/event-service.php` | Event reads, administrator-only access and manageable-event query. |
-| `events/event-public-profile.php` | Published event details; administrator preview. No participant list or submission form. |
+| `events/events.php` | Event CPT (no REST, excluded from search) with administrator-only write capabilities; admin-only event types and their seed. |
+| `events/event-admin.php` | Event details meta box, validation on save (draft, publish and live-update rules), cancellation, list columns and the no-delete-with-registrations rule. |
+| `events/event-service.php` | Event data in site time with UTC timestamps, validation, lifecycle status, cancellation, registration check, administrator-only access and manageable-event query. |
+| `events/event-access.php` | Who can see events (PRD §9.1): request guard with login redirect, 404s for feeds, embeds and unauthorised users, oEmbed and sitemap exclusion. |
+| `events/event-public-profile.php` | Event page for companies and administrators, including status and cancellation. No participant list or submission form. |
 | `events/manage-event.php` | Administrator-only registration/field workspace. No frontend event lifecycle or detail writes. |
 | `registrations/event-registrations.php` | Administrator-only native registration administration, authorized reads/status changes and retained internal writer orchestration. |
 | `registrations/event-registration-fields.php` | Admin-only field mutation, stable field identities, snapshots and historical answers. |
@@ -48,6 +49,12 @@ restyle its markup. Other pages keep their layout and only use the new tokens.
 `organizer_company_id` is historical metadata only. A matching company never
 grants event, registration or field-editor permissions. Native event, company and
 registration write capabilities also require `manage_options`.
+
+`b2b_user_can_view_event()` decides who sees an event: administrators see every
+event; registered companies (`b2b_user_is_company()`) see published ones,
+including cancelled events. Every event route runs through
+`b2b_guard_event_requests()`, and the event page checks again. Draft previews
+remain administrator-only.
 
 Company users edit only their own company through `[b2b_my_company]`. Companies
 and industry terms have no public query, search, REST or archive exposure. The

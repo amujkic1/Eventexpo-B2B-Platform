@@ -227,6 +227,11 @@ function b2b_record_company_setup_result( $user_id, $result ) {
 /** Native wp-login.php remains usable; UM's own redirect is configured per role. */
 function b2b_company_login_redirect( $redirect, $requested_redirect, $user ) {
     if ( ! $user instanceof WP_User || user_can( $user, 'manage_options' ) ) { return $redirect; }
+    // Return companies to the page they asked for, such as an event, but never to WP Admin.
+    if ( $requested_redirect && wp_validate_redirect( $requested_redirect, false )
+        && 0 !== strpos( $requested_redirect, admin_url() ) ) {
+        return $requested_redirect;
+    }
     $company_id = (int) get_user_meta( $user->ID, 'company_id', true );
     $company = $company_id ? get_post( $company_id ) : null;
     if ( ( $company && 'company' === $company->post_type && (int) $company->post_author === (int) $user->ID )
