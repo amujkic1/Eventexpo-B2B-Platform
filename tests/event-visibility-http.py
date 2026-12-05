@@ -160,7 +160,7 @@ try:
         status, _, _, html = request(company, url)
         check(status == 404 and TITLE + ' draft' not in html, 'a company cannot open a draft event, even as a preview')
     status, _, _, html = request(company, fixture['cancelled_url'])
-    check(status == 200 and 'This event has been cancelled.' in html and 'Registration is closed because the event was cancelled.' in html,
+    check(status == 200 and 'This event has been cancelled.' in html and 'ee-registration-cancelled' in html and 'b2b_register_event' not in html,
           'a company sees a cancelled event as cancelled')
     status, _, _, html = request(company, BASE + 'wp-json/wp/v2/event/%d' % fixture['event'])
     check(status == 404 and not leaks(html), 'companies cannot read events through the REST API either')

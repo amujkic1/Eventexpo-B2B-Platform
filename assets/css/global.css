@@ -225,6 +225,41 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-field-controls .ee-form .ee-button { justify-self: start; }
 .ee-app summary:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 3px; }
 
+/* Event list and registration (Phase 3). */
+.ee-notice-success { background: var(--ee-success-tint); color: var(--ee-success); }
+.ee-event-filters {
+  display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin: 0 0 24px; padding: 20px;
+  background: var(--ee-tint); border-radius: var(--ee-radius);
+}
+.ee-event-filters label { display: grid; gap: 6px; flex: 1 1 180px; font-size: 14px; font-weight: 500; color: var(--ee-ink); }
+.ee-result-count { margin: 0 0 8px; color: var(--ee-muted); font-size: 14px; }
+.ee-event-cards { display: grid; border-top: 1px solid var(--ee-line); }
+.ee-event-card {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: start;
+  padding: 24px 0; border-bottom: 1px solid var(--ee-line);
+}
+.ee-eyebrow { margin: 0 0 4px; color: var(--ee-primary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.ee-app .ee-event-card h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.ee-app .ee-event-card h2 a { color: var(--ee-ink); }
+.ee-event-card-summary { margin: 6px 0 0; color: var(--ee-body); }
+.ee-event-card-action { min-width: 140px; text-align: right; }
+.ee-registration { display: grid; gap: 8px; justify-items: end; }
+.ee-registration-card .ee-registration { justify-items: start; margin: 12px 0 16px; }
+.ee-registration form { margin: 0; }
+.ee-registration-note, .ee-places { margin: 0; font-size: 14px; color: var(--ee-muted); }
+.ee-registration-card .ee-registration-note { color: var(--ee-body); }
+.ee-pagination { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
+.ee-pagination a, .ee-pagination span {
+  display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 12px;
+  border-radius: var(--ee-radius); background: var(--ee-tint); color: var(--ee-ink); font-weight: 500;
+}
+.ee-pagination span[aria-current] { background: var(--ee-primary); color: #fff; }
+@media (max-width: 640px) {
+  .ee-event-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .ee-event-card-action { grid-column: 2; text-align: left; }
+  .ee-registration { justify-items: start; }
+}
+
 /* Login and company signup: public header, cream banner, UM form beside an aside.
  * UM's own forms, validation, nonces and honeypot stay intact; UM's CSS loads
  * after ours, so form rules are scoped under .ee-auth-form and some need !important.

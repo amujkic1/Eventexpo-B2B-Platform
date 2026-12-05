@@ -30,8 +30,14 @@ introducing company participation and B2B meetings.
 - Published events are visible only to registered companies (the `company` role,
   or an account that owns its company) and administrators (PRD §9.1). Guests are
   sent to log in and back; other accounts get a 404. Events have no REST routes
-  and are left out of search, feeds, sitemaps and embeds. Event registration is
-  not available yet: the anonymous submission handler and form have been removed.
+  and are left out of search, feeds, sitemaps and embeds.
+- Companies register for events (PRD §4.5) from the `[b2b_events]` list (created
+  as the Events page; upcoming events, type and date filters, 12 per page) or
+  from the event page. Registration is confirmed at once while the event is
+  published, before its deadline and below its maximum number of companies; one
+  active registration per company and event. Registrations are stored in
+  `{prefix}b2b_event_company_registrations`, created when an administrator opens
+  WP Admin. Events saved without a registration deadline stay closed.
 - Company profiles and industry archives are not publicly queryable or exposed
   through REST. The retired `[b2b_companies_directory]` shortcode renders an
   unavailable message; standalone pages containing it return HTTP 410.
@@ -39,8 +45,8 @@ introducing company participation and B2B meetings.
   versions are retained. Internal legacy registration storage and migration tools
   remain available; they are not a public submission API.
 
-Company-to-event participation, participant directories and B2B meetings are the
-next implementation stage. No company membership is inferred from legacy emails.
+My registrations, cancelling a registration, participant lists, the admin list of
+registered companies, notifications and B2B meetings are the next stages. No company membership is inferred from legacy emails.
 See [docs/cleanup.md](docs/cleanup.md) for the cleanup scope and rollout checklist.
 
 ## Folder structure
@@ -105,9 +111,11 @@ Run sequentially (the storage suite temporarily changes migration state):
 ./local/wp.sh eval-file - < tests/company-signup.php
 ./local/wp.sh eval-file - < tests/mvp-workflows.php
 ./local/wp.sh eval-file - < tests/event-details.php
+./local/wp.sh eval-file - < tests/company-registration.php
 DOCKER_CONTEXT=desktop-linux python3 tests/event-management-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-signup-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/event-visibility-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/company-registration-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite
