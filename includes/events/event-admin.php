@@ -15,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function b2b_add_event_details_meta_box() {
     add_meta_box( 'b2b_event_details', 'Event details', 'b2b_render_event_details_meta_box', 'event', 'normal', 'high' );
+    // The event image sits right under Publish, where administrators look for it.
+    remove_meta_box( 'postimagediv', 'event', 'side' );
+    add_meta_box( 'postimagediv', 'Event image', 'post_thumbnail_meta_box', 'event', 'side', 'high' );
 }
 add_action( 'add_meta_boxes', 'b2b_add_event_details_meta_box' );
 
