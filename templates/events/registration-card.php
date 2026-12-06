@@ -21,7 +21,6 @@ $headings = array(
     'admin'      => 'Registrations',
 );
 $notes = array(
-    'registered' => 'Your company is registered for this event.',
     'cancelled'  => 'This event has been cancelled.',
     'closed'     => $registration['message'],
     'full'       => 'All places have been taken.',

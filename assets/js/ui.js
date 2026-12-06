@@ -1,5 +1,13 @@
 (() => {
   const initialize = () => {
+    // Action results arrive as one-time query arguments: drop them once shown, so a refresh does not repeat the message.
+    const url = new URL(window.location.href);
+    const results = ['b2b_registration', 'field_result'].filter(name => url.searchParams.has(name));
+    if (results.length) {
+      results.forEach(name => url.searchParams.delete(name));
+      history.replaceState(history.state, '', url);
+    }
+
     document.querySelectorAll('.ee-app').forEach(app => {
       app.classList.add('ee-enhanced');
       app.querySelector('[data-ee-error-summary]')?.focus();
