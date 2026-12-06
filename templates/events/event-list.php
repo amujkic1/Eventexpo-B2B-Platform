@@ -57,7 +57,7 @@ $filtered = $filters['type'] || $filters['from'] || $filters['to'];
                     </div>
                 </div>
                 <div class="ee-event-card-action">
-                    <?php echo b2b_render_template( 'events/registration-action', array( 'event' => $event, 'return_to' => $page_url, 'detailed' => false ) ); ?>
+                    <?php echo b2b_render_template( 'events/registration-action', array( 'event' => $event, 'return_to' => $page_url ) ); ?>
                 </div>
             </article>
         <?php endforeach; ?>

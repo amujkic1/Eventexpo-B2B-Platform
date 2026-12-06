@@ -134,7 +134,7 @@ try:
     check('Registration is temporarily unavailable.' in html and 1 == len(rows(fixture['open'])), 'a forged request without a valid nonce does nothing')
 
     status, _, html = request(one, fixture['open_url'])
-    check('Your company is registered for this event.' in html and 'Registered' in html, 'the event page shows the company is registered')
+    check('Your company is registered for this event.' in html and 'You are registered' in html and 'Cancel registration' in html, 'the event page shows the company is registered, with Cancel registration')
     status, url, _ = request(browser(), BASE + 'wp-admin/admin-post.php', {'action': 'b2b_register_event', 'event_id': fixture['open']})
     check(url.startswith(fixture['login']), 'a guest posting the form is sent to log in')
 

@@ -1,10 +1,10 @@
 <?php
 /**
- * A company's registration state for one event, with the Register button when open.
+ * A company's registration state on an event list card, with the Register button when open.
+ * The event page uses events/registration-card.
  *
  * @var array  $event     b2b_event_summary().
  * @var string $return_to Where the register action returns.
- * @var bool   $detailed  Show deadline and places (event page) rather than the compact card form.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $registration = $event['registration'];
@@ -23,30 +23,6 @@ $labels = array( 'registered' => 'Registered', 'full' => 'Full', 'closed' => 'Cl
         </form>
     <?php elseif ( isset( $labels[ $state ] ) ) : ?>
         <span class="ee-badge ee-badge-<?php echo esc_attr( 'registered' === $state ? 'approved' : ( 'cancelled' === $state ? 'rejected' : 'draft' ) ); ?>"><?php echo esc_html( $labels[ $state ] ); ?></span>
-    <?php endif; ?>
-    <?php if ( $detailed ) : ?>
-        <p class="ee-registration-note">
-            <?php
-            if ( 'registered' === $state ) {
-                echo esc_html( 'Your company is registered for this event.' );
-            } elseif ( 'cancelled' === $state ) {
-                echo esc_html( 'This event has been cancelled.' );
-            } elseif ( 'closed' === $state ) {
-                echo esc_html( $registration['message'] );
-            } elseif ( 'full' === $state ) {
-                echo esc_html( 'All places have been taken.' );
-            } elseif ( 'open' === $state ) {
-                echo esc_html( 'Registration is confirmed straight away.' );
-            } elseif ( 'admin' === $state ) {
-                echo esc_html( 'Companies register here. Administrators cannot register.' );
-            } else {
-                echo esc_html( 'Only registered companies can register.' );
-            }
-            ?>
-        </p>
-    <?php endif; ?>
-    <?php if ( $detailed && 'registered' === $state && $registration['can_cancel'] ) : ?>
-        <?php echo b2b_render_template( 'registrations/cancel-form', array( 'registration_id' => $registration['registration_id'], 'event_title' => $event['title'], 'return_to' => $return_to ) ); ?>
     <?php endif; ?>
     <?php if ( null !== $places && in_array( $state, array( 'open', 'registered', 'full', 'admin' ), true ) ) : ?>
         <p class="ee-places"><?php echo esc_html( 0 === $places ? 'No places left' : sprintf( _n( '%s place left', '%s places left', $places ), number_format_i18n( $places ) ) ); ?></p>
