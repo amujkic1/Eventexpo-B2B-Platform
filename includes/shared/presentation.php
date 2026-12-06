@@ -169,7 +169,13 @@ function b2b_icon( $name ) {
     if ( ! in_array( $name, $icons, true ) ) {
         return '';
     }
-    return '<svg class="ee-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="' . esc_url( b2b_asset_url( 'icons/lucide.svg' ) . '#' . $name ) . '"></use></svg>';
+    // Versioned like the stylesheets, so caching servers fetch new icons after a deploy.
+    static $sprite = null;
+    if ( null === $sprite ) {
+        $file = dirname( __DIR__, 2 ) . '/assets/icons/lucide.svg';
+        $sprite = add_query_arg( 'ver', file_exists( $file ) ? filemtime( $file ) : 1, b2b_asset_url( 'icons/lucide.svg' ) );
+    }
+    return '<svg class="ee-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="' . esc_url( $sprite . '#' . $name ) . '"></use></svg>';
 }
 
 function b2b_date_parts( $value ) {
