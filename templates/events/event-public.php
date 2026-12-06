@@ -46,7 +46,13 @@ $meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ?
 <div class="ee-event-hero">
     <figure class="ee-event-cover<?php echo has_post_thumbnail( $event_id ) ? '' : ' ee-event-cover-empty'; ?>">
         <?php if ( has_post_thumbnail( $event_id ) ) : ?>
-            <?php echo get_the_post_thumbnail( $event_id, 'large', array( 'alt' => '' ) ); ?>
+            <?php
+            // The cover is the first thing on the page: load it at once and keep lazy-load plugins away from it.
+            echo get_the_post_thumbnail( $event_id, 'large', array(
+                'alt' => '', 'class' => 'skip-lazy no-lazy', 'loading' => 'eager', 'fetchpriority' => 'high',
+                'decoding' => 'async', 'data-skip-lazy' => '1', 'data-no-lazy' => '1',
+            ) );
+            ?>
         <?php else : ?>
             <?php echo b2b_icon( 'image' ); ?>
         <?php endif; ?>
