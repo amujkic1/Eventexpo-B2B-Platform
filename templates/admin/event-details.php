@@ -35,7 +35,7 @@ $timezone = wp_timezone_string();
     #b2b_event_details .b2b-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 </style>
 <?php wp_nonce_field( 'b2b_save_event_details', 'b2b_event_details_nonce' ); ?>
-<p class="b2b-help">Fields marked * are required before the event can be published. Times use the site time zone (<?php echo esc_html( $timezone ); ?>).</p>
+<p class="b2b-help">Fields marked * are required before the event can be published. Times use the site time zone (<?php echo esc_html( $timezone ); ?>). Add a cover image in the <strong>Event image</strong> box in the sidebar; a landscape photo at least 1600 px wide works best.</p>
 
 <div class="b2b-field">
     <label for="short_description">Short description *</label>

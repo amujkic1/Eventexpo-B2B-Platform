@@ -18,6 +18,11 @@ function b2b_register_event_post_type() {
         'add_new_item'      => 'Add New Event',
         'new_item_name'     => 'New Event',
         'menu_name'         => 'Events',
+        // The featured image is the event's cover image on the event page.
+        'featured_image'        => 'Event image',
+        'set_featured_image'    => 'Set event image',
+        'remove_featured_image' => 'Remove event image',
+        'use_featured_image'    => 'Use as event image',
     );
 
     $args = array(

@@ -165,7 +165,7 @@ function b2b_initials( $name ) {
 }
 
 function b2b_icon( $name ) {
-    $icons = array( 'arrow-right', 'arrow-left', 'bell', 'building-2', 'download', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
+    $icons = array( 'arrow-right', 'arrow-left', 'bell', 'building-2', 'download', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'image', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
     if ( ! in_array( $name, $icons, true ) ) {
         return '';
     }
