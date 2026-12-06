@@ -1,6 +1,6 @@
 <?php
 /**
- * Participant list on the event page (REG-08, REG-09): companies with an active
+ * Participant list on the event's Participants page (REG-08, REG-09): companies with an active
  * registration, searchable by name and filterable by industry, 20 per page.
  *
  * @var int   $event_id
@@ -13,8 +13,7 @@ $page_link = static function ( $page ) use ( $p ) {
     return add_query_arg( array_filter( array( 'participant_search' => $p['search'], 'participant_industry' => $p['industry'] ?: null, 'participant_page' => $page > 1 ? $page : null ) ), $p['base_url'] ) . '#ee-participants';
 };
 ?>
-<section class="ee-section ee-participants" id="ee-participants" aria-labelledby="ee-participants-heading">
-    <h2 id="ee-participants-heading">Participants</h2>
+<section class="ee-participants" id="ee-participants" aria-label="Participant list">
     <form method="get" action="<?php echo esc_url( $p['base_url'] . '#ee-participants' ); ?>" class="ee-event-filters" aria-label="Filter participants">
         <label><span>Company name</span><input type="search" name="participant_search" value="<?php echo esc_attr( $p['search'] ); ?>"></label>
         <label><span>Industry</span>

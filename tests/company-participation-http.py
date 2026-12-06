@@ -88,6 +88,7 @@ foreach ( array( 'alpha', 'beta' ) as $name ) { b2b_register_company_for_event( 
 wp_update_post( array( 'ID' => $ids['companies']['beta'], 'post_title' => '=Participation beta ' . $token ) );
 $ids['event'] = $event;
 $ids['event_url'] = get_permalink( $event );
+$ids['participants_url'] = b2b_event_participants_url( $event );
 $ids['mine'] = b2b_page_url( 'b2b_my_registrations', 'my-registrations' );
 $ids['notifications'] = b2b_page_url( 'b2b_notifications', 'notifications' );
 $ids['manage'] = b2b_get_manage_event_url( $event );
@@ -119,10 +120,18 @@ try:
 
     # Participants and profiles.
     _, _, html, _ = request(alpha, fixture['event_url'])
-    check('id="ee-participants"' in html and 'Participation beta ' + TOKEN in html and 'Your company' in html, 'a registered company sees the participant list on the event page')
+    check('See participants' in html and 'id="ee-participants"' not in html and 'Participation beta' not in html,
+          'the event page links a registered company to the participants instead of listing them')
+    status, _, html, _ = request(alpha, fixture['participants_url'])
+    check(status == 200 and 'id="ee-participants"' in html and 'Participation beta ' + TOKEN in html and 'Your company' in html,
+          'a registered company sees the participant list on its own page')
     _, _, html, _ = request(gamma, fixture['event_url'])
-    check('id="ee-participants"' not in html and 'Participation beta' not in html, 'an unregistered company sees the event without its participants')
-    _, _, html, _ = request(alpha, fixture['event_url'] + ('&' if '?' in fixture['event_url'] else '?') + 'participant_search=beta')
+    check('See participants' not in html and 'Participation beta' not in html, 'an unregistered company sees the event without the participants link')
+    status, _, html, _ = request(gamma, fixture['participants_url'])
+    check(status == 403 and 'id="ee-participants"' not in html and 'Participation beta' not in html, 'an unregistered company opening the participants page is refused')
+    _, url, _, _ = request(browser(), fixture['participants_url'])
+    check(url.startswith(fixture['login']), 'guests opening the participants page are sent to log in')
+    _, _, html, _ = request(alpha, fixture['participants_url'] + '&participant_search=beta')
     check('Participation beta ' + TOKEN in html and 'Participation alpha ' + TOKEN + '</a>' not in html, 'the participant list searches by company name')
 
     status, _, html, _ = request(alpha, participant('beta'))
@@ -153,7 +162,8 @@ try:
     check(url.startswith(fixture['mine']) and 'Your registration has been cancelled.' in html and status_of('alpha') == 'cancelled' and 'Cancelled by you' in html,
           'Cancel registration returns to My registrations with a confirmation')
     status, _, html, _ = request(alpha, participant('beta'))
-    check(status == 404 and 'id="ee-participants"' not in request(alpha, fixture['event_url'])[2], 'after cancelling, the participant list and profiles are closed')
+    check(status == 404 and request(alpha, fixture['participants_url'])[0] == 403 and 'See participants' not in request(alpha, fixture['event_url'])[2],
+          'after cancelling, the participant list and profiles are closed')
 
     # Administrators.
     admin = login('ee-parthttp-admin-' + TOKEN)

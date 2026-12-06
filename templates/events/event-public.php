@@ -2,8 +2,8 @@
 /**
  * Event page for registered companies and administrators, laid out as in the
  * Furniro design: cream breadcrumb band, cover image beside the title, date,
- * place and summary, then the description, the registration card beside the
- * event details, and the participants.
+ * place, summary and the link to the participants, then the description and
+ * the registration card beside the event details.
  *
  * @var int    $event_id
  * @var WP_Post $event
@@ -20,7 +20,8 @@
  * @var array  $summary        b2b_event_summary(), including the registration state.
  * @var array|null $notice     Result of the last register action.
  * @var int|null $registered_count Active registrations, for administrators.
- * @var array|null $participants   The participant list, for registered companies and administrators.
+ * @var string $participants_url   The participant list page, for registered companies and administrators; '' otherwise.
+ * @var int    $participants_count Active registrations, when $participants_url is set.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $status = $data['status'];
@@ -60,6 +61,9 @@ $meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ?
             <li><?php echo b2b_icon( 'online' === $data['format'] ? 'globe' : 'map-pin' ); ?><?php echo esc_html( $location ?: 'Location to be announced' ); ?></li>
         </ul>
         <?php if ( $data['short_description'] ) : ?><p class="ee-event-summary"><?php echo esc_html( $data['short_description'] ); ?></p><?php endif; ?>
+        <?php if ( $participants_url ) : ?>
+            <a class="ee-button ee-event-participants-link" href="<?php echo esc_url( $participants_url ); ?>">See participants<span class="ee-count"><?php echo esc_html( number_format_i18n( $participants_count ) ); ?></span><?php echo b2b_icon( 'arrow-right' ); ?></a>
+        <?php endif; ?>
     </div>
 </div>
 
@@ -91,7 +95,3 @@ $meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ?
         </div>
     </div>
 </section>
-
-<?php if ( $participants ) : ?>
-    <div class="ee-event-participants"><?php echo b2b_render_template( 'events/participants', array( 'event_id' => $event_id, 'participants' => $participants ) ); ?></div>
-<?php endif; ?>

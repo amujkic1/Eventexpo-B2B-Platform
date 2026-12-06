@@ -9,9 +9,8 @@
  * @var bool   $is_own
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-$back = get_permalink( $event_id ) . '#ee-participants';
 ?>
-<div class="ee-crumb"><a href="<?php echo esc_url( $back ); ?>"><?php echo esc_html( $event_title ); ?></a><?php echo b2b_icon( 'chevron-right' ); ?><span>Participants</span></div>
+<div class="ee-crumb"><a href="<?php echo esc_url( get_permalink( $event_id ) ); ?>"><?php echo esc_html( $event_title ); ?></a><?php echo b2b_icon( 'chevron-right' ); ?><a href="<?php echo esc_url( b2b_event_participants_url( $event_id ) ); ?>">Participants</a></div>
 <div class="ee-page-heading ee-participant-heading">
     <div class="ee-row">
         <?php if ( $profile['logo'] ) : ?><div class="ee-participant-logo"><?php echo $profile['logo']; ?></div><?php else : ?><div class="ee-participant-logo ee-participant-initials" aria-hidden="true"><?php echo esc_html( b2b_initials( $profile['name'] ) ); ?></div><?php endif; ?>

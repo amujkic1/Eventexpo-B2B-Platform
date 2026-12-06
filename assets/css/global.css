@@ -317,7 +317,14 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-app .ee-event-facts { display: grid; margin: 0; }
 .ee-app .ee-event-facts div { padding: 20px 0; border-bottom: 1px solid var(--ee-line); }
 .ee-app .ee-event-facts div:last-child { border-bottom: 0; }
-.ee-event-participants { max-width: 1020px; margin: 48px auto 0; }
+.ee-app .ee-event-participants-link {
+  justify-self: start; gap: 10px; min-height: 52px; margin-top: 12px; padding: 12px 28px; border-radius: 15px; font-size: 18px; font-weight: 400;
+}
+.ee-event-participants-link .ee-count { padding: 1px 9px; border-radius: 10px; background: rgba(255, 255, 255, .2); font-size: 14px; font-weight: 600; }
+.ee-event-participants-link .ee-icon { width: 20px; height: 20px; }
+.ee-participants-page { max-width: 1020px; margin: 0 auto; }
+.ee-app .ee-participants-page h1 { margin: 0; font-size: 36px; line-height: 1.25; font-weight: 500; color: #000; }
+.ee-app .ee-participants-event { margin: 6px 0 28px; font-size: 18px; color: var(--ee-muted); overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   .ee-event-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ee-event-cover { aspect-ratio: 16 / 9; }

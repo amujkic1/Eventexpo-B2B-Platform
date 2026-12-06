@@ -30,25 +30,36 @@ function b2b_event_public_profile( $event_id ) {
         ), 'events' );
     }
 
-    $data       = b2b_get_event_data( $event_id );
-    $event      = $data['event'];
-    $can_manage = b2b_user_can_manage_event( $user_id, $event_id );
-    $formats    = b2b_event_formats();
-    $participants = null;
-    if ( b2b_user_can_view_participants( $user_id, $event_id ) ) {
+    // The participant list has its own page (REG-08, REG-09), linked from the event page.
+    if ( b2b_requested_participants_view() ) {
+        if ( ! b2b_user_can_view_participants( $user_id, $event_id ) ) {
+            return b2b_render_app( 'shared/message', array( 'message' => 'Participants are shown to companies registered for this event.' ), 'events' );
+        }
+        $base     = b2b_event_participants_url( $event_id );
         $search   = isset( $_GET['participant_search'] ) ? sanitize_text_field( wp_unslash( $_GET['participant_search'] ) ) : '';
         $industry = isset( $_GET['participant_industry'] ) ? absint( $_GET['participant_industry'] ) : 0;
         $page     = isset( $_GET['participant_page'] ) ? max( 1, (int) $_GET['participant_page'] ) : 1;
         $result   = b2b_get_event_participants( $event_id, $search, $industry, $page );
-        $participants = array_merge( $result, array(
-            'search'     => $search,
-            'industry'   => $industry,
-            'page'       => $page,
-            'industries' => get_terms( array( 'taxonomy' => 'industry', 'hide_empty' => false ) ),
-            'own'        => b2b_get_user_company_id( $user_id ),
-            'base_url'   => get_permalink( $event_id ),
-        ) );
+        return b2b_render_app( 'events/event-participants', array(
+            'event_id'     => $event_id,
+            'event_title'  => get_the_title( $event_id ),
+            'events_url'   => b2b_page_url( 'b2b_events', 'events' ),
+            'participants' => array_merge( $result, array(
+                'search'     => $search,
+                'industry'   => $industry,
+                'page'       => $page,
+                'industries' => get_terms( array( 'taxonomy' => 'industry', 'hide_empty' => false ) ),
+                'own'        => b2b_get_user_company_id( $user_id ),
+                'base_url'   => $base,
+            ) ),
+        ), 'events' );
     }
+
+    $data       = b2b_get_event_data( $event_id );
+    $event      = $data['event'];
+    $can_manage = b2b_user_can_manage_event( $user_id, $event_id );
+    $formats    = b2b_event_formats();
+    $can_see_participants = b2b_user_can_view_participants( $user_id, $event_id );
 
     return b2b_render_app(
         'events/event-public',
@@ -68,7 +79,8 @@ function b2b_event_public_profile( $event_id ) {
             'summary'       => b2b_event_summary( $event_id, $user_id ),
             'notice'        => b2b_registration_result_notice(),
             'registered_count' => $can_manage ? b2b_count_active_registrations( $event_id ) : null,
-            'participants'  => $participants,
+            'participants_url'   => $can_see_participants ? b2b_event_participants_url( $event_id ) : '',
+            'participants_count' => $can_see_participants ? b2b_count_active_registrations( $event_id ) : 0,
         ),
         'events'
     );
@@ -79,11 +91,32 @@ function b2b_requested_participant() {
     return isset( $_GET['participant'] ) ? absint( $_GET['participant'] ) : 0;
 }
 
-/** Answer 404 before any output when a participant profile is not visible, so nothing confirms the company exists. */
+/** The event's participant list page: the event URL with ?view=participants. */
+function b2b_event_participants_url( $event_id ) {
+    return add_query_arg( 'view', 'participants', get_permalink( $event_id ) );
+}
+
+function b2b_requested_participants_view() {
+    return isset( $_GET['view'] ) && 'participants' === $_GET['view'];
+}
+
+/**
+ * Answer before any output when a participant profile or the participant list
+ * is not visible: 404 for a profile, so nothing confirms the company exists,
+ * and 403 for the list of an event the user can see but is not registered for.
+ */
 function b2b_guard_participant_profile() {
+    if ( ! is_singular( 'event' ) ) {
+        return;
+    }
+    $user_id     = get_current_user_id();
+    $event_id    = get_queried_object_id();
     $participant = b2b_requested_participant();
-    if ( $participant && is_singular( 'event' ) && ! b2b_user_can_view_participant( get_current_user_id(), get_queried_object_id(), $participant ) ) {
+    if ( $participant && ! b2b_user_can_view_participant( $user_id, $event_id, $participant ) ) {
         status_header( 404 );
+        nocache_headers();
+    } elseif ( ! $participant && b2b_requested_participants_view() && b2b_user_can_view_event( $user_id, $event_id ) && ! b2b_user_can_view_participants( $user_id, $event_id ) ) {
+        status_header( 403 );
         nocache_headers();
     }
 }
