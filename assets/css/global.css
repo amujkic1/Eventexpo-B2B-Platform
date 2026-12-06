@@ -349,7 +349,35 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 }
 .ee-app .ee-auth-form .um textarea { padding: 14px 20px; min-height: 120px; }
 .ee-app .ee-auth-form .um .select2-container .select2-selection__rendered { line-height: 54px; padding: 0 !important; color: var(--ee-ink); }
-.ee-app .ee-auth-form .um .select2-container .select2-selection__arrow { height: 54px; right: 12px; }
+/* Select2 dropdowns: UM draws the arrow with an icon font this theme does not load, and adds a clear
+   button; every signup select is required, so draw a chevron in CSS and hide the clear button. */
+.ee-app .ee-auth-form .um .select2-container .select2-selection--single { padding-right: 52px; }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__clear { display: none !important; }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__arrow { width: 52px !important; height: 100% !important; right: 0 !important; top: 0 !important; }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__arrow b { display: none !important; }
+.ee-app .ee-auth-form .um .select2-container .select2-selection__arrow::before {
+  content: "" !important; position: absolute !important; top: 50% !important; left: 50% !important;
+  display: block !important; width: 9px !important; height: 9px !important; min-width: 0 !important;
+  font-size: 0 !important; line-height: 0 !important; color: transparent !important;
+  border: solid var(--ee-ink) !important; border-width: 0 2px 2px 0 !important;
+  transform: translate(-50%, -70%) rotate(45deg); transition: transform .15s ease;
+}
+.ee-app .ee-auth-form .um .select2-container--open .select2-selection__arrow::before { transform: translate(-50%, -30%) rotate(-135deg); }
+.ee-app .ee-auth-form .um .select2-selection__placeholder { color: var(--ee-muted) !important; }
+.ee-app .ee-auth-form .um .select2-dropdown {
+  margin-top: 6px; border: 1px solid var(--ee-line-strong) !important; border-radius: var(--ee-radius) !important;
+  background: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .08); overflow: hidden; font-family: var(--ee-font);
+}
+.ee-app .ee-auth-form .um .select2-container--open .select2-dropdown--above { margin-top: -6px; }
+.ee-app .ee-auth-form .um .select2-search--dropdown { padding: 10px; }
+.ee-app .ee-auth-form .um .select2-search--dropdown .select2-search__field {
+  height: 44px; padding: 0 14px; border: 1px solid var(--ee-line-strong) !important; border-radius: var(--ee-radius); font-size: 15px;
+}
+.ee-app .ee-auth-form .um .select2-results__options { max-height: 260px; }
+.ee-app .ee-auth-form .um .select2-results__option { padding: 10px 20px !important; font-size: 15px !important; color: var(--ee-ink) !important; }
+.ee-app .ee-auth-form .um .select2-results__option--highlighted,
+.ee-app .ee-auth-form .um .select2-results__option[aria-selected=true]:hover { background: var(--ee-tint) !important; color: var(--ee-ink) !important; }
+.ee-app .ee-auth-form .um .select2-results__option[aria-selected=true] { background: transparent; font-weight: 600; }
 .ee-auth-form .um .um-field-description, .ee-auth-form .um .um-field-label .um-tip { color: var(--ee-muted); font-size: 13px; }
 /* UM resets outlines with !important; restore visible keyboard focus here. */
 .ee-app .ee-auth-form .um :is(input.um-form-field, textarea):focus,
