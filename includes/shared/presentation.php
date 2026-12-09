@@ -75,7 +75,7 @@ function b2b_is_app_page() {
     if ( ! $page instanceof WP_Post ) {
         return false;
     }
-    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_notifications' ) as $shortcode ) {
+    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_notifications' ) as $shortcode ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) {
             return true;
         }
@@ -138,6 +138,7 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
         $navigation['events'] = array( 'label' => 'Events', 'url' => b2b_page_url( 'b2b_events', 'events' ) );
     }
     if ( b2b_get_user_company_id( $user_id ) && b2b_user_is_company( $user_id ) ) {
+        $navigation['meetings'] = array( 'label' => __( 'My meetings', 'eventexpo' ), 'url' => b2b_my_meetings_url() );
         $navigation['registrations'] = array( 'label' => 'My registrations', 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );
     }
     if ( current_user_can( 'manage_options' ) ) {

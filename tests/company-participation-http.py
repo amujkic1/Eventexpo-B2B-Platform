@@ -169,10 +169,12 @@ try:
     admin = login('ee-parthttp-admin-' + TOKEN)
     _, _, html, _ = request(admin, fixture['manage'])
     export = unescape(re.search(r'href="([^"]*action=b2b_export_registrations[^"]*)"', html).group(1))
-    check('Registered companies' in html and 'Participation beta ' + TOKEN in html and 'Participation alpha ' + TOKEN not in html,
+    company_panel = re.search(r'<section id="ee-companies".*?</section>', html, re.S).group(0)
+    check('Registered companies' in html and 'Participation beta ' + TOKEN in company_panel and 'Participation alpha ' + TOKEN not in company_panel,
           'administrators see the active registered companies in the event workspace')
     _, _, html, _ = request(admin, fixture['manage'] + ('&' if '?' in fixture['manage'] else '?') + 'company_status=cancelled')
-    check('Participation alpha ' + TOKEN in html and 'Participation beta ' + TOKEN not in html, 'the registered companies list filters cancelled registrations')
+    company_panel = re.search(r'<section id="ee-companies".*?</section>', html, re.S).group(0)
+    check('Participation alpha ' + TOKEN in company_panel and 'Participation beta ' + TOKEN not in company_panel, 'the registered companies list filters cancelled registrations')
     status, _, body, headers = request(admin, export)
     check(status == 200 and headers.get('Content-Type', '').startswith('text/csv') and 'attachment' in headers.get('Content-Disposition', '')
           and body.startswith('Company,') and "'=Participation beta " + TOKEN in body and 'TAX-beta-' + TOKEN in body and 'Participation alpha' not in body,

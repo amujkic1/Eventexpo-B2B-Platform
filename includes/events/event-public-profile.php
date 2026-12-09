@@ -16,6 +16,8 @@ function b2b_event_public_profile( $event_id ) {
         return b2b_render_app( 'shared/message', array( 'message' => 'Event not found.' ) );
     }
 
+    if ( b2b_requested_meeting_form() ) { return $GLOBALS['b2b_meeting_form_html'] ?? b2b_meeting_request_page( $event_id ); }
+
     // A participant's profile, reached through this event (CMP-08).
     $participant = b2b_requested_participant();
     if ( $participant ) {

@@ -2,7 +2,7 @@
   const initialize = () => {
     // Action results arrive as one-time query arguments: drop them once shown, so a refresh does not repeat the message.
     const url = new URL(window.location.href);
-    const results = ['b2b_registration', 'field_result'].filter(name => url.searchParams.has(name));
+    const results = ['b2b_registration', 'field_result', 'meeting_result'].filter(name => url.searchParams.has(name));
     if (results.length) {
       results.forEach(name => url.searchParams.delete(name));
       history.replaceState(history.state, '', url);
@@ -89,4 +89,50 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
   else initialize();
+})();
+
+// Native radio controls remain usable without JavaScript; enhancement adds day selection and a live summary.
+(() => {
+  const init = () => document.querySelectorAll('[data-ee-meeting-request]').forEach(form => {
+    const groups = [...form.querySelectorAll('[data-meeting-panel]')];
+    const summaryType = form.querySelector('[data-meeting-type-summary]');
+    const summaryWhen = form.querySelector('[data-meeting-when]');
+    const days = [...form.querySelectorAll('[data-day]')];
+    const picker = form.querySelector('[data-meeting-days]');
+    const selectedSlot = form.querySelector('[name="slot"]:checked');
+    let selectedDay = selectedSlot?.closest('[data-day]')?.dataset.day || days[0]?.dataset.day;
+    const updateDays = () => {
+      days.forEach(day => { day.hidden = day.dataset.day !== selectedDay; });
+      picker?.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.day === selectedDay)));
+    };
+    if (picker) {
+      picker.hidden = false;
+      days.forEach(day => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'ee-meeting-day-button';
+        button.textContent = day.dataset.label; button.dataset.day = day.dataset.day;
+        button.addEventListener('click', () => { selectedDay = day.dataset.day; const checked = form.querySelector('[name="slot"]:checked'); if (checked && checked.closest('[data-day]').dataset.day !== selectedDay) checked.checked = false; updateDays(); update(); });
+        picker.append(button);
+      });
+      updateDays();
+    }
+    const update = () => {
+      const type = form.querySelector('[name="type"]:checked')?.value;
+      groups.forEach(group => {
+        const active = group.dataset.meetingPanel === type; group.hidden = !active;
+        group.querySelectorAll('input, select').forEach(input => { input.disabled = !active; input.required = active; });
+      });
+      summaryType.textContent = type === 'online' ? form.dataset.onlineLabel : form.dataset.personLabel;
+      form.querySelectorAll('.ee-meeting-slot').forEach(label => { label.querySelector('small').textContent = label.querySelector('input').checked ? form.dataset.selectedLabel : form.dataset.freeLabel; });
+      const slot = form.querySelector('[name="slot"]:checked');
+      const date = form.querySelector('[name="date"]')?.value, time = form.querySelector('[name="time"]')?.value;
+      summaryWhen.textContent = type === 'online' ? (date && time ? `${date}, ${time} · Sarajevo` : form.dataset.chooseOnline) : (slot?.dataset.summary || form.dataset.chooseSlot);
+    };
+    form.addEventListener('change', update);
+    const message = form.querySelector('[name="message"]');
+    message.addEventListener('input', () => { form.querySelector('[data-message-count]').textContent = `${[...message.value].length} / 500`; });
+    form.addEventListener('submit', () => { if (form.checkValidity()) { const button = form.querySelector('[type="submit"]'); button.disabled = true; button.setAttribute('aria-busy', 'true'); } });
+    window.addEventListener('pageshow', () => { const button = form.querySelector('[type="submit"]'); button.disabled = false; button.removeAttribute('aria-busy'); });
+    update();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -104,6 +104,7 @@ function b2b_company_pages() {
     return array(
         'b2b_events'           => array( 'Events', 'events' ),
         'b2b_my_registrations' => array( 'My registrations', 'my-registrations' ),
+        'b2b_my_meetings' => array( 'My meetings', 'my-meetings' ),
         'b2b_notifications'    => array( 'Notifications', 'notifications' ),
     );
 }
@@ -122,7 +123,7 @@ function b2b_guard_event_list_page() {
 }
 add_action( 'template_redirect', 'b2b_guard_event_list_page', 1 );
 
-const B2B_EVENT_LIST_PAGE_VERSION = 2;
+const B2B_EVENT_LIST_PAGE_VERSION = 3;
 
 /** Create each company page once, unless a page already holds its shortcode. */
 function b2b_setup_event_list_page() {

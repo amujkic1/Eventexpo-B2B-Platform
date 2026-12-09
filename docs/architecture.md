@@ -33,6 +33,12 @@ WordPress persistence. Templates receive prepared context.
 | `notifications/notification-center.php` | `{prefix}b2b_notifications` table, unread count, list, mark read, open (nonce, recipient only) and the `[b2b_notifications]` page. |
 | `notifications/event-notifications.php` | Email plus in-app notices on `b2b_company_registered`, `b2b_event_cancelled` and `b2b_event_changed`; best-effort, logged with IDs only. |
 | `registrations/notifications.php` | Best-effort attendee notifications after successful persistence; former organizer delivery removed. |
+| `meetings/meeting-storage.php` | Versioned InnoDB tables, effective statuses and ordered event/company advisory locks with reconnect suppression. |
+| `meetings/meeting-slots.php` | Sarajevo interval parsing/validation, UTC slot generation, draft input, interval persistence and affected-confirmed-meeting counts. |
+| `meetings/meeting-service.php` | Invitation and action authorization, cross-event overlap/capacity checks, unique pending invitations and registration/event cancellation cleanup. |
+| `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
+| `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
+| `meetings/meeting-admin.php` | Authorized event meeting queries/counts, filters, cancellation/export UI and DST-aware admin interval previews. |
 | `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
 | `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |
 

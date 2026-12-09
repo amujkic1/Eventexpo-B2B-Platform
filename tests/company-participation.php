@@ -36,6 +36,7 @@ $new_event = static function ( $days, array $overrides = array() ) use ( &$event
         'end_date' => $start->format( 'Y-m-d' ), 'end_time' => '18:00', 'deadline_date' => $start->modify( '-1 day' )->format( 'Y-m-d' ),
         'deadline_time' => '10:00', 'format' => 'in_person', 'location' => 'Hall A', 'city' => 'Sarajevo', 'country' => 'Bosnia and Herzegovina',
         'max_companies' => '', 'meetings_in_person' => true, 'meetings_online' => false,
+        'meeting_capacity' => '', 'meeting_intervals' => array( array( 'date' => $start->format( 'Y-m-d' ), 'start' => '10:00', 'end' => '12:00' ) ),
     ), $overrides );
     $id = wp_insert_post( array( 'post_type' => 'event', 'post_status' => 'publish', 'post_title' => 'Participation fixture ' . $tag . ' ' . count( $events ), 'post_content' => 'Fixture' ) );
     b2b_save_event_details_meta( $id, $details );
@@ -218,6 +219,7 @@ try {
     if ( $users && b2b_notifications_ready() ) {
         $wpdb->query( 'DELETE FROM ' . b2b_notification_table() . ' WHERE user_id IN (' . implode( ',', array_map( 'intval', $users ) ) . ')' );
     }
+    foreach ( $events as $id ) { $wpdb->delete( b2b_interval_table(), array( 'event_id' => $id ) ); }
     foreach ( array_merge( $events, $companies ) as $id ) { if ( $id && ! is_wp_error( $id ) ) { wp_delete_post( $id, true ); } }
     foreach ( $users as $id ) { if ( $id && ! is_wp_error( $id ) && get_userdata( $id ) ) { wp_delete_user( $id ); } }
     foreach ( $terms as $term ) { wp_delete_term( $term[0], $term[1] ); }
