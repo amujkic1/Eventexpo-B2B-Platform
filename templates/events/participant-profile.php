@@ -24,6 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
         </div>
     </div>
 </div>
+<?php if ( b2b_can_request_meeting( get_current_user_id(), $event_id, $profile['id'] ) ) : ?><p><a class="ee-button" href="<?php echo esc_url( b2b_meeting_request_url( $event_id, $profile['id'] ) ); ?>"><?php esc_html_e( 'Request a meeting', 'eventexpo' ); ?></a></p><?php endif; ?>
+
 <div class="ee-grid ee-two-column">
     <div class="ee-stack">
         <section class="ee-section"><h2>About</h2><div class="ee-prose"><?php echo $profile['description'] ? wp_kses_post( wpautop( $profile['description'] ) ) : esc_html( 'No description yet.' ); ?></div></section>

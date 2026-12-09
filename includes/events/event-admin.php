@@ -120,7 +120,11 @@ function b2b_save_event_details( $post_id ) {
             wp_set_object_terms( $post_id, $state['types'], 'event_type' );
         }
     } elseif ( $state['submitted'] ) {
-        b2b_save_event_details_meta( $post_id, $state['details'] );
+        $saved_details = b2b_save_event_details_meta( $post_id, $state['details'] );
+        if ( is_wp_error( $saved_details ) ) {
+            $state['errors']['meeting_intervals'] = $saved_details->get_error_message();
+            $state['notify'] = false;
+        }
     }
 
     $cancelling = $state['submitted'] && ! empty( $_POST['b2b_cancel_event'] );

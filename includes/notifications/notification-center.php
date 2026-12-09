@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const B2B_NOTIFICATION_SCHEMA = 1;
+const B2B_NOTIFICATION_SCHEMA = 2;
 const B2B_NOTIFICATIONS_PER_PAGE = 20;
 
 function b2b_notification_table() {
@@ -24,6 +24,7 @@ function b2b_install_notifications() {
         type varchar(40) NOT NULL,
         message text NOT NULL,
         event_id bigint(20) unsigned NOT NULL DEFAULT 0,
+        meeting_id bigint(20) unsigned NOT NULL DEFAULT 0,
         is_read tinyint(1) NOT NULL DEFAULT 0,
         created_at datetime NOT NULL,
         PRIMARY KEY  (id),
@@ -49,15 +50,15 @@ function b2b_maybe_install_notifications() {
 add_action( 'admin_init', 'b2b_maybe_install_notifications', 5 );
 
 /** Store one notification; returns its ID or 0. Messages are plain text. */
-function b2b_add_notification( $user_id, $type, $message, $event_id = 0 ) {
+function b2b_add_notification( $user_id, $type, $message, $event_id = 0, $meeting_id = 0 ) {
     global $wpdb;
     if ( ! $user_id || ! b2b_notifications_ready() ) {
         return 0;
     }
     $saved = $wpdb->insert( b2b_notification_table(), array(
         'user_id' => (int) $user_id, 'type' => sanitize_key( $type ), 'message' => sanitize_text_field( $message ),
-        'event_id' => (int) $event_id, 'is_read' => 0, 'created_at' => current_time( 'mysql', true ),
-    ), array( '%d', '%s', '%s', '%d', '%d', '%s' ) );
+        'event_id' => (int) $event_id, 'meeting_id' => (int) $meeting_id, 'is_read' => 0, 'created_at' => current_time( 'mysql', true ),
+    ), array( '%d', '%s', '%s', '%d', '%d', '%d', '%s' ) );
     return $saved ? (int) $wpdb->insert_id : 0;
 }
 
@@ -117,6 +118,7 @@ function b2b_handle_open_notification() {
     }
     b2b_mark_notifications_read( $user_id, $id );
     $target = $row->event_id && b2b_user_can_view_event( $user_id, (int) $row->event_id ) ? get_permalink( (int) $row->event_id ) : $list;
+    if ( $row->meeting_id ) { $target = b2b_my_meetings_url( $row->meeting_id ); }
     wp_safe_redirect( $target );
     exit;
 }

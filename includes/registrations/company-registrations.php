@@ -290,19 +290,21 @@ function b2b_cancel_company_registration( $user_id, $registration_id ) {
     if ( ! $row ) {
         return new WP_Error( 'registration_not_found', b2b_registration_messages()['registration_not_found'] );
     }
-    if ( ! b2b_registration_can_be_cancelled( (int) $row->event_id ) ) {
-        return new WP_Error( 'cancel_closed', b2b_registration_messages()['cancel_closed'] );
-    }
-    $updated = $wpdb->query( $wpdb->prepare(
-        "UPDATE $table SET status = 'cancelled', active_company_id = NULL, cancelled_at = %s WHERE id = %d AND status = 'active'",
-        current_time( 'mysql', true ), $row->id
-    ) );
-    if ( 1 !== $updated ) {
-        return new WP_Error( 'registration_not_found', b2b_registration_messages()['registration_not_found'] );
-    }
-    /** Meetings and invitations for this registration are cancelled from here (BR-M12). */
-    do_action( 'b2b_registration_cancelled', (int) $row->id, (int) $row->event_id, $company_id, (int) $user_id );
-    return true;
+    return b2b_with_meeting_locks( $row->event_id, array(), function () use ( $wpdb, $row, $table, $company_id, $user_id ) {
+        if ( ! b2b_registration_can_be_cancelled( (int) $row->event_id ) ) {
+            return new WP_Error( 'cancel_closed', b2b_registration_messages()['cancel_closed'] );
+        }
+        $updated = $wpdb->query( $wpdb->prepare(
+            "UPDATE $table SET status = 'cancelled', active_company_id = NULL, cancelled_at = %s WHERE id = %d AND status = 'active'",
+            current_time( 'mysql', true ), $row->id
+        ) );
+        if ( 1 !== $updated ) {
+            return new WP_Error( 'registration_not_found', b2b_registration_messages()['registration_not_found'] );
+        }
+        /** Meetings and invitations for this registration are cancelled from here (BR-M12). */
+        do_action( 'b2b_registration_cancelled', (int) $row->id, (int) $row->event_id, $company_id, (int) $user_id );
+        return true;
+    } );
 }
 
 /**

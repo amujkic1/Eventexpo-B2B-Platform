@@ -39,9 +39,19 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-
 require_once plugin_dir_path( __FILE__ ) . 'includes/notifications/notification-center.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/notifications/event-notifications.php';
 
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-storage.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-slots.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-service.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-notifications.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-pages.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-admin.php';
+
+register_activation_hook( __FILE__, 'b2b_install_meetings' );
 register_activation_hook( __FILE__, 'b2b_add_company_role' );
 register_activation_hook( __FILE__, 'b2b_install_company_registrations' );
 register_activation_hook( __FILE__, 'b2b_install_notifications' );
 register_deactivation_hook( __FILE__, function () {
     wp_clear_scheduled_hook( 'b2b_cleanup_unverified_accounts' );
+    wp_clear_scheduled_hook( 'b2b_meeting_statuses' );
+    wp_clear_scheduled_hook( 'b2b_meeting_reminders' );
 } );

@@ -84,7 +84,7 @@ function b2b_read_event_details_input( array $source ) {
         'max_companies'      => $text( 'max_companies' ),
         'meetings_in_person' => ! empty( $source['meetings_in_person'] ),
         'meetings_online'    => ! empty( $source['meetings_online'] ),
-    );
+    ) + b2b_read_meeting_settings( $source );
 }
 
 /** The same shape as b2b_read_event_details_input(), from what is stored. */
@@ -108,6 +108,8 @@ function b2b_stored_event_details( $event_id ) {
         'max_companies'      => $data['max_companies'],
         'meetings_in_person' => $data['meetings_in_person'],
         'meetings_online'    => $data['meetings_online'],
+        'meeting_intervals' => b2b_stored_meeting_intervals( $event_id ),
+        'meeting_capacity' => get_post_meta( $event_id, 'meeting_capacity', true ),
     );
 }
 
@@ -175,11 +177,18 @@ function b2b_validate_event_details( array $details, array $post ) {
     if ( '' !== $details['max_companies'] && ! preg_match( '/^[1-9][0-9]{0,5}$/', $details['max_companies'] ) ) {
         $errors['max_companies'] = 'Enter the maximum number of companies as a whole number above zero, or leave it empty.';
     }
-    return $errors;
+    return $errors + b2b_validate_meeting_settings( $details );
 }
 
 /** Store details; invalid or missing dates are stored as entered, without timestamps. */
 function b2b_save_event_details_meta( $event_id, array $details ) {
+    return b2b_with_meeting_locks( $event_id, array(), function () use ( $event_id, $details ) {
+        return b2b_save_event_details_meta_locked( $event_id, $details );
+    } );
+}
+function b2b_save_event_details_meta_locked( $event_id, array $details ) {
+    $meeting_settings = b2b_save_meeting_settings( $event_id, $details );
+    if ( is_wp_error( $meeting_settings ) ) { return $meeting_settings; }
     $text = array(
         'short_description' => $details['short_description'],
         'event_format'      => $details['format'],
@@ -246,6 +255,9 @@ function b2b_get_event_status( $event_id, $now = null ) {
 
 /** Cancel a published or running event (EVT-10). Returns true or WP_Error. */
 function b2b_cancel_event( $event_id ) {
+    return b2b_with_meeting_locks( $event_id, array(), function () use ( $event_id ) { return b2b_cancel_event_locked( $event_id ); } );
+}
+function b2b_cancel_event_locked( $event_id ) {
     $status = b2b_get_event_status( $event_id );
     if ( ! in_array( $status, array( 'published', 'in_progress' ), true ) ) {
         return new WP_Error( 'event_not_cancellable', 'Only a published or running event can be cancelled.' );

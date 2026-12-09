@@ -23,3 +23,5 @@ $date = b2b_date_parts( $data['start_date'] );
         <?php echo b2b_render_template( 'registrations/event-registration-fields', compact( 'event_id', 'registration_fields', 'field_failure', 'can_edit_fields' ) ); ?>
     </section>
 </div>
+
+<?php echo b2b_admin_meetings_section( $event_id ); ?>

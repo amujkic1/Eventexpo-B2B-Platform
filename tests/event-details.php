@@ -16,6 +16,7 @@ $valid = array(
     'end_date' => '2031-06-11', 'end_time' => '17:30', 'deadline_date' => '2031-06-01', 'deadline_time' => '23:59',
     'format' => 'in_person', 'location' => 'Expo hall', 'city' => 'Sarajevo', 'country' => 'Bosnia and Herzegovina',
     'max_companies' => '120', 'meetings_in_person' => true, 'meetings_online' => false,
+    'meeting_capacity' => '', 'meeting_intervals' => array( array( 'date' => '2031-06-10', 'start' => '09:00', 'end' => '12:00' ) ),
 );
 $post = array( 'post_title' => 'Fixture', 'post_content' => 'Detailed description', 'event_types' => array( $type ) );
 $new_event = static function ( $status = 'publish', array $args = array() ) use ( &$events ) {
@@ -56,11 +57,11 @@ try {
     $check( array( 'title', 'content', 'event_type', 'short_description', 'start', 'end', 'deadline', 'format' ) === array_keys( $errors ),
         'name, description, type, short description, dates and format are required' );
     $errors = b2b_validate_event_details( array_merge( $valid, array( 'end_date' => '2031-06-10', 'end_time' => '09:00', 'deadline_date' => '2031-06-10', 'deadline_time' => '09:01' ) ), $post );
-    $check( array( 'end', 'deadline' ) === array_keys( $errors ), 'the end must follow the start and the deadline must not be after the start' );
+    $check( array( 'end', 'deadline', 'meeting_interval_0' ) === array_keys( $errors ), 'the end must follow the start and the deadline must not be after the start' );
     $check( array() === b2b_validate_event_details( array_merge( $valid, array( 'deadline_date' => '2031-06-10', 'deadline_time' => '09:00' ) ), $post ),
         'registration can close exactly when the event starts' );
     $errors = b2b_validate_event_details( array_merge( $valid, array( 'start_date' => '2031-02-30', 'location' => '', 'max_companies' => '0' ) ), $post );
-    $check( array( 'start', 'location', 'max_companies' ) === array_keys( $errors ), 'impossible dates, a missing venue and zero capacity are refused' );
+    $check( array( 'start', 'location', 'max_companies', 'meeting_interval_0' ) === array_keys( $errors ), 'impossible dates, a missing venue and zero capacity are refused' );
     foreach ( array( '1.5', '-3', 'ten', '1000000' ) as $capacity ) {
         $check( isset( b2b_validate_event_details( array_merge( $valid, array( 'max_companies' => $capacity ) ), $post )['max_companies'] ),
             'capacity "' . $capacity . '" is refused' );
@@ -160,6 +161,8 @@ try {
     update_option( 'timezone_string', $timezone );
     update_option( 'gmt_offset', $offset );
     require_once ABSPATH . 'wp-admin/includes/user.php';
+    global $wpdb;
+    foreach ( $events as $id ) { $wpdb->delete( b2b_interval_table(), array( 'event_id' => $id ) ); }
     foreach ( array_merge( $events, $posts ) as $id ) { if ( $id && ! is_wp_error( $id ) ) { wp_delete_post( $id, true ); } }
     foreach ( $users as $id ) { if ( get_userdata( $id ) ) { wp_delete_user( $id ); } }
 }

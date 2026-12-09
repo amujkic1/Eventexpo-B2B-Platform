@@ -54,3 +54,10 @@ requires a rewrite-rule refresh, cache purge and removal of old links from
 WordPress/theme menus. Existing external integrations using retired organizer
 functions or template paths must be updated. Deployment is not performed by
 local source changes.
+
+## B2B meetings release
+
+Use the phase-by-phase [meeting rollout checklist](docs/b2b-meetings.md#production-rollout-checklist).
+An administrator visit installs the meeting tables and notification deep-link
+column and creates My meetings. Configure server cron to invoke WP-Cron every
+15 minutes for timely reminders; verify real email delivery separately.

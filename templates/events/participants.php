@@ -39,6 +39,7 @@ $page_link = static function ( $page ) use ( $p ) {
                     <a href="<?php echo esc_url( add_query_arg( 'participant', $company->ID, $p['base_url'] ) ); ?>"><?php echo esc_html( $company->post_title ); ?></a>
                     <?php if ( (int) $company->ID === (int) $p['own'] ) : ?><span class="ee-badge">Your company</span><?php endif; ?>
                     <span class="ee-meta"><?php echo esc_html( implode( ' · ', array_filter( array( is_wp_error( $industries ) ? '' : implode( ', ', array_map( 'wp_specialchars_decode', $industries ) ), $place ) ) ) ); ?></span>
+                    <?php if ( b2b_can_request_meeting( get_current_user_id(), $event_id, $company->ID ) ) : ?><a class="ee-button ee-button-outline" href="<?php echo esc_url( b2b_meeting_request_url( $event_id, $company->ID ) ); ?>"><?php esc_html_e( 'Request a meeting', 'eventexpo' ); ?></a><?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>

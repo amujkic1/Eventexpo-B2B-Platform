@@ -1,8 +1,8 @@
 # EventExpo B2B Core
 
-WordPress plugin for company accounts, administrator-managed events and historical
-registrations. This release removes the former company-organizer workflow before
-introducing company participation and B2B meetings.
+WordPress plugin for company accounts, administrator-managed events, event
+registrations and B2B meetings. Historical registrations remain available to
+administrators.
 
 ## Current behavior
 
@@ -61,7 +61,11 @@ introducing company participation and B2B meetings.
   versions are retained. Internal legacy registration storage and migration tools
   remain available; they are not a public submission API.
 
-B2B meetings are the next stage. No company membership is inferred from legacy emails.
+B2B meetings support admin-defined in-person slots, online invitations, recipient
+responses, cross-event conflict prevention, cancellations, meeting links, company
+lists and a weekly calendar, admin schedule export, notifications and reminders.
+See [docs/b2b-meetings.md](docs/b2b-meetings.md) for rules, tests and the phased
+production checklist. No company membership is inferred from legacy emails.
 See [docs/cleanup.md](docs/cleanup.md) for the cleanup scope and rollout checklist.
 
 ## Folder structure
@@ -74,6 +78,7 @@ includes/
   events/                  Event CPT, administration, public pages and admin workspace
   registrations/           Company event registrations, participants, admin export; historical answers and fields
   notifications/           In-app notifications and company emails for event changes
+  meetings/                Slots, invitations, responses, company/admin views and reminders
   dashboard/               Company dashboard
   shared/                  Rendering, navigation, assets and display helpers
 templates/                 Views grouped by feature
@@ -129,11 +134,13 @@ Run sequentially (the storage suite temporarily changes migration state):
 ./local/wp.sh eval-file - < tests/event-details.php
 ./local/wp.sh eval-file - < tests/company-registration.php
 ./local/wp.sh eval-file - < tests/company-participation.php
+./local/wp.sh eval-file - < tests/b2b-meetings.php
 DOCKER_CONTEXT=desktop-linux python3 tests/event-management-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-signup-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/event-visibility-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-registration-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-participation-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/b2b-meetings-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

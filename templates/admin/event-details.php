@@ -104,6 +104,8 @@ $timezone = wp_timezone_string();
     <p><label><input type="checkbox" name="meetings_online" value="1" <?php checked( $details['meetings_online'] ); ?>> Online B2B meetings enabled</label></p>
 </fieldset>
 
+<?php echo b2b_render_meeting_settings( $event_id, $details, $errors ); ?>
+
 <h3>Event status</h3>
 <div class="b2b-status">
     <span><strong><?php echo esc_html( $status_label ); ?></strong><?php if ( $cancelled_at ) : ?> on <?php echo esc_html( wp_date( 'j M Y, H:i', $cancelled_at ) ); ?><?php endif; ?></span>
