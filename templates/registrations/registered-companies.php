@@ -14,7 +14,7 @@ $base = b2b_get_manage_event_url( $event_id );
         <input type="hidden" name="event_id" value="<?php echo esc_attr( $event_id ); ?>">
         <label><span class="screen-reader-text">Registration status</span>
             <select name="company_status">
-                <?php foreach ( array( 'active' => 'Registered', 'cancelled' => 'Cancelled', 'all' => 'All' ) as $value => $label ) : ?>
+                <?php foreach ( array( 'active' => 'Registered', 'paused' => 'Paused', 'cancelled' => 'Cancelled', 'all' => 'All' ) as $value => $label ) : ?>
                     <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $company_status, $value ); ?>><?php echo esc_html( $label ); ?></option>
                 <?php endforeach; ?>
             </select>
@@ -33,7 +33,7 @@ $base = b2b_get_manage_event_url( $event_id );
                         <td><?php echo esc_html( $row['contact'] ); ?></td>
                         <td><?php if ( $row['email'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $row['email'] ); ?>"><?php echo esc_html( $row['email'] ); ?></a><?php endif; ?></td>
                         <td><?php echo esc_html( $row['phone'] ); ?></td>
-                        <td><span class="ee-badge ee-badge-<?php echo esc_attr( 'active' === $row['status'] ? 'approved' : 'rejected' ); ?>"><?php echo esc_html( 'active' === $row['status'] ? 'Registered' : 'Cancelled' ); ?></span></td>
+                        <td><span class="ee-badge ee-badge-<?php echo esc_attr( 'active' === $row['status'] ? 'approved' : 'rejected' ); ?>"><?php echo esc_html( 'active' === $row['status'] ? 'Registered' : ( 'paused' === $row['status'] ? 'Paused' : 'Cancelled' ) ); ?></span></td>
                         <td><?php echo esc_html( $row['registered_at'] ); ?><?php if ( $row['cancelled_at'] ) : ?><br><span class="ee-meta">Cancelled <?php echo esc_html( $row['cancelled_at'] ); ?></span><?php endif; ?></td>
                     </tr>
                 <?php endforeach; ?>

@@ -1,0 +1,129 @@
+# Administration portal
+
+Implemented on `feat/administration-portal`, branched from `main`. All four phases
+share this branch, following the implementation request. The implementation uses
+the recommendations in the December 11, 2026 plan's seven decision items.
+
+## Administrator screens
+
+EventExpo contains Overview, Companies and Landing page. The standard WP Admin
+home and default administrator login destination open Overview; explicit login
+return URLs remain usable. Company accounts retain their front-end dashboard.
+All screens and account actions require `manage_options`.
+
+Companies uses the native WordPress list with 20 rows per page, name search,
+industry/country/account-status filters, and sortable name, country and account
+registration date (newest first by default). Filters remain in the URL. Country
+choices come from stored company data. Logos accompany company names. Unlinked
+legacy companies display No account and remain in the database.
+
+Company detail is read only: profile, owner, all registration states, confirmed
+meeting counts and access history. Upcoming events come first; past events sort
+newest first. The first 20 registrations include a Show all link when necessary.
+The event workspace and CSV export also support paused registrations.
+
+## Account access
+
+Row links, bulk actions and the account box open a confirmation screen with an
+optional reason (1,000 characters maximum). A nonce binds the submitted action
+to the selected company IDs. The service also checks administrator permission
+and protects accounts with `manage_options`.
+
+Ultimate Member calls Deactivated `inactive`. The shared lifecycle service:
+
+- Deactivates the owner, destroys all sessions and refuses native/UM login and
+  stale authenticated requests. The company loses event and participant access;
+  other participants receive 404 for its profile and cannot invite it.
+- Pauses active event registrations, clears their active unique-key value and
+  frees their capacity. Cancelled registrations remain cancelled.
+- Cancels future pending and accepted meetings through the existing meeting
+  cancellation service. Only the other company receives the cancellation notices.
+- Reactivates the owner and restores paused registrations if the event is
+  published or in progress and has capacity. Ended, cancelled, unpublished and
+  full events stay paused, with a notice and an entry in the action history.
+  The registration deadline does not block restoring an existing registration.
+  Meetings stay cancelled.
+- Records actor, UTC time, reason, previous status and any unrestored registrations
+  as `_b2b_access_history` company meta. Sends the owner a plain-text account
+  email from `info@eventexpo.ba` with that contact address.
+
+Access transitions and new registrations share a per-company advisory lock.
+Transitions then take all relevant event locks in numeric order, using the same
+locks as registration and meeting writers. Status, registrations, meeting
+cancellations and history commit in one database transaction. Sessions and
+notifications follow the commit; a delivery failure does not reverse it.
+
+Ultimate Member's status write is intercepted before it changes company access,
+so its user screen follows the same service and reports unrestored registrations.
+Other status changes (including email activation) update the company status copy.
+No account or registration data is deleted by deactivation.
+
+## Overview counts
+
+Figures are cached for five minutes. Registration/meeting writes, company status
+changes and event changes invalidate the cache. There is no chart dependency.
+
+- Registered companies: active owner accounts, with awaiting confirmation and
+  deactivated counts below. No-account and trashed companies are excluded.
+- Upcoming events: published, not cancelled, with an end time after now; includes
+  events in progress. Legacy date-only events use the site's timezone and 23:59
+  as their end time. Undated events are excluded.
+- Event registrations: active registrations for upcoming events, plus active
+  registrations across all dates as the all-time figure. Paused and cancelled
+  registrations do not count.
+- Confirmed B2B meetings: accepted meetings which have not ended for upcoming
+  events. The all-time figure includes accepted and completed meetings; pending,
+  expired, declined and cancelled meetings do not count.
+
+Next events lists the next five upcoming events, with active registrations,
+remaining capacity, and links to their registration and meeting workspaces.
+
+## Local verification
+
+Run the existing suites documented in README, followed by:
+
+```sh
+./local/wp.sh eval-file - < tests/administration-portal.php
+python3 tests/administration-portal-http.py
+python3 tests/administration-portal-performance.py
+```
+
+Run sequentially against the local Docker site. All suites create and remove
+disposable fixtures and the local mail interceptor suppresses actual delivery.
+The PHP suite checks lifecycle effects, UM status synchronization, notices,
+protected administrators, history and cache invalidation. The HTTP suite checks
+all filter combinations with search, sorting, paging, detail, Show all, permissions,
+nonces, explicit confirmation, bulk actions, login and real session termination.
+The performance suite generates 1,000 companies with owner accounts and 5,000
+meetings, compares all four figures to direct database counts, and requires cold
+and warm overview HTTP responses below one second on the local environment.
+
+## Production checklist
+
+Deploy through the existing merge-to-main workflow after review. This branch
+has no production deployment side effects.
+
+- [ ] Back up the database and plugin before deployment.
+- [ ] An administrator opens WP Admin once. Setup version
+      `b2b_admin_company_version = 1` copies account status and registration date
+      onto existing companies in batches; unlinked companies get No account.
+- [ ] Overview, Companies and Landing page appear under EventExpo; the landing
+      settings and media picker still save correctly.
+- [ ] Check list filters together with search, sorting, 20-row paging, a company
+      without an owner, and a company logo.
+- [ ] Check every detail field, active/paused/cancelled registrations, cancellation
+      dates, meeting counts and Show all against the event workspaces.
+- [ ] On a controlled company, deactivate with a reason; verify login refusal,
+      session termination, participant/profile hiding, freed capacity, cancelled
+      meetings and notices to the other company.
+- [ ] Reactivate; verify login, listing and eligible registrations return while
+      meetings stay cancelled. Fill an event first and verify its registration
+      remains paused with an administrator notice.
+- [ ] Repeat a status change from Ultimate Member's user screen and check the
+      same effects, status badge and action history.
+- [ ] Verify real account emails from info@eventexpo.ba in both directions and
+      the meeting cancellation notices with the site's SMTP configuration.
+- [ ] Compare dashboard figures and next-event capacity with database/workspace
+      counts; check invalidation after a registration, meeting and status change.
+- [ ] Confirm companies cannot open admin screens and keep their front-end
+      dashboard after login.

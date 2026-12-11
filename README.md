@@ -68,6 +68,10 @@ See [docs/b2b-meetings.md](docs/b2b-meetings.md) for rules, tests and the phased
 production checklist. No company membership is inferred from legacy emails.
 See [docs/cleanup.md](docs/cleanup.md) for the cleanup scope and rollout checklist.
 
+Administrator company management and overview live under EventExpo in WP Admin.
+See [docs/administration-portal.md](docs/administration-portal.md) for account
+deactivation, paused registrations, overview counts, tests and rollout checks.
+
 ## Folder structure
 
 ```text
@@ -79,6 +83,7 @@ includes/
   registrations/           Company event registrations, participants, admin export; historical answers and fields
   notifications/           In-app notifications and company emails for event changes
   meetings/                Slots, invitations, responses, company/admin views and reminders
+  admin/                   Company database, account lifecycle and administrator overview
   dashboard/               Company dashboard
   shared/                  Rendering, navigation, assets and display helpers
 templates/                 Views grouped by feature
@@ -141,6 +146,10 @@ DOCKER_CONTEXT=desktop-linux python3 tests/event-visibility-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-registration-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/company-participation-http.py
 DOCKER_CONTEXT=desktop-linux python3 tests/b2b-meetings-http.py
+DOCKER_CONTEXT=desktop-linux python3 tests/landing-http.py
+./local/wp.sh eval-file - < tests/administration-portal.php
+python3 tests/administration-portal-http.py
+python3 tests/administration-portal-performance.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

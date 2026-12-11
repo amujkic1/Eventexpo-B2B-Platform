@@ -74,7 +74,7 @@ function b2b_count_active_registrations( $event_id ) {
 /** The company's active registration for an event, or null. */
 function b2b_get_active_registration( $event_id, $company_id ) {
     global $wpdb;
-    if ( ! $company_id || ! b2b_company_registrations_ready() ) {
+    if ( ! $company_id || ! b2b_company_registrations_ready() || 'deactivated' === b2b_company_account_status( $company_id ) ) {
         return null;
     }
     $table = b2b_company_registration_table();
@@ -138,7 +138,14 @@ function b2b_registration_error( $code ) {
  * Returns the registration ID or a WP_Error whose code is a key of b2b_registration_messages().
  */
 function b2b_register_company_for_event( $user_id, $event_id ) {
+    return b2b_with_company_access_lock( b2b_get_user_company_id( $user_id ), function () use ( $user_id, $event_id ) {
+        return b2b_register_company_for_event_locked( $user_id, $event_id );
+    } );
+}
+
+function b2b_register_company_for_event_locked( $user_id, $event_id ) {
     global $wpdb;
+    clean_user_cache( $user_id );
     $event_id   = absint( $event_id );
     $company_id = b2b_get_user_company_id( $user_id );
     if ( ! $company_id || ! b2b_user_is_company( $user_id ) ) {
@@ -354,7 +361,8 @@ function b2b_get_event_company_ids( $event_id ) {
         return array();
     }
     $table = b2b_company_registration_table();
-    return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT company_id FROM $table WHERE event_id = %d AND status = 'active'", $event_id ) ) );
+    return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT r.company_id FROM $table r WHERE r.event_id = %d AND r.status = 'active'
+        AND NOT EXISTS (SELECT 1 FROM $wpdb->postmeta s WHERE s.post_id = r.company_id AND s.meta_key = '_b2b_account_status' AND s.meta_value = 'deactivated')", $event_id ) ) );
 }
 
 /** REG-08: administrators, and companies with an active registration for this event. */

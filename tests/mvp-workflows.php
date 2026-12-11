@@ -36,7 +36,8 @@ try {
     foreach ( array( 'event', 'company', 'event_registration' ) as $type ) {
         $caps = get_post_type_object( $type )->cap;
         $check( ! user_can( $user_id, $caps->create_posts ) && ! user_can( $user_id, 'edit_post', $event_id ), $type . ' native creation is restricted' );
-        $check( user_can( $admin->ID, $caps->create_posts ), 'Administrator retains native ' . $type . ' creation' );
+        $check( 'company' === $type ? ! user_can( $admin->ID, $caps->create_posts ) : user_can( $admin->ID, $caps->create_posts ),
+            'company' === $type ? 'Company creation stays in signup; the administrator database is read only' : 'Administrator retains native ' . $type . ' creation' );
     }
     $check( ! function_exists( 'b2b_create_event_draft' ) && ! function_exists( 'b2b_submit_event_for_approval' ) && ! function_exists( 'b2b_update_event_details' ), 'Frontend event lifecycle services removed' );
     $check( false === has_action( 'template_redirect', 'b2b_handle_event_registration_request' ) && ! function_exists( 'b2b_render_event_registration_form' ), 'Public registration handler and renderer removed' );

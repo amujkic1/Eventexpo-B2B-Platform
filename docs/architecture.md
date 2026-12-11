@@ -39,8 +39,11 @@ WordPress persistence. Templates receive prepared context.
 | `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
 | `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
 | `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves the company role's UM after-login and activation URLs from the site root to the dashboard. |
-| `landing/landing-admin.php` | Settings → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
+| `landing/landing-admin.php` | EventExpo → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
 | `meetings/meeting-admin.php` | Authorized event meeting queries/counts, filters, cancellation/export UI and DST-aware admin interval previews. |
+| `admin/company-status.php` | Owner/status copy and one-time backfill; shared transactional deactivate/reactivate service, UM status-write interception, session/login protection, ordered company/event locking. |
+| `admin/companies-admin.php` | Native company columns, combined filters, sorting, count batching, read-only detail, events/history boxes, confirmed nonce-protected row/bulk access actions and notices. |
+| `admin/overview.php` | EventExpo menu, administrator login destination, cached aggregate figures, legacy event dates, invalidation and next-event capacity links. |
 | `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
 | `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |
 

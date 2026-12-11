@@ -61,3 +61,11 @@ Use the phase-by-phase [meeting rollout checklist](docs/b2b-meetings.md#producti
 An administrator visit installs the meeting tables and notification deep-link
 column and creates My meetings. Configure server cron to invoke WP-Cron every
 15 minutes for timely reminders; verify real email delivery separately.
+
+## Administration portal release
+
+Follow the [administration portal checklist](docs/administration-portal.md#production-checklist).
+An administrator visit backfills company account status and signup dates once.
+Companies and Landing page settings move under EventExpo alongside Overview.
+Deactivation pauses registrations and cancels future meetings; verify both
+account emails and meeting notices with controlled accounts before general use.
