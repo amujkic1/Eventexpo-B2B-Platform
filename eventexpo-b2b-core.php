@@ -45,6 +45,8 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-service.ph
 require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-notifications.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-pages.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/meetings/meeting-admin.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/landing/landing.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/landing/landing-admin.php';
 
 register_activation_hook( __FILE__, 'b2b_install_meetings' );
 register_activation_hook( __FILE__, 'b2b_add_company_role' );

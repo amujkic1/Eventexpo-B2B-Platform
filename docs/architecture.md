@@ -38,6 +38,8 @@ WordPress persistence. Templates receive prepared context.
 | `meetings/meeting-service.php` | Invitation and action authorization, cross-event overlap/capacity checks, unique pending invitations and registration/event cancellation cleanup. |
 | `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
 | `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
+| `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves the company role's UM after-login and activation URLs from the site root to the dashboard. |
+| `landing/landing-admin.php` | Settings → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
 | `meetings/meeting-admin.php` | Authorized event meeting queries/counts, filters, cancellation/export UI and DST-aware admin interval previews. |
 | `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
 | `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |
