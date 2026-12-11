@@ -108,7 +108,7 @@ The public website presents the association and directs companies toward platfor
 | ID | Requirement |
 |---|---|
 | LP-01 | Display basic information about the association. |
-| LP-02 | Present the association's activities, mission, and objectives. |
+| LP-02 | Present the association's activities in the About section. |
 | LP-03 | Display a photo gallery of previous activities. |
 | LP-04 | Present the types of events organized by the association. |
 | LP-05 | Display contact information. |
