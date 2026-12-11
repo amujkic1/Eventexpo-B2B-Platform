@@ -75,7 +75,7 @@ function b2b_is_app_page() {
     if ( ! $page instanceof WP_Post ) {
         return false;
     }
-    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_notifications' ) as $shortcode ) {
+    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_notifications', 'b2b_landing' ) as $shortcode ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) {
             return true;
         }
