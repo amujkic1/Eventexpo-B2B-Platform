@@ -128,22 +128,28 @@ function b2b_act_on_meeting( $user_id, $meeting_id, $action, $value = '' ) {
     return $result;
 }
 /** Caller holds the event lock; conditional writes ensure each cancellation notifies once. */
-function b2b_cancel_event_meetings( $event_id, $company_id = 0, $user_id = 0 ) {
+function b2b_cancel_event_meetings( $event_id, $company_id = 0, $user_id = 0, $reason = '', $notify = true ) {
     global $wpdb;
-    if ( ! b2b_meetings_ready() ) { return; }
-    $changed = b2b_with_meeting_locks( $event_id, array(), function () use ( $wpdb, $event_id, $company_id, $user_id ) {
+    if ( ! b2b_meetings_ready() ) { return array(); }
+    $changed = b2b_with_meeting_locks( $event_id, array(), function () use ( $wpdb, $event_id, $company_id, $user_id, $reason ) {
         $table = b2b_meeting_table();
         $sql = $wpdb->prepare( "SELECT * FROM $table WHERE event_id = %d AND status IN ('pending','accepted') AND start_at > %s", $event_id, b2b_meeting_utc( time() ) );
         if ( $company_id ) { $sql .= $wpdb->prepare( ' AND (sender_company_id = %d OR receiver_company_id = %d)', $company_id, $company_id ); }
         $out = array();
-        foreach ( $wpdb->get_results( $sql ) as $row ) {
-            if ( 1 === $wpdb->update( $table, array( 'status' => 'cancelled', 'pending_key' => null, 'cancelled_by' => $user_id ?: null,
-                'updated_at' => b2b_meeting_utc( time() ), 'cancellation_reason' => $company_id ? __( 'Event registration cancelled.', 'eventexpo' ) : __( 'Event cancelled.', 'eventexpo' ) ), array( 'id' => $row->id, 'status' => $row->status ) ) ) { $out[] = (int) $row->id; }
+        $rows = $wpdb->get_results( $sql );
+        if ( $wpdb->last_error ) { return b2b_meeting_error( 'unavailable' ); }
+        foreach ( $rows as $row ) {
+            $updated = $wpdb->update( $table, array( 'status' => 'cancelled', 'pending_key' => null, 'cancelled_by' => $user_id ?: null,
+                'updated_at' => b2b_meeting_utc( time() ), 'cancellation_reason' => $reason ?: ( $company_id ? __( 'Event registration cancelled.', 'eventexpo' ) : __( 'Event cancelled.', 'eventexpo' ) ) ), array( 'id' => $row->id, 'status' => $row->status ) );
+            if ( false === $updated ) { return b2b_meeting_error( 'unavailable' ); }
+            if ( 1 === $updated ) { $out[] = (int) $row->id; }
         }
         return $out;
     } );
-    if ( is_wp_error( $changed ) ) { return; }
-    foreach ( $changed as $id ) { b2b_notify_meeting( b2b_get_meeting( $id ), 'cancel', $user_id, ! $company_id ); }
+    if ( is_wp_error( $changed ) ) { return $changed; }
+    if ( $notify ) { foreach ( $changed as $id ) { b2b_notify_meeting( b2b_get_meeting( $id ), 'cancel', $user_id, ! $company_id ); } }
+    b2b_clear_admin_overview();
+    return $changed;
 }
 add_action( 'b2b_registration_cancelled', function ( $registration, $event, $company, $user ) { b2b_cancel_event_meetings( $event, $company, $user ); }, 10, 4 );
 add_action( 'b2b_event_cancelled', function ( $event ) { b2b_cancel_event_meetings( $event ); } );

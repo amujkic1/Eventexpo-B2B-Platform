@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** A registered company: the company role, or an account that owns its linked company. */
 function b2b_user_is_company( $user_id ) {
     $user = get_userdata( $user_id );
-    if ( ! $user ) {
+    if ( ! $user || 'inactive' === get_user_meta( $user_id, 'account_status', true ) ) {
         return false;
     }
     if ( in_array( B2B_COMPANY_ROLE, (array) $user->roles, true ) ) {

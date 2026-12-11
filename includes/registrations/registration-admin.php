@@ -14,7 +14,7 @@ function b2b_get_event_registration_rows( $event_id, $status = '' ) {
     $table = b2b_company_registration_table();
     $sql = "SELECT * FROM $table WHERE event_id = %d";
     $args = array( $event_id );
-    if ( in_array( $status, array( 'active', 'cancelled' ), true ) ) {
+    if ( in_array( $status, array( 'active', 'paused', 'cancelled' ), true ) ) {
         $sql .= ' AND status = %s';
         $args[] = $status;
     }

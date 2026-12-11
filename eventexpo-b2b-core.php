@@ -57,3 +57,7 @@ register_deactivation_hook( __FILE__, function () {
     wp_clear_scheduled_hook( 'b2b_meeting_statuses' );
     wp_clear_scheduled_hook( 'b2b_meeting_reminders' );
 } );
+
+require_once plugin_dir_path( __FILE__ ) . 'includes/admin/company-status.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/admin/companies-admin.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/admin/overview.php';

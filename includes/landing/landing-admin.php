@@ -1,10 +1,10 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/* Settings → Landing page: administrators edit the landing page content. */
+/* EventExpo → Landing page: administrators edit the landing page content. */
 
 function b2b_landing_admin_menu() {
-    $hook = add_options_page( 'Landing page', 'Landing page', 'manage_options', 'b2b-landing', 'b2b_landing_settings_page' );
+    $hook = add_submenu_page( 'b2b-overview', 'Landing page', 'Landing page', 'manage_options', 'b2b-landing', 'b2b_landing_settings_page' );
     add_action( 'admin_enqueue_scripts', static function ( $current ) use ( $hook ) {
         if ( $current !== $hook ) {
             return;

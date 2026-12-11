@@ -90,7 +90,7 @@ function b2b_manage_event_shortcode() {
     }
 
     $company_status = isset( $_GET['company_status'] ) ? sanitize_key( wp_unslash( $_GET['company_status'] ) ) : 'active';
-    if ( ! in_array( $company_status, array( 'active', 'cancelled', 'all' ), true ) ) { $company_status = 'active'; }
+    if ( ! in_array( $company_status, array( 'active', 'paused', 'cancelled', 'all' ), true ) ) { $company_status = 'active'; }
     $company_rows = b2b_get_event_registration_rows( $event_id, 'all' === $company_status ? '' : $company_status );
     $company_counts = array(
         'active'    => b2b_count_active_registrations( $event_id ),

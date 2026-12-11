@@ -27,6 +27,7 @@ function b2b_register_company_post_type() {
         'publicly_queryable' => false,
         'exclude_from_search' => true,
         'show_ui'      => true,
+        'show_in_menu' => 'b2b-overview',
         'show_in_rest' => false,
         'has_archive'  => false,
         'rewrite'      => false,
@@ -42,6 +43,8 @@ function b2b_register_company_post_type() {
         'supports'     => array( 'title', 'editor', 'thumbnail' ),
     );
 
+    // Company profiles are created at signup and maintained by their owners.
+    $args['capabilities']['create_posts'] = 'do_not_allow';
     register_post_type( 'company', $args );
 }
 
