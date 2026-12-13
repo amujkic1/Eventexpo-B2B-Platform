@@ -66,7 +66,7 @@ function b2b_admin_overview_figures() {
         $next_in = implode( ',', array_map( 'intval', $next ) );
         foreach ( $wpdb->get_results( 'SELECT event_id, COUNT(*) AS n FROM ' . b2b_company_registration_table() . " WHERE status='active' AND event_id IN ($next_in) GROUP BY event_id" ) as $row ) { $counts[ $row->event_id ] = (int) $row->n; }
     }
-    $data = array( 'companies' => (int) ( $statuses['active']->n ?? 0 ), 'awaiting' => (int) ( $statuses['awaiting_email_confirmation']->n ?? 0 ), 'deactivated' => (int) ( $statuses['deactivated']->n ?? 0 ),
+    $data = array( 'companies' => (int) ( $statuses['active']->n ?? 0 ), 'awaiting' => (int) ( $statuses['awaiting_email_confirmation']->n ?? 0 ), 'review' => (int) ( $statuses['awaiting_admin_review']->n ?? 0 ), 'deactivated' => (int) ( $statuses['deactivated']->n ?? 0 ),
         'events' => $event_count, 'registrations' => (int) ( $regs->upcoming ?? 0 ), 'registrations_total' => (int) ( $regs->total ?? 0 ),
         'meetings' => (int) ( $meetings->upcoming ?? 0 ), 'meetings_total' => (int) ( $meetings->total ?? 0 ), 'next' => $next, 'next_counts' => $counts );
     set_transient( 'b2b_admin_overview', $data, 5 * MINUTE_IN_SECONDS );
@@ -78,7 +78,7 @@ function b2b_admin_overview_page() {
     $manage = b2b_page_url( 'b2b_manage_event', 'manage-event' );
     echo '<div class="wrap ee-admin-overview"><h1>EventExpo overview</h1><p>Upcoming events are published events that have not ended, excluding cancelled events.</p><div class="ee-admin-figures">';
     $cards = array(
-        array( 'Registered companies', $data['companies'], add_query_arg( 'b2b_account_status', 'active', $companies ), '<a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_email_confirmation', $companies ) ) . '">' . $data['awaiting'] . ' awaiting confirmation</a> · <a href="' . esc_url( add_query_arg( 'b2b_account_status', 'deactivated', $companies ) ) . '">' . $data['deactivated'] . ' deactivated</a>' ),
+        array( 'Registered companies', $data['companies'], add_query_arg( 'b2b_account_status', 'active', $companies ), '<a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_email_confirmation', $companies ) ) . '">' . $data['awaiting'] . ' awaiting confirmation</a> · <a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_admin_review', $companies ) ) . '">' . ( $data['review'] ?? 0 ) . ' awaiting review</a> · <a href="' . esc_url( add_query_arg( 'b2b_account_status', 'deactivated', $companies ) ) . '">' . $data['deactivated'] . ' deactivated</a>' ),
         array( 'Upcoming events', $data['events'], admin_url( 'edit.php?post_type=event' ), 'Published and in progress' ),
         array( 'Event registrations', $data['registrations'], $manage, number_format_i18n( $data['registrations_total'] ) . ' active all time' ),
         array( 'Confirmed B2B meetings', $data['meetings'], $manage . '#ee-meetings', number_format_i18n( $data['meetings_total'] ) . ' confirmed all time (including completed)' ),

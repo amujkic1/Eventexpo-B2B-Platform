@@ -7,7 +7,8 @@ ob_start();
 ?>
 <h2>After you register</h2>
 <ol class="ee-steps">
-    <li><strong>Confirm your email</strong><span>We send an activation link to your business email. It logs you in.</span></li>
+    <li><strong>Confirm your email</strong><span>Open the verification link sent to your business email.</span></li>
+    <li><strong>Wait for approval</strong><span>An administrator reviews your company. We email you the decision before you can log in.</span></li>
     <li><strong>Complete your profile</strong><span>Add products, services and business activities so other companies can find you.</span></li>
     <li><strong>Join events</strong><span>Published events are visible to registered companies.</span></li>
 </ol>

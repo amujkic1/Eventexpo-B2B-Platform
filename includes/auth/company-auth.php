@@ -217,8 +217,9 @@ function b2b_record_company_setup_result( $user_id, $result ) {
         return;
     }
     update_user_meta( $user_id, 'b2b_company_setup_error', $result->get_error_code() );
-    $body = sprintf( "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\nThe user can retry from their dashboard.",
-        $user_id, $result->get_error_code(), admin_url( 'user-edit.php?user_id=' . (int) $user_id ) );
+    $body = sprintf( "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\n%s",
+        $user_id, $result->get_error_code(), admin_url( 'user-edit.php?user_id=' . (int) $user_id ),
+        b2b_company_application_state( $user_id ) ? "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists." : 'The user can retry from their dashboard.' );
     if ( ! wp_mail( get_option( 'admin_email' ), 'EventExpo B2B: company setup failed', $body ) ) {
         error_log( sprintf( 'EventExpo signup: user=%d error=setup_failure_mail_failed', $user_id ) );
     }

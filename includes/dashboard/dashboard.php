@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function b2b_dashboard() {
 
-    if ( ! is_user_logged_in() ) {
+    if ( ! is_user_logged_in() || ! b2b_company_account_has_access( get_current_user_id() ) ) {
         return b2b_render_app( 'shared/message', array( 'message' => 'Please log in to access your B2B dashboard.' ) );
     }
 

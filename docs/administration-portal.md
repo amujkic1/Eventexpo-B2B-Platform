@@ -22,6 +22,10 @@ meeting counts and access history. Upcoming events come first; past events sort
 newest first. The first 20 registrations include a Show all link when necessary.
 The event workspace and CSV export also support paused registrations.
 
+Company signup now also requires administrator approval after email verification.
+See [company account approval](company-account-approval.md) for the review queue,
+decision notices and migration.
+
 ## Account access
 
 Row links, bulk actions and the account box open a confirmation screen with an
@@ -63,7 +67,7 @@ No account or registration data is deleted by deactivation.
 Figures are cached for five minutes. Registration/meeting writes, company status
 changes and event changes invalidate the cache. There is no chart dependency.
 
-- Registered companies: active owner accounts, with awaiting confirmation and
+- Registered companies: active owner accounts, with awaiting confirmation, awaiting review and
   deactivated counts below. No-account and trashed companies are excluded.
 - Upcoming events: published, not cancelled, with an end time after now; includes
   events in progress. Legacy date-only events use the site's timezone and 23:59

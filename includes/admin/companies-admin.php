@@ -111,7 +111,8 @@ function b2b_admin_company_account( $post ) {
     echo b2b_company_status_badge( b2b_company_account_status( $post->ID ) );
     if ( ! $owner ) { return; }
     echo '<p>' . esc_html( trim( $owner->first_name . ' ' . $owner->last_name ) ?: $owner->display_name ) . '<br>' . esc_html( $owner->user_email ) . '</p><p>Registered: ' . esc_html( wp_date( 'j M Y H:i', strtotime( $owner->user_registered . ' UTC' ) ) ) . '</p>';
-    if ( ! user_can( $owner, 'manage_options' ) ) {
+    b2b_company_review_buttons( $post->ID );
+    if ( ! user_can( $owner, 'manage_options' ) && ! in_array( b2b_company_account_status( $post->ID ), array( 'awaiting_email_confirmation', 'awaiting_admin_review', 'rejected' ), true ) ) {
         $action = 'deactivated' === b2b_company_account_status( $post->ID ) ? 'reactivate' : 'deactivate';
         echo '<a class="button" href="' . esc_url( b2b_company_access_url( $post->ID, $action ) ) . '">' . esc_html( ucfirst( $action ) ) . '</a>';
     }
