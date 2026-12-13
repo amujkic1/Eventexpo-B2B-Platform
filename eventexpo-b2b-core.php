@@ -61,3 +61,5 @@ register_deactivation_hook( __FILE__, function () {
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/company-status.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/companies-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/overview.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/auth/company-approval.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/admin/company-review.php';

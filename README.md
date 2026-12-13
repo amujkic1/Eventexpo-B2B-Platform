@@ -9,8 +9,9 @@ administrators.
 - Ultimate Member handles company-account signup, login and password reset. The
   signup form follows PRD §4.2: company details (including a unique company ID /
   tax number) and the representative's details. Accounts get the `company` role,
-  must activate by email, and log in with their business email. The registration
-  hook creates the company from every signup field.
+  must verify their email and receive administrator approval before logging in
+  with their business email. The registration hook creates the company from every
+  signup field.
 - Company users can edit their own profile, products and services, business
   activities and logo. Their dashboard shows the company and profile
   completeness, and offers a retry if the company could not be created.
@@ -72,6 +73,10 @@ Administrator company management and overview live under EventExpo in WP Admin.
 See [docs/administration-portal.md](docs/administration-portal.md) for account
 deactivation, paused registrations, overview counts, tests and rollout checks.
 
+Company applications follow email verification → administrator review → approval
+or rejection. See [docs/company-account-approval.md](docs/company-account-approval.md)
+for review actions, notifications, migration and rollout checks.
+
 ## Folder structure
 
 ```text
@@ -109,7 +114,7 @@ visit to WordPress Admin applies the signup setup. It is versioned
   follow the Industry taxonomy.
 
 The account setup (`b2b_company_accounts_version`) creates the `company` role,
-turns on Ultimate Member email activation for it, moves existing company owners
+requires Ultimate Member email verification without automatic login, moves existing company owners
 from Subscriber to Company, and seeds a starting industry list when none exists.
 
 Company ID / tax numbers are compared without spaces, punctuation or case and must
@@ -150,6 +155,8 @@ DOCKER_CONTEXT=desktop-linux python3 tests/landing-http.py
 ./local/wp.sh eval-file - < tests/administration-portal.php
 python3 tests/administration-portal-http.py
 python3 tests/administration-portal-performance.py
+./local/wp.sh eval-file - < tests/company-approval.php
+python3 tests/company-approval-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

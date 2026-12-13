@@ -150,9 +150,9 @@ Individuals cannot register as independent participants. Every registered compan
 | AUTH-07 | Assign the company role to newly registered users. |
 | AUTH-08 | Prevent duplicate company registrations. |
 | AUTH-09 | Verify the user's email address. |
-| AUTH-10 | Automatically activate accounts following email verification. |
+| AUTH-10 | Require administrator approval after email verification before a company can log in. |
 
-For the MVP, automatic account activation following email verification is recommended instead of requiring manual administrator approval for every company.
+Product decision confirmed December 13, 2026: email verification is followed by administrator approval for every new company and existing unactivated company account. Existing active companies retain access. Rejected applications remain blocked and can be reopened by an administrator; a rejection reason is required and emailed to the company.
 
 ### 4.3. Company Profile Management
 
@@ -653,7 +653,7 @@ The proposed development sequence is organized into epics according to their dep
 
 ## 12. Open Product Decisions
 
-The following business decisions were not explicitly finalized. The checked options indicate recommendations, not confirmed requirements. These decisions should be reviewed before the PRD is promoted to version 1.0.
+The remaining business decisions were not explicitly finalized. Except for the company-account activation decision in §12.2, confirmed on December 13, 2026, checked options indicate recommendations rather than confirmed requirements. Review the remaining decisions before promoting the PRD to version 1.0.
 
 ### 12.1. How many user accounts can a company have?
 
@@ -662,8 +662,8 @@ The following business decisions were not explicitly finalized. The checked opti
 
 ### 12.2. How is a company account activated?
 
-- [x] Automatically after email verification.
-- [ ] Administrator approval is required for every registration.
+- [ ] Automatically after email verification.
+- [x] Email verification followed by administrator approval is required for every company account application.
 - [ ] Automatically without verification.
 
 ### 12.3. Who can view companies registered for an event?
@@ -744,4 +744,4 @@ This PRD is technology-independent and can be used for either the existing WordP
 
 The core requirements are the association landing page, company-only registration, upcoming events, event participation, visibility of event participants, 30-minute B2B meetings, administrator-defined in-person slots, flexible online meeting scheduling, invitation acceptance and rejection, administrator event CRUD, and exclusive administrator access to the full company database.
 
-Additional features such as email verification, registration cancellation, notifications, capacity limits, administrator meeting oversight, and the specific options in Section 12 are proposed requirements rather than explicitly approved product decisions. They should be validated before implementation.
+Company-account email verification and administrator approval in §12.2 were confirmed on December 13, 2026. Other additional features such as registration cancellation, notifications, capacity limits, administrator meeting oversight, and the remaining options in Section 12 are proposed requirements rather than explicitly approved product decisions. They should be validated before implementation.

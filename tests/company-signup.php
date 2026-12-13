@@ -71,8 +71,8 @@ try {
     $check( in_array( B2B_COMPANY_ROLE, get_userdata( $legacy )->roles, true ) && in_array( 'subscriber', get_userdata( $plain )->roles, true ),
         'subscribers who own a company move to the company role; others are untouched' );
     $role = get_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta' );
-    $check( 'checkmail' === $role['_um_status'] && ! empty( $role['_um_login_email_activate'] ) && UM()->options()->get( 'checkmail_email_on' ),
-        'company accounts require email activation and are logged in by the activation link' );
+    $check( 'checkmail' === $role['_um_status'] && empty( $role['_um_login_email_activate'] ) && UM()->options()->get( 'checkmail_email_on' ),
+        'company accounts require email verification and remain logged out until administrator approval' );
     $check( b2b_company_login_redirect( '/wp-admin/', '', get_userdata( $owner ) ) === b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ),
         'company accounts are redirected to the dashboard after login' );
 

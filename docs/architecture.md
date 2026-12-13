@@ -9,6 +9,8 @@ WordPress persistence. Templates receive prepared context.
 | Module | Responsibility |
 | --- | --- |
 | `auth/company-accounts.php` | `company` role, UM email-activation settings, role migration, industry seeds and removal of unverified signups. |
+| `auth/company-approval.php` | Explicit company application state, verified-email evidence, enrollment/migration, transactional review service, UM integration, access gates and review emails. |
+| `admin/company-review.php` | Confirmation/reason forms, company queue/count, individual and bulk approval, history integration, missing-profile retry and native UM review redirects. |
 | `auth/company-auth.php` | Versioned PRD §4.2 signup form, signup validation and tax ID lock, company creation hook with failure recording, company login redirect and login form wording. |
 | `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
 | `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
@@ -38,7 +40,7 @@ WordPress persistence. Templates receive prepared context.
 | `meetings/meeting-service.php` | Invitation and action authorization, cross-event overlap/capacity checks, unique pending invitations and registration/event cancellation cleanup. |
 | `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
 | `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
-| `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves the company role's UM after-login and activation URLs from the site root to the dashboard. |
+| `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves legacy UM role URLs from the site root to the dashboard; managed application verification redirects to the login review notice. |
 | `landing/landing-admin.php` | EventExpo → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
 | `meetings/meeting-admin.php` | Authorized event meeting queries/counts, filters, cancellation/export UI and DST-aware admin interval previews. |
 | `admin/company-status.php` | Owner/status copy and one-time backfill; shared transactional deactivate/reactivate service, UM status-write interception, session/login protection, ordered company/event locking. |

@@ -104,9 +104,11 @@ try:
     check(not logged_in(jar) and 'awaiting email verification' in response.read().decode(), 'login is refused before activation')
     client, jar = browser()
     response = client.open(created['activate'])
-    check(logged_in(jar) and 'Welcome, Http' in response.read().decode(), 'the activation link logs the company in to its dashboard')
+    check(not logged_in(jar) and 'awaiting administrator approval' in response.read().decode(), 'email verification queues administrator review without logging the company in')
+    approved = php('$u=get_user_by("email",%s); wp_set_current_user(get_user_by("login","localadmin")->ID); $r=b2b_review_company_application(b2b_get_user_company_id($u->ID),"approve"); echo wp_json_encode(!is_wp_error($r));' % json.dumps(first[3]))
+    check(approved, 'an administrator approves the verified company')
     response, jar = wp_login(first[3])
-    check(logged_in(jar), 'an activated company logs in with its business email')
+    check(logged_in(jar), 'an approved company logs in with its business email')
 
     later = prepare(tax_id.lower()[:4] + '-' + tax_id[4:])
     time.sleep(3)

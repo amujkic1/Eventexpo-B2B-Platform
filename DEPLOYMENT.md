@@ -69,3 +69,11 @@ An administrator visit backfills company account status and signup dates once.
 Companies and Landing page settings move under EventExpo alongside Overview.
 Deactivation pauses registrations and cancels future meetings; verify both
 account emails and meeting notices with controlled accounts before general use.
+
+## Company approval release
+
+Follow the [company account approval checklist](docs/company-account-approval.md#production-checklist).
+An administrator visit applies account setup version 2 and enrolls existing
+unactivated company accounts. Active/deactivated accounts retain their lifecycle.
+Verify existing activation links, the pending queue, decision emails, required
+rejection reasons, bulk approval and SMTP delivery with controlled accounts.

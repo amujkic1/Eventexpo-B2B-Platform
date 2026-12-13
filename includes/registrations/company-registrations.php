@@ -74,7 +74,7 @@ function b2b_count_active_registrations( $event_id ) {
 /** The company's active registration for an event, or null. */
 function b2b_get_active_registration( $event_id, $company_id ) {
     global $wpdb;
-    if ( ! $company_id || ! b2b_company_registrations_ready() || 'deactivated' === b2b_company_account_status( $company_id ) ) {
+    if ( ! $company_id || ! b2b_company_registrations_ready() || in_array( b2b_company_account_status( $company_id ), array( 'deactivated', 'awaiting_email_confirmation', 'awaiting_admin_review', 'rejected' ), true ) ) {
         return null;
     }
     $table = b2b_company_registration_table();
@@ -362,7 +362,7 @@ function b2b_get_event_company_ids( $event_id ) {
     }
     $table = b2b_company_registration_table();
     return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT r.company_id FROM $table r WHERE r.event_id = %d AND r.status = 'active'
-        AND NOT EXISTS (SELECT 1 FROM $wpdb->postmeta s WHERE s.post_id = r.company_id AND s.meta_key = '_b2b_account_status' AND s.meta_value = 'deactivated')", $event_id ) ) );
+        AND NOT EXISTS (SELECT 1 FROM $wpdb->postmeta s WHERE s.post_id = r.company_id AND s.meta_key = '_b2b_account_status' AND s.meta_value IN ('deactivated','awaiting_email_confirmation','awaiting_admin_review','rejected'))", $event_id ) ) );
 }
 
 /** REG-08: administrators, and companies with an active registration for this event. */

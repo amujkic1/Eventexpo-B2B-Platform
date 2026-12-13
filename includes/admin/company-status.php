@@ -10,6 +10,8 @@ function b2b_company_owner( $company_id ) {
 function b2b_company_account_status( $company_id ) {
     $owner = b2b_company_owner( $company_id );
     if ( ! $owner ) { return 'no_account'; }
+    $state = b2b_company_application_state( $owner->ID );
+    if ( in_array( $state, array( 'pending_email', 'pending', 'rejected' ), true ) ) { return array( 'pending_email' => 'awaiting_email_confirmation', 'pending' => 'awaiting_admin_review', 'rejected' => 'rejected' )[ $state ]; }
     $status = get_user_meta( $owner->ID, 'account_status', true );
     if ( 'inactive' === $status ) { return 'deactivated'; }
     if ( 'awaiting_email_confirmation' === $status ) { return 'awaiting_email_confirmation'; }
@@ -85,6 +87,8 @@ function b2b_set_company_access( $company_id, $deactivate, $reason = '', $actor 
     if ( ! user_can( $actor, 'manage_options' ) || ! $owner || user_can( $owner, 'manage_options' ) ) {
         return new WP_Error( 'forbidden', 'Only administrators can change a company account. Administrator accounts are protected.' );
     }
+    if ( ( b2b_company_application_state( $owner->ID ) && 'approved' !== b2b_company_application_state( $owner->ID ) )
+        || in_array( get_user_meta( $owner->ID, 'account_status', true ), array( 'awaiting_email_confirmation', 'awaiting_admin_review', 'rejected' ), true ) ) { return new WP_Error( 'review_required', 'Use application review for this company. Deactivation and reactivation apply to previously active accounts.' ); }
     if ( ! b2b_company_registrations_ready() || ! b2b_meetings_ready() ) { return new WP_Error( 'unavailable', 'Registration and meeting storage must be installed first.' ); }
     $reason = sanitize_textarea_field( $reason );
     if ( mb_strlen( $reason ) > 1000 ) { return new WP_Error( 'reason', 'Keep the reason to 1,000 characters.' ); }
