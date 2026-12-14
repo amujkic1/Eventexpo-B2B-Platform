@@ -69,7 +69,7 @@ function b2b_get_signup_company_values( $user_id ) {
  * after a failure, because every value is read from the user's saved meta.
  */
 function b2b_create_company_after_registration( $user_id, $args = array() ) {
-    if ( ! get_userdata( $user_id ) ) { return new WP_Error( 'invalid_user', 'A registered user is required.' ); }
+    if ( ! get_userdata( $user_id ) ) { return new WP_Error( 'invalid_user', __( 'A registered user is required.', 'eventexpo' ) ); }
     $company_id = (int) get_user_meta( $user_id, 'company_id', true );
     $company = $company_id ? get_post( $company_id ) : null;
     if ( $company && 'company' === $company->post_type && (int) $company->post_author === (int) $user_id ) {
@@ -77,7 +77,7 @@ function b2b_create_company_after_registration( $user_id, $args = array() ) {
     }
 
     $values = b2b_get_signup_company_values( $user_id );
-    if ( '' === $values['company_name'] ) { return new WP_Error( 'missing_company_name', 'Company name is required.' ); }
+    if ( '' === $values['company_name'] ) { return new WP_Error( 'missing_company_name', __( 'Company name is required.', 'eventexpo' ) ); }
 
     // Recover an existing owned company if the user link was lost; do not duplicate it.
     $owned = get_posts( array( 'post_type' => 'company', 'post_status' => 'any',
@@ -88,13 +88,13 @@ function b2b_create_company_after_registration( $user_id, $args = array() ) {
 
     $tax_id = $values['tax_id'];
     if ( '' !== $tax_id && ! b2b_lock_tax_id( $tax_id ) ) {
-        return new WP_Error( 'tax_id_busy', 'Your company could not be created right now. Please try again.' );
+        return new WP_Error( 'tax_id_busy', __( 'Your company could not be created right now. Please try again.', 'eventexpo' ) );
     }
     try {
         // Checked again under the lock: sign-up validation may have run in another request.
         if ( '' !== $tax_id && b2b_find_company_by_tax_id( $tax_id ) ) {
             error_log( sprintf( 'EventExpo signup: user=%d error=duplicate_tax_id', $user_id ) );
-            return new WP_Error( 'duplicate_tax_id', 'A company with this company ID / tax number is already registered.' );
+            return new WP_Error( 'duplicate_tax_id', __( 'A company with this company ID / tax number is already registered.', 'eventexpo' ) );
         }
         $company_id = wp_insert_post( wp_slash( array(
             'post_type' => 'company', 'post_title' => $values['company_name'],
@@ -123,7 +123,7 @@ function b2b_link_company( $user_id, $company_id, $is_new ) {
     if ( (int) get_user_meta( $user_id, 'company_id', true ) !== $company_id ) {
         if ( $is_new ) { wp_delete_post( $company_id, true ); }
         error_log( sprintf( 'EventExpo signup: user=%d error=company_link_failed', $user_id ) );
-        return new WP_Error( 'company_link_failed', 'Your company profile could not be connected. Please contact EventExpo.' );
+        return new WP_Error( 'company_link_failed', __( 'Your company profile could not be connected. Please contact EventExpo.', 'eventexpo' ) );
     }
     return $company_id;
 }
@@ -136,7 +136,7 @@ function b2b_update_company_profile( $company_id, array $data, $upload_logo ) {
         'post_content' => $data['company_description'],
     ), true );
     if ( is_wp_error( $result ) ) {
-        return new WP_Error( 'save_failed', 'The company profile could not be updated.' );
+        return new WP_Error( 'save_failed', __( 'The company profile could not be updated.', 'eventexpo' ) );
     }
     foreach ( array( 'website', 'email', 'phone', 'country', 'city', 'address', 'products_services', 'business_activities' ) as $key ) {
         update_post_meta( $company_id, $key, $data[ $key ] );

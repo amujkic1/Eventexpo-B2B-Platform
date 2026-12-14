@@ -18,8 +18,8 @@ function b2b_company_account_status( $company_id ) {
     return '' === $status || 'approved' === $status ? 'active' : $status;
 }
 function b2b_company_status_labels() {
-    return array( 'active' => 'Active', 'awaiting_email_confirmation' => 'Awaiting email confirmation',
-        'deactivated' => 'Deactivated', 'no_account' => 'No account', 'awaiting_admin_review' => 'Awaiting review', 'rejected' => 'Rejected' );
+    return array( 'active' => __( 'Active', 'eventexpo' ), 'awaiting_email_confirmation' => __( 'Awaiting email confirmation', 'eventexpo' ),
+        'deactivated' => __( 'Deactivated', 'eventexpo' ), 'no_account' => __( 'No account', 'eventexpo' ), 'awaiting_admin_review' => __( 'Awaiting review', 'eventexpo' ), 'rejected' => __( 'Rejected', 'eventexpo' ) );
 }
 function b2b_sync_company_account( $company_id ) {
     if ( 'company' !== get_post_type( $company_id ) ) { return; }
@@ -64,7 +64,7 @@ function b2b_with_company_access_lock( $company_id, callable $callback ) {
     $held = false;
     try {
         $held = '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $key ) );
-        if ( ! $held ) { return new WP_Error( 'busy', 'Company access is busy. Please try again.' ); }
+        if ( ! $held ) { return new WP_Error( 'busy', __( 'Company access is busy. Please try again.', 'eventexpo' ) ); }
         return $callback();
     } finally {
         if ( $held ) { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) ); }
@@ -85,54 +85,54 @@ function b2b_set_company_access( $company_id, $deactivate, $reason = '', $actor 
     $actor = null === $actor ? get_current_user_id() : (int) $actor;
     $owner = b2b_company_owner( $company_id );
     if ( ! user_can( $actor, 'manage_options' ) || ! $owner || user_can( $owner, 'manage_options' ) ) {
-        return new WP_Error( 'forbidden', 'Only administrators can change a company account. Administrator accounts are protected.' );
+        return new WP_Error( 'forbidden', __( 'Only administrators can change a company account. Administrator accounts are protected.', 'eventexpo' ) );
     }
     if ( ( b2b_company_application_state( $owner->ID ) && 'approved' !== b2b_company_application_state( $owner->ID ) )
-        || in_array( get_user_meta( $owner->ID, 'account_status', true ), array( 'awaiting_email_confirmation', 'awaiting_admin_review', 'rejected' ), true ) ) { return new WP_Error( 'review_required', 'Use application review for this company. Deactivation and reactivation apply to previously active accounts.' ); }
-    if ( ! b2b_company_registrations_ready() || ! b2b_meetings_ready() ) { return new WP_Error( 'unavailable', 'Registration and meeting storage must be installed first.' ); }
+        || in_array( get_user_meta( $owner->ID, 'account_status', true ), array( 'awaiting_email_confirmation', 'awaiting_admin_review', 'rejected' ), true ) ) { return new WP_Error( 'review_required', __( 'Use application review for this company. Deactivation and reactivation apply to previously active accounts.', 'eventexpo' ) ); }
+    if ( ! b2b_company_registrations_ready() || ! b2b_meetings_ready() ) { return new WP_Error( 'unavailable', __( 'Registration and meeting storage must be installed first.', 'eventexpo' ) ); }
     $reason = sanitize_textarea_field( $reason );
-    if ( mb_strlen( $reason ) > 1000 ) { return new WP_Error( 'reason', 'Keep the reason to 1,000 characters.' ); }
+    if ( mb_strlen( $reason ) > 1000 ) { return new WP_Error( 'reason', __( 'Keep the reason to 1,000 characters.', 'eventexpo' ) ); }
     return b2b_with_company_access_lock( $company_id, function () use ( $wpdb, $company_id, $deactivate, $reason, $actor, $owner ) {
         clean_user_cache( $owner->ID );
         $old = get_user_meta( $owner->ID, 'account_status', true );
         if ( $deactivate === ( 'inactive' === $old ) ) { return array( 'skipped' => array(), 'changed' => false ); }
         $regs = b2b_company_registration_table(); $meetings = b2b_meeting_table();
         $events = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT event_id FROM $regs WHERE company_id = %d AND status IN ('active','paused') UNION SELECT event_id FROM $meetings WHERE (sender_company_id = %d OR receiver_company_id = %d) AND status IN ('pending','accepted')", $company_id, $company_id, $company_id ) ) );
-        if ( $wpdb->last_error ) { return new WP_Error( 'storage', 'Could not read company registrations.' ); }
+        if ( $wpdb->last_error ) { return new WP_Error( 'storage', __( 'Could not read company registrations.', 'eventexpo' ) ); }
         sort( $events, SORT_NUMERIC );
         $result = b2b_with_company_event_locks( $events, function () use ( $wpdb, $company_id, $deactivate, $reason, $actor, $owner, $old, $regs, $events ) {
             $cancelled = array(); $skipped = array();
-            if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', 'Could not start the account change.' ); }
+            if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', __( 'Could not start the account change.', 'eventexpo' ) ); }
             $GLOBALS['b2b_changing_company_access'] = true;
             try {
                 update_user_meta( $owner->ID, 'account_status', $deactivate ? 'inactive' : 'approved' );
-                if ( get_user_meta( $owner->ID, 'account_status', true ) !== ( $deactivate ? 'inactive' : 'approved' ) ) { throw new RuntimeException( 'Account status could not be saved.' ); }
+                if ( get_user_meta( $owner->ID, 'account_status', true ) !== ( $deactivate ? 'inactive' : 'approved' ) ) { throw new RuntimeException( __( 'Account status could not be saved.', 'eventexpo' ) ); }
                 if ( $deactivate ) {
-                    if ( false === $wpdb->query( $wpdb->prepare( "UPDATE $regs SET status = 'paused', active_company_id = NULL WHERE company_id = %d AND status = 'active'", $company_id ) ) ) { throw new RuntimeException( 'Registrations could not be paused.' ); }
+                    if ( false === $wpdb->query( $wpdb->prepare( "UPDATE $regs SET status = 'paused', active_company_id = NULL WHERE company_id = %d AND status = 'active'", $company_id ) ) ) { throw new RuntimeException( __( 'Registrations could not be paused.', 'eventexpo' ) ); }
                     foreach ( $events as $event ) {
-                        $ids = b2b_cancel_event_meetings( $event, $company_id, $actor, 'Company account deactivated.', false );
+                        $ids = b2b_cancel_event_meetings( $event, $company_id, $actor, __( 'Company account deactivated.', 'eventexpo' ), false );
                         if ( is_wp_error( $ids ) ) { throw new RuntimeException( $ids->get_error_message() ); }
                         $cancelled = array_merge( $cancelled, $ids );
                     }
                 } else {
                     $paused = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $regs WHERE company_id = %d AND status = 'paused' ORDER BY registered_at, id", $company_id ) );
-                    if ( $wpdb->last_error ) { throw new RuntimeException( 'Registrations could not be read.' ); }
+                    if ( $wpdb->last_error ) { throw new RuntimeException( __( 'Registrations could not be read.', 'eventexpo' ) ); }
                     foreach ( $paused as $row ) {
                         $event = (int) $row->event_id;
                         $status = b2b_get_event_status( $event );
-                        $why = ! in_array( $status, array( 'published', 'in_progress' ), true ) ? 'Event is cancelled, over or unpublished.' : '';
-                        if ( ! $why && b2b_get_active_registration( $event, $company_id ) ) { $why = 'Company already has an active registration.'; }
-                        if ( ! $why && 0 === b2b_event_places_left( $event ) ) { $why = 'Event is full.'; }
+                        $why = ! in_array( $status, array( 'published', 'in_progress' ), true ) ? __( 'Event is cancelled, over or unpublished.', 'eventexpo' ) : '';
+                        if ( ! $why && b2b_get_active_registration( $event, $company_id ) ) { $why = __( 'Company already has an active registration.', 'eventexpo' ); }
+                        if ( ! $why && 0 === b2b_event_places_left( $event ) ) { $why = __( 'Event is full.', 'eventexpo' ); }
                         if ( $why ) { $skipped[] = array( 'event_id' => $event, 'reason' => $why ); continue; }
-                        if ( 1 !== $wpdb->update( $regs, array( 'status' => 'active', 'active_company_id' => $company_id ), array( 'id' => $row->id, 'status' => 'paused' ) ) ) { throw new RuntimeException( 'Registration could not be restored.' ); }
+                        if ( 1 !== $wpdb->update( $regs, array( 'status' => 'active', 'active_company_id' => $company_id ), array( 'id' => $row->id, 'status' => 'paused' ) ) ) { throw new RuntimeException( __( 'Registration could not be restored.', 'eventexpo' ) ); }
                     }
                 }
                 b2b_sync_company_account( $company_id );
-                if ( get_post_meta( $company_id, '_b2b_account_status', true ) !== ( $deactivate ? 'deactivated' : 'active' ) ) { throw new RuntimeException( 'Company status could not be saved.' ); }
+                if ( get_post_meta( $company_id, '_b2b_account_status', true ) !== ( $deactivate ? 'deactivated' : 'active' ) ) { throw new RuntimeException( __( 'Company status could not be saved.', 'eventexpo' ) ); }
                 $history = array( 'action' => $deactivate ? 'deactivated' : 'reactivated', 'actor' => $actor,
                     'at' => current_time( 'mysql', true ), 'reason' => $reason, 'previous_status' => $old, 'skipped' => $skipped );
-                if ( ! add_post_meta( $company_id, '_b2b_access_history', $history ) ) { throw new RuntimeException( 'History could not be saved.' ); }
-                if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( 'Account change could not be committed.' ); }
+                if ( ! add_post_meta( $company_id, '_b2b_access_history', $history ) ) { throw new RuntimeException( __( 'History could not be saved.', 'eventexpo' ) ); }
+                if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( __( 'Account change could not be committed.', 'eventexpo' ) ); }
             } catch ( Throwable $error ) {
                 $wpdb->query( 'ROLLBACK' );
                 clean_user_cache( $owner->ID ); clean_post_cache( $company_id );
@@ -141,10 +141,14 @@ function b2b_set_company_access( $company_id, $deactivate, $reason = '', $actor 
             if ( $deactivate ) { WP_Session_Tokens::get_instance( $owner->ID )->destroy_all(); }
             if ( function_exists( 'UM' ) ) { UM()->common()->users()->remove_cache( $owner->ID ); }
             foreach ( $cancelled as $id ) { b2b_notify_meeting( b2b_get_meeting( $id ), 'cancel', $owner->ID ); }
-            $subject = $deactivate ? 'Your account was deactivated' : 'Your account is active again';
-            $body = $subject . '. ' . ( $deactivate ? 'Your event registrations are paused and future meetings have been cancelled.' : 'Eligible event registrations have been restored. Cancelled meetings are not restored.' );
-            if ( $reason ) { $body .= "\n\nReason: " . $reason; }
-            b2b_send_company_email( $owner->ID, $subject, $body . "\n\nContact: info@eventexpo.ba", 'company_access' );
+        $sent = b2b_with_user_locale( $owner->ID, function () use ( $owner, $deactivate, $reason ) {
+            $subject = $deactivate ? __( 'Your account was deactivated', 'eventexpo' ) : __( 'Your account is active again', 'eventexpo' );
+            $body = $subject . '. ' . ( $deactivate ? __( 'Your event registrations are paused and future meetings have been cancelled.', 'eventexpo' ) : __( 'Eligible event registrations have been restored. Cancelled meetings are not restored.', 'eventexpo' ) );
+            if ( $reason ) { $body .= sprintf( __( "\n\nReason: %s", 'eventexpo' ), $reason ); }
+            return b2b_send_company_email( $owner->ID, $subject, $body . '
+
+' . __( 'Contact: info@eventexpo.ba', 'eventexpo' ), 'company_access' );
+        } );
             b2b_clear_admin_overview();
             do_action( 'b2b_company_access_changed', $company_id, $deactivate, $skipped );
             return array( 'changed' => true, 'skipped' => $skipped );
@@ -167,7 +171,7 @@ add_filter( 'update_user_metadata', function ( $check, $user_id, $key, $value ) 
 /** Defence in depth for native login, application passwords and stale sessions. */
 function b2b_refuse_inactive_auth( $user ) {
     if ( $user instanceof WP_User && 'inactive' === get_user_meta( $user->ID, 'account_status', true ) && b2b_get_user_company_id( $user->ID ) ) {
-        return new WP_Error( 'inactive', 'Your company account is deactivated. Contact info@eventexpo.ba.' );
+        return new WP_Error( 'inactive', __( 'Your company account is deactivated. Contact info@eventexpo.ba.', 'eventexpo' ) );
     }
     return $user;
 }

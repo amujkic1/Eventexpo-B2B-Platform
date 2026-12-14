@@ -1,0 +1,3750 @@
+# Copyright (C) 2026 EventExpo
+# This file is distributed under the same license as the EventExpo B2B Core plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: EventExpo B2B Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eventexpo-b2b-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T20:26:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: eventexpo\n"
+
+#. Plugin Name of the plugin
+#: eventexpo-b2b-core.php
+msgid "EventExpo B2B Core"
+msgstr ""
+
+#. Description of the plugin
+#: eventexpo-b2b-core.php
+msgid "Company accounts, administrator-managed events, and historical registrations."
+msgstr ""
+
+#. Author of the plugin
+#: eventexpo-b2b-core.php
+msgid "EventExpo"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/auth/company-accounts.php:11
+#: includes/companies/companies.php:14
+#: includes/registrations/registration-admin.php:73
+#: templates/meetings/admin-list.php:9
+#: templates/registrations/registered-companies.php:28
+msgid "Company"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:103
+#: includes/auth/company-auth.php:50
+#: includes/companies/companies.php:61
+#: includes/registrations/registration-admin.php:73
+#: templates/companies/company-profile.php:18
+#: templates/events/participants.php:19
+msgid "Industry"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:67
+#: includes/admin/companies-admin.php:106
+#: includes/auth/company-auth.php:43
+#: includes/auth/company-auth.php:52
+#: includes/registrations/registration-admin.php:73
+#: templates/admin/event-details.php:91
+#: templates/companies/company-profile.php:23
+msgid "Country"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:67
+msgid "Account status"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:145
+#: templates/auth/check-email.php:5
+#: templates/events/registration-action.php:13
+#: templates/registrations/my-registrations.php:12
+#: templates/registrations/my-registrations.php:15
+#: templates/registrations/my-registrations.php:16
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:36
+msgid "Registered"
+msgstr ""
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:95
+#: includes/events/event-list.php:105
+#: includes/events/events.php:13
+#: includes/events/events.php:20
+#: includes/shared/languages.php:113
+#: includes/shared/presentation.php:136
+#: templates/companies/company-profile.php:5
+#: templates/events/event-list.php:19
+#: templates/events/event-participants.php:15
+#: templates/events/event-public.php:33
+#: templates/landing/landing.php:24
+#: templates/landing/landing.php:207
+msgid "Events"
+msgstr ""
+
+#: includes/admin/companies-admin.php:63
+#: templates/events/participants.php:21
+msgid "All industries"
+msgstr ""
+
+#: includes/admin/companies-admin.php:67
+msgid "All countries"
+msgstr ""
+
+#: includes/admin/companies-admin.php:67
+msgid "All account statuses"
+msgstr ""
+
+#: includes/admin/companies-admin.php:93
+msgid "Company details"
+msgstr ""
+
+#: includes/admin/companies-admin.php:94
+#: includes/shared/languages.php:122
+#: templates/landing/landing.php:205
+#: templates/shared/document.php:31
+msgid "Account"
+msgstr ""
+
+#: includes/admin/companies-admin.php:96
+#: templates/meetings/my-meetings.php:4
+msgid "History"
+msgstr ""
+
+#: includes/admin/companies-admin.php:103
+#: includes/landing/landing-admin.php:155
+#: templates/companies/company-profile.php:16
+msgid "Description"
+msgstr ""
+
+#: includes/admin/companies-admin.php:105
+#: templates/companies/company-profile.php:20
+#: templates/events/participant-profile.php:35
+msgid "Business activities"
+msgstr ""
+
+#: includes/admin/companies-admin.php:105
+#: templates/companies/company-profile.php:17
+#: templates/events/participant-profile.php:32
+msgid "Products and services"
+msgstr ""
+
+#: includes/admin/companies-admin.php:106
+#: includes/auth/company-auth.php:53
+#: includes/auth/company-auth.php:148
+#: includes/registrations/registration-admin.php:73
+#: templates/admin/event-details.php:86
+#: templates/companies/company-profile.php:23
+msgid "City"
+msgstr ""
+
+#: includes/admin/companies-admin.php:106
+#: includes/landing/landing-admin.php:168
+#: includes/landing/landing-admin.php:169
+#: templates/companies/company-profile.php:23
+#: templates/landing/landing.php:28
+msgid "Address"
+msgstr ""
+
+#: includes/admin/companies-admin.php:107
+#: templates/companies/company-profile.php:19
+msgid "Website"
+msgstr ""
+
+#: includes/admin/companies-admin.php:107
+#: includes/landing/landing-admin.php:171
+#: includes/registrations/registration-admin.php:74
+#: includes/shared/presentation.php:203
+#: templates/landing/landing.php:30
+#: templates/registrations/registered-companies.php:28
+msgid "Email"
+msgstr ""
+
+#: includes/admin/companies-admin.php:107
+#: includes/landing/landing-admin.php:170
+#: includes/registrations/registration-admin.php:74
+#: templates/companies/company-profile.php:30
+#: templates/landing/landing.php:29
+#: templates/registrations/registered-companies.php:28
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/companies-admin.php:108
+#: includes/registrations/registration-admin.php:73
+#: templates/companies/company-profile.php:15
+msgid "Company ID / tax number"
+msgstr ""
+
+#: includes/admin/companies-admin.php:113
+#: includes/admin/companies-admin.php:224
+msgid "Company profiles are maintained by their owners."
+msgstr ""
+
+#: includes/admin/companies-admin.php:119
+msgid "Registered:"
+msgstr ""
+
+#: includes/admin/companies-admin.php:145
+#: includes/admin/overview.php:87
+#: includes/events/events.php:14
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/request.php:35
+msgid "Event"
+msgstr ""
+
+#: includes/admin/companies-admin.php:145
+msgid "Dates"
+msgstr ""
+
+#: includes/admin/companies-admin.php:145
+#: includes/meetings/meeting-admin.php:38
+#: includes/registrations/registration-admin.php:74
+#: templates/events/event-public.php:85
+#: templates/meetings/admin-list.php:7
+#: templates/registrations/event-registrations.php:14
+#: templates/registrations/registered-companies.php:28
+msgid "Status"
+msgstr ""
+
+#: includes/admin/companies-admin.php:145
+msgid "Confirmed meetings"
+msgstr ""
+
+#: includes/admin/companies-admin.php:148
+msgid "(deleted event)"
+msgstr ""
+
+#: includes/admin/companies-admin.php:149
+#: includes/events/event-service.php:21
+#: includes/meetings/meeting-storage.php:101
+#: includes/shared/presentation.php:199
+#: templates/events/registration-action.php:13
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:36
+#: templates/registrations/registered-companies.php:37
+msgid "Cancelled"
+msgstr ""
+
+#: includes/admin/companies-admin.php:152
+msgid "No event registrations."
+msgstr ""
+
+#: includes/admin/companies-admin.php:154
+msgid "Show all"
+msgstr ""
+
+#: includes/admin/companies-admin.php:158
+msgid "No account access changes recorded."
+msgstr ""
+
+#: includes/admin/companies-admin.php:162
+msgid "Deleted administrator"
+msgstr ""
+
+#: includes/admin/companies-admin.php:162
+msgid "No reason given."
+msgstr ""
+
+#: includes/admin/companies-admin.php:169
+#: includes/shared/presentation.php:201
+msgid "Deactivate"
+msgstr ""
+
+#: includes/admin/companies-admin.php:169
+#: includes/shared/presentation.php:201
+msgid "Reactivate"
+msgstr ""
+
+#: includes/admin/companies-admin.php:172
+#: includes/admin/companies-admin.php:179
+#: includes/admin/company-review.php:39
+#: includes/admin/company-review.php:102
+#: includes/admin/company-review.php:113
+#: includes/admin/overview.php:76
+msgid "Forbidden"
+msgstr ""
+
+#: includes/admin/companies-admin.php:181
+msgid "Invalid account action."
+msgstr ""
+
+#: includes/admin/companies-admin.php:182
+msgid "Deactivate companies"
+msgstr ""
+
+#: includes/admin/companies-admin.php:182
+msgid "Reactivate companies"
+msgstr ""
+
+#: includes/admin/companies-admin.php:184
+msgid "The accounts will lose access, all sessions will end, active registrations will be paused, and future invitations and confirmed meetings will be cancelled. Other companies will receive cancellation notices."
+msgstr ""
+
+#: includes/admin/companies-admin.php:184
+msgid "Access will be restored. Paused registrations will be restored where the event has places and has not ended or been cancelled. Meetings stay cancelled."
+msgstr ""
+
+#: includes/admin/companies-admin.php:184
+msgid "The company will receive an email about this change."
+msgstr ""
+
+#: includes/admin/companies-admin.php:186
+msgid "Reason (optional)"
+msgstr ""
+
+#: includes/admin/companies-admin.php:186
+msgid "I confirm this account change."
+msgstr ""
+
+#: includes/admin/companies-admin.php:186
+#: includes/admin/company-review.php:52
+msgid "Confirm"
+msgstr ""
+
+#: includes/admin/companies-admin.php:186
+#: includes/admin/company-review.php:52
+#: templates/companies/company-profile.php:35
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/companies-admin.php:193
+msgid "Account updated."
+msgstr ""
+
+#: includes/admin/companies-admin.php:193
+msgid "Account already has this status."
+msgstr ""
+
+#: includes/admin/companies-admin.php:194
+msgid ": registration remains paused."
+msgstr ""
+
+#: includes/admin/companies-admin.php:204
+msgid "You are not allowed to change these accounts."
+msgstr ""
+
+#: includes/admin/company-review.php:11
+#: templates/registrations/event-registrations.php:22
+msgid "Approve"
+msgstr ""
+
+#: includes/admin/company-review.php:11
+#: templates/registrations/event-registrations.php:22
+msgid "Reject"
+msgstr ""
+
+#: includes/admin/company-review.php:11
+#: includes/admin/company-review.php:43
+msgid "Reopen review"
+msgstr ""
+
+#: includes/admin/company-review.php:22
+msgid "Email verified:"
+msgstr ""
+
+#: includes/admin/company-review.php:30
+#: includes/admin/company-status.php:22
+msgid "Awaiting review"
+msgstr ""
+
+#: includes/admin/company-review.php:33
+msgid "Review company application"
+msgstr ""
+
+#: includes/admin/company-review.php:34
+#: includes/admin/company-review.php:43
+msgid "Approve applications"
+msgstr ""
+
+#: includes/admin/company-review.php:42
+msgid "Invalid review action. Only approval supports multiple companies."
+msgstr ""
+
+#: includes/admin/company-review.php:43
+msgid "Reject application"
+msgstr ""
+
+#: includes/admin/company-review.php:43
+#: includes/admin/company-review.php:92
+msgid "Retry company setup"
+msgstr ""
+
+#: includes/admin/company-review.php:46
+msgid "Missing account"
+msgstr ""
+
+#: includes/admin/company-review.php:47
+msgid "Verified companies will gain access and receive an approval email. Applications which are not eligible will be skipped and reported."
+msgstr ""
+
+#: includes/admin/company-review.php:47
+msgid "The account will stay blocked. The rejection reason is required and will be emailed to the company. Its profile, email and tax ID will be retained."
+msgstr ""
+
+#: includes/admin/company-review.php:47
+msgid "The account will stay blocked while its application is reviewed again. Email verification is required before approval."
+msgstr ""
+
+#: includes/admin/company-review.php:47
+msgid "Retry creation of this account’s company using its saved signup fields. This does not approve the account."
+msgstr ""
+
+#: includes/admin/company-review.php:51
+msgid "Reason ("
+msgstr ""
+
+#: includes/admin/company-review.php:51
+msgid "required; emailed to the company"
+msgstr ""
+
+#: includes/admin/company-review.php:52
+msgid "I confirm this review action."
+msgstr ""
+
+#: includes/admin/company-review.php:57
+#: includes/admin/company-review.php:91
+msgid "Company application"
+msgstr ""
+
+#: includes/admin/company-review.php:58
+msgid "Review action completed."
+msgstr ""
+
+#: includes/admin/company-review.php:58
+msgid "Already has this decision; no change made."
+msgstr ""
+
+#: includes/admin/company-review.php:59
+msgid "The decision was saved, but its email could not be sent. Check mail delivery before contacting the company."
+msgstr ""
+
+#: includes/admin/company-review.php:64
+msgid "This account cannot be retried here."
+msgstr ""
+
+#: includes/admin/company-review.php:66
+msgid "This account already has a company profile."
+msgstr ""
+
+#: includes/admin/company-review.php:79
+msgid "You are not allowed to review these applications."
+msgstr ""
+
+#: includes/admin/company-review.php:92
+msgid "The company profile is missing. Approval is blocked until setup succeeds."
+msgstr ""
+
+#: includes/admin/company-review.php:93
+msgid "Review company details and history"
+msgstr ""
+
+#: includes/admin/company-review.php:115
+msgid "Reject company applications individually in EventExpo → Companies, providing a reason."
+msgstr ""
+
+#: includes/admin/company-status.php:21
+#: includes/shared/presentation.php:198
+msgid "Active"
+msgstr ""
+
+#: includes/admin/company-status.php:21
+msgid "Awaiting email confirmation"
+msgstr ""
+
+#: includes/admin/company-status.php:22
+#: includes/shared/presentation.php:200
+msgid "Deactivated"
+msgstr ""
+
+#: includes/admin/company-status.php:22
+msgid "No account"
+msgstr ""
+
+#: includes/admin/company-status.php:22
+#: includes/shared/presentation.php:198
+#: templates/registrations/event-registrations.php:10
+msgid "Rejected"
+msgstr ""
+
+#: includes/admin/company-status.php:67
+msgid "Company access is busy. Please try again."
+msgstr ""
+
+#: includes/admin/company-status.php:88
+msgid "Only administrators can change a company account. Administrator accounts are protected."
+msgstr ""
+
+#: includes/admin/company-status.php:91
+msgid "Use application review for this company. Deactivation and reactivation apply to previously active accounts."
+msgstr ""
+
+#: includes/admin/company-status.php:92
+msgid "Registration and meeting storage must be installed first."
+msgstr ""
+
+#: includes/admin/company-status.php:94
+msgid "Keep the reason to 1,000 characters."
+msgstr ""
+
+#: includes/admin/company-status.php:101
+msgid "Could not read company registrations."
+msgstr ""
+
+#: includes/admin/company-status.php:105
+msgid "Could not start the account change."
+msgstr ""
+
+#: includes/admin/company-status.php:109
+msgid "Account status could not be saved."
+msgstr ""
+
+#: includes/admin/company-status.php:111
+msgid "Registrations could not be paused."
+msgstr ""
+
+#: includes/admin/company-status.php:113
+msgid "Company account deactivated."
+msgstr ""
+
+#: includes/admin/company-status.php:119
+msgid "Registrations could not be read."
+msgstr ""
+
+#: includes/admin/company-status.php:123
+msgid "Event is cancelled, over or unpublished."
+msgstr ""
+
+#: includes/admin/company-status.php:124
+msgid "Company already has an active registration."
+msgstr ""
+
+#: includes/admin/company-status.php:125
+msgid "Event is full."
+msgstr ""
+
+#: includes/admin/company-status.php:127
+msgid "Registration could not be restored."
+msgstr ""
+
+#: includes/admin/company-status.php:131
+msgid "Company status could not be saved."
+msgstr ""
+
+#: includes/admin/company-status.php:134
+msgid "History could not be saved."
+msgstr ""
+
+#: includes/admin/company-status.php:135
+msgid "Account change could not be committed."
+msgstr ""
+
+#: includes/admin/company-status.php:145
+msgid "Your account was deactivated"
+msgstr ""
+
+#: includes/admin/company-status.php:145
+msgid "Your account is active again"
+msgstr ""
+
+#: includes/admin/company-status.php:146
+msgid "Your event registrations are paused and future meetings have been cancelled."
+msgstr ""
+
+#: includes/admin/company-status.php:146
+msgid "Eligible event registrations have been restored. Cancelled meetings are not restored."
+msgstr ""
+
+#: includes/admin/company-status.php:147
+#, php-format
+msgid ""
+"\n"
+"\n"
+"Reason: %s"
+msgstr ""
+
+#: includes/admin/company-status.php:150
+#: includes/auth/company-approval.php:118
+#: includes/auth/company-approval.php:189
+msgid "Contact: info@eventexpo.ba"
+msgstr ""
+
+#: includes/admin/company-status.php:174
+#: includes/auth/company-approval.php:228
+msgid "Your company account is deactivated. Contact info@eventexpo.ba."
+msgstr ""
+
+#: includes/admin/overview.php:19
+#: includes/admin/overview.php:79
+msgid "EventExpo overview"
+msgstr ""
+
+#: includes/admin/overview.php:20
+msgid "Overview"
+msgstr ""
+
+#: includes/admin/overview.php:21
+#: includes/admin/overview.php:22
+msgid "Change company access"
+msgstr ""
+
+#: includes/admin/overview.php:79
+msgid "Upcoming events are published events that have not ended, excluding cancelled events."
+msgstr ""
+
+#: includes/admin/overview.php:81
+#: templates/events/manage-event.php:9
+#: templates/events/manage-event.php:12
+#: templates/events/registration-card.php:38
+#: templates/registrations/registered-companies.php:26
+msgid "Registered companies"
+msgstr ""
+
+#: includes/admin/overview.php:81
+msgid "awaiting confirmation"
+msgstr ""
+
+#: includes/admin/overview.php:81
+msgid "awaiting review"
+msgstr ""
+
+#: includes/admin/overview.php:81
+msgid "deactivated"
+msgstr ""
+
+#: includes/admin/overview.php:82
+msgid "Upcoming events"
+msgstr ""
+
+#: includes/admin/overview.php:82
+msgid "Published and in progress"
+msgstr ""
+
+#: includes/admin/overview.php:83
+#: templates/registrations/event-registrations.php:13
+msgid "Event registrations"
+msgstr ""
+
+#: includes/admin/overview.php:83
+msgid "active all time"
+msgstr ""
+
+#: includes/admin/overview.php:84
+msgid "Confirmed B2B meetings"
+msgstr ""
+
+#: includes/admin/overview.php:84
+msgid "confirmed all time (including completed)"
+msgstr ""
+
+#: includes/admin/overview.php:87
+msgid "Next events"
+msgstr ""
+
+#: includes/admin/overview.php:87
+#: templates/meetings/request.php:28
+#: templates/registrations/event-registrations.php:14
+msgid "Date"
+msgstr ""
+
+#: includes/admin/overview.php:87
+#: includes/admin/overview.php:90
+#: templates/events/registration-card.php:21
+msgid "Registrations"
+msgstr ""
+
+#: includes/admin/overview.php:87
+#: templates/events/registration-card.php:41
+msgid "Places left"
+msgstr ""
+
+#: includes/admin/overview.php:87
+msgid "Administration"
+msgstr ""
+
+#: includes/admin/overview.php:90
+msgid "Unlimited"
+msgstr ""
+
+#: includes/admin/overview.php:90
+msgid "Meetings"
+msgstr ""
+
+#: includes/admin/overview.php:92
+msgid "No upcoming events."
+msgstr ""
+
+#: includes/auth/company-accounts.php:36
+msgid "Thank you for registering your company. We have sent an activation link to your business email. Verify your email, then wait for administrator approval before logging in."
+msgstr ""
+
+#: includes/auth/company-accounts.php:64
+msgid "Agriculture"
+msgstr ""
+
+#: includes/auth/company-accounts.php:64
+msgid "Construction"
+msgstr ""
+
+#: includes/auth/company-accounts.php:64
+msgid "Energy"
+msgstr ""
+
+#: includes/auth/company-accounts.php:64
+msgid "Food and beverage"
+msgstr ""
+
+#: includes/auth/company-accounts.php:64
+msgid "IT and telecommunications"
+msgstr ""
+
+#: includes/auth/company-accounts.php:65
+msgid "Manufacturing"
+msgstr ""
+
+#: includes/auth/company-accounts.php:65
+msgid "Metal industry"
+msgstr ""
+
+#: includes/auth/company-accounts.php:65
+msgid "Services"
+msgstr ""
+
+#: includes/auth/company-accounts.php:65
+msgid "Tourism and hospitality"
+msgstr ""
+
+#: includes/auth/company-accounts.php:65
+msgid "Trade"
+msgstr ""
+
+#: includes/auth/company-accounts.php:66
+msgid "Transport and logistics"
+msgstr ""
+
+#: includes/auth/company-accounts.php:66
+msgid "Wood industry"
+msgstr ""
+
+#: includes/auth/company-accounts.php:66
+#: includes/events/events.php:115
+msgid "Other"
+msgstr ""
+
+#: includes/auth/company-approval.php:27
+msgid "The review record could not be saved."
+msgstr ""
+
+#: includes/auth/company-approval.php:32
+msgid "The account status could not be saved."
+msgstr ""
+
+#: includes/auth/company-approval.php:97
+msgid "The email verification link is invalid or expired."
+msgstr ""
+
+#: includes/auth/company-approval.php:100
+msgid "Could not start email verification."
+msgstr ""
+
+#: includes/auth/company-approval.php:107
+msgid "The verification link could not be consumed."
+msgstr ""
+
+#: includes/auth/company-approval.php:110
+msgid "Email verification could not be committed."
+msgstr ""
+
+#: includes/auth/company-approval.php:118
+msgid "Your account is awaiting review"
+msgstr ""
+
+#: includes/auth/company-approval.php:118
+msgid "Your email is verified. Your company account is awaiting administrator approval. We will email you when a decision is made."
+msgstr ""
+
+#: includes/auth/company-approval.php:136
+msgid "EventExpo B2B: company awaiting review"
+msgstr ""
+
+#: includes/auth/company-approval.php:137
+msgid "A verified company application is ready for review:"
+msgstr ""
+
+#: includes/auth/company-approval.php:149
+msgid "Only administrators can review company applications. Administrator accounts are protected."
+msgstr ""
+
+#: includes/auth/company-approval.php:150
+msgid "Invalid review action."
+msgstr ""
+
+#: includes/auth/company-approval.php:152
+msgid "Rejection requires a reason of up to 1,000 characters."
+msgstr ""
+
+#: includes/auth/company-approval.php:154
+msgid "Company ownership changed. Reload and review the application again."
+msgstr ""
+
+#: includes/auth/company-approval.php:161
+msgid "This application is not eligible for this action. Email verification and an open review are required before approval or rejection."
+msgstr ""
+
+#: includes/auth/company-approval.php:163
+msgid "Could not start the review."
+msgstr ""
+
+#: includes/auth/company-approval.php:171
+msgid "The company status could not be saved."
+msgstr ""
+
+#: includes/auth/company-approval.php:172
+msgid "Review history could not be saved."
+msgstr ""
+
+#: includes/auth/company-approval.php:173
+msgid "The review could not be committed."
+msgstr ""
+
+#: includes/auth/company-approval.php:182
+msgid "Your company account is approved"
+msgstr ""
+
+#: includes/auth/company-approval.php:182
+msgid "Your company application was rejected"
+msgstr ""
+
+#: includes/auth/company-approval.php:182
+msgid "Your company application is under review again"
+msgstr ""
+
+#: includes/auth/company-approval.php:183
+msgid "Your company account is approved. You can now log in:"
+msgstr ""
+
+#: includes/auth/company-approval.php:184
+msgid ""
+"Your application was not approved.\n"
+"\n"
+"Reason:"
+msgstr ""
+
+#: includes/auth/company-approval.php:186
+msgid "Your application has been reopened. We will email you when a decision is made."
+msgstr ""
+
+#: includes/auth/company-approval.php:225
+msgid "Your company account is awaiting administrator approval. We will email you when a decision is made."
+msgstr ""
+
+#: includes/auth/company-approval.php:226
+msgid "Your company account is awaiting email verification. Open the verification link in your email, then wait for administrator approval."
+msgstr ""
+
+#: includes/auth/company-approval.php:227
+msgid "Your company application was rejected. Check your email for the reason or contact info@eventexpo.ba."
+msgstr ""
+
+#: includes/auth/company-auth.php:47
+#: includes/auth/company-auth.php:148
+#: templates/companies/company-profile.php:14
+#: templates/events/participants.php:18
+msgid "Company name"
+msgstr ""
+
+#: includes/auth/company-auth.php:48
+msgid "Company ID / tax identification number"
+msgstr ""
+
+#: includes/auth/company-auth.php:49
+msgid "Your company registration or tax number. One account is allowed per company."
+msgstr ""
+
+#: includes/auth/company-auth.php:51
+#: templates/companies/company-profile.php:18
+msgid "Select industry"
+msgstr ""
+
+#: includes/auth/company-auth.php:54
+msgid "Company website"
+msgstr ""
+
+#: includes/auth/company-auth.php:56
+msgid "Company description"
+msgstr ""
+
+#: includes/auth/company-auth.php:60
+msgid "First name"
+msgstr ""
+
+#: includes/auth/company-auth.php:61
+msgid "Last name"
+msgstr ""
+
+#: includes/auth/company-auth.php:62
+#: includes/auth/company-auth.php:297
+msgid "Business email"
+msgstr ""
+
+#: includes/auth/company-auth.php:64
+msgid "Phone number"
+msgstr ""
+
+#: includes/auth/company-auth.php:65
+msgid "Password"
+msgstr ""
+
+#: includes/auth/company-auth.php:66
+msgid "Confirm password"
+msgstr ""
+
+#: includes/auth/company-auth.php:67
+msgid "Terms and privacy"
+msgstr ""
+
+#: includes/auth/company-auth.php:68
+#: includes/auth/language-integration.php:29
+msgid "I accept the terms of use and privacy policy"
+msgstr ""
+
+#: includes/auth/company-auth.php:71
+#: templates/companies/company-profile.php:13
+msgid "Company information"
+msgstr ""
+
+#: includes/auth/company-auth.php:72
+msgid "Company representative"
+msgstr ""
+
+#: includes/auth/company-auth.php:99
+msgid "EventExpo could not rename the registration page. Check whether another page already uses register-company."
+msgstr ""
+
+#: includes/auth/company-auth.php:110
+#: includes/auth/company-auth.php:307
+#: includes/shared/languages.php:122
+#: templates/auth/company-login.php:13
+#: templates/auth/company-signup.php:31
+#: templates/auth/layout.php:29
+#: templates/auth/layout.php:56
+#: templates/landing/landing.php:39
+#: templates/landing/landing.php:210
+#: templates/shared/app.php:25
+msgid "Register company"
+msgstr ""
+
+#: includes/auth/company-auth.php:112
+#: includes/auth/company-auth.php:302
+#: includes/auth/language-integration.php:45
+#: includes/shared/languages.php:122
+#: templates/auth/company-login.php:19
+#: templates/auth/company-signup.php:26
+#: templates/auth/layout.php:27
+#: templates/auth/layout.php:56
+#: templates/landing/landing.php:37
+#: templates/landing/landing.php:209
+#: templates/shared/app.php:25
+msgid "Log in"
+msgstr ""
+
+#: includes/auth/company-auth.php:152
+#, php-format
+msgid "%s is required."
+msgstr ""
+
+#: includes/auth/company-auth.php:160
+msgid "Enter a website address starting with http:// or https://."
+msgstr ""
+
+#: includes/auth/company-auth.php:167
+msgid "Enter a company ID / tax number of 5 to 20 letters or digits."
+msgstr ""
+
+#: includes/auth/company-auth.php:172
+msgid "Registration is busy. Please try again."
+msgstr ""
+
+#: includes/auth/company-auth.php:178
+msgid "A company with this company ID / tax number is already registered. Log in or contact EventExpo."
+msgstr ""
+
+#: includes/auth/company-auth.php:222
+#, php-format
+msgid ""
+"A company account was created, but its company profile was not.\n"
+"\n"
+"User ID: %d\n"
+"Error: %s\n"
+"\n"
+"%s\n"
+"\n"
+"%s"
+msgstr ""
+
+#: includes/auth/company-auth.php:231
+msgid "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists."
+msgstr ""
+
+#: includes/auth/company-auth.php:231
+msgid "The user can retry from My company."
+msgstr ""
+
+#: includes/auth/company-auth.php:232
+msgid "EventExpo B2B: company setup failed"
+msgstr ""
+
+#: includes/auth/company-auth.php:271
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/auth/company-auth.php:280
+msgid "An account with this email address already exists. Please log in or reset your password."
+msgstr ""
+
+#: includes/auth/language-integration.php:44
+msgid "Activate your company account"
+msgstr ""
+
+#: includes/auth/language-integration.php:44
+msgid "Thank you for registering. Verify your email using the link below. Your application will then be reviewed by an administrator."
+msgstr ""
+
+#: includes/auth/language-integration.php:44
+msgid "Verify email"
+msgstr ""
+
+#: includes/auth/language-integration.php:45
+msgid "Welcome to EventExpo"
+msgstr ""
+
+#: includes/auth/language-integration.php:45
+msgid "Your company account is ready. Log in to join events and arrange B2B meetings."
+msgstr ""
+
+#: includes/auth/language-integration.php:46
+#: includes/shared/languages.php:122
+#: templates/shared/document.php:31
+msgid "Reset your password"
+msgstr ""
+
+#: includes/auth/language-integration.php:46
+msgid "We received a password reset request for your account. Use the link below to choose a new password. If you did not request this, ignore this email."
+msgstr ""
+
+#: includes/auth/language-integration.php:47
+msgid "Your password has changed"
+msgstr ""
+
+#: includes/auth/language-integration.php:47
+msgid "Your account password has been changed. If you did not make this change, contact EventExpo."
+msgstr ""
+
+#: includes/auth/language-integration.php:47
+#: includes/landing/landing-admin.php:166
+#: templates/landing/landing.php:26
+msgid "Contact"
+msgstr ""
+
+#: includes/auth/language-integration.php:68
+msgid "Only fill in if you are not human"
+msgstr ""
+
+#: includes/companies/companies-directory.php:6
+msgid "The company directory is no longer available."
+msgstr ""
+
+#: includes/companies/companies.php:13
+msgid "Companies"
+msgstr ""
+
+#: includes/companies/companies.php:15
+msgid "Add New"
+msgstr ""
+
+#: includes/companies/companies.php:16
+msgid "Add New Company"
+msgstr ""
+
+#: includes/companies/companies.php:17
+msgid "Edit Company"
+msgstr ""
+
+#: includes/companies/companies.php:18
+msgid "New Company"
+msgstr ""
+
+#: includes/companies/companies.php:19
+msgid "View Company"
+msgstr ""
+
+#: includes/companies/companies.php:20
+msgid "Search Companies"
+msgstr ""
+
+#: includes/companies/companies.php:21
+msgid "No companies found"
+msgstr ""
+
+#: includes/companies/companies.php:60
+#: includes/companies/companies.php:70
+msgid "Industries"
+msgstr ""
+
+#: includes/companies/companies.php:62
+msgid "Search Industries"
+msgstr ""
+
+#: includes/companies/companies.php:63
+msgid "All Industries"
+msgstr ""
+
+#: includes/companies/companies.php:64
+msgid "Parent Industry"
+msgstr ""
+
+#: includes/companies/companies.php:65
+msgid "Parent Industry:"
+msgstr ""
+
+#: includes/companies/companies.php:66
+msgid "Edit Industry"
+msgstr ""
+
+#: includes/companies/companies.php:67
+msgid "Update Industry"
+msgstr ""
+
+#: includes/companies/companies.php:68
+msgid "Add New Industry"
+msgstr ""
+
+#: includes/companies/companies.php:69
+msgid "New Industry Name"
+msgstr ""
+
+#: includes/companies/companies.php:101
+msgid "Not found."
+msgstr ""
+
+#: includes/companies/companies.php:101
+msgid "Not found"
+msgstr ""
+
+#: includes/companies/company-profile.php:14
+msgid "Please log in to view your company."
+msgstr ""
+
+#: includes/companies/company-profile.php:39
+msgid "You do not have permission to access this company."
+msgstr ""
+
+#: includes/companies/company-profile.php:169
+msgid "Company profile updated successfully."
+msgstr ""
+
+#: includes/companies/company-profile.php:175
+#: includes/companies/company-service.php:80
+msgid "Company name is required."
+msgstr ""
+
+#: includes/companies/company-profile.php:197
+#: includes/registrations/registration-requests.php:72
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+
+#: includes/companies/company-profile.php:201
+msgid "Your company profile has been created."
+msgstr ""
+
+#: includes/companies/company-service.php:72
+msgid "A registered user is required."
+msgstr ""
+
+#: includes/companies/company-service.php:91
+msgid "Your company could not be created right now. Please try again."
+msgstr ""
+
+#: includes/companies/company-service.php:97
+msgid "A company with this company ID / tax number is already registered."
+msgstr ""
+
+#: includes/companies/company-service.php:126
+msgid "Your company profile could not be connected. Please contact EventExpo."
+msgstr ""
+
+#: includes/companies/company-service.php:139
+msgid "The company profile could not be updated."
+msgstr ""
+
+#: includes/events/event-admin.php:17
+msgid "Event details"
+msgstr ""
+
+#: includes/events/event-admin.php:20
+#: includes/events/events.php:22
+#: templates/admin/event-details.php:38
+msgid "Event image"
+msgstr ""
+
+#: includes/events/event-admin.php:192
+msgid "The event was saved as a draft, not published. Fix these details to publish it:"
+msgstr ""
+
+#: includes/events/event-admin.php:193
+msgid "The event is still published with its previous details. These changes were not saved:"
+msgstr ""
+
+#: includes/events/event-admin.php:194
+msgid "Saved. Before this event can be published, fix these details:"
+msgstr ""
+
+#: includes/events/event-admin.php:217
+#: templates/admin/event-details.php:49
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Starts"
+msgstr ""
+
+#: includes/events/event-admin.php:218
+#: templates/admin/event-details.php:109
+msgid "Event status"
+msgstr ""
+
+#: includes/events/event-list.php:70
+#: includes/events/event-public-profile.php:79
+#: includes/events/event-service.php:12
+#: includes/notifications/event-notifications.php:73
+#: includes/notifications/event-notifications.php:150
+#: templates/events/event-public.php:29
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/admin-list.php:16
+#: templates/meetings/calendar.php:21
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:15
+#: templates/meetings/request.php:36
+#: templates/meetings/row.php:10
+msgid "Online"
+msgstr ""
+
+#: includes/events/event-list.php:81
+msgid "Events are available to registered companies. Please log in."
+msgstr ""
+
+#: includes/events/event-list.php:106
+#: includes/shared/languages.php:114
+#: includes/shared/presentation.php:141
+#: templates/registrations/my-registrations.php:45
+msgid "My registrations"
+msgstr ""
+
+#: includes/events/event-list.php:107
+#: includes/shared/languages.php:115
+#: includes/shared/presentation.php:140
+#: templates/meetings/my-meetings.php:2
+msgid "My meetings"
+msgstr ""
+
+#: includes/events/event-list.php:108
+#: includes/shared/languages.php:115
+#: templates/notifications/notifications.php:15
+#: templates/shared/app.php:21
+msgid "Notifications"
+msgstr ""
+
+#: includes/events/event-public-profile.php:16
+msgid "Event not found."
+msgstr ""
+
+#: includes/events/event-public-profile.php:25
+msgid "Company not found."
+msgstr ""
+
+#: includes/events/event-public-profile.php:38
+msgid "Participants are shown to companies registered for this event."
+msgstr ""
+
+#: includes/events/event-service.php:12
+#: templates/events/event-public.php:29
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/admin-list.php:16
+#: templates/meetings/calendar.php:21
+#: templates/meetings/request.php:15
+#: templates/meetings/row.php:10
+msgid "In person"
+msgstr ""
+
+#: includes/events/event-service.php:12
+msgid "Hybrid"
+msgstr ""
+
+#: includes/events/event-service.php:17
+#: includes/shared/presentation.php:190
+msgid "Draft"
+msgstr ""
+
+#: includes/events/event-service.php:18
+#: includes/shared/presentation.php:190
+msgid "Published"
+msgstr ""
+
+#: includes/events/event-service.php:19
+msgid "In progress"
+msgstr ""
+
+#: includes/events/event-service.php:20
+#: includes/meetings/meeting-storage.php:101
+msgid "Completed"
+msgstr ""
+
+#: includes/events/event-service.php:123
+msgid "The event must end after it starts."
+msgstr ""
+
+#: includes/events/event-service.php:126
+msgid "The registration deadline must be before the event starts."
+msgstr ""
+
+#: includes/events/event-service.php:139
+msgid "Enter the event name."
+msgstr ""
+
+#: includes/events/event-service.php:142
+msgid "Enter the detailed description."
+msgstr ""
+
+#: includes/events/event-service.php:145
+msgid "Choose an event type."
+msgstr ""
+
+#: includes/events/event-service.php:148
+msgid "Enter a short description."
+msgstr ""
+
+#: includes/events/event-service.php:150
+msgid "Keep the short description to 300 characters."
+msgstr ""
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:100
+msgid "start"
+msgstr ""
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:101
+msgid "end"
+msgstr ""
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:102
+msgid "registration deadline"
+msgstr ""
+
+#: includes/events/event-service.php:159
+#, php-format
+msgid "Enter the %s date and time."
+msgstr ""
+
+#: includes/events/event-service.php:160
+#, php-format
+msgid "Enter a valid %s date and time."
+msgstr ""
+
+#: includes/events/event-service.php:166
+msgid "Choose the event format."
+msgstr ""
+
+#: includes/events/event-service.php:168
+msgid "venue"
+msgstr ""
+
+#: includes/events/event-service.php:168
+msgid "city"
+msgstr ""
+
+#: includes/events/event-service.php:168
+msgid "country"
+msgstr ""
+
+#: includes/events/event-service.php:170
+#, php-format
+msgid "Enter the %s: it is required unless the event is online."
+msgstr ""
+
+#: includes/events/event-service.php:175
+msgid "In-person meetings need an in-person or hybrid event."
+msgstr ""
+
+#: includes/events/event-service.php:178
+msgid "Enter the maximum number of companies as a whole number above zero, or leave it empty."
+msgstr ""
+
+#: includes/events/event-service.php:263
+msgid "Only a published or running event can be cancelled."
+msgstr ""
+
+#: includes/events/event-service.php:288
+#: includes/shared/presentation.php:184
+msgid "Date to be announced"
+msgstr ""
+
+#: includes/events/events.php:15
+msgid "Search Events"
+msgstr ""
+
+#: includes/events/events.php:16
+msgid "All Events"
+msgstr ""
+
+#: includes/events/events.php:17
+msgid "Edit Event"
+msgstr ""
+
+#: includes/events/events.php:18
+msgid "Add New Event"
+msgstr ""
+
+#: includes/events/events.php:19
+msgid "New Event"
+msgstr ""
+
+#: includes/events/events.php:23
+msgid "Set event image"
+msgstr ""
+
+#: includes/events/events.php:24
+msgid "Remove event image"
+msgstr ""
+
+#: includes/events/events.php:25
+msgid "Use as event image"
+msgstr ""
+
+#: includes/events/events.php:69
+#: includes/events/events.php:79
+msgid "Event Types"
+msgstr ""
+
+#: includes/events/events.php:70
+msgid "Event Type"
+msgstr ""
+
+#: includes/events/events.php:71
+msgid "Search Event Types"
+msgstr ""
+
+#: includes/events/events.php:72
+msgid "All Event Types"
+msgstr ""
+
+#: includes/events/events.php:73
+msgid "Parent Event Type"
+msgstr ""
+
+#: includes/events/events.php:74
+msgid "Parent Event Type:"
+msgstr ""
+
+#: includes/events/events.php:75
+msgid "Edit Event Type"
+msgstr ""
+
+#: includes/events/events.php:76
+msgid "Update Event Type"
+msgstr ""
+
+#: includes/events/events.php:77
+msgid "Add New Event Type"
+msgstr ""
+
+#: includes/events/events.php:78
+msgid "New Event Type Name"
+msgstr ""
+
+#: includes/events/events.php:115
+msgid "Trade fair"
+msgstr ""
+
+#: includes/events/events.php:115
+msgid "Conference"
+msgstr ""
+
+#: includes/events/events.php:115
+msgid "Business forum"
+msgstr ""
+
+#: includes/events/events.php:115
+msgid "Workshop"
+msgstr ""
+
+#: includes/events/events.php:115
+msgid "Networking event"
+msgstr ""
+
+#: includes/events/manage-event.php:14
+#: includes/events/manage-event.php:39
+#: includes/events/manage-event.php:59
+#: includes/registrations/registration-tools.php:50
+msgid "Access denied."
+msgstr ""
+
+#: includes/events/manage-event.php:35
+msgid "Please log in to manage an event."
+msgstr ""
+
+#: includes/events/manage-event.php:52
+msgid "Invalid event."
+msgstr ""
+
+#: includes/events/manage-event.php:67
+msgid "Registration field added successfully."
+msgstr ""
+
+#: includes/events/manage-event.php:68
+msgid "Registration field updated successfully."
+msgstr ""
+
+#: includes/events/manage-event.php:69
+msgid "Registration field deleted. Historical answers are preserved."
+msgstr ""
+
+#: includes/landing/landing-admin.php:7
+#: includes/landing/landing-admin.php:125
+msgid "Landing page"
+msgstr ""
+
+#: includes/landing/landing-admin.php:49
+msgid "The map link was not saved. Use the embed link from Google Maps (Share → Embed a map), starting with https://www.google.com/maps/embed."
+msgstr ""
+
+#: includes/landing/landing-admin.php:53
+msgid "The email address was not saved because it is not valid."
+msgstr ""
+
+#: includes/landing/landing-admin.php:96
+msgid "Remove"
+msgstr ""
+
+#: includes/landing/landing-admin.php:101
+msgid "Choose photos"
+msgstr ""
+
+#: includes/landing/landing-admin.php:101
+msgid "Choose photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:103
+msgid "Choose gallery photos"
+msgstr ""
+
+#: includes/landing/landing-admin.php:103
+msgid "Choose a photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:126
+#, php-format
+msgid "The public home page of the site. The association name is the site title (%s). Sections without content are not shown; events are never listed publicly."
+msgstr ""
+
+#: includes/landing/landing-admin.php:126
+msgid "Settings → General"
+msgstr ""
+
+#: includes/landing/landing-admin.php:128
+#, php-format
+msgid "The landing page is not the site’s front page. Choose the page with %1$s under %2$s."
+msgstr ""
+
+#: includes/landing/landing-admin.php:128
+msgid "Settings → Reading"
+msgstr ""
+
+#: includes/landing/landing-admin.php:132
+msgid "Main text fields are Bosnian. English fields fall back to the main text when left empty. Photos and contact details are shared."
+msgstr ""
+
+#: includes/landing/landing-admin.php:133
+msgid "Hero"
+msgstr ""
+
+#: includes/landing/landing-admin.php:135
+#: includes/landing/landing-admin.php:136
+msgid "Headline"
+msgstr ""
+
+#: includes/landing/landing-admin.php:136
+#: includes/landing/landing-admin.php:138
+#: includes/landing/landing-admin.php:144
+#: includes/landing/landing-admin.php:169
+#: includes/landing/landing-admin.php:173
+#, php-format
+msgid "%s (English)"
+msgstr ""
+
+#: includes/landing/landing-admin.php:137
+#: includes/landing/landing-admin.php:138
+msgid "Introduction"
+msgstr ""
+
+#: includes/landing/landing-admin.php:139
+msgid "Background photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:141
+#: templates/landing/landing.php:23
+#: templates/landing/landing.php:87
+msgid "About us"
+msgstr ""
+
+#: includes/landing/landing-admin.php:143
+#: includes/landing/landing-admin.php:144
+msgid "About the association"
+msgstr ""
+
+#: includes/landing/landing-admin.php:143
+msgid "One paragraph per line: when it was founded, who its members are, which region it serves."
+msgstr ""
+
+#: includes/landing/landing-admin.php:145
+msgid "Photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:147
+msgid "Event types"
+msgstr ""
+
+#: includes/landing/landing-admin.php:148
+msgid "Leave a title empty to hide that card."
+msgstr ""
+
+#: includes/landing/landing-admin.php:152
+#: includes/meetings/meeting-admin.php:38
+#: templates/events/event-public.php:86
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/request.php:36
+msgid "Type"
+msgstr ""
+
+#: includes/landing/landing-admin.php:154
+msgid "Title"
+msgstr ""
+
+#: includes/landing/landing-admin.php:156
+msgid "Title (English)"
+msgstr ""
+
+#: includes/landing/landing-admin.php:157
+msgid "Description (English)"
+msgstr ""
+
+#: includes/landing/landing-admin.php:163
+#: templates/landing/landing.php:25
+#: templates/landing/landing.php:131
+msgid "Gallery"
+msgstr ""
+
+#: includes/landing/landing-admin.php:164
+msgid "Photos from past events, up to 24. The photo caption from the media library is shown under each photo."
+msgstr ""
+
+#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:173
+#: templates/landing/landing.php:31
+msgid "Working hours"
+msgstr ""
+
+#: includes/landing/landing-admin.php:172
+msgid "For example: Monday–Friday, 9:00–17:00"
+msgstr ""
+
+#: includes/landing/landing-admin.php:174
+msgid "Map embed link"
+msgstr ""
+
+#: includes/landing/landing-admin.php:174
+msgid "Optional. In Google Maps choose Share → Embed a map and paste the link from the src=\"…\" part."
+msgstr ""
+
+#: includes/landing/landing.php:18
+msgid "Where companies meet the right partners"
+msgstr ""
+
+#: includes/landing/landing.php:19
+msgid "We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants."
+msgstr ""
+
+#: includes/landing/landing.php:24
+msgid "Trade fairs"
+msgstr ""
+
+#: includes/landing/landing.php:24
+msgid "Exhibit your products and meet buyers and suppliers face to face."
+msgstr ""
+
+#: includes/landing/landing.php:25
+msgid "Conferences"
+msgstr ""
+
+#: includes/landing/landing.php:25
+msgid "Talks and panels on the topics that shape your industry."
+msgstr ""
+
+#: includes/landing/landing.php:26
+msgid "Business forums"
+msgstr ""
+
+#: includes/landing/landing.php:26
+msgid "Focused discussions between companies, institutions and experts."
+msgstr ""
+
+#: includes/landing/landing.php:27
+msgid "Networking events"
+msgstr ""
+
+#: includes/landing/landing.php:27
+msgid "Informal evenings to meet people from other companies."
+msgstr ""
+
+#: includes/landing/landing.php:132
+#: includes/shared/languages.php:113
+#: templates/auth/layout.php:41
+msgid "Home"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:34
+msgid "You are not allowed to export these meetings."
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Meeting ID"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Sender"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Recipient"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Start (Europe/Sarajevo)"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "End (Europe/Sarajevo)"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Place or link"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/request.php:31
+msgid "Message"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/action.php:7
+msgid "Cancellation reason"
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:65
+msgid "Enter valid interval times."
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:69
+#, php-format
+msgid "Last %d minutes unused."
+msgstr ""
+
+#: includes/meetings/meeting-admin.php:71
+#, php-format
+msgid "%d confirmed meetings fall outside the proposed times. Existing meetings are kept; review and cancel them in the event workspace if needed."
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:25
+msgid "New B2B invitation"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:25
+msgid "Invitation accepted"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:26
+msgid "Invitation declined"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:27
+msgid "Meeting cancelled"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:27
+msgid "Upcoming meeting"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:30
+#, php-format
+msgid "%1$s: meeting with %2$s for %3$s on %4$s (Europe/Sarajevo)."
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:34
+msgid "Online; meeting link to follow."
+msgstr ""
+
+#: includes/meetings/meeting-pages.php:8
+msgid "Both companies must be registered for this event to request a meeting."
+msgstr ""
+
+#: includes/meetings/meeting-pages.php:65
+msgid "Log in with a company account to see your meetings."
+msgstr ""
+
+#: includes/meetings/meeting-pages.php:86
+msgid "Meeting updated."
+msgstr ""
+
+#: includes/meetings/meeting-pages.php:93
+msgid "Invitation sent. The time is reserved when the recipient accepts."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:5
+msgid "This meeting is not available to your company."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:6
+msgid "Both companies must have an active registration for this event."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:7
+msgid "Choose another company for your meeting."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:8
+msgid "This meeting type is not available for the event."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:9
+msgid "Choose a future start time on the hour or half hour, between 08:00 and 20:00 Sarajevo time."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:10
+msgid "Choose one of the available event time slots."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:11
+msgid "One of the companies already has a confirmed meeting at this time. The invitation remains pending if it has already been sent."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:12
+msgid "The meeting area is full at this time. Choose another slot."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:13
+msgid "You have already sent this company an invitation for this time."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:14
+msgid "Keep your message to 500 characters."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:15
+msgid "This action is no longer available. Refresh to see the current meeting status."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:16
+msgid "Enter a valid meeting link starting with https:// or http://."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:17
+msgid "Enter a reason for cancelling this meeting (up to 500 characters)."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:18
+msgid "Meetings are temporarily unavailable. Please try again."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:19
+msgid "Confirm this action and try again."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:143
+msgid "Event registration cancelled."
+msgstr ""
+
+#: includes/meetings/meeting-service.php:143
+msgid "Event cancelled."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:27
+msgid "Enter a whole number above zero, or leave empty for no limit."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:30
+msgid "Add at least one B2B meeting interval before publishing."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:36
+msgid "Enter valid times with the end after the start."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:37
+msgid "The interval must fall within the event dates and times."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:38
+msgid "An interval must contain at least one complete 30-minute slot."
+msgstr ""
+
+#: includes/meetings/meeting-slots.php:41
+msgid "Meeting intervals must not overlap."
+msgstr ""
+
+#: includes/meetings/meeting-storage.php:101
+#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:197
+#: templates/registrations/event-registrations.php:10
+msgid "Pending"
+msgstr ""
+
+#: includes/meetings/meeting-storage.php:101
+#: templates/meetings/my-meetings.php:4
+msgid "Confirmed"
+msgstr ""
+
+#: includes/meetings/meeting-storage.php:101
+msgid "Declined"
+msgstr ""
+
+#: includes/meetings/meeting-storage.php:101
+msgid "Expired"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:25
+#: includes/registrations/notifications.php:39
+msgid "EventExpo B2B:"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:62
+#, php-format
+msgid "Your company is registered for %s."
+msgstr ""
+
+#: includes/notifications/event-notifications.php:63
+msgid "Registration confirmed"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:64
+#, php-format
+msgid ""
+"Your company %s is registered for %s.\n"
+"\n"
+"When: %s\n"
+"Where: %s\n"
+"\n"
+"See the event: %s\n"
+"Your registrations: %s"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:73
+#: includes/notifications/event-notifications.php:150
+msgid "To be announced"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:85
+#, php-format
+msgid "%s has been cancelled."
+msgstr ""
+
+#: includes/notifications/event-notifications.php:86
+#: templates/events/registration-card.php:20
+#: templates/registrations/my-registrations.php:15
+msgid "Event cancelled"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:87
+#, php-format
+msgid ""
+"%s has been cancelled. Your company's registration no longer applies.\n"
+"\n"
+"See the event: %s"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:99
+msgid "name"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:103
+msgid "format"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:104
+msgid "location"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:140
+#, php-format
+msgid "%s has changed: %s."
+msgstr ""
+
+#: includes/notifications/event-notifications.php:141
+msgid "Event changed"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:142
+#, php-format
+msgid ""
+"%s has changed: %s.\n"
+"\n"
+"When: %s\n"
+"Where: %s\n"
+"Registration deadline: %s\n"
+"\n"
+"See the event: %s"
+msgstr ""
+
+#: includes/notifications/event-notifications.php:151
+msgid "None"
+msgstr ""
+
+#: includes/notifications/notification-center.php:146
+msgid "Please log in to see your notifications."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:116
+msgid "Your company is registered for this event."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:117
+msgid "Only registered companies can register for events."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:118
+msgid "This event is not available."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:119
+#: templates/events/event-public.php:39
+#: templates/events/registration-card.php:24
+msgid "This event has been cancelled."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:120
+msgid "Registration has closed: the event has already started."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:121
+msgid "Registration is not open for this event."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:122
+msgid "The registration deadline has passed."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:123
+msgid "Your company is already registered for this event."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:124
+msgid "This event is full."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:125
+msgid "Registration is temporarily unavailable. Please try again."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:126
+msgid "Your registration has been cancelled."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:127
+msgid "This registration could not be found or is already cancelled."
+msgstr ""
+
+#: includes/registrations/company-registrations.php:128
+msgid "This registration can no longer be cancelled: the event has started or was cancelled."
+msgstr ""
+
+#: includes/registrations/email-identity.php:69
+msgid "WordPress posts"
+msgstr ""
+
+#: includes/registrations/email-identity.php:69
+msgid "WordPress metadata"
+msgstr ""
+
+#: includes/registrations/email-identity.php:69
+msgid "Email uniqueness index"
+msgstr ""
+
+#: includes/registrations/email-identity.php:75
+#: includes/registrations/email-identity.php:85
+msgid "Unavailable"
+msgstr ""
+
+#: includes/registrations/email-identity.php:86
+#, php-format
+msgid "%s could not be found or inspected. Ask your host to check table access and CREATE/ALTER permissions for the WordPress database user."
+msgstr ""
+
+#: includes/registrations/email-identity.php:89
+#, php-format
+msgid "%1$s uses %2$s, but InnoDB is required. Ask your host to review and convert the affected table after confirming your backup. EventExpo does not convert it automatically."
+msgstr ""
+
+#: includes/registrations/email-identity.php:115
+msgid "The database could not save the schema version. Check WordPress options-table write permissions."
+msgstr ""
+
+#: includes/registrations/email-identity.php:124
+msgid "Registration is not available."
+msgstr ""
+
+#: includes/registrations/email-identity.php:128
+msgid "Please enter a valid attendee email address."
+msgstr ""
+
+#: includes/registrations/email-identity.php:130
+msgid "Registration is temporarily unavailable. Please try again later."
+msgstr ""
+
+#: includes/registrations/email-identity.php:136
+#: includes/registrations/event-registrations.php:200
+msgid "Registration is temporarily busy. Please try again."
+msgstr ""
+
+#: includes/registrations/email-identity.php:152
+msgid "You have already registered for this event using this email address."
+msgstr ""
+
+#: includes/registrations/email-identity.php:156
+msgid "Registration - Event"
+msgstr ""
+
+#: includes/registrations/email-identity.php:169
+msgid "Could not save registration. Your answers are retained; please try again."
+msgstr ""
+
+#: includes/registrations/email-migration.php:35
+msgid "Another migration or registration write is running. Wait briefly and retry."
+msgstr ""
+
+#: includes/registrations/email-migration.php:36
+msgid "The database could not acquire the migration lock. Ask your host whether MySQL GET_LOCK and RELEASE_LOCK are supported for this database user."
+msgstr ""
+
+#: includes/registrations/email-migration.php:97
+msgid "Could not read the registrations list. Check database read permissions."
+msgstr ""
+
+#: includes/registrations/email-migration.php:98
+msgid "Could not start a database transaction. Ask your host to check transaction support."
+msgstr ""
+
+#: includes/registrations/email-migration.php:99
+msgid "Could not write to the email uniqueness index. Check its schema and INSERT/UPDATE permissions."
+msgstr ""
+
+#: includes/registrations/email-migration.php:100
+msgid "Could not save normalized email metadata. Check postmeta write permissions and metadata-filter plugins."
+msgstr ""
+
+#: includes/registrations/email-migration.php:101
+msgid "Could not save migration review flags. Check postmeta write permissions and metadata-filter plugins."
+msgstr ""
+
+#: includes/registrations/email-migration.php:102
+msgid "Could not commit a migration transaction. Check database connectivity and transaction support."
+msgstr ""
+
+#: includes/registrations/email-migration.php:103
+msgid "Could not save migration completion. Check options-table write permissions."
+msgstr ""
+
+#: includes/registrations/email-migration.php:105
+msgid "Migration stopped unexpectedly. Ask your host to inspect the PHP error log; do not share logs containing attendee data."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:31
+msgid "Attendee email"
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:40
+#: includes/registrations/registration-requests.php:70
+msgid "You are not authorized to manage these fields."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:43
+msgid "Invalid field action."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:49
+#: includes/registrations/registration-requests.php:78
+msgid "Invalid field identifier."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:53
+msgid "Duplicate field identifier. No changes saved."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:57
+msgid "This field no longer exists. Reload the form and try again."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:61
+msgid "The attendee email field must remain required and cannot be deleted or changed to another type."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:70
+msgid "Could not preserve field history. Nothing was deleted."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:78
+msgid "Enter a label, a supported field type, and a valid required setting."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:81
+msgid "Field label is required."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:91
+msgid "Could not save registration fields. Please try again."
+msgstr ""
+
+#: includes/registrations/event-registration-fields.php:140
+msgid "(historical field)"
+msgstr ""
+
+#: includes/registrations/event-registrations.php:15
+msgid "Event Registrations"
+msgstr ""
+
+#: includes/registrations/event-registrations.php:16
+msgid "Event Registration"
+msgstr ""
+
+#: includes/registrations/event-registrations.php:46
+msgid "Invalid registration data."
+msgstr ""
+
+#: includes/registrations/event-registrations.php:62
+msgid "Registration Details"
+msgstr ""
+
+#: includes/registrations/event-registrations.php:101
+msgid "Unknown event"
+msgstr ""
+
+#: includes/registrations/event-registrations.php:178
+msgid "Invalid registration."
+msgstr ""
+
+#: includes/registrations/event-registrations.php:191
+msgid "Invalid registration status."
+msgstr ""
+
+#: includes/registrations/event-registrations.php:212
+msgid "You cannot manage this registration."
+msgstr ""
+
+#: includes/registrations/event-registrations.php:219
+msgid "Could not update registration status."
+msgstr ""
+
+#: includes/registrations/my-registrations.php:9
+msgid "Event registrations are available to registered companies."
+msgstr ""
+
+#: includes/registrations/notifications.php:10
+msgid "Registration received"
+msgstr ""
+
+#: includes/registrations/notifications.php:10
+msgid "Your registration has been received and is awaiting review."
+msgstr ""
+
+#: includes/registrations/notifications.php:11
+msgid "Registration approved"
+msgstr ""
+
+#: includes/registrations/notifications.php:11
+msgid "Your registration has been approved."
+msgstr ""
+
+#: includes/registrations/notifications.php:12
+msgid "Registration not approved"
+msgstr ""
+
+#: includes/registrations/notifications.php:12
+msgid "Your registration has not been approved."
+msgstr ""
+
+#: includes/registrations/notifications.php:13
+msgid "Registration returned to review"
+msgstr ""
+
+#: includes/registrations/notifications.php:13
+msgid "Your registration has returned to review and is awaiting a new decision. It is not currently approved."
+msgstr ""
+
+#: includes/registrations/notifications.php:29
+#, php-format
+msgid ""
+"Event: %s\n"
+"Registration: #%d\n"
+"\n"
+"%s\n"
+"\n"
+"%s\n"
+"\n"
+"EventExpo B2B"
+msgstr ""
+
+#: includes/registrations/registration-admin.php:30
+msgid "(deleted company)"
+msgstr ""
+
+#: includes/registrations/registration-admin.php:62
+msgid "You are not allowed to export these registrations."
+msgstr ""
+
+#: includes/registrations/registration-admin.php:74
+#: templates/registrations/registered-companies.php:28
+msgid "Contact person"
+msgstr ""
+
+#: includes/registrations/registration-admin.php:74
+msgid "Registered at"
+msgstr ""
+
+#: includes/registrations/registration-admin.php:74
+msgid "Cancelled at"
+msgstr ""
+
+#: includes/registrations/registration-requests.php:34
+msgid "Security check failed."
+msgstr ""
+
+#: includes/registrations/registration-requests.php:39
+msgid "Invalid registration for this event."
+msgstr ""
+
+#: includes/registrations/registration-requests.php:48
+msgid "Registration status updated successfully."
+msgstr ""
+
+#: includes/registrations/registration-requests.php:74
+msgid "Invalid required setting."
+msgstr ""
+
+#: includes/registrations/registration-requests.php:76
+msgid "Confirm deletion before deleting this field."
+msgstr ""
+
+#: includes/registrations/registration-tools.php:15
+#: templates/admin/email-review.php:24
+#: templates/registrations/event-registrations.php:14
+msgid "Registration"
+msgstr ""
+
+#: includes/registrations/registration-tools.php:23
+msgid "Historical EventExpo registration emails have not been migrated. Review them in"
+msgstr ""
+
+#: includes/registrations/registration-tools.php:23
+msgid "Tools → Registration email review"
+msgstr ""
+
+#: includes/registrations/registration-tools.php:23
+msgid ". Public event registration is currently unavailable."
+msgstr ""
+
+#: includes/registrations/registration-tools.php:28
+#: templates/admin/email-review.php:3
+msgid "Registration email review"
+msgstr ""
+
+#: includes/shared/languages.php:56
+msgid "Invalid language."
+msgstr ""
+
+#: includes/shared/languages.php:114
+#: includes/shared/presentation.php:138
+#: templates/companies/company-profile.php:5
+#: templates/companies/company-profile.php:6
+#: templates/companies/company-setup.php:5
+#: templates/shared/app.php:32
+msgid "My company"
+msgstr ""
+
+#: includes/shared/languages.php:116
+#: includes/shared/presentation.php:144
+#: templates/events/manage-event-list.php:4
+#: templates/events/manage-event.php:5
+msgid "Event administration"
+msgstr ""
+
+#: includes/shared/languages.php:142
+msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails and notifications."
+msgstr ""
+
+#: includes/shared/presentation.php:13
+msgid "Invalid template name."
+msgstr ""
+
+#: includes/shared/presentation.php:19
+msgid "Template not found:"
+msgstr ""
+
+#: includes/shared/presentation.php:184
+msgid "TBA"
+msgstr ""
+
+#: includes/shared/presentation.php:197
+#: templates/registrations/event-registrations.php:10
+msgid "Approved"
+msgstr ""
+
+#: includes/shared/presentation.php:199
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:36
+msgid "Paused"
+msgstr ""
+
+#: includes/shared/presentation.php:200
+msgid "Reactivated"
+msgstr ""
+
+#: includes/shared/presentation.php:202
+msgid "Review reopened"
+msgstr ""
+
+#: includes/shared/presentation.php:202
+msgid "Text"
+msgstr ""
+
+#: includes/shared/presentation.php:203
+msgid "Number"
+msgstr ""
+
+#: includes/shared/presentation.php:210
+#: templates/registrations/registered-companies.php:22
+msgid "Show"
+msgstr ""
+
+#: includes/shared/presentation.php:210
+msgid "Hide"
+msgstr ""
+
+#: includes/shared/presentation.php:211
+msgid "Show password"
+msgstr ""
+
+#: includes/shared/presentation.php:211
+msgid "Hide password"
+msgstr ""
+
+#: includes/shared/presentation.php:212
+msgid "Selected company logo"
+msgstr ""
+
+#: includes/shared/presentation.php:212
+#: templates/meetings/request.php:8
+msgid "Sarajevo"
+msgstr ""
+
+#: templates/admin/email-review.php:3
+msgid "Migration preserves all historical answers and reserves every usable legacy email. Multiple possible addresses and existing duplicates require manual review. Missing addresses cannot be matched retrospectively."
+msgstr ""
+
+#: templates/admin/email-review.php:4
+msgid "Migration complete. Review any records listed below."
+msgstr ""
+
+#: templates/admin/email-review.php:6
+msgid "Migration could not finish. Existing registrations remain intact."
+msgstr ""
+
+#: templates/admin/email-review.php:8
+msgid "Reason:"
+msgstr ""
+
+#: templates/admin/email-review.php:12
+msgid "Database checks (read only)"
+msgstr ""
+
+#: templates/admin/email-review.php:16
+msgid "All three tables must use InnoDB. An unavailable email index before the first successful installation may indicate missing CREATE permissions. These checks do not alter table engines."
+msgstr ""
+
+#: templates/admin/email-review.php:20
+msgid "Run or resume email migration"
+msgstr ""
+
+#: templates/admin/email-review.php:21
+msgid "For large sites use"
+msgstr ""
+
+#: templates/admin/email-review.php:21
+msgid ". Pause other registration imports and writers during migration."
+msgstr ""
+
+#: templates/admin/email-review.php:22
+msgid "Records requiring review ("
+msgstr ""
+
+#: templates/admin/email-review.php:27
+#: templates/registrations/event-registrations.php:40
+msgid "Previous"
+msgstr ""
+
+#: templates/admin/email-review.php:28
+#: templates/registrations/event-registrations.php:42
+msgid "Next"
+msgstr ""
+
+#: templates/admin/event-details.php:38
+#, php-format
+msgid "Fields marked * are required before the event can be published. Times use the site time zone (%1$s). Add a cover image in the %2$s box in the sidebar; a landscape photo at least 1600 px wide works best."
+msgstr ""
+
+#: templates/admin/event-details.php:41
+msgid "Short description *"
+msgstr ""
+
+#: templates/admin/event-details.php:43
+msgid "Shown on event lists. Up to 300 characters; use the editor above for the detailed description."
+msgstr ""
+
+#: templates/admin/event-details.php:47
+msgid "Date and registration"
+msgstr ""
+
+#: templates/admin/event-details.php:49
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Ends"
+msgstr ""
+
+#: templates/admin/event-details.php:49
+#: templates/events/event-public.php:87
+msgid "Registration deadline"
+msgstr ""
+
+#: templates/admin/event-details.php:53
+#, php-format
+msgid "%s date"
+msgstr ""
+
+#: templates/admin/event-details.php:54
+#, php-format
+msgid "%s time"
+msgstr ""
+
+#: templates/admin/event-details.php:56
+msgid "Companies can register until this time. It must be before the event starts."
+msgstr ""
+
+#: templates/admin/event-details.php:61
+msgid "Maximum number of companies"
+msgstr ""
+
+#: templates/admin/event-details.php:63
+#: templates/meetings/admin-settings.php:5
+msgid "Leave empty for no limit."
+msgstr ""
+
+#: templates/admin/event-details.php:68
+msgid "Format and location"
+msgstr ""
+
+#: templates/admin/event-details.php:71
+msgid "Format *"
+msgstr ""
+
+#: templates/admin/event-details.php:73
+msgid "Choose a format"
+msgstr ""
+
+#: templates/admin/event-details.php:81
+msgid "Venue"
+msgstr ""
+
+#: templates/admin/event-details.php:97
+msgid "Venue, city and country are required unless the event is online."
+msgstr ""
+
+#: templates/admin/event-details.php:99
+#: templates/admin/event-details.php:101
+#: templates/events/event-public.php:90
+#: templates/meetings/admin-list.php:2
+msgid "B2B meetings"
+msgstr ""
+
+#: templates/admin/event-details.php:102
+msgid "In-person B2B meetings enabled"
+msgstr ""
+
+#: templates/admin/event-details.php:104
+msgid "Online B2B meetings enabled"
+msgstr ""
+
+#: templates/admin/event-details.php:111
+#, php-format
+msgid "on %s"
+msgstr ""
+
+#: templates/admin/event-details.php:113
+msgid "Cancel this event when I click Update"
+msgstr ""
+
+#: templates/admin/event-details.php:118
+msgid "Cancellation is final. Companies see this event as cancelled."
+msgstr ""
+
+#: templates/admin/event-details.php:120
+msgid "Companies will see the event as cancelled. Cancellation cannot be undone."
+msgstr ""
+
+#: templates/admin/event-details.php:122
+msgid "In progress and Completed follow from the dates once the event is published."
+msgstr ""
+
+#: templates/admin/event-details.php:124
+msgid "This event has registrations, so it can be cancelled but not deleted."
+msgstr ""
+
+#: templates/admin/event-details.php:127
+msgid "Manage historical registrations and registration fields"
+msgstr ""
+
+#: templates/admin/registration-details.php:6
+msgid "Event:"
+msgstr ""
+
+#: templates/admin/registration-details.php:7
+msgid "Status:"
+msgstr ""
+
+#: templates/admin/registration-details.php:9
+msgid "Submitted Answers"
+msgstr ""
+
+#: templates/admin/registration-details.php:11
+msgid "No answers available."
+msgstr ""
+
+#: templates/auth/check-email.php:6
+#: templates/auth/company-signup.php:19
+msgid "Confirm your email"
+msgstr ""
+
+#: templates/auth/check-email.php:7
+msgid "Approval"
+msgstr ""
+
+#: templates/auth/check-email.php:8
+#: templates/auth/company-signup.php:22
+msgid "Join events"
+msgstr ""
+
+#: templates/auth/check-email.php:13
+#: templates/auth/company-signup.php:10
+msgid "Check your email"
+msgstr ""
+
+#: templates/auth/check-email.php:14
+msgid "Open the link we sent to your business email to confirm your address."
+msgstr ""
+
+#: templates/auth/check-email.php:15
+msgid "Your registration"
+msgstr ""
+
+#: templates/auth/check-email.php:19
+msgid "(done)"
+msgstr ""
+
+#: templates/auth/check-email.php:24
+msgid "No email? Check your spam folder or write to"
+msgstr ""
+
+#: templates/auth/company-login.php:5
+msgid "Your email is verified. Your company account is awaiting administrator approval."
+msgstr ""
+
+#: templates/auth/company-login.php:6
+msgid "Email verification could not be completed. Please try your verification link again or contact info@eventexpo.ba."
+msgstr ""
+
+#: templates/auth/company-login.php:10
+msgid "New to EventExpo?"
+msgstr ""
+
+#: templates/auth/company-login.php:11
+msgid "Register your company to see published events, sign up for them and meet other companies."
+msgstr ""
+
+#: templates/auth/company-login.php:15
+msgid "Just registered? Verify your email and wait for administrator approval before logging in."
+msgstr ""
+
+#: templates/auth/company-login.php:20
+msgid "Log in with the business email you registered with."
+msgstr ""
+
+#: templates/auth/company-signup.php:17
+msgid "After you register"
+msgstr ""
+
+#: templates/auth/company-signup.php:19
+msgid "Open the verification link sent to your business email."
+msgstr ""
+
+#: templates/auth/company-signup.php:20
+msgid "Wait for approval"
+msgstr ""
+
+#: templates/auth/company-signup.php:20
+msgid "An administrator reviews your company. We email you the decision before you can log in."
+msgstr ""
+
+#: templates/auth/company-signup.php:21
+msgid "Complete your profile"
+msgstr ""
+
+#: templates/auth/company-signup.php:21
+msgid "Add products, services and business activities so other companies can find you."
+msgstr ""
+
+#: templates/auth/company-signup.php:22
+msgid "Published events are visible to registered companies."
+msgstr ""
+
+#: templates/auth/company-signup.php:25
+msgid "Already registered?"
+msgstr ""
+
+#: templates/auth/company-signup.php:32
+msgid "One account per company. Website and description are optional; everything else is required."
+msgstr ""
+
+#: templates/auth/layout.php:24
+msgid "Back to home"
+msgstr ""
+
+#: templates/auth/layout.php:40
+#: templates/events/event-participants.php:13
+#: templates/events/event-public.php:31
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/auth/layout.php:48
+#, php-format
+msgid "%s form"
+msgstr ""
+
+#: templates/auth/layout.php:56
+#: templates/shared/app.php:32
+msgid "Footer"
+msgstr ""
+
+#: templates/auth/layout.php:56
+#: templates/shared/app.php:32
+msgid "Privacy"
+msgstr ""
+
+#: templates/companies/company-profile.php:10
+#: templates/shared/language-switcher.php:4
+msgid "Language"
+msgstr ""
+
+#: templates/companies/company-profile.php:15
+msgid "Contact EventExpo to change your company ID."
+msgstr ""
+
+#: templates/companies/company-profile.php:20
+msgid "For example: furniture production, export, contract manufacturing."
+msgstr ""
+
+#: templates/companies/company-profile.php:22
+msgid "Location"
+msgstr ""
+
+#: templates/companies/company-profile.php:28
+msgid "Contact information"
+msgstr ""
+
+#: templates/companies/company-profile.php:29
+msgid "Company email"
+msgstr ""
+
+#: templates/companies/company-profile.php:33
+msgid "Company logo"
+msgstr ""
+
+#: templates/companies/company-profile.php:33
+msgid "Logo image"
+msgstr ""
+
+#: templates/companies/company-profile.php:35
+msgid "Save changes"
+msgstr ""
+
+#: templates/companies/company-setup.php:10
+msgid "Your company profile was not created"
+msgstr ""
+
+#: templates/companies/company-setup.php:10
+msgid "Try again, or contact EventExpo if this keeps happening."
+msgstr ""
+
+#: templates/companies/company-setup.php:11
+msgid "Try again"
+msgstr ""
+
+#: templates/companies/company-setup.php:13
+msgid "No company connected"
+msgstr ""
+
+#: templates/companies/company-setup.php:13
+msgid "No company profile is connected to your account."
+msgstr ""
+
+#: templates/events/event-list.php:20
+msgid "Upcoming events your company can register for."
+msgstr ""
+
+#: templates/events/event-list.php:20
+msgid "Upcoming published events."
+msgstr ""
+
+#: templates/events/event-list.php:26
+msgid "Filter events"
+msgstr ""
+
+#: templates/events/event-list.php:27
+msgid "Event type"
+msgstr ""
+
+#: templates/events/event-list.php:29
+#: templates/meetings/admin-list.php:8
+msgid "All types"
+msgstr ""
+
+#: templates/events/event-list.php:35
+msgid "Starting from"
+msgstr ""
+
+#: templates/events/event-list.php:36
+msgid "Starting by"
+msgstr ""
+
+#: templates/events/event-list.php:38
+msgid "Filter"
+msgstr ""
+
+#: templates/events/event-list.php:39
+#: templates/events/participants.php:29
+msgid "Clear"
+msgstr ""
+
+#: templates/events/event-list.php:42
+#, php-format
+msgid "%s event"
+msgid_plural "%s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/events/event-list.php:54
+#: templates/events/event-public.php:61
+#: templates/events/manage-event.php:6
+#: templates/registrations/my-registrations.php:26
+msgid "Location to be announced"
+msgstr ""
+
+#: templates/events/event-list.php:56
+msgid "Register by"
+msgstr ""
+
+#: templates/events/event-list.php:66
+msgid "Event pages"
+msgstr ""
+
+#: templates/events/event-list.php:77
+msgid "No events match these filters"
+msgstr ""
+
+#: templates/events/event-list.php:77
+msgid "No upcoming events"
+msgstr ""
+
+#: templates/events/event-list.php:77
+msgid "Try another type or date range."
+msgstr ""
+
+#: templates/events/event-list.php:77
+msgid "New events appear here when they are published."
+msgstr ""
+
+#: templates/events/event-participants.php:19
+#: templates/events/event-participants.php:23
+#: templates/events/participant-profile.php:13
+#: templates/meetings/request.php:7
+msgid "Participants"
+msgstr ""
+
+#: templates/events/event-public.php:29
+msgctxt "meeting formats"
+msgid "and"
+msgstr ""
+
+#: templates/events/event-public.php:65
+msgid "See participants"
+msgstr ""
+
+#: templates/events/event-public.php:71
+msgid "About this event"
+msgstr ""
+
+#: templates/events/event-public.php:72
+msgid "No event description provided."
+msgstr ""
+
+#: templates/events/event-public.php:76
+msgid "Event registration"
+msgstr ""
+
+#: templates/events/event-public.php:87
+msgid "(passed)"
+msgstr ""
+
+#: templates/events/event-public.php:88
+msgid "Format"
+msgstr ""
+
+#: templates/events/event-public.php:89
+#: templates/events/manage-event.php:9
+msgid "Places"
+msgstr ""
+
+#: templates/events/event-public.php:89
+#: templates/events/participants.php:32
+#, php-format
+msgid "%s company"
+msgid_plural "%s companies"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/events/event-public.php:93
+msgid "Edit event"
+msgstr ""
+
+#: templates/events/manage-event-list.php:4
+msgid "Historical registrations and registration fields"
+msgstr ""
+
+#: templates/events/manage-event-list.php:4
+msgid "Create event in WordPress Admin"
+msgstr ""
+
+#: templates/events/manage-event-list.php:11
+#: templates/events/manage-event.php:6
+msgid "View event"
+msgstr ""
+
+#: templates/events/manage-event-list.php:11
+msgid "Manage"
+msgstr ""
+
+#: templates/events/manage-event-list.php:15
+msgid "No events to manage"
+msgstr ""
+
+#: templates/events/manage-event-list.php:15
+msgid "Create an event in WordPress Admin."
+msgstr ""
+
+#: templates/events/manage-event.php:6
+msgid "Edit in WordPress Admin"
+msgstr ""
+
+#: templates/events/manage-event.php:9
+#: templates/events/registration-card.php:41
+msgid "No limit"
+msgstr ""
+
+#: templates/events/manage-event.php:9
+msgid "Cancelled registrations"
+msgstr ""
+
+#: templates/events/manage-event.php:11
+msgid "Event management"
+msgstr ""
+
+#: templates/events/manage-event.php:13
+msgid "Historical registrations"
+msgstr ""
+
+#: templates/events/manage-event.php:14
+msgid "Registration form"
+msgstr ""
+
+#: templates/events/participant-profile.php:18
+#: templates/events/participants.php:40
+msgid "Your company"
+msgstr ""
+
+#: templates/events/participant-profile.php:22
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: templates/events/participant-profile.php:27
+#: templates/events/participants.php:42
+#: templates/meetings/request.php:7
+msgid "Request a meeting"
+msgstr ""
+
+#: templates/events/participant-profile.php:31
+msgid "About"
+msgstr ""
+
+#: templates/events/participant-profile.php:31
+msgid "No description yet."
+msgstr ""
+
+#: templates/events/participant-profile.php:36
+msgid "Participating in"
+msgstr ""
+
+#: templates/events/participants.php:16
+msgid "Participant list"
+msgstr ""
+
+#: templates/events/participants.php:17
+msgid "Filter participants"
+msgstr ""
+
+#: templates/events/participants.php:28
+#: templates/registrations/event-registrations.php:11
+msgid "Search"
+msgstr ""
+
+#: templates/events/participants.php:47
+msgid "Participant pages"
+msgstr ""
+
+#: templates/events/participants.php:54
+msgid "No participants match these filters."
+msgstr ""
+
+#: templates/events/participants.php:54
+msgid "No companies have registered yet."
+msgstr ""
+
+#: templates/events/registration-action.php:13
+msgid "Full"
+msgstr ""
+
+#: templates/events/registration-action.php:13
+msgid "Closed"
+msgstr ""
+
+#: templates/events/registration-action.php:22
+#: templates/events/registration-card.php:52
+#, php-format
+msgid "Register for %s"
+msgstr ""
+
+#: templates/events/registration-action.php:22
+#: templates/events/registration-card.php:52
+msgid "Register"
+msgstr ""
+
+#: templates/events/registration-action.php:28
+msgid "No places left"
+msgstr ""
+
+#: templates/events/registration-action.php:28
+#, php-format
+msgid "%s place left"
+msgid_plural "%s places left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/events/registration-card.php:16
+#: templates/events/registration-card.php:34
+msgid "Join this event"
+msgstr ""
+
+#: templates/events/registration-card.php:17
+msgid "You are registered"
+msgstr ""
+
+#: templates/events/registration-card.php:18
+msgid "Fully booked"
+msgstr ""
+
+#: templates/events/registration-card.php:19
+msgid "Registration closed"
+msgstr ""
+
+#: templates/events/registration-card.php:26
+msgid "All places have been taken."
+msgstr ""
+
+#: templates/events/registration-card.php:27
+msgid "Companies register here. Administrators cannot register."
+msgstr ""
+
+#: templates/events/registration-card.php:28
+msgid "Only registered companies can register."
+msgstr ""
+
+#: templates/events/registration-card.php:38
+#, php-format
+msgid "%s of %s"
+msgstr ""
+
+#: templates/events/registration-card.php:54
+msgid "Confirmed straight away"
+msgstr ""
+
+#: templates/landing/landing.php:35
+#: templates/landing/landing.php:72
+msgid "View events"
+msgstr ""
+
+#: templates/landing/landing.php:45
+msgid "Skip to content"
+msgstr ""
+
+#: templates/landing/landing.php:50
+#: templates/shared/app.php:13
+msgid "Toggle navigation"
+msgstr ""
+
+#: templates/landing/landing.php:51
+msgid "Page sections"
+msgstr ""
+
+#: templates/landing/landing.php:75
+#: templates/landing/landing.php:121
+msgid "Register your company"
+msgstr ""
+
+#: templates/landing/landing.php:77
+msgid "Already registered? Log in"
+msgstr ""
+
+#: templates/landing/landing.php:92
+msgid "Throughout the year we bring companies together at trade fairs, conferences, business forums and networking events, and help them find suppliers, customers and partners."
+msgstr ""
+
+#: templates/landing/landing.php:100
+msgid "Events we organise"
+msgstr ""
+
+#: templates/landing/landing.php:101
+msgid "Registered companies see the full programme, dates and participants after logging in."
+msgstr ""
+
+#: templates/landing/landing.php:119
+msgid "How it works"
+msgstr ""
+
+#: templates/landing/landing.php:121
+msgid "Fill in your company details once and confirm your email address. Your company profile is ready straight away."
+msgstr ""
+
+#: templates/landing/landing.php:122
+msgid "Join our events"
+msgstr ""
+
+#: templates/landing/landing.php:122
+msgid "See upcoming events and register with one click. Your place is confirmed immediately."
+msgstr ""
+
+#: templates/landing/landing.php:123
+msgid "Arrange B2B meetings"
+msgstr ""
+
+#: templates/landing/landing.php:123
+msgid "See who else is taking part and invite them to 30-minute meetings, in person at the event or online."
+msgstr ""
+
+#: templates/landing/landing.php:130
+msgid "From our past events"
+msgstr ""
+
+#: templates/landing/landing.php:150
+msgid "Ready to meet new business partners?"
+msgstr ""
+
+#: templates/landing/landing.php:151
+msgid "Registration is free and takes a few minutes."
+msgstr ""
+
+#: templates/landing/landing.php:161
+msgid "Get in touch with us"
+msgstr ""
+
+#: templates/landing/landing.php:162
+msgid "Questions about our events or your company account? Write or call us."
+msgstr ""
+
+#: templates/landing/landing.php:185
+#, php-format
+msgid "Map: %s"
+msgstr ""
+
+#: templates/landing/landing.php:198
+msgid "Footer sections"
+msgstr ""
+
+#: templates/landing/landing.php:199
+msgid "Links"
+msgstr ""
+
+#: templates/landing/landing.php:204
+msgid "Footer account"
+msgstr ""
+
+#: templates/landing/landing.php:212
+msgid "Privacy policy"
+msgstr ""
+
+#: templates/landing/landing.php:215
+msgid "EventExpo B2B. All rights reserved."
+msgstr ""
+
+#: templates/meetings/action.php:6
+msgid "Meeting link"
+msgstr ""
+
+#: templates/meetings/action.php:8
+#, php-format
+msgid "Confirm: %s"
+msgstr ""
+
+#: templates/meetings/admin-list.php:7
+#: templates/registrations/event-registrations.php:10
+msgid "All statuses"
+msgstr ""
+
+#: templates/meetings/admin-list.php:9
+msgid "All companies"
+msgstr ""
+
+#: templates/meetings/admin-list.php:14
+msgid "Filter meetings"
+msgstr ""
+
+#: templates/meetings/admin-list.php:14
+msgid "Export schedule"
+msgstr ""
+
+#: templates/meetings/admin-list.php:15
+#, php-format
+msgid "%d meeting"
+msgid_plural "%d meetings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/meetings/admin-list.php:18
+#: templates/meetings/row.php:21
+msgid "Cancel meeting"
+msgstr ""
+
+#: templates/meetings/admin-list.php:19
+#: templates/meetings/my-meetings.php:9
+msgid "Meeting pages"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:2
+#: templates/meetings/admin-settings.php:13
+msgid "Add interval"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:2
+msgid "Preview unavailable. Save the event to validate these times."
+msgstr ""
+
+#: templates/meetings/admin-settings.php:3
+msgid "B2B meeting times"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:4
+msgid "Add intervals for each event day. Times use Europe/Sarajevo. Only complete 30-minute slots are offered."
+msgstr ""
+
+#: templates/meetings/admin-settings.php:5
+msgid "Simultaneous meetings"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Day"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:9
+#: templates/meetings/admin-settings.php:17
+msgid "Remove interval"
+msgstr ""
+
+#: templates/meetings/admin-settings.php:20
+#, php-format
+msgid "%d confirmed meetings fall outside the current times. Existing meetings are kept when times change; review them in the event workspace."
+msgstr ""
+
+#: templates/meetings/calendar.php:12
+msgid "Calendar week"
+msgstr ""
+
+#: templates/meetings/calendar.php:12
+msgid "Previous week"
+msgstr ""
+
+#: templates/meetings/calendar.php:12
+msgid "Next week"
+msgstr ""
+
+#: templates/meetings/calendar.php:13
+msgid "Confirmed meetings · Europe/Sarajevo · 30-minute rows"
+msgstr ""
+
+#: templates/meetings/calendar.php:23
+msgid "No meetings"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:2
+msgid "Invitations and meetings across all your events. Times use Europe/Sarajevo."
+msgstr ""
+
+#: templates/meetings/my-meetings.php:4
+msgid "Meeting lists"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:4
+msgid "Incoming"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:4
+msgid "Sent"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:5
+msgid "List"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:5
+msgid "Week calendar"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:7
+msgid "No meetings here yet"
+msgstr ""
+
+#: templates/meetings/my-meetings.php:7
+msgid "Request a meeting from an event’s participant list, or check another tab."
+msgstr ""
+
+#: templates/meetings/my-meetings.php:7
+#: templates/registrations/my-registrations.php:46
+#: templates/registrations/my-registrations.php:56
+msgid "Browse events"
+msgstr ""
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:36
+msgid "In person · B2B area"
+msgstr ""
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:27
+msgid "Choose a date and time"
+msgstr ""
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:19
+msgid "Choose a time slot"
+msgstr ""
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:23
+msgid "Free"
+msgstr ""
+
+#: templates/meetings/request.php:8
+msgid "Selected"
+msgstr ""
+
+#: templates/meetings/request.php:12
+msgid "Review meeting details"
+msgstr ""
+
+#: templates/meetings/request.php:13
+#, php-format
+msgid "Request a meeting with %s"
+msgstr ""
+
+#: templates/meetings/request.php:13
+msgid "View profile"
+msgstr ""
+
+#: templates/meetings/request.php:14
+msgid "Meeting type"
+msgstr ""
+
+#: templates/meetings/request.php:16
+msgid "At the B2B meeting area, in one of the event's time slots"
+msgstr ""
+
+#: templates/meetings/request.php:16
+msgid "Any future time; one of you adds the meeting link"
+msgstr ""
+
+#: templates/meetings/request.php:20
+msgid "No free in-person slots remain. Check again later or choose online if available."
+msgstr ""
+
+#: templates/meetings/request.php:25
+msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
+msgstr ""
+
+#: templates/meetings/request.php:29
+msgid "Start time"
+msgstr ""
+
+#: templates/meetings/request.php:30
+msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
+msgstr ""
+
+#: templates/meetings/request.php:31
+msgid "(optional)"
+msgstr ""
+
+#: templates/meetings/request.php:33
+msgid "Meeting summary"
+msgstr ""
+
+#: templates/meetings/request.php:34
+msgid "With"
+msgstr ""
+
+#: templates/meetings/request.php:37
+msgid "Duration"
+msgstr ""
+
+#: templates/meetings/request.php:37
+msgid "30 minutes"
+msgstr ""
+
+#: templates/meetings/request.php:38
+msgid "When"
+msgstr ""
+
+#: templates/meetings/request.php:38
+msgid "Choose a time"
+msgstr ""
+
+#: templates/meetings/request.php:39
+msgid "Send invitation"
+msgstr ""
+
+#: templates/meetings/request.php:39
+#, php-format
+msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
+msgstr ""
+
+#: templates/meetings/row.php:8
+msgid "Former participant"
+msgstr ""
+
+#: templates/meetings/row.php:12
+msgid "Open meeting link"
+msgstr ""
+
+#: templates/meetings/row.php:12
+msgid "Meeting link to follow."
+msgstr ""
+
+#: templates/meetings/row.php:19
+msgid "Accept"
+msgstr ""
+
+#: templates/meetings/row.php:19
+msgid "Decline"
+msgstr ""
+
+#: templates/meetings/row.php:19
+msgid "Withdraw"
+msgstr ""
+
+#: templates/meetings/row.php:22
+msgid "Add or change link"
+msgstr ""
+
+#: templates/notifications/notifications.php:15
+#, php-format
+msgid "%s unread notification"
+msgid_plural "%s unread notifications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/notifications/notifications.php:15
+msgid "You are up to date."
+msgstr ""
+
+#: templates/notifications/notifications.php:20
+msgid "Mark all as read"
+msgstr ""
+
+#: templates/notifications/notifications.php:29
+msgid "Unread:"
+msgstr ""
+
+#: templates/notifications/notifications.php:37
+msgid "Notification pages"
+msgstr ""
+
+#: templates/notifications/notifications.php:44
+msgid "No notifications yet"
+msgstr ""
+
+#: templates/notifications/notifications.php:44
+msgid "Registration confirmations and event updates appear here."
+msgstr ""
+
+#: templates/registrations/cancel-form.php:11
+#, php-format
+msgid "Cancel your registration for %s? Your place will be released."
+msgstr ""
+
+#: templates/registrations/cancel-form.php:16
+#, php-format
+msgid "Cancel registration for %s"
+msgstr ""
+
+#: templates/registrations/cancel-form.php:16
+msgid "Cancel registration"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:6
+msgid "Registration fields"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:7
+msgid "Changes apply to future submissions. Existing answers are preserved."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:16
+msgid "System · Required"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:16
+#: templates/registrations/event-registration-fields.php:26
+#: templates/registrations/event-registration-fields.php:53
+msgid "Required"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:16
+msgid "Optional"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:19
+msgid "Edit"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:24
+#: templates/registrations/event-registration-fields.php:51
+msgid "Field label"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:25
+#: templates/registrations/event-registration-fields.php:52
+msgid "Field type"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:26
+msgid "System attendee email: label can be edited; type and required status are fixed."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:27
+msgid "Type and required changes affect new submissions only. Historical answers keep their original values."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:28
+msgid "Save field"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:32
+msgid "Delete"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:37
+#, php-format
+msgid "Remove “%s” from future registrations? Existing answers will remain available."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:38
+msgid "I confirm deletion of this field."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:39
+msgid "Delete field"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:45
+msgid "No fields yet"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:45
+msgid "No registration fields have been added."
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:48
+msgid "Add a field"
+msgstr ""
+
+#: templates/registrations/event-registration-fields.php:54
+msgid "Add field"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:9
+msgid "Search registration answers or number"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:9
+msgid "Search answers or #number…"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:10
+#: templates/registrations/registered-companies.php:15
+msgid "Registration status"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:14
+msgid "Submitted answers"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:14
+msgid "Actions"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:22
+msgid "Reset to pending"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:28
+#, php-format
+msgid "%1$s registration %2$s"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:36
+msgid "No registrations match your filters."
+msgstr ""
+
+#: templates/registrations/event-registrations.php:38
+#, php-format
+msgid "%1$s shown · %2$s matching registrations"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:39
+msgid "Registration pages"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:41
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:44
+msgid "No registrations yet"
+msgstr ""
+
+#: templates/registrations/event-registrations.php:44
+msgid "Submitted registrations will appear here."
+msgstr ""
+
+#: templates/registrations/my-registrations.php:12
+msgid "Cancelled by you"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:15
+#: templates/registrations/my-registrations.php:16
+msgid "Event ended"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:27
+#, php-format
+msgid "Registered on %s"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:28
+#, php-format
+msgid "Cancelled on %s"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:45
+msgid "Events your company has registered for."
+msgstr ""
+
+#: templates/registrations/my-registrations.php:52
+msgid "Upcoming"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:56
+msgid "No upcoming registrations"
+msgstr ""
+
+#: templates/registrations/my-registrations.php:56
+#, php-format
+msgid "%s to register your company."
+msgstr ""
+
+#: templates/registrations/my-registrations.php:61
+msgid "Past and cancelled"
+msgstr ""
+
+#: templates/registrations/registered-companies.php:17
+msgid "All"
+msgstr ""
+
+#: templates/registrations/registered-companies.php:23
+msgid "Export CSV"
+msgstr ""
+
+#: templates/registrations/registered-companies.php:44
+msgid "No companies here yet"
+msgstr ""
+
+#: templates/registrations/registered-companies.php:44
+msgid "Companies appear here when they register for this event."
+msgstr ""
+
+#: templates/shared/app.php:21
+#, php-format
+msgid "Notifications, %s unread"
+msgid_plural "Notifications, %s unread"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/shared/app.php:23
+msgid "My company profile"
+msgstr ""
+
+#: templates/shared/app.php:32
+msgid "Log out"
+msgstr ""

@@ -32,8 +32,8 @@ function b2b_migrate_registration_emails() {
     if ( '1' !== (string) $acquired ) {
         $wpdb->suppress_errors( $suppressed );
         return new WP_Error( '0' === (string) $acquired ? 'migration_busy' : 'lock_unavailable', '0' === (string) $acquired
-            ? 'Another migration or registration write is running. Wait briefly and retry.'
-            : 'The database could not acquire the migration lock. Ask your host whether MySQL GET_LOCK and RELEASE_LOCK are supported for this database user.' );
+            ? __( 'Another migration or registration write is running. Wait briefly and retry.', 'eventexpo' )
+            : __( 'The database could not acquire the migration lock. Ask your host whether MySQL GET_LOCK and RELEASE_LOCK are supported for this database user.', 'eventexpo' ) );
     }
     $reconnect_retries = $wpdb->reconnect_retries;
     // wpdb normally retries a lost query on a new, autocommit connection.
@@ -94,15 +94,15 @@ function b2b_migrate_registration_emails() {
         $wpdb->query( 'ROLLBACK' );
         if ( isset( $id ) ) { clean_post_cache( $id ); }
         $messages = array(
-            'read' => 'Could not read the registrations list. Check database read permissions.',
-            'transaction' => 'Could not start a database transaction. Ask your host to check transaction support.',
-            'claim' => 'Could not write to the email uniqueness index. Check its schema and INSERT/UPDATE permissions.',
-            'metadata' => 'Could not save normalized email metadata. Check postmeta write permissions and metadata-filter plugins.',
-            'review' => 'Could not save migration review flags. Check postmeta write permissions and metadata-filter plugins.',
-            'commit' => 'Could not commit a migration transaction. Check database connectivity and transaction support.',
-            'version' => 'Could not save migration completion. Check options-table write permissions.',
+            'read' => __( 'Could not read the registrations list. Check database read permissions.', 'eventexpo' ),
+            'transaction' => __( 'Could not start a database transaction. Ask your host to check transaction support.', 'eventexpo' ),
+            'claim' => __( 'Could not write to the email uniqueness index. Check its schema and INSERT/UPDATE permissions.', 'eventexpo' ),
+            'metadata' => __( 'Could not save normalized email metadata. Check postmeta write permissions and metadata-filter plugins.', 'eventexpo' ),
+            'review' => __( 'Could not save migration review flags. Check postmeta write permissions and metadata-filter plugins.', 'eventexpo' ),
+            'commit' => __( 'Could not commit a migration transaction. Check database connectivity and transaction support.', 'eventexpo' ),
+            'version' => __( 'Could not save migration completion. Check options-table write permissions.', 'eventexpo' ),
         );
-        return new WP_Error( 'migration_failed', $messages[ $error->getMessage() ] ?? 'Migration stopped unexpectedly. Ask your host to inspect the PHP error log; do not share logs containing attendee data.' );
+        return new WP_Error( 'migration_failed', $messages[ $error->getMessage() ] ?? __( 'Migration stopped unexpectedly. Ask your host to inspect the PHP error log; do not share logs containing attendee data.', 'eventexpo' ) );
     } finally {
         $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
         $wpdb->reconnect_retries = $reconnect_retries;

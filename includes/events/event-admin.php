@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  */
 
 function b2b_add_event_details_meta_box() {
-    add_meta_box( 'b2b_event_details', 'Event details', 'b2b_render_event_details_meta_box', 'event', 'normal', 'high' );
+    add_meta_box( 'b2b_event_details', __( 'Event details', 'eventexpo' ), 'b2b_render_event_details_meta_box', 'event', 'normal', 'high' );
     // The event image sits right under Publish, where administrators look for it.
     remove_meta_box( 'postimagediv', 'event', 'side' );
-    add_meta_box( 'postimagediv', 'Event image', 'post_thumbnail_meta_box', 'event', 'side', 'high' );
+    add_meta_box( 'postimagediv', __( 'Event image', 'eventexpo' ), 'post_thumbnail_meta_box', 'event', 'side', 'high' );
 }
 add_action( 'add_meta_boxes', 'b2b_add_event_details_meta_box' );
 
@@ -189,9 +189,9 @@ function b2b_event_admin_notice() {
         return;
     }
     $intro = array(
-        'draft' => 'The event was saved as a draft, not published. Fix these details to publish it:',
-        'keep'  => 'The event is still published with its previous details. These changes were not saved:',
-        'save'  => 'Saved. Before this event can be published, fix these details:',
+        'draft' => __( 'The event was saved as a draft, not published. Fix these details to publish it:', 'eventexpo' ),
+        'keep'  => __( 'The event is still published with its previous details. These changes were not saved:', 'eventexpo' ),
+        'save'  => __( 'Saved. Before this event can be published, fix these details:', 'eventexpo' ),
     );
     echo '<div class="notice notice-' . ( 'save' === $saved['mode'] ? 'warning' : 'error' ) . '"><p><strong>'
         . esc_html( $intro[ $saved['mode'] ] ?? $intro['save'] ) . '</strong></p><ul style="list-style:disc;padding-left:20px">';
@@ -214,8 +214,8 @@ add_filter( 'map_meta_cap', 'b2b_restrict_event_deletion', 10, 4 );
 function b2b_event_admin_columns( $columns ) {
     $date = $columns['date'] ?? null;
     unset( $columns['date'] );
-    $columns['b2b_starts'] = 'Starts';
-    $columns['b2b_status'] = 'Event status';
+    $columns['b2b_starts'] = __( 'Starts', 'eventexpo' );
+    $columns['b2b_status'] = __( 'Event status', 'eventexpo' );
     if ( $date ) {
         $columns['date'] = $date;
     }

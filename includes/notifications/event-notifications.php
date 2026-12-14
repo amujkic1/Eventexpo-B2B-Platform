@@ -22,7 +22,7 @@ function b2b_send_company_email( $user_id, $subject, $body, $context ) {
     try {
         if ( ! $user || ! is_email( $user->user_email ) ) {
             $failure = 'invalid_recipient';
-        } elseif ( ! wp_mail( $user->user_email, 'EventExpo B2B: ' . $subject, $body . "\n\nEventExpo B2B", array(
+        } elseif ( ! wp_mail( $user->user_email, __( 'EventExpo B2B:', 'eventexpo' ) . ' ' . $subject, $body . "\n\nEventExpo B2B", array(
             'From: EventExpo B2B <info@eventexpo.ba>',
             'Content-Type: text/plain; charset=UTF-8',
         ) ) ) {
@@ -56,26 +56,39 @@ function b2b_event_notification_recipients( $event_id ) {
 }
 
 function b2b_notify_company_registered( $registration_id, $event_id, $company_id, $user_id ) {
+    return b2b_with_user_locale( $user_id, function () use ( $registration_id, $event_id, $company_id, $user_id ) {
     $title = b2b_notification_event_title( $event_id );
     $data = b2b_get_event_data( $event_id );
-    b2b_add_notification( $user_id, 'registration_confirmed', sprintf( 'Your company is registered for %s.', $title ), $event_id );
-    b2b_send_company_email( $user_id, 'Registration confirmed', sprintf(
-        "Your company %s is registered for %s.\n\nWhen: %s\nWhere: %s\n\nSee the event: %s\nYour registrations: %s",
+    b2b_add_notification( $user_id, 'registration_confirmed', sprintf( __( 'Your company is registered for %s.', 'eventexpo' ), $title ), $event_id );
+    b2b_send_company_email( $user_id, __( 'Registration confirmed', 'eventexpo' ), sprintf(
+        __( 'Your company %s is registered for %s.
+
+When: %s
+Where: %s
+
+See the event: %s
+Your registrations: %s', 'eventexpo' ),
         b2b_notification_event_title( $company_id ), $title,
         b2b_format_event_range( $data['start_at'], $data['end_at'] ),
-        'online' === $data['format'] ? 'Online' : ( implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ) ?: 'To be announced' ),
+        'online' === $data['format'] ? __( 'Online', 'eventexpo' ) : ( implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ) ?: __( 'To be announced', 'eventexpo' ) ),
         get_permalink( $event_id ), b2b_page_url( 'b2b_my_registrations', 'my-registrations' )
     ), 'registration_confirmed:' . $registration_id );
+    } );
+
 }
 add_action( 'b2b_company_registered', 'b2b_notify_company_registered', 10, 4 );
 
 function b2b_notify_event_cancelled( $event_id ) {
     $title = b2b_notification_event_title( $event_id );
     foreach ( b2b_event_notification_recipients( $event_id ) as $user_id ) {
-        b2b_add_notification( $user_id, 'event_cancelled', sprintf( '%s has been cancelled.', $title ), $event_id );
-        b2b_send_company_email( $user_id, 'Event cancelled', sprintf(
-            "%s has been cancelled. Your company's registration no longer applies.\n\nSee the event: %s", $title, get_permalink( $event_id )
+        b2b_with_user_locale( $user_id, function () use ( $user_id, $event_id, $title ) {
+        b2b_add_notification( $user_id, 'event_cancelled', sprintf( __( '%s has been cancelled.', 'eventexpo' ), $title ), $event_id );
+        b2b_send_company_email( $user_id, __( 'Event cancelled', 'eventexpo' ), sprintf(
+            __( '%s has been cancelled. Your company\'s registration no longer applies.
+
+See the event: %s', 'eventexpo' ), $title, get_permalink( $event_id )
         ), 'event_cancelled:' . $event_id );
+        } );
     }
 }
 add_action( 'b2b_event_cancelled', 'b2b_notify_event_cancelled' );
@@ -83,12 +96,12 @@ add_action( 'b2b_event_cancelled', 'b2b_notify_event_cancelled' );
 /** Labels for the details whose change is worth telling registered companies about. */
 function b2b_event_change_labels() {
     return array(
-        'title'    => 'name',
-        'start'    => 'start',
-        'end'      => 'end',
-        'deadline' => 'registration deadline',
-        'format'   => 'format',
-        'location' => 'location',
+        'title'    => __( 'name', 'eventexpo' ),
+        'start'    => __( 'start', 'eventexpo' ),
+        'end'      => __( 'end', 'eventexpo' ),
+        'deadline' => __( 'registration deadline', 'eventexpo' ),
+        'format'   => __( 'format', 'eventexpo' ),
+        'location' => __( 'location', 'eventexpo' ),
     );
 }
 
@@ -121,15 +134,23 @@ function b2b_notify_event_changed( $event_id, array $changed ) {
     }
     $title = b2b_notification_event_title( $event_id );
     $data = b2b_get_event_data( $event_id );
-    $what = implode( ', ', $labels );
     foreach ( b2b_event_notification_recipients( $event_id ) as $user_id ) {
-        b2b_add_notification( $user_id, 'event_changed', sprintf( '%s has changed: %s.', $title, $what ), $event_id );
-        b2b_send_company_email( $user_id, 'Event changed', sprintf(
-            "%s has changed: %s.\n\nWhen: %s\nWhere: %s\nRegistration deadline: %s\n\nSee the event: %s",
+        b2b_with_user_locale( $user_id, function () use ( $user_id, $event_id, $title, $data, $changed ) {
+        $what = implode( ', ', array_intersect_key( b2b_event_change_labels(), array_flip( $changed ) ) );
+        b2b_add_notification( $user_id, 'event_changed', sprintf( __( '%s has changed: %s.', 'eventexpo' ), $title, $what ), $event_id );
+        b2b_send_company_email( $user_id, __( 'Event changed', 'eventexpo' ), sprintf(
+            __( '%s has changed: %s.
+
+When: %s
+Where: %s
+Registration deadline: %s
+
+See the event: %s', 'eventexpo' ),
             $title, $what, b2b_format_event_range( $data['start_at'], $data['end_at'] ),
-            'online' === $data['format'] ? 'Online' : ( implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ) ?: 'To be announced' ),
-            $data['registration_deadline'] ? b2b_format_event_range( $data['registration_deadline'], '' ) : 'None', get_permalink( $event_id )
+            'online' === $data['format'] ? __( 'Online', 'eventexpo' ) : ( implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ) ?: __( 'To be announced', 'eventexpo' ) ),
+            $data['registration_deadline'] ? b2b_format_event_range( $data['registration_deadline'], '' ) : __( 'None', 'eventexpo' ), get_permalink( $event_id )
         ), 'event_changed:' . $event_id );
+        } );
     }
 }
 add_action( 'b2b_event_changed', 'b2b_notify_event_changed', 10, 2 );

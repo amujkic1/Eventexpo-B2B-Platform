@@ -4,11 +4,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Send one best-effort plain-text message without changing the saved result. */
 function b2b_send_registration_notification( $registration_id, $type ) {
+    $user = get_user_by( 'email', (string) get_post_meta( $registration_id, '_b2b_attendee_email', true ) );
+    return b2b_with_user_locale( $user ? $user->ID : 0, function () use ( $registration_id, $type ) {
     $messages = array(
-        'received'  => array( 'Registration received', 'Your registration has been received and is awaiting review.' ),
-        'approved'  => array( 'Registration approved', 'Your registration has been approved.' ),
-        'rejected'  => array( 'Registration not approved', 'Your registration has not been approved.' ),
-        'pending'   => array( 'Registration returned to review', 'Your registration has returned to review and is awaiting a new decision. It is not currently approved.' ),
+        'received'  => array( __( 'Registration received', 'eventexpo' ), __( 'Your registration has been received and is awaiting review.', 'eventexpo' ) ),
+        'approved'  => array( __( 'Registration approved', 'eventexpo' ), __( 'Your registration has been approved.', 'eventexpo' ) ),
+        'rejected'  => array( __( 'Registration not approved', 'eventexpo' ), __( 'Your registration has not been approved.', 'eventexpo' ) ),
+        'pending'   => array( __( 'Registration returned to review', 'eventexpo' ), __( 'Your registration has returned to review and is awaiting a new decision. It is not currently approved.', 'eventexpo' ) ),
     );
     if ( ! isset( $messages[ $type ] ) ) { return; }
 
@@ -24,10 +26,17 @@ function b2b_send_registration_notification( $registration_id, $type ) {
         if ( ! is_string( $recipient ) || strpbrk( $recipient, "\r\n" ) || ! is_email( $recipient ) ) { return; }
 
         $title = sanitize_text_field( wp_specialchars_decode( wp_strip_all_tags( $event->post_title ), ENT_QUOTES ) );
-        $body = sprintf( "Event: %s\nRegistration: #%d\n\n%s\n\n%s\n\nEventExpo B2B",
+        $body = sprintf( __( 'Event: %s
+Registration: #%d
+
+%s
+
+%s
+
+EventExpo B2B', 'eventexpo' ),
             $title, $registration_id, $messages[ $type ][1], esc_url_raw( $url, array( 'http', 'https' ) ) );
         $failure = 'mail_failed';
-        if ( wp_mail( $recipient, 'EventExpo B2B: ' . $messages[ $type ][0], $body, array(
+        if ( wp_mail( $recipient, __( 'EventExpo B2B:', 'eventexpo' ) . ' ' . $messages[ $type ][0], $body, array(
             'From: EventExpo B2B <info@eventexpo.ba>',
             'Content-Type: text/plain; charset=UTF-8',
         ) ) ) {
@@ -41,4 +50,5 @@ function b2b_send_registration_notification( $registration_id, $type ) {
             error_log( sprintf( 'EventExpo notification: registration=%d type=%s error=%s', $registration_id, $type, $failure ) );
         }
     }
+    } );
 }

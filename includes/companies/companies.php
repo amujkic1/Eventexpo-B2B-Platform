@@ -10,15 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 function b2b_register_company_post_type() {
 
     $labels = array(
-        'name'          => 'Companies',
-        'singular_name' => 'Company',
-        'add_new'       => 'Add New',
-        'add_new_item'  => 'Add New Company',
-        'edit_item'     => 'Edit Company',
-        'new_item'      => 'New Company',
-        'view_item'     => 'View Company',
-        'search_items'  => 'Search Companies',
-        'not_found'     => 'No companies found',
+        'name'          => __( 'Companies', 'eventexpo' ),
+        'singular_name' => __( 'Company', 'eventexpo' ),
+        'add_new'       => __( 'Add New', 'eventexpo' ),
+        'add_new_item'  => __( 'Add New Company', 'eventexpo' ),
+        'edit_item'     => __( 'Edit Company', 'eventexpo' ),
+        'new_item'      => __( 'New Company', 'eventexpo' ),
+        'view_item'     => __( 'View Company', 'eventexpo' ),
+        'search_items'  => __( 'Search Companies', 'eventexpo' ),
+        'not_found'     => __( 'No companies found', 'eventexpo' ),
     );
 
     $args = array(
@@ -57,17 +57,17 @@ add_action( 'init', 'b2b_register_company_post_type' );
 function b2b_register_industry_taxonomy() {
 
     $labels = array(
-        'name'              => 'Industries',
-        'singular_name'     => 'Industry',
-        'search_items'      => 'Search Industries',
-        'all_items'         => 'All Industries',
-        'parent_item'       => 'Parent Industry',
-        'parent_item_colon' => 'Parent Industry:',
-        'edit_item'         => 'Edit Industry',
-        'update_item'       => 'Update Industry',
-        'add_new_item'      => 'Add New Industry',
-        'new_item_name'     => 'New Industry Name',
-        'menu_name'         => 'Industries',
+        'name'              => __( 'Industries', 'eventexpo' ),
+        'singular_name'     => __( 'Industry', 'eventexpo' ),
+        'search_items'      => __( 'Search Industries', 'eventexpo' ),
+        'all_items'         => __( 'All Industries', 'eventexpo' ),
+        'parent_item'       => __( 'Parent Industry', 'eventexpo' ),
+        'parent_item_colon' => __( 'Parent Industry:', 'eventexpo' ),
+        'edit_item'         => __( 'Edit Industry', 'eventexpo' ),
+        'update_item'       => __( 'Update Industry', 'eventexpo' ),
+        'add_new_item'      => __( 'Add New Industry', 'eventexpo' ),
+        'new_item_name'     => __( 'New Industry Name', 'eventexpo' ),
+        'menu_name'         => __( 'Industries', 'eventexpo' ),
     );
 
     $args = array(
@@ -98,6 +98,6 @@ add_action( 'template_redirect', function () {
     if ( ( $object instanceof WP_Post && 'company' === $object->post_type )
         || ( $object instanceof WP_Term && 'industry' === $object->taxonomy ) ) {
         nocache_headers();
-        wp_die( 'Not found.', 'Not found', array( 'response' => 404 ) );
+        wp_die( __( 'Not found.', 'eventexpo' ), __( 'Not found', 'eventexpo' ), array( 'response' => 404 ) );
     }
 }, 0 );

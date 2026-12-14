@@ -24,12 +24,12 @@ function b2b_with_review_writes( callable $callback ) {
 }
 function b2b_review_meta( $user_id, $key, $value ) {
     update_user_meta( $user_id, $key, $value );
-    if ( (string) get_user_meta( $user_id, $key, true ) !== (string) $value ) { throw new RuntimeException( 'The review record could not be saved.' ); }
+    if ( (string) get_user_meta( $user_id, $key, true ) !== (string) $value ) { throw new RuntimeException( __( 'The review record could not be saved.', 'eventexpo' ) ); }
 }
 function b2b_review_status( $user_id, $status ) {
     if ( function_exists( 'UM' ) ) { UM()->common()->users()->set_status( $user_id, $status ); }
     else { update_user_meta( $user_id, 'account_status', $status ); }
-    if ( $status !== get_user_meta( $user_id, 'account_status', true ) ) { throw new RuntimeException( 'The account status could not be saved.' ); }
+    if ( $status !== get_user_meta( $user_id, 'account_status', true ) ) { throw new RuntimeException( __( 'The account status could not be saved.', 'eventexpo' ) ); }
 }
 /** A stable owner lock also covers verification while a missing company is being repaired. */
 function b2b_with_company_review_lock( $user_id, callable $callback ) {
@@ -94,27 +94,29 @@ function b2b_confirm_company_email( $user_id ) {
         $hash = get_user_meta( $user_id, 'account_secret_hash', true );
         $submitted = isset( $_REQUEST['hash'] ) && is_string( $_REQUEST['hash'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['hash'] ) ) : '';
         $expiry = (int) get_user_meta( $user_id, 'account_secret_hash_expiry', true );
-        if ( ! $hash || ! hash_equals( strtolower( $hash ), strtolower( $submitted ) ) || ( $expiry && $expiry < time() ) ) { return new WP_Error( 'verification', 'The email verification link is invalid or expired.' ); }
+        if ( ! $hash || ! hash_equals( strtolower( $hash ), strtolower( $submitted ) ) || ( $expiry && $expiry < time() ) ) { return new WP_Error( 'verification', __( 'The email verification link is invalid or expired.', 'eventexpo' ) ); }
         if ( ! b2b_company_application_state( $user_id ) && 'awaiting_email_confirmation' === get_user_meta( $user_id, 'account_status', true ) ) { b2b_enroll_company_application( $user_id ); }
         if ( 'pending_email' !== b2b_company_application_state( $user_id ) ) { return; }
-        if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', 'Could not start email verification.' ); }
+        if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', __( 'Could not start email verification.', 'eventexpo' ) ); }
         try {
             b2b_with_review_writes( function () use ( $user_id ) {
                 b2b_review_meta( $user_id, '_b2b_email_verified_at', current_time( 'mysql', true ) );
                 b2b_review_meta( $user_id, '_b2b_application_state', 'pending' );
                 b2b_review_status( $user_id, 'awaiting_admin_review' );
                 delete_user_meta( $user_id, 'account_secret_hash' ); delete_user_meta( $user_id, 'account_secret_hash_expiry' );
-                if ( get_user_meta( $user_id, 'account_secret_hash', true ) ) { throw new RuntimeException( 'The verification link could not be consumed.' ); }
+                if ( get_user_meta( $user_id, 'account_secret_hash', true ) ) { throw new RuntimeException( __( 'The verification link could not be consumed.', 'eventexpo' ) ); }
             } );
             if ( $company ) { b2b_sync_company_account( $company ); }
-            if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( 'Email verification could not be committed.' ); }
+            if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( __( 'Email verification could not be committed.', 'eventexpo' ) ); }
         } catch ( Throwable $error ) {
             $wpdb->query( 'ROLLBACK' ); clean_user_cache( $user_id ); if ( $company ) { clean_post_cache( $company ); }
             return new WP_Error( 'storage', $error->getMessage() );
         }
         WP_Session_Tokens::get_instance( $user_id )->destroy_all();
         UM()->common()->users()->remove_cache( $user_id );
-        b2b_send_company_email( $user_id, 'Your account is awaiting review', 'Your email is verified. Your company account is awaiting administrator approval. We will email you when a decision is made.' . "\n\nContact: info@eventexpo.ba", 'company_review_pending' );
+        b2b_with_user_locale( $user_id, function () use ( $user_id ) {
+        b2b_send_company_email( $user_id, __( 'Your account is awaiting review', 'eventexpo' ), __( 'Your email is verified. Your company account is awaiting administrator approval. We will email you when a decision is made.', 'eventexpo' ) . "\n\n" . __( 'Contact: info@eventexpo.ba', 'eventexpo' ), 'company_review_pending' );
+        } );
         if ( $company ) { b2b_notify_company_ready_for_review( $user_id, $company ); }
         return true;
     } );
@@ -127,35 +129,38 @@ add_filter( 'um_after_email_confirmation_redirect', function ( $url, $user_id ) 
 }, 20, 2 );
 
 function b2b_notify_company_ready_for_review( $user_id, $company_id ) {
+    $admin = get_user_by( 'email', get_option( 'admin_email' ) );
+    return b2b_with_user_locale( $admin ? $admin->ID : 0, function () use ( $user_id, $company_id ) {
     $sent = false;
     try {
-        $sent = wp_mail( get_option( 'admin_email' ), 'EventExpo B2B: company awaiting review',
-            'A verified company application is ready for review: ' . b2b_notification_event_title( $company_id ) . "\n\n" . b2b_company_admin_url( $company_id ),
+        $sent = wp_mail( get_option( 'admin_email' ), __( 'EventExpo B2B: company awaiting review', 'eventexpo' ),
+            __( 'A verified company application is ready for review:', 'eventexpo' ) . ' ' . b2b_notification_event_title( $company_id ) . "\n\n" . b2b_company_admin_url( $company_id ),
             array( 'From: EventExpo B2B <info@eventexpo.ba>', 'Content-Type: text/plain; charset=UTF-8' ) );
     } catch ( Throwable $error ) { $sent = false; }
     if ( ! $sent ) { error_log( sprintf( 'EventExpo review: user=%d context=admin_review_ready error=mail_failed', $user_id ) ); }
     return (bool) $sent;
+    } );
 }
 
 /** One shared, idempotent review service. All state changes and history commit together. */
 function b2b_review_company_application( $company_id, $action, $reason = '', $actor = null ) {
     $actor = null === $actor ? get_current_user_id() : (int) $actor;
     $owner = b2b_company_owner( $company_id );
-    if ( ! user_can( $actor, 'manage_options' ) || ! $owner || user_can( $owner, 'manage_options' ) ) { return new WP_Error( 'forbidden', 'Only administrators can review company applications. Administrator accounts are protected.' ); }
-    if ( ! in_array( $action, array( 'approve', 'reject', 'reopen' ), true ) ) { return new WP_Error( 'action', 'Invalid review action.' ); }
+    if ( ! user_can( $actor, 'manage_options' ) || ! $owner || user_can( $owner, 'manage_options' ) ) { return new WP_Error( 'forbidden', __( 'Only administrators can review company applications. Administrator accounts are protected.', 'eventexpo' ) ); }
+    if ( ! in_array( $action, array( 'approve', 'reject', 'reopen' ), true ) ) { return new WP_Error( 'action', __( 'Invalid review action.', 'eventexpo' ) ); }
     $reason = sanitize_textarea_field( $reason );
-    if ( mb_strlen( $reason ) > 1000 || ( 'reject' === $action && '' === trim( $reason ) ) ) { return new WP_Error( 'reason', 'Rejection requires a reason of up to 1,000 characters.' ); }
+    if ( mb_strlen( $reason ) > 1000 || ( 'reject' === $action && '' === trim( $reason ) ) ) { return new WP_Error( 'reason', __( 'Rejection requires a reason of up to 1,000 characters.', 'eventexpo' ) ); }
     return b2b_with_company_review_lock( $owner->ID, function ( $locked_company ) use ( $owner, $company_id, $action, $reason, $actor ) {
-        if ( (int) $locked_company !== (int) $company_id ) { return new WP_Error( 'owner', 'Company ownership changed. Reload and review the application again.' ); }
+        if ( (int) $locked_company !== (int) $company_id ) { return new WP_Error( 'owner', __( 'Company ownership changed. Reload and review the application again.', 'eventexpo' ) ); }
         global $wpdb;
         clean_user_cache( $owner->ID ); clean_post_cache( $company_id );
         $state = b2b_company_application_state( $owner->ID );
         $verified = (bool) get_user_meta( $owner->ID, '_b2b_email_verified_at', true );
         $target = array( 'approve' => 'approved', 'reject' => 'rejected', 'reopen' => $verified ? 'pending' : 'pending_email' )[ $action ];
         if ( $state === $target ) { return array( 'changed' => false, 'skipped' => array(), 'mail_failed' => false ); }
-        if ( ( 'reopen' === $action && 'rejected' !== $state ) || ( 'reopen' !== $action && ( 'pending' !== $state || ! $verified ) ) ) { return new WP_Error( 'state', 'This application is not eligible for this action. Email verification and an open review are required before approval or rejection.' ); }
+        if ( ( 'reopen' === $action && 'rejected' !== $state ) || ( 'reopen' !== $action && ( 'pending' !== $state || ! $verified ) ) ) { return new WP_Error( 'state', __( 'This application is not eligible for this action. Email verification and an open review are required before approval or rejection.', 'eventexpo' ) ); }
         $old = get_user_meta( $owner->ID, 'account_status', true );
-        if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', 'Could not start the review.' ); }
+        if ( false === $wpdb->query( 'START TRANSACTION' ) ) { return new WP_Error( 'storage', __( 'Could not start the review.', 'eventexpo' ) ); }
         try {
             b2b_with_review_writes( function () use ( $owner, $target ) {
                 b2b_review_meta( $owner->ID, '_b2b_application_state', $target );
@@ -163,9 +168,9 @@ function b2b_review_company_application( $company_id, $action, $reason = '', $ac
             } );
             b2b_sync_company_account( $company_id );
             $expected = array( 'approved' => 'active', 'rejected' => 'rejected', 'pending' => 'awaiting_admin_review', 'pending_email' => 'awaiting_email_confirmation' )[ $target ];
-            if ( $expected !== get_post_meta( $company_id, '_b2b_account_status', true ) ) { throw new RuntimeException( 'The company status could not be saved.' ); }
-            if ( ! add_post_meta( $company_id, '_b2b_access_history', array( 'action' => array( 'approve' => 'approved', 'reject' => 'rejected', 'reopen' => 'review reopened' )[ $action ], 'actor' => $actor, 'at' => current_time( 'mysql', true ), 'reason' => $reason, 'previous_status' => $old, 'skipped' => array() ) ) ) { throw new RuntimeException( 'Review history could not be saved.' ); }
-            if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( 'The review could not be committed.' ); }
+            if ( $expected !== get_post_meta( $company_id, '_b2b_account_status', true ) ) { throw new RuntimeException( __( 'The company status could not be saved.', 'eventexpo' ) ); }
+            if ( ! add_post_meta( $company_id, '_b2b_access_history', array( 'action' => array( 'approve' => 'approved', 'reject' => 'rejected', 'reopen' => 'review reopened' )[ $action ], 'actor' => $actor, 'at' => current_time( 'mysql', true ), 'reason' => $reason, 'previous_status' => $old, 'skipped' => array() ) ) ) { throw new RuntimeException( __( 'Review history could not be saved.', 'eventexpo' ) ); }
+            if ( false === $wpdb->query( 'COMMIT' ) ) { throw new RuntimeException( __( 'The review could not be committed.', 'eventexpo' ) ); }
         } catch ( Throwable $error ) {
             $wpdb->query( 'ROLLBACK' ); clean_user_cache( $owner->ID ); clean_post_cache( $company_id );
             if ( function_exists( 'UM' ) ) { UM()->common()->users()->remove_cache( $owner->ID ); }
@@ -173,10 +178,16 @@ function b2b_review_company_application( $company_id, $action, $reason = '', $ac
         }
         if ( function_exists( 'UM' ) ) { UM()->common()->users()->remove_cache( $owner->ID ); }
         if ( 'approved' !== $target ) { WP_Session_Tokens::get_instance( $owner->ID )->destroy_all(); }
-        $subject = array( 'approve' => 'Your company account is approved', 'reject' => 'Your company application was rejected', 'reopen' => 'Your company application is under review again' )[ $action ];
-        $body = 'approve' === $action ? 'Your company account is approved. You can now log in: ' . b2b_event_login_url( '' )
-            : ( 'reject' === $action ? "Your application was not approved.\n\nReason: " . $reason : 'Your application has been reopened. We will email you when a decision is made.' );
-        $sent = b2b_send_company_email( $owner->ID, $subject, $body . "\n\nContact: info@eventexpo.ba", 'company_review_' . $action );
+        $sent = b2b_with_user_locale( $owner->ID, function () use ( $owner, $action, $reason ) {
+        $subject = array( 'approve' => __( 'Your company account is approved', 'eventexpo' ), 'reject' => __( 'Your company application was rejected', 'eventexpo' ), 'reopen' => __( 'Your company application is under review again', 'eventexpo' ) )[ $action ];
+        $body = 'approve' === $action ? __( 'Your company account is approved. You can now log in:', 'eventexpo' ) . ' ' . b2b_event_login_url( '' )
+            : ( 'reject' === $action ? __( 'Your application was not approved.
+
+Reason:', 'eventexpo' ) . ' ' . $reason : __( 'Your application has been reopened. We will email you when a decision is made.', 'eventexpo' ) );
+        return b2b_send_company_email( $owner->ID, $subject, $body . '
+
+' . __( 'Contact: info@eventexpo.ba', 'eventexpo' ), 'company_review_' . $action );
+        } );
         if ( 'pending_email' === $target && function_exists( 'UM' ) ) { UM()->common()->users()->send_activation( $owner->ID, true ); }
         b2b_clear_admin_overview();
         return array( 'changed' => true, 'skipped' => array(), 'mail_failed' => ! $sent );
@@ -211,10 +222,10 @@ function b2b_refuse_unapproved_company_auth( $user ) {
     if ( ! $user instanceof WP_User || b2b_company_account_has_access( $user->ID ) ) { return $user; }
     $state = b2b_company_application_state( $user->ID );
     $status = get_user_meta( $user->ID, 'account_status', true );
-    $message = 'Your company account is awaiting administrator approval. We will email you when a decision is made.';
-    if ( 'pending_email' === $state || 'awaiting_email_confirmation' === $status ) { $message = 'Your company account is awaiting email verification. Open the verification link in your email, then wait for administrator approval.'; }
-    if ( 'rejected' === $state || 'rejected' === $status ) { $message = 'Your company application was rejected. Check your email for the reason or contact info@eventexpo.ba.'; }
-    if ( 'inactive' === $status ) { $message = 'Your company account is deactivated. Contact info@eventexpo.ba.'; }
+    $message = __( 'Your company account is awaiting administrator approval. We will email you when a decision is made.', 'eventexpo' );
+    if ( 'pending_email' === $state || 'awaiting_email_confirmation' === $status ) { $message = __( 'Your company account is awaiting email verification. Open the verification link in your email, then wait for administrator approval.', 'eventexpo' ); }
+    if ( 'rejected' === $state || 'rejected' === $status ) { $message = __( 'Your company application was rejected. Check your email for the reason or contact info@eventexpo.ba.', 'eventexpo' ); }
+    if ( 'inactive' === $status ) { $message = __( 'Your company account is deactivated. Contact info@eventexpo.ba.', 'eventexpo' ); }
     return new WP_Error( 'company_approval', $message );
 }
 add_filter( 'authenticate', 'b2b_refuse_unapproved_company_auth', 110 );

@@ -11,7 +11,7 @@ function b2b_manage_event_list() {
 
     $events = b2b_get_manageable_events( get_current_user_id() );
     if ( ! current_user_can( 'manage_options' ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Access denied.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Access denied.', 'eventexpo' ) ) );
     }
 
     $event_dates = array();
@@ -32,11 +32,11 @@ function b2b_manage_event_list() {
 function b2b_manage_event_shortcode() {
 
     if ( ! is_user_logged_in() ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Please log in to manage an event.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Please log in to manage an event.', 'eventexpo' ) ) );
     }
 
     if ( ! current_user_can( 'manage_options' ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Access denied.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Access denied.', 'eventexpo' ) ) );
     }
     nocache_headers();
 
@@ -49,14 +49,14 @@ function b2b_manage_event_shortcode() {
     }
 
     if ( get_post_type( $event_id ) !== 'event' ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Invalid event.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Invalid event.', 'eventexpo' ) ) );
     }
 
     if ( ! b2b_user_can_manage_event(
         get_current_user_id(),
         $event_id
     ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Access denied.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Access denied.', 'eventexpo' ) ) );
     }
 
     $message = b2b_handle_registration_status_request( $event_id );
@@ -64,9 +64,9 @@ function b2b_manage_event_shortcode() {
     $event = $data['event'];
 
     $field_messages = array(
-        'added' => 'Registration field added successfully.',
-        'updated' => 'Registration field updated successfully.',
-        'deleted' => 'Registration field deleted. Historical answers are preserved.',
+        'added' => __( 'Registration field added successfully.', 'eventexpo' ),
+        'updated' => __( 'Registration field updated successfully.', 'eventexpo' ),
+        'deleted' => __( 'Registration field deleted. Historical answers are preserved.', 'eventexpo' ),
     );
     $field_result = isset( $_GET['field_result'] ) && is_string( $_GET['field_result'] ) ? $_GET['field_result'] : '';
     if ( isset( $field_messages[ $field_result ] ) ) { $message = $field_messages[ $field_result ]; }

@@ -79,7 +79,7 @@ function b2b_with_meeting_locks( $event_id, array $companies, callable $callback
 function b2b_meeting_utc( $timestamp ) { return gmdate( 'Y-m-d H:i:s', $timestamp ); }
 function b2b_meeting_timestamp( $value ) { return strtotime( $value . ' UTC' ); }
 function b2b_meeting_timezone() { return new DateTimeZone( 'Europe/Sarajevo' ); }
-function b2b_meeting_date( $format, $timestamp ) { return wp_date( $format, $timestamp, b2b_meeting_timezone() ); }
+function b2b_meeting_date( $format, $timestamp ) { return b2b_local_date( b2b_date_format( $format ), $timestamp, b2b_meeting_timezone() ); }
 function b2b_meeting_status( $meeting, $now = null ) {
     $now = $now ?? time();
     if ( 'pending' === $meeting->status && b2b_meeting_timestamp( $meeting->start_at ) <= $now ) { return 'expired'; }

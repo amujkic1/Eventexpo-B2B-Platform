@@ -8,7 +8,7 @@ const B2B_COMPANY_ACCOUNTS_VERSION = 3;
 /** Runs on activation and every init, so the role exists before Ultimate Member reads it. */
 function b2b_add_company_role() {
     if ( ! get_role( B2B_COMPANY_ROLE ) ) {
-        add_role( B2B_COMPANY_ROLE, 'Company', array( 'read' => true ) );
+        add_role( B2B_COMPANY_ROLE, __( 'Company', 'eventexpo' ), array( 'read' => true ) );
     }
 }
 add_action( 'init', 'b2b_add_company_role', 0 );
@@ -33,7 +33,7 @@ function b2b_setup_company_accounts() {
         '_um_can_not_see_adminbar' => 1,
         '_um_status' => 'checkmail',
         '_um_checkmail_action' => 'show_message',
-        '_um_checkmail_message' => 'Thank you for registering your company. We have sent an activation link to your business email. Verify your email, then wait for administrator approval before logging in.',
+        '_um_checkmail_message' => __( 'Thank you for registering your company. We have sent an activation link to your business email. Verify your email, then wait for administrator approval before logging in.', 'eventexpo' ),
         '_um_login_email_activate' => 0,
         '_um_url_email_activate' => $events,
         '_um_after_login' => 'redirect_url',
@@ -61,9 +61,9 @@ function b2b_seed_industries() {
     $existing = get_terms( array( 'taxonomy' => 'industry', 'hide_empty' => false, 'fields' => 'ids', 'number' => 1 ) );
     if ( is_wp_error( $existing ) || $existing ) { return; }
     $industries = apply_filters( 'b2b_default_industries', array(
-        'Agriculture', 'Construction', 'Energy', 'Food and beverage', 'IT and telecommunications',
-        'Manufacturing', 'Metal industry', 'Services', 'Tourism and hospitality', 'Trade',
-        'Transport and logistics', 'Wood industry', 'Other',
+        __( 'Agriculture', 'eventexpo' ), __( 'Construction', 'eventexpo' ), __( 'Energy', 'eventexpo' ), __( 'Food and beverage', 'eventexpo' ), __( 'IT and telecommunications', 'eventexpo' ),
+        __( 'Manufacturing', 'eventexpo' ), __( 'Metal industry', 'eventexpo' ), __( 'Services', 'eventexpo' ), __( 'Tourism and hospitality', 'eventexpo' ), __( 'Trade', 'eventexpo' ),
+        __( 'Transport and logistics', 'eventexpo' ), __( 'Wood industry', 'eventexpo' ), __( 'Other', 'eventexpo' ),
     ) );
     foreach ( $industries as $name ) {
         wp_insert_term( $name, 'industry' );

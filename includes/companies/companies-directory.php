@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Retired shortcode: keep existing pages from exposing raw shortcode text. */
 function b2b_companies_directory() {
-    return b2b_render_app( 'shared/message', array( 'message' => 'The company directory is no longer available.' ) );
+    return b2b_render_app( 'shared/message', array( 'message' => __( 'The company directory is no longer available.', 'eventexpo' ) ) );
 }
 add_shortcode( 'b2b_companies_directory', 'b2b_companies_directory' );
 

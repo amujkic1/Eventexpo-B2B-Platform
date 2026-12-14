@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function b2b_my_company() {
 
     if ( ! is_user_logged_in() || ! b2b_company_account_has_access( get_current_user_id() ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Please log in to view your company.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Please log in to view your company.', 'eventexpo' ) ) );
     }
 
     $user_id = get_current_user_id();
@@ -36,7 +36,7 @@ function b2b_my_company() {
         'company' !== $company->post_type ||
         (int) $company->post_author !== $user_id
     ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'You do not have permission to access this company.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'You do not have permission to access this company.', 'eventexpo' ) ) );
     }
 
     $website = $data['website'];
@@ -166,13 +166,13 @@ function b2b_my_company() {
                 if ( is_wp_error( $result ) ) {
                     $message = $result->get_error_message();
                 } else {
-                    $message = 'Company profile updated successfully.';
+                    $message = __( 'Company profile updated successfully.', 'eventexpo' );
                     $company = get_post( $company_id );
                 }
 
             } else {
 
-                $message = 'Company name is required.';
+                $message = __( 'Company name is required.', 'eventexpo' );
             }
         }
     }
@@ -194,9 +194,9 @@ function b2b_handle_company_setup_retry( $user_id ) {
     if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['b2b_retry_company_setup'] ) ) { return ''; }
     $nonce = isset( $_POST['b2b_setup_nonce'] ) && is_string( $_POST['b2b_setup_nonce'] ) ? wp_unslash( $_POST['b2b_setup_nonce'] ) : '';
     if ( ! wp_verify_nonce( $nonce, 'b2b_retry_company_setup_' . $user_id ) ) {
-        return 'Security check failed. Reload the page and try again.';
+        return __( 'Security check failed. Reload the page and try again.', 'eventexpo' );
     }
     $result = b2b_create_company_after_registration( $user_id );
     b2b_record_company_setup_result( $user_id, $result );
-    return is_wp_error( $result ) ? $result->get_error_message() : 'Your company profile has been created.';
+    return is_wp_error( $result ) ? $result->get_error_message() : __( 'Your company profile has been created.', 'eventexpo' );
 }

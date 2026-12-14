@@ -10,6 +10,7 @@
 
     document.querySelectorAll('.ee-app').forEach(app => {
       app.classList.add('ee-enhanced');
+      const labels = app.dataset;
       app.querySelector('[data-ee-error-summary]')?.focus();
       app.querySelector('[data-ee-menu]')?.addEventListener('click', event => {
         const button = event.currentTarget;
@@ -22,15 +23,15 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'ee-password-toggle';
-        button.textContent = 'Show';
+        button.textContent = labels.eeShow;
         button.setAttribute('aria-controls', input.id);
-        button.setAttribute('aria-label', 'Show password');
+        button.setAttribute('aria-label', labels.eeShowPassword);
         button.setAttribute('aria-pressed', 'false');
         button.addEventListener('click', () => {
           const show = input.type === 'password';
           input.type = show ? 'text' : 'password';
-          button.textContent = show ? 'Hide' : 'Show';
-          button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+          button.textContent = show ? labels.eeHide : labels.eeShow;
+          button.setAttribute('aria-label', show ? labels.eeHidePassword : labels.eeShowPassword);
           button.setAttribute('aria-pressed', String(show));
         });
         input.after(button);
@@ -79,7 +80,7 @@
         if (!file || !file.type.startsWith('image/') || !preview) return;
         const url = URL.createObjectURL(file);
         const image = new Image();
-        image.alt = 'Selected company logo';
+        image.alt = labels.eeLogo;
         image.onload = () => URL.revokeObjectURL(url);
         image.onerror = () => URL.revokeObjectURL(url);
         image.src = url;
@@ -125,7 +126,7 @@
       form.querySelectorAll('.ee-meeting-slot').forEach(label => { label.querySelector('small').textContent = label.querySelector('input').checked ? form.dataset.selectedLabel : form.dataset.freeLabel; });
       const slot = form.querySelector('[name="slot"]:checked');
       const date = form.querySelector('[name="date"]')?.value, time = form.querySelector('[name="time"]')?.value;
-      summaryWhen.textContent = type === 'online' ? (date && time ? `${date}, ${time} · Sarajevo` : form.dataset.chooseOnline) : (slot?.dataset.summary || form.dataset.chooseSlot);
+      summaryWhen.textContent = type === 'online' ? (date && time ? `${date}, ${time} · ${form.dataset.timezoneLabel}` : form.dataset.chooseOnline) : (slot?.dataset.summary || form.dataset.chooseSlot);
     };
     form.addEventListener('change', update);
     const message = form.querySelector('[name="message"]');

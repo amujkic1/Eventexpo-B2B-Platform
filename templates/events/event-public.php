@@ -25,18 +25,18 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $status = $data['status'];
-$type   = ! empty( $event_types ) && ! is_wp_error( $event_types ) ? $event_types[0]->name : '';
-$meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ? 'In person' : '', $data['meetings_online'] ? 'Online' : '' ) ) );
+$type   = ! empty( $event_types ) && ! is_wp_error( $event_types ) ? b2b_term_name( $event_types[0] ) : '';
+$meetings = implode( ' ' . _x( 'and', 'meeting formats', 'eventexpo' ) . ' ', array_filter( array( $data['meetings_in_person'] ? __( 'In person', 'eventexpo' ) : '', $data['meetings_online'] ? __( 'Online', 'eventexpo' ) : '' ) ) );
 ?>
-<nav class="ee-event-band" aria-label="Breadcrumb">
+<nav class="ee-event-band" aria-label="<?php echo esc_attr__( 'Breadcrumb', 'eventexpo' ); ?>">
     <div class="ee-event-band-in">
-        <a href="<?php echo esc_url( $events_url ); ?>">Events</a>
+        <a href="<?php echo esc_url( $events_url ); ?>"><?php echo esc_html__( 'Events', 'eventexpo' ); ?></a>
         <?php echo b2b_icon( 'chevron-right' ); ?>
         <span aria-current="page"><?php echo esc_html( $event->post_title ); ?></span>
     </div>
 </nav>
 <?php if ( 'cancelled' === $status ) : ?>
-    <div class="ee-notice ee-notice-error" role="status">This event has been cancelled.</div>
+    <div class="ee-notice ee-notice-error" role="status"><?php echo esc_html__( 'This event has been cancelled.', 'eventexpo' ); ?></div>
 <?php endif; ?>
 
 <div class="ee-event-hero">
@@ -58,22 +58,22 @@ $meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ?
         <h1><?php echo esc_html( $event->post_title ); ?></h1>
         <ul class="ee-event-when">
             <li><?php echo b2b_icon( 'calendar-days' ); ?><?php echo esc_html( $date_label ); ?></li>
-            <li><?php echo b2b_icon( 'online' === $data['format'] ? 'globe' : 'map-pin' ); ?><?php echo esc_html( $location ?: 'Location to be announced' ); ?></li>
+            <li><?php echo b2b_icon( 'online' === $data['format'] ? 'globe' : 'map-pin' ); ?><?php echo esc_html( $location ?: __( 'Location to be announced', 'eventexpo' ) ); ?></li>
         </ul>
         <?php if ( $data['short_description'] ) : ?><p class="ee-event-summary"><?php echo esc_html( $data['short_description'] ); ?></p><?php endif; ?>
         <?php if ( $participants_url ) : ?>
-            <a class="ee-button ee-event-participants-link" href="<?php echo esc_url( $participants_url ); ?>">See participants<span class="ee-count"><?php echo esc_html( number_format_i18n( $participants_count ) ); ?></span><?php echo b2b_icon( 'arrow-right' ); ?></a>
+            <a class="ee-button ee-event-participants-link" href="<?php echo esc_url( $participants_url ); ?>"><?php echo esc_html__( 'See participants', 'eventexpo' ); ?><span class="ee-count"><?php echo esc_html( number_format_i18n( $participants_count ) ); ?></span><?php echo b2b_icon( 'arrow-right' ); ?></a>
         <?php endif; ?>
     </div>
 </div>
 
 <section class="ee-event-about" aria-labelledby="ee-about-heading">
-    <h2 id="ee-about-heading">About this event</h2>
-    <div class="ee-event-prose"><?php echo $event->post_content ? wp_kses_post( wpautop( $event->post_content ) ) : '<p>No event description provided.</p>'; ?></div>
+    <h2 id="ee-about-heading"><?php echo esc_html__( 'About this event', 'eventexpo' ); ?></h2>
+    <div class="ee-event-prose"><?php echo $event->post_content ? wp_kses_post( wpautop( $event->post_content ) ) : ( '<p>' . __( 'No event description provided.', 'eventexpo' ) . '</p>' ); ?></div>
 </section>
 
 <section class="ee-event-register" id="ee-event-<?php echo esc_attr( $event_id ); ?>" aria-labelledby="ee-registration-heading">
-    <h2 id="ee-registration-heading">Event registration</h2>
+    <h2 id="ee-registration-heading"><?php echo esc_html__( 'Event registration', 'eventexpo' ); ?></h2>
     <?php if ( $notice ) : ?>
         <?php // The register action returns to this section, so its result is shown here. ?>
         <div class="ee-notice<?php echo $notice['error'] ? ' ee-notice-error' : ' ee-notice-success'; ?>" role="<?php echo $notice['error'] ? 'alert' : 'status'; ?>"><?php echo esc_html( $notice['message'] ); ?></div>
@@ -82,15 +82,15 @@ $meetings = implode( ' and ', array_filter( array( $data['meetings_in_person'] ?
         <?php echo b2b_render_template( 'events/registration-card', array( 'event' => $summary, 'return_to' => get_permalink( $event_id ), 'registered_count' => $registered_count ) ); ?>
         <div class="ee-event-details">
             <dl class="ee-event-facts">
-                <?php if ( 'published' !== $status ) : ?><div><dt>Status</dt><dd><?php echo esc_html( $status_label ); ?></dd></div><?php endif; ?>
-                <?php if ( $type ) : ?><div><dt>Type</dt><dd><?php echo esc_html( $type ); ?></dd></div><?php endif; ?>
-                <?php if ( $deadline ) : ?><div><dt>Registration deadline</dt><dd><?php echo esc_html( $deadline ); ?><?php echo $deadline_passed ? ' (passed)' : ''; ?></dd></div><?php endif; ?>
-                <?php if ( $format_label ) : ?><div><dt>Format</dt><dd><?php echo esc_html( $format_label ); ?></dd></div><?php endif; ?>
-                <?php if ( $data['max_companies'] ) : ?><div><dt>Places</dt><dd><?php echo esc_html( number_format_i18n( (int) $data['max_companies'] ) ); ?> companies</dd></div><?php endif; ?>
-                <?php if ( $meetings ) : ?><div><dt>B2B meetings</dt><dd><?php echo esc_html( $meetings ); ?></dd></div><?php endif; ?>
+                <?php if ( 'published' !== $status ) : ?><div><dt><?php echo esc_html__( 'Status', 'eventexpo' ); ?></dt><dd><?php echo esc_html( $status_label ); ?></dd></div><?php endif; ?>
+                <?php if ( $type ) : ?><div><dt><?php echo esc_html__( 'Type', 'eventexpo' ); ?></dt><dd><?php echo esc_html( $type ); ?></dd></div><?php endif; ?>
+                <?php if ( $deadline ) : ?><div><dt><?php echo esc_html__( 'Registration deadline', 'eventexpo' ); ?></dt><dd><?php echo esc_html( $deadline ); ?><?php echo $deadline_passed ? ' ' . __( '(passed)', 'eventexpo' ) : ''; ?></dd></div><?php endif; ?>
+                <?php if ( $format_label ) : ?><div><dt><?php echo esc_html__( 'Format', 'eventexpo' ); ?></dt><dd><?php echo esc_html( $format_label ); ?></dd></div><?php endif; ?>
+                <?php if ( $data['max_companies'] ) : ?><div><dt><?php echo esc_html__( 'Places', 'eventexpo' ); ?></dt><dd><?php echo esc_html( sprintf( _n( '%s company', '%s companies', (int) $data['max_companies'], 'eventexpo' ), number_format_i18n( (int) $data['max_companies'] ) ) ); ?></dd></div><?php endif; ?>
+                <?php if ( $meetings ) : ?><div><dt><?php echo esc_html__( 'B2B meetings', 'eventexpo' ); ?></dt><dd><?php echo esc_html( $meetings ); ?></dd></div><?php endif; ?>
             </dl>
             <?php if ( $can_manage ) : ?>
-                <div class="ee-actions"><a class="ee-button ee-button-outline" href="<?php echo esc_url( get_edit_post_link( $event_id ) ?: b2b_get_manage_event_url( $event_id ) ); ?>"><?php echo b2b_icon( 'settings-2' ); ?>Edit event</a></div>
+                <div class="ee-actions"><a class="ee-button ee-button-outline" href="<?php echo esc_url( get_edit_post_link( $event_id ) ?: b2b_get_manage_event_url( $event_id ) ); ?>"><?php echo b2b_icon( 'settings-2' ); ?><?php echo esc_html__( 'Edit event', 'eventexpo' ); ?></a></div>
             <?php endif; ?>
         </div>
     </div>

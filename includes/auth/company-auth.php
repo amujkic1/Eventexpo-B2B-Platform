@@ -40,36 +40,36 @@ function b2b_company_signup_fields() {
         return array_merge( $core['_um_row_1'], array( 'id' => $id, 'origin' => $id,
             'heading' => 1, 'heading_text' => $heading ) );
     };
-    $country = UM()->builtin()->predefined_fields['country'] ?? array( 'title' => 'Country', 'metakey' => 'country',
+    $country = UM()->builtin()->predefined_fields['country'] ?? array( 'title' => __( 'Country', 'eventexpo' ), 'metakey' => 'country',
         'type' => 'select', 'options' => UM()->builtin()->get( 'countries' ) );
 
     $company = array(
-        'company_name' => $custom( 'company_name', 'text', 'Company name', true ),
-        'company_tax_id' => $custom( 'company_tax_id', 'text', 'Company ID / tax identification number', true,
-            array( 'help' => 'Your company registration or tax number. One account is allowed per company.' ) ),
-        'company_industry' => $custom( 'company_industry', 'select', 'Industry', true,
-            array( 'options' => b2b_industry_options(), 'placeholder' => 'Select industry' ) ),
-        'country' => array_merge( $country, array( 'label' => 'Country', 'required' => 1, 'public' => 0 ) ),
-        'company_city' => $custom( 'company_city', 'text', 'City', true ),
-        'company_website' => $custom( 'company_website', 'url', 'Company website', false,
+        'company_name' => $custom( 'company_name', 'text', __( 'Company name', 'eventexpo' ), true ),
+        'company_tax_id' => $custom( 'company_tax_id', 'text', __( 'Company ID / tax identification number', 'eventexpo' ), true,
+            array( 'help' => __( 'Your company registration or tax number. One account is allowed per company.', 'eventexpo' ) ) ),
+        'company_industry' => $custom( 'company_industry', 'select', __( 'Industry', 'eventexpo' ), true,
+            array( 'options' => b2b_industry_options(), 'placeholder' => __( 'Select industry', 'eventexpo' ) ) ),
+        'country' => array_merge( $country, array( 'label' => __( 'Country', 'eventexpo' ), 'required' => 1, 'public' => 0 ) ),
+        'company_city' => $custom( 'company_city', 'text', __( 'City', 'eventexpo' ), true ),
+        'company_website' => $custom( 'company_website', 'url', __( 'Company website', 'eventexpo' ), false,
             array( 'validate' => 'url', 'url_target' => '_blank', 'placeholder' => 'https://example.com' ) ),
-        'company_description' => $custom( 'company_description', 'textarea', 'Company description', false,
+        'company_description' => $custom( 'company_description', 'textarea', __( 'Company description', 'eventexpo' ), false,
             array( 'height' => '120px', 'max_chars' => 2000 ) ),
     );
     $representative = array(
-        'first_name' => array_merge( $core['first_name'], array( 'label' => 'First name', 'required' => 1 ) ),
-        'last_name' => array_merge( $core['last_name'], array( 'label' => 'Last name', 'required' => 1 ) ),
-        'user_email' => array_merge( $core['user_email'], array( 'label' => 'Business email', 'required' => 1,
+        'first_name' => array_merge( $core['first_name'], array( 'label' => __( 'First name', 'eventexpo' ), 'required' => 1 ) ),
+        'last_name' => array_merge( $core['last_name'], array( 'label' => __( 'Last name', 'eventexpo' ), 'required' => 1 ) ),
+        'user_email' => array_merge( $core['user_email'], array( 'label' => __( 'Business email', 'eventexpo' ), 'required' => 1,
             'validate' => 'custom', 'custom_validate' => 'b2b_email_validation' ) ),
-        'phone_number' => $custom( 'phone_number', 'text', 'Phone number', true, array( 'validate' => 'phone_number' ) ),
-        'user_password' => array_merge( $core['user_password'], array( 'label' => 'Password', 'required' => 1,
-            'force_confirm_pass' => 1, 'label_confirm_pass' => 'Confirm password' ) ),
-        'b2b_terms' => $custom( 'b2b_terms', 'checkbox', 'Terms and privacy', true,
-            array( 'options' => array( 'I accept the terms of use and privacy policy' ) ) ),
+        'phone_number' => $custom( 'phone_number', 'text', __( 'Phone number', 'eventexpo' ), true, array( 'validate' => 'phone_number' ) ),
+        'user_password' => array_merge( $core['user_password'], array( 'label' => __( 'Password', 'eventexpo' ), 'required' => 1,
+            'force_confirm_pass' => 1, 'label_confirm_pass' => __( 'Confirm password', 'eventexpo' ) ) ),
+        'b2b_terms' => $custom( 'b2b_terms', 'checkbox', __( 'Terms and privacy', 'eventexpo' ), true,
+            array( 'options' => array( __( 'I accept the terms of use and privacy policy', 'eventexpo' ) ) ) ),
     );
 
-    $fields = array( '_um_row_1' => $row( '_um_row_1', 'Company information' ),
-        '_um_row_2' => $row( '_um_row_2', 'Company representative' ) );
+    $fields = array( '_um_row_1' => $row( '_um_row_1', __( 'Company information', 'eventexpo' ) ),
+        '_um_row_2' => $row( '_um_row_2', __( 'Company representative', 'eventexpo' ) ) );
     $position = 1;
     foreach ( $company as $key => $field ) { $fields[ $key ] = $place( $field, '_um_row_1', $position++ ); }
     foreach ( $representative as $key => $field ) { $fields[ $key ] = $place( $field, '_um_row_2', $position++ ); }
@@ -96,7 +96,7 @@ function b2b_update_company_registration_page() {
     if ( $version < 1 && ( 'register-company' !== wp_unique_post_slug( 'register-company', $page_id, $page->post_status, 'page', $page->post_parent )
         || is_wp_error( wp_update_post( array( 'ID' => $page_id, 'post_name' => 'register-company' ), true ) ) ) ) {
         add_action( 'admin_notices', function () {
-            echo '<div class="notice notice-error"><p>EventExpo could not rename the registration page. Check whether another page already uses register-company.</p></div>';
+            echo ( '<div class="notice notice-error"><p>' . __( 'EventExpo could not rename the registration page. Check whether another page already uses register-company.', 'eventexpo' ) . '</p></div>' );
         } );
         return;
     }
@@ -107,9 +107,9 @@ function b2b_update_company_registration_page() {
     if ( get_post_meta( $form_id, '_um_custom_fields', true ) !== $fields ) { return; }
     update_post_meta( $form_id, '_um_register_use_custom_settings', 1 );
     update_post_meta( $form_id, '_um_register_role', B2B_COMPANY_ROLE );
-    update_post_meta( $form_id, '_um_register_primary_btn_word', 'Register company' );
+    update_post_meta( $form_id, '_um_register_primary_btn_word', __( 'Register company', 'eventexpo' ) );
     update_post_meta( $form_id, '_um_register_secondary_btn', 1 );
-    update_post_meta( $form_id, '_um_register_secondary_btn_word', 'Log in' );
+    update_post_meta( $form_id, '_um_register_secondary_btn_word', __( 'Log in', 'eventexpo' ) );
     update_option( 'b2b_company_signup_form_id', $form_id, false );
     update_option( 'b2b_company_registration_configured', 1, false );
     update_option( 'b2b_company_registration_version', B2B_SIGNUP_FORM_VERSION, false );
@@ -145,11 +145,11 @@ function b2b_validate_company_signup( $submitted, $form_data ) {
     // UM passes the form's fields serialized.
     $fields = maybe_unserialize( $form_data['custom_fields'] ?? array() );
     if ( ! is_array( $fields ) || empty( $fields['company_name'] ) ) { return; }
-    foreach ( array( 'company_name' => 'Company name', 'company_city' => 'City' ) as $key => $label ) {
+    foreach ( array( 'company_name' => __( 'Company name', 'eventexpo' ), 'company_city' => __( 'City', 'eventexpo' ) ) as $key => $label ) {
         if ( isset( $fields[ $key ] ) ) {
             $value = $submitted[ $key ] ?? '';
             if ( ! is_string( $value ) || '' === sanitize_text_field( $value ) ) {
-                UM()->form()->add_error( $key, $label . ' is required.' );
+                UM()->form()->add_error( $key, sprintf( __( '%s is required.', 'eventexpo' ), $label ) );
             }
         }
     }
@@ -157,25 +157,25 @@ function b2b_validate_company_signup( $submitted, $form_data ) {
     if ( ! empty( $submitted['company_website'] ) ) {
         $url = is_string( $submitted['company_website'] ) ? trim( $submitted['company_website'] ) : '';
         if ( ! wp_http_validate_url( $url ) || ! in_array( wp_parse_url( $url, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) ) {
-            UM()->form()->add_error( 'company_website', 'Enter a website address starting with http:// or https://.' );
+            UM()->form()->add_error( 'company_website', __( 'Enter a website address starting with http:// or https://.', 'eventexpo' ) );
         }
     }
 
     if ( ! isset( $fields['company_tax_id'] ) ) { return; }
     $tax_id = b2b_normalize_tax_id( $submitted['company_tax_id'] ?? '' );
     if ( ! b2b_is_valid_tax_id( $tax_id ) ) {
-        UM()->form()->add_error( 'company_tax_id', 'Enter a company ID / tax number of 5 to 20 letters or digits.' );
+        UM()->form()->add_error( 'company_tax_id', __( 'Enter a company ID / tax number of 5 to 20 letters or digits.', 'eventexpo' ) );
         return;
     }
     if ( b2b_signup_tax_lock() !== $tax_id ) {
         if ( ! b2b_lock_tax_id( $tax_id ) ) {
-            UM()->form()->add_error( 'company_tax_id', 'Registration is busy. Please try again.' );
+            UM()->form()->add_error( 'company_tax_id', __( 'Registration is busy. Please try again.', 'eventexpo' ) );
             return;
         }
         b2b_signup_tax_lock( $tax_id );
     }
     if ( b2b_find_company_by_tax_id( $tax_id ) ) {
-        UM()->form()->add_error( 'company_tax_id', 'A company with this company ID / tax number is already registered. Log in or contact EventExpo.' );
+        UM()->form()->add_error( 'company_tax_id', __( 'A company with this company ID / tax number is already registered. Log in or contact EventExpo.', 'eventexpo' ) );
     }
 }
 add_action( 'um_submit_form_errors_hook__registration', 'b2b_validate_company_signup', 20, 2 );
@@ -217,12 +217,22 @@ function b2b_record_company_setup_result( $user_id, $result ) {
         return;
     }
     update_user_meta( $user_id, 'b2b_company_setup_error', $result->get_error_code() );
-    $body = sprintf( "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\n%s",
+    $admin = get_user_by( 'email', get_option( 'admin_email' ) );
+    b2b_with_user_locale( $admin ? $admin->ID : 0, function () use ( $user_id, $result ) {
+    $body = sprintf( __( 'A company account was created, but its company profile was not.
+
+User ID: %d
+Error: %s
+
+%s
+
+%s', 'eventexpo' ),
         $user_id, $result->get_error_code(), admin_url( 'user-edit.php?user_id=' . (int) $user_id ),
-        b2b_company_application_state( $user_id ) ? "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists." : 'The user can retry from My company.' );
-    if ( ! wp_mail( get_option( 'admin_email' ), 'EventExpo B2B: company setup failed', $body ) ) {
+        b2b_company_application_state( $user_id ) ? __( 'An administrator can retry company setup from this user\'s profile. The application cannot be approved until its company exists.', 'eventexpo' ) : __( 'The user can retry from My company.', 'eventexpo' ) );
+    if ( ! wp_mail( get_option( 'admin_email' ), __( 'EventExpo B2B: company setup failed', 'eventexpo' ), $body ) ) {
         error_log( sprintf( 'EventExpo signup: user=%d error=setup_failure_mail_failed', $user_id ) );
     }
+    } );
 }
 
 /** Native wp-login.php remains usable; UM's own redirect is configured per role. */
@@ -258,7 +268,7 @@ function b2b_validate_email( $key, $array, $args ) {
     if ( ! is_email( $email ) ) {
         UM()->form()->add_error(
             $key,
-            'Please enter a valid email address.'
+            __( 'Please enter a valid email address.', 'eventexpo' )
         );
 
         return;
@@ -267,7 +277,7 @@ function b2b_validate_email( $key, $array, $args ) {
     if ( email_exists( $email ) ) {
         UM()->form()->add_error(
             $key,
-            'An account with this email address already exists. Please log in or reset your password.'
+            __( 'An account with this email address already exists. Please log in or reset your password.', 'eventexpo' )
         );
     }
 }
@@ -284,16 +294,16 @@ add_action(
  * (UM still accepts a username, for administrators).
  */
 function b2b_login_username_label( $label ) {
-    return 'Business email';
+    return __( 'Business email', 'eventexpo' );
 }
 add_filter( 'um_edit_label_username', 'b2b_login_username_label' );
 
 function b2b_login_primary_button( $word ) {
-    return 'Log in';
+    return __( 'Log in', 'eventexpo' );
 }
 add_filter( 'um_login_form_button_one', 'b2b_login_primary_button' );
 
 function b2b_login_secondary_button( $word ) {
-    return 'Register company';
+    return __( 'Register company', 'eventexpo' );
 }
 add_filter( 'um_login_form_button_two', 'b2b_login_secondary_button' );

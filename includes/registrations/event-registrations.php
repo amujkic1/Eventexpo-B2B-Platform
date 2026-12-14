@@ -12,8 +12,8 @@ function b2b_register_event_registration_cpt() {
     register_post_type( 'event_registration', array(
 
         'labels' => array(
-            'name'          => 'Event Registrations',
-            'singular_name' => 'Event Registration',
+            'name'          => __( 'Event Registrations', 'eventexpo' ),
+            'singular_name' => __( 'Event Registration', 'eventexpo' ),
         ),
 
         'public'             => false,
@@ -43,7 +43,7 @@ add_action(
  */
 function b2b_save_event_registration( $event_id, $answers ) {
 
-    if ( ! is_array( $answers ) ) { return new WP_Error( 'invalid_answers', 'Invalid registration data.' ); }
+    if ( ! is_array( $answers ) ) { return new WP_Error( 'invalid_answers', __( 'Invalid registration data.', 'eventexpo' ) ); }
     $result = b2b_save_unique_registration( $event_id, $answers );
     if ( ! is_wp_error( $result ) ) {
         // The writer has committed and released its lock before mail is attempted.
@@ -59,7 +59,7 @@ function b2b_add_registration_details_meta_box() {
 
     add_meta_box(
         'b2b_registration_details',
-        'Registration Details',
+        __( 'Registration Details', 'eventexpo' ),
         'b2b_render_registration_details_meta_box',
         'event_registration',
         'normal',
@@ -98,7 +98,7 @@ function b2b_render_registration_details_meta_box( $post ) {
 
     $event_title = $event && 'event' === $event->post_type
         ? $event->post_title
-        : 'Unknown event';
+        : __( 'Unknown event', 'eventexpo' );
     $has_answers = is_array( $answers ) && ! empty( $answers );
     $answer_rows = b2b_get_registration_answer_rows( $post->ID, $event_id );
 
@@ -175,7 +175,7 @@ function b2b_update_registration_status( $registration_id, $new_status ) {
     if ( 'event_registration' !== get_post_type( $registration_id ) ) {
         return new WP_Error(
             'invalid_registration',
-            'Invalid registration.'
+            __( 'Invalid registration.', 'eventexpo' )
         );
     }
 
@@ -188,7 +188,7 @@ function b2b_update_registration_status( $registration_id, $new_status ) {
     if ( ! in_array( $new_status, $allowed_statuses, true ) ) {
         return new WP_Error(
             'invalid_status',
-            'Invalid registration status.'
+            __( 'Invalid registration status.', 'eventexpo' )
         );
     }
 
@@ -197,7 +197,7 @@ function b2b_update_registration_status( $registration_id, $new_status ) {
     $suppressed = $wpdb->suppress_errors( true );
     if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $lock ) ) ) {
         $wpdb->suppress_errors( $suppressed );
-        return new WP_Error( 'storage_busy', 'Registration is temporarily busy. Please try again.' );
+        return new WP_Error( 'storage_busy', __( 'Registration is temporarily busy. Please try again.', 'eventexpo' ) );
     }
     $reconnect_retries = $wpdb->reconnect_retries;
     $wpdb->reconnect_retries = 0;
@@ -209,14 +209,14 @@ function b2b_update_registration_status( $registration_id, $new_status ) {
         wp_cache_delete( get_current_user_id(), 'user_meta' );
         if ( ! $event_id || 'event' !== get_post_type( $event_id )
             || ! b2b_user_can_manage_event( get_current_user_id(), $event_id ) ) {
-            return new WP_Error( 'access_denied', 'You cannot manage this registration.' );
+            return new WP_Error( 'access_denied', __( 'You cannot manage this registration.', 'eventexpo' ) );
         }
         $current_status = get_post_meta( $registration_id, 'registration_status', true ) ?: 'pending';
         if ( $current_status === $new_status ) { return true; }
 
         $updated = update_post_meta( $registration_id, 'registration_status', $new_status );
         if ( false === $updated || get_post_meta( $registration_id, 'registration_status', true ) !== $new_status ) {
-            return new WP_Error( 'update_failed', 'Could not update registration status.' );
+            return new WP_Error( 'update_failed', __( 'Could not update registration status.', 'eventexpo' ) );
         }
     } finally {
         $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );

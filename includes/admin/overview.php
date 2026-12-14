@@ -16,10 +16,10 @@ foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) a
     }, 10, 3 );
 }
 add_action( 'admin_menu', function () {
-    add_menu_page( 'EventExpo overview', 'EventExpo', 'manage_options', 'b2b-overview', 'b2b_admin_overview_page', 'dashicons-chart-bar', 25 );
-    add_submenu_page( 'b2b-overview', 'Overview', 'Overview', 'manage_options', 'b2b-overview', 'b2b_admin_overview_page' );
-    $hook = add_submenu_page( '', 'Change company access', 'Change company access', 'manage_options', 'b2b-company-access', 'b2b_admin_company_access_page' );
-    add_action( 'load-' . $hook, function () { $GLOBALS['title'] = 'Change company access'; } );
+    add_menu_page( __( 'EventExpo overview', 'eventexpo' ), 'EventExpo', 'manage_options', 'b2b-overview', 'b2b_admin_overview_page', 'dashicons-chart-bar', 25 );
+    add_submenu_page( 'b2b-overview', __( 'Overview', 'eventexpo' ), __( 'Overview', 'eventexpo' ), 'manage_options', 'b2b-overview', 'b2b_admin_overview_page' );
+    $hook = add_submenu_page( '', __( 'Change company access', 'eventexpo' ), __( 'Change company access', 'eventexpo' ), 'manage_options', 'b2b-company-access', 'b2b_admin_company_access_page' );
+    add_action( 'load-' . $hook, function () { $GLOBALS['title'] = __( 'Change company access', 'eventexpo' ); } );
 }, 5 );
 add_filter( 'login_redirect', function ( $redirect, $requested, $user ) {
     return $user instanceof WP_User && user_can( $user, 'manage_options' ) && ( ! $requested || untrailingslashit( $requested ) === untrailingslashit( admin_url() ) ) ? admin_url( 'admin.php?page=b2b-overview' ) : $redirect;
@@ -42,7 +42,7 @@ function b2b_admin_upcoming_events_sql() {
         AND (EXISTS (SELECT 1 FROM $wpdb->postmeta t WHERE t.post_id=e.ID AND t.meta_key='_b2b_end_ts' AND CAST(t.meta_value AS SIGNED)>%d)
             OR (NOT EXISTS (SELECT 1 FROM $wpdb->postmeta t WHERE t.post_id=e.ID AND t.meta_key='_b2b_end_ts')
                 AND EXISTS (SELECT 1 FROM $wpdb->postmeta d WHERE d.post_id=e.ID AND d.meta_key='end_date' AND d.meta_value<>'' AND CONCAT(d.meta_value, ' 23:59')>%s)))",
-        time(), wp_date( 'Y-m-d H:i' ) );
+        time(), b2b_local_date( 'Y-m-d H:i' ) );
 }
 function b2b_admin_upcoming_event_ids() {
     global $wpdb;
@@ -73,22 +73,22 @@ function b2b_admin_overview_figures() {
     return $data;
 }
 function b2b_admin_overview_page() {
-    if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Forbidden', '', array( 'response' => 403 ) ); }
+    if ( ! current_user_can( 'manage_options' ) ) { wp_die( __( 'Forbidden', 'eventexpo' ), '', array( 'response' => 403 ) ); }
     $data = b2b_admin_overview_figures(); $companies = admin_url( 'edit.php?post_type=company' );
     $manage = b2b_page_url( 'b2b_manage_event', 'manage-event' );
-    echo '<div class="wrap ee-admin-overview"><h1>EventExpo overview</h1><p>Upcoming events are published events that have not ended, excluding cancelled events.</p><div class="ee-admin-figures">';
+    echo ( '<div class="wrap ee-admin-overview"><h1>' . __( 'EventExpo overview', 'eventexpo' ) . '</h1><p>' . __( 'Upcoming events are published events that have not ended, excluding cancelled events.', 'eventexpo' ) . '</p><div class="ee-admin-figures">' );
     $cards = array(
-        array( 'Registered companies', $data['companies'], add_query_arg( 'b2b_account_status', 'active', $companies ), '<a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_email_confirmation', $companies ) ) . '">' . $data['awaiting'] . ' awaiting confirmation</a> · <a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_admin_review', $companies ) ) . '">' . ( $data['review'] ?? 0 ) . ' awaiting review</a> · <a href="' . esc_url( add_query_arg( 'b2b_account_status', 'deactivated', $companies ) ) . '">' . $data['deactivated'] . ' deactivated</a>' ),
-        array( 'Upcoming events', $data['events'], admin_url( 'edit.php?post_type=event' ), 'Published and in progress' ),
-        array( 'Event registrations', $data['registrations'], $manage, number_format_i18n( $data['registrations_total'] ) . ' active all time' ),
-        array( 'Confirmed B2B meetings', $data['meetings'], $manage . '#ee-meetings', number_format_i18n( $data['meetings_total'] ) . ' confirmed all time (including completed)' ),
+        array( __( 'Registered companies', 'eventexpo' ), $data['companies'], add_query_arg( 'b2b_account_status', 'active', $companies ), '<a href="' . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_email_confirmation', $companies ) ) . '">' . $data['awaiting'] . ( ' ' . __( 'awaiting confirmation', 'eventexpo' ) . '</a> · <a href="' ) . esc_url( add_query_arg( 'b2b_account_status', 'awaiting_admin_review', $companies ) ) . '">' . ( $data['review'] ?? 0 ) . ( ' ' . __( 'awaiting review', 'eventexpo' ) . '</a> · <a href="' ) . esc_url( add_query_arg( 'b2b_account_status', 'deactivated', $companies ) ) . '">' . $data['deactivated'] . ( ' ' . esc_html__( 'deactivated', 'eventexpo' ) . '</a>' ) ),
+        array( __( 'Upcoming events', 'eventexpo' ), $data['events'], admin_url( 'edit.php?post_type=event' ), __( 'Published and in progress', 'eventexpo' ) ),
+        array( __( 'Event registrations', 'eventexpo' ), $data['registrations'], $manage, number_format_i18n( $data['registrations_total'] ) . ' ' . __( 'active all time', 'eventexpo' ) ),
+        array( __( 'Confirmed B2B meetings', 'eventexpo' ), $data['meetings'], $manage . '#ee-meetings', number_format_i18n( $data['meetings_total'] ) . ' ' . __( 'confirmed all time (including completed)', 'eventexpo' ) ),
     );
     foreach ( $cards as $card ) { echo '<article class="ee-admin-card"><h2><a href="' . esc_url( $card[2] ) . '">' . esc_html( $card[0] ) . '</a></h2><strong class="ee-admin-number">' . esc_html( number_format_i18n( $card[1] ) ) . '</strong><p>' . wp_kses_post( $card[3] ) . '</p></article>'; }
-    echo '</div><h2>Next events</h2><table class="widefat striped"><thead><tr><th>Event</th><th>Date</th><th>Registrations</th><th>Places left</th><th>Administration</th></tr></thead><tbody>';
+    echo ( '</div><h2>' . __( 'Next events', 'eventexpo' ) . '</h2><table class="widefat striped"><thead><tr><th>' . __( 'Event', 'eventexpo' ) . '</th><th>' . __( 'Date', 'eventexpo' ) . '</th><th>' . __( 'Registrations', 'eventexpo' ) . '</th><th>' . __( 'Places left', 'eventexpo' ) . '</th><th>' . __( 'Administration', 'eventexpo' ) . '</th></tr></thead><tbody>' );
     foreach ( $data['next'] as $id ) {
         $count = $data['next_counts'][ $id ] ?? 0; $max = get_post_meta( $id, 'max_companies', true ); $start = b2b_event_timestamp( $id, 'start' );
-        echo '<tr><td><a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></td><td>' . esc_html( $start ? wp_date( 'j M Y H:i', $start ) : '—' ) . '</td><td>' . (int) $count . '</td><td>' . esc_html( '' === $max ? 'Unlimited' : max( 0, (int) $max - $count ) ) . '</td><td><a href="' . esc_url( b2b_get_manage_event_url( $id ) ) . '#ee-companies">Registrations</a> · <a href="' . esc_url( b2b_get_manage_event_url( $id ) ) . '#ee-meetings">Meetings</a></td></tr>';
+        echo '<tr><td><a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></td><td>' . esc_html( $start ? b2b_local_date( b2b_date_format( 'j M Y H:i' ), $start ) : '—' ) . '</td><td>' . (int) $count . '</td><td>' . esc_html( '' === $max ? __( 'Unlimited', 'eventexpo' ) : max( 0, (int) $max - $count ) ) . '</td><td><a href="' . esc_url( b2b_get_manage_event_url( $id ) ) . ( '#ee-companies">' . __( 'Registrations', 'eventexpo' ) . '</a> · <a href="' ) . esc_url( b2b_get_manage_event_url( $id ) ) . ( '#ee-meetings">' . __( 'Meetings', 'eventexpo' ) . '</a></td></tr>' );
     }
-    if ( ! $data['next'] ) { echo '<tr><td colspan="5">No upcoming events.</td></tr>'; }
+    if ( ! $data['next'] ) { echo ( '<tr><td colspan="5">' . __( 'No upcoming events.', 'eventexpo' ) . '</td></tr>' ); }
     echo '</tbody></table></div>';
 }

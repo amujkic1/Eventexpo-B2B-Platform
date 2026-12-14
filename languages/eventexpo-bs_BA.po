@@ -1,0 +1,3705 @@
+# Bosnian Latin, ijekavian. Draft translation: native speaker review is required.
+msgid ""
+msgstr "Project-Id-Version: EventExpo B2B Core 1.0.0\nPO-Revision-Date: 2026-12-14 21:00+0100\nLanguage: bs_BA\nLanguage-Team: Bosnian\nLast-Translator: EventExpo draft (native review pending)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\nX-Domain: eventexpo\n"
+
+#. Plugin Name of the plugin
+#: eventexpo-b2b-core.php
+msgid "EventExpo B2B Core"
+msgstr "EventExpo B2B Core"
+
+#. Description of the plugin
+#: eventexpo-b2b-core.php
+msgid "Company accounts, administrator-managed events, and historical registrations."
+msgstr "Računi kompanija, događaji kojima upravljaju administratori i ranije prijave."
+
+#. Author of the plugin
+#: eventexpo-b2b-core.php
+msgid "EventExpo"
+msgstr "EventExpo"
+
+#: includes/admin/companies-admin.php:12
+#: includes/auth/company-accounts.php:11
+#: includes/companies/companies.php:14
+#: includes/registrations/registration-admin.php:73
+#: templates/meetings/admin-list.php:9
+#: templates/registrations/registered-companies.php:28
+msgid "Company"
+msgstr "Kompanija"
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:103
+#: includes/auth/company-auth.php:50
+#: includes/companies/companies.php:61
+#: includes/registrations/registration-admin.php:73
+#: templates/companies/company-profile.php:18
+#: templates/events/participants.php:19
+msgid "Industry"
+msgstr "Djelatnost"
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:67
+#: includes/admin/companies-admin.php:106
+#: includes/auth/company-auth.php:43
+#: includes/auth/company-auth.php:52
+#: includes/registrations/registration-admin.php:73
+#: templates/admin/event-details.php:91
+#: templates/companies/company-profile.php:23
+msgid "Country"
+msgstr "Država"
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:67
+msgid "Account status"
+msgstr "Status računa"
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:145
+#: templates/auth/check-email.php:5
+#: templates/events/registration-action.php:13
+#: templates/registrations/my-registrations.php:12
+#: templates/registrations/my-registrations.php:15
+#: templates/registrations/my-registrations.php:16
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:36
+msgid "Registered"
+msgstr "Prijavljeno"
+
+#: includes/admin/companies-admin.php:12
+#: includes/admin/companies-admin.php:95
+#: includes/events/event-list.php:105
+#: includes/events/events.php:13
+#: includes/events/events.php:20
+#: includes/shared/languages.php:113
+#: includes/shared/presentation.php:136
+#: templates/companies/company-profile.php:5
+#: templates/events/event-list.php:19
+#: templates/events/event-participants.php:15
+#: templates/events/event-public.php:33
+#: templates/landing/landing.php:24
+#: templates/landing/landing.php:207
+msgid "Events"
+msgstr "Događaji"
+
+#: includes/admin/companies-admin.php:63
+#: templates/events/participants.php:21
+msgid "All industries"
+msgstr "Sve djelatnosti"
+
+#: includes/admin/companies-admin.php:67
+msgid "All countries"
+msgstr "Sve države"
+
+#: includes/admin/companies-admin.php:67
+msgid "All account statuses"
+msgstr "Svi statusi računa"
+
+#: includes/admin/companies-admin.php:93
+msgid "Company details"
+msgstr "Podaci o kompaniji"
+
+#: includes/admin/companies-admin.php:94
+#: includes/shared/languages.php:122
+#: templates/landing/landing.php:205
+#: templates/shared/document.php:31
+msgid "Account"
+msgstr "Račun"
+
+#: includes/admin/companies-admin.php:96
+#: templates/meetings/my-meetings.php:4
+msgid "History"
+msgstr "Historija"
+
+#: includes/admin/companies-admin.php:103
+#: includes/landing/landing-admin.php:155
+#: templates/companies/company-profile.php:16
+msgid "Description"
+msgstr "Opis"
+
+#: includes/admin/companies-admin.php:105
+#: templates/companies/company-profile.php:20
+#: templates/events/participant-profile.php:35
+msgid "Business activities"
+msgstr "Poslovne aktivnosti"
+
+#: includes/admin/companies-admin.php:105
+#: templates/companies/company-profile.php:17
+#: templates/events/participant-profile.php:32
+msgid "Products and services"
+msgstr "Proizvodi i usluge"
+
+#: includes/admin/companies-admin.php:106
+#: includes/auth/company-auth.php:53
+#: includes/auth/company-auth.php:148
+#: includes/registrations/registration-admin.php:73
+#: templates/admin/event-details.php:86
+#: templates/companies/company-profile.php:23
+msgid "City"
+msgstr "Grad"
+
+#: includes/admin/companies-admin.php:106
+#: includes/landing/landing-admin.php:168
+#: includes/landing/landing-admin.php:169
+#: templates/companies/company-profile.php:23
+#: templates/landing/landing.php:28
+msgid "Address"
+msgstr "Adresa"
+
+#: includes/admin/companies-admin.php:107
+#: templates/companies/company-profile.php:19
+msgid "Website"
+msgstr "Web-stranica"
+
+#: includes/admin/companies-admin.php:107
+#: includes/landing/landing-admin.php:171
+#: includes/registrations/registration-admin.php:74
+#: includes/shared/presentation.php:203
+#: templates/landing/landing.php:30
+#: templates/registrations/registered-companies.php:28
+msgid "Email"
+msgstr "Email"
+
+#: includes/admin/companies-admin.php:107
+#: includes/landing/landing-admin.php:170
+#: includes/registrations/registration-admin.php:74
+#: templates/companies/company-profile.php:30
+#: templates/landing/landing.php:29
+#: templates/registrations/registered-companies.php:28
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/admin/companies-admin.php:108
+#: includes/registrations/registration-admin.php:73
+#: templates/companies/company-profile.php:15
+msgid "Company ID / tax number"
+msgstr "Matični / porezni broj kompanije"
+
+#: includes/admin/companies-admin.php:113
+#: includes/admin/companies-admin.php:224
+msgid "Company profiles are maintained by their owners."
+msgstr "Profile kompanija uređuju njihovi vlasnici."
+
+#: includes/admin/companies-admin.php:119
+msgid "Registered:"
+msgstr "Datum registracije:"
+
+#: includes/admin/companies-admin.php:145
+#: includes/admin/overview.php:87
+#: includes/events/events.php:14
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/request.php:35
+msgid "Event"
+msgstr "Događaj"
+
+#: includes/admin/companies-admin.php:145
+msgid "Dates"
+msgstr "Datumi"
+
+#: includes/admin/companies-admin.php:145
+#: includes/meetings/meeting-admin.php:38
+#: includes/registrations/registration-admin.php:74
+#: templates/events/event-public.php:85
+#: templates/meetings/admin-list.php:7
+#: templates/registrations/event-registrations.php:14
+#: templates/registrations/registered-companies.php:28
+msgid "Status"
+msgstr "Status"
+
+#: includes/admin/companies-admin.php:145
+msgid "Confirmed meetings"
+msgstr "Potvrđeni sastanci"
+
+#: includes/admin/companies-admin.php:148
+msgid "(deleted event)"
+msgstr "(obrisani događaj)"
+
+#: includes/admin/companies-admin.php:149
+#: includes/events/event-service.php:21
+#: includes/meetings/meeting-storage.php:101
+#: includes/shared/presentation.php:199
+#: templates/events/registration-action.php:13
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:36
+#: templates/registrations/registered-companies.php:37
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#: includes/admin/companies-admin.php:152
+msgid "No event registrations."
+msgstr "Nema prijava na događaje."
+
+#: includes/admin/companies-admin.php:154
+msgid "Show all"
+msgstr "Prikaži sve"
+
+#: includes/admin/companies-admin.php:158
+msgid "No account access changes recorded."
+msgstr "Nema zabilježenih promjena pristupa računu."
+
+#: includes/admin/companies-admin.php:162
+msgid "Deleted administrator"
+msgstr "Obrisani administrator"
+
+#: includes/admin/companies-admin.php:162
+msgid "No reason given."
+msgstr "Razlog nije naveden."
+
+#: includes/admin/companies-admin.php:169
+#: includes/shared/presentation.php:201
+msgid "Deactivate"
+msgstr "Deaktiviraj"
+
+#: includes/admin/companies-admin.php:169
+#: includes/shared/presentation.php:201
+msgid "Reactivate"
+msgstr "Ponovo aktiviraj"
+
+#: includes/admin/companies-admin.php:172
+#: includes/admin/companies-admin.php:179
+#: includes/admin/company-review.php:39
+#: includes/admin/company-review.php:102
+#: includes/admin/company-review.php:113
+#: includes/admin/overview.php:76
+msgid "Forbidden"
+msgstr "Zabranjeno"
+
+#: includes/admin/companies-admin.php:181
+msgid "Invalid account action."
+msgstr "Nevažeća radnja za račun."
+
+#: includes/admin/companies-admin.php:182
+msgid "Deactivate companies"
+msgstr "Deaktiviraj kompanije"
+
+#: includes/admin/companies-admin.php:182
+msgid "Reactivate companies"
+msgstr "Ponovo aktiviraj kompanije"
+
+#: includes/admin/companies-admin.php:184
+msgid "The accounts will lose access, all sessions will end, active registrations will be paused, and future invitations and confirmed meetings will be cancelled. Other companies will receive cancellation notices."
+msgstr "Računi će izgubiti pristup, sve sesije će biti završene, aktivne prijave će biti pauzirane, a budući pozivi i potvrđeni sastanci otkazani. Druge kompanije će dobiti obavijest o otkazivanju."
+
+#: includes/admin/companies-admin.php:184
+msgid "Access will be restored. Paused registrations will be restored where the event has places and has not ended or been cancelled. Meetings stay cancelled."
+msgstr "Pristup će biti vraćen. Pauzirane prijave će biti obnovljene ako na događaju ima slobodnih mjesta i ako događaj nije završen ili otkazan. Sastanci ostaju otkazani."
+
+#: includes/admin/companies-admin.php:184
+msgid "The company will receive an email about this change."
+msgstr "Kompanija će dobiti email o ovoj promjeni."
+
+#: includes/admin/companies-admin.php:186
+msgid "Reason (optional)"
+msgstr "Razlog (nije obavezno)"
+
+#: includes/admin/companies-admin.php:186
+msgid "I confirm this account change."
+msgstr "Potvrđujem ovu promjenu računa."
+
+#: includes/admin/companies-admin.php:186
+#: includes/admin/company-review.php:52
+msgid "Confirm"
+msgstr "Potvrdi"
+
+#: includes/admin/companies-admin.php:186
+#: includes/admin/company-review.php:52
+#: templates/companies/company-profile.php:35
+msgid "Cancel"
+msgstr "Odustani"
+
+#: includes/admin/companies-admin.php:193
+msgid "Account updated."
+msgstr "Račun je ažuriran."
+
+#: includes/admin/companies-admin.php:193
+msgid "Account already has this status."
+msgstr "Račun već ima ovaj status."
+
+#: includes/admin/companies-admin.php:194
+msgid ": registration remains paused."
+msgstr ": prijava ostaje pauzirana."
+
+#: includes/admin/companies-admin.php:204
+msgid "You are not allowed to change these accounts."
+msgstr "Nemate dozvolu za promjenu ovih računa."
+
+#: includes/admin/company-review.php:11
+#: templates/registrations/event-registrations.php:22
+msgid "Approve"
+msgstr "Odobri"
+
+#: includes/admin/company-review.php:11
+#: templates/registrations/event-registrations.php:22
+msgid "Reject"
+msgstr "Odbij"
+
+#: includes/admin/company-review.php:11
+#: includes/admin/company-review.php:43
+msgid "Reopen review"
+msgstr "Ponovo otvori pregled"
+
+#: includes/admin/company-review.php:22
+msgid "Email verified:"
+msgstr "Email je potvrđen:"
+
+#: includes/admin/company-review.php:30
+#: includes/admin/company-status.php:22
+msgid "Awaiting review"
+msgstr "Čeka pregled"
+
+#: includes/admin/company-review.php:33
+msgid "Review company application"
+msgstr "Pregled prijave kompanije"
+
+#: includes/admin/company-review.php:34
+#: includes/admin/company-review.php:43
+msgid "Approve applications"
+msgstr "Odobri prijave"
+
+#: includes/admin/company-review.php:42
+msgid "Invalid review action. Only approval supports multiple companies."
+msgstr "Nevažeća radnja pregleda. Samo odobravanje podržava više kompanija."
+
+#: includes/admin/company-review.php:43
+msgid "Reject application"
+msgstr "Odbij prijavu"
+
+#: includes/admin/company-review.php:43
+#: includes/admin/company-review.php:92
+msgid "Retry company setup"
+msgstr "Ponovi kreiranje kompanije"
+
+#: includes/admin/company-review.php:46
+msgid "Missing account"
+msgstr "Nedostaje račun"
+
+#: includes/admin/company-review.php:47
+msgid "Verified companies will gain access and receive an approval email. Applications which are not eligible will be skipped and reported."
+msgstr "Kompanije s potvrđenim emailom dobit će pristup i email o odobrenju. Prijave koje ne ispunjavaju uslove bit će preskočene i navedene u izvještaju."
+
+#: includes/admin/company-review.php:47
+msgid "The account will stay blocked. The rejection reason is required and will be emailed to the company. Its profile, email and tax ID will be retained."
+msgstr "Račun će ostati blokiran. Razlog odbijanja je obavezan i bit će poslan kompaniji emailom. Profil, email i porezni broj ostaju sačuvani."
+
+#: includes/admin/company-review.php:47
+msgid "The account will stay blocked while its application is reviewed again. Email verification is required before approval."
+msgstr "Račun će ostati blokiran dok se prijava ponovo pregleda. Potvrda emaila je obavezna prije odobrenja."
+
+#: includes/admin/company-review.php:47
+msgid "Retry creation of this account’s company using its saved signup fields. This does not approve the account."
+msgstr "Ponovite kreiranje kompanije koristeći sačuvane podatke za registraciju. Ova radnja ne odobrava račun."
+
+#: includes/admin/company-review.php:51
+msgid "Reason ("
+msgstr "Razlog ("
+
+#: includes/admin/company-review.php:51
+msgid "required; emailed to the company"
+msgstr "obavezno; šalje se kompaniji emailom"
+
+#: includes/admin/company-review.php:52
+msgid "I confirm this review action."
+msgstr "Potvrđujem ovu radnju pregleda."
+
+#: includes/admin/company-review.php:57
+#: includes/admin/company-review.php:91
+msgid "Company application"
+msgstr "Prijava kompanije"
+
+#: includes/admin/company-review.php:58
+msgid "Review action completed."
+msgstr "Pregled je završen."
+
+#: includes/admin/company-review.php:58
+msgid "Already has this decision; no change made."
+msgstr "Ova odluka je već donesena; ništa nije promijenjeno."
+
+#: includes/admin/company-review.php:59
+msgid "The decision was saved, but its email could not be sent. Check mail delivery before contacting the company."
+msgstr "Odluka je sačuvana, ali email nije poslan. Provjerite slanje emaila prije nego što kontaktirate kompaniju."
+
+#: includes/admin/company-review.php:64
+msgid "This account cannot be retried here."
+msgstr "Kreiranje ovog računa nije moguće ponoviti ovdje."
+
+#: includes/admin/company-review.php:66
+msgid "This account already has a company profile."
+msgstr "Ovaj račun već ima profil kompanije."
+
+#: includes/admin/company-review.php:79
+msgid "You are not allowed to review these applications."
+msgstr "Nemate dozvolu za pregled ovih prijava."
+
+#: includes/admin/company-review.php:92
+msgid "The company profile is missing. Approval is blocked until setup succeeds."
+msgstr "Profil kompanije nedostaje. Odobravanje je blokirano dok se profil ne kreira."
+
+#: includes/admin/company-review.php:93
+msgid "Review company details and history"
+msgstr "Pregledaj podatke i historiju kompanije"
+
+#: includes/admin/company-review.php:115
+msgid "Reject company applications individually in EventExpo → Companies, providing a reason."
+msgstr "Prijave kompanija odbijajte pojedinačno u EventExpo → Kompanije, uz navođenje razloga."
+
+#: includes/admin/company-status.php:21
+#: includes/shared/presentation.php:198
+msgid "Active"
+msgstr "Aktivno"
+
+#: includes/admin/company-status.php:21
+msgid "Awaiting email confirmation"
+msgstr "Čeka potvrdu emaila"
+
+#: includes/admin/company-status.php:22
+#: includes/shared/presentation.php:200
+msgid "Deactivated"
+msgstr "Deaktivirano"
+
+#: includes/admin/company-status.php:22
+msgid "No account"
+msgstr "Nema računa"
+
+#: includes/admin/company-status.php:22
+#: includes/shared/presentation.php:198
+#: templates/registrations/event-registrations.php:10
+msgid "Rejected"
+msgstr "Odbijeno"
+
+#: includes/admin/company-status.php:67
+msgid "Company access is busy. Please try again."
+msgstr "Pristup kompaniji je zauzet. Pokušajte ponovo."
+
+#: includes/admin/company-status.php:88
+msgid "Only administrators can change a company account. Administrator accounts are protected."
+msgstr "Samo administratori mogu mijenjati račun kompanije. Administratorski računi su zaštićeni."
+
+#: includes/admin/company-status.php:91
+msgid "Use application review for this company. Deactivation and reactivation apply to previously active accounts."
+msgstr "Za ovu kompaniju koristite pregled prijave. Deaktivacija i ponovna aktivacija odnose se na ranije aktivne račune."
+
+#: includes/admin/company-status.php:92
+msgid "Registration and meeting storage must be installed first."
+msgstr "Prvo treba instalirati pohranu prijava i sastanaka."
+
+#: includes/admin/company-status.php:94
+msgid "Keep the reason to 1,000 characters."
+msgstr "Razlog može imati najviše 1.000 znakova."
+
+#: includes/admin/company-status.php:101
+msgid "Could not read company registrations."
+msgstr "Nije moguće učitati prijave kompanije."
+
+#: includes/admin/company-status.php:105
+msgid "Could not start the account change."
+msgstr "Nije moguće započeti promjenu računa."
+
+#: includes/admin/company-status.php:109
+msgid "Account status could not be saved."
+msgstr "Status računa nije sačuvan."
+
+#: includes/admin/company-status.php:111
+msgid "Registrations could not be paused."
+msgstr "Prijave nije moguće pauzirati."
+
+#: includes/admin/company-status.php:113
+msgid "Company account deactivated."
+msgstr "Račun kompanije je deaktiviran."
+
+#: includes/admin/company-status.php:119
+msgid "Registrations could not be read."
+msgstr "Prijave nije moguće učitati."
+
+#: includes/admin/company-status.php:123
+msgid "Event is cancelled, over or unpublished."
+msgstr "Događaj je otkazan, završen ili nije objavljen."
+
+#: includes/admin/company-status.php:124
+msgid "Company already has an active registration."
+msgstr "Kompanija već ima aktivnu prijavu."
+
+#: includes/admin/company-status.php:125
+msgid "Event is full."
+msgstr "Događaj je popunjen."
+
+#: includes/admin/company-status.php:127
+msgid "Registration could not be restored."
+msgstr "Prijava nije obnovljena."
+
+#: includes/admin/company-status.php:131
+msgid "Company status could not be saved."
+msgstr "Status kompanije nije sačuvan."
+
+#: includes/admin/company-status.php:134
+msgid "History could not be saved."
+msgstr "Historija nije sačuvana."
+
+#: includes/admin/company-status.php:135
+msgid "Account change could not be committed."
+msgstr "Promjena računa nije potvrđena u bazi podataka."
+
+#: includes/admin/company-status.php:145
+msgid "Your account was deactivated"
+msgstr "Vaš račun je deaktiviran"
+
+#: includes/admin/company-status.php:145
+msgid "Your account is active again"
+msgstr "Vaš račun je ponovo aktivan"
+
+#: includes/admin/company-status.php:146
+msgid "Your event registrations are paused and future meetings have been cancelled."
+msgstr "Vaše prijave na događaje su pauzirane, a budući sastanci otkazani."
+
+#: includes/admin/company-status.php:146
+msgid "Eligible event registrations have been restored. Cancelled meetings are not restored."
+msgstr "Prijave koje ispunjavaju uslove su obnovljene. Otkazani sastanci nisu obnovljeni."
+
+#: includes/admin/company-status.php:147
+#, php-format
+msgid "\n\nReason: %s"
+msgstr "\n\nRazlog: %s"
+
+#: includes/admin/company-status.php:150
+#: includes/auth/company-approval.php:118
+#: includes/auth/company-approval.php:189
+msgid "Contact: info@eventexpo.ba"
+msgstr "Kontakt: info@eventexpo.ba"
+
+#: includes/admin/company-status.php:174
+#: includes/auth/company-approval.php:228
+msgid "Your company account is deactivated. Contact info@eventexpo.ba."
+msgstr "Vaš račun kompanije je deaktiviran. Kontaktirajte info@eventexpo.ba."
+
+#: includes/admin/overview.php:19
+#: includes/admin/overview.php:79
+msgid "EventExpo overview"
+msgstr "EventExpo pregled"
+
+#: includes/admin/overview.php:20
+msgid "Overview"
+msgstr "Pregled"
+
+#: includes/admin/overview.php:21
+#: includes/admin/overview.php:22
+msgid "Change company access"
+msgstr "Promijeni pristup kompaniji"
+
+#: includes/admin/overview.php:79
+msgid "Upcoming events are published events that have not ended, excluding cancelled events."
+msgstr "Predstojeći događaji su objavljeni događaji koji nisu završeni, bez otkazanih događaja."
+
+#: includes/admin/overview.php:81
+#: templates/events/manage-event.php:9
+#: templates/events/manage-event.php:12
+#: templates/events/registration-card.php:38
+#: templates/registrations/registered-companies.php:26
+msgid "Registered companies"
+msgstr "Prijavljene kompanije"
+
+#: includes/admin/overview.php:81
+msgid "awaiting confirmation"
+msgstr "čeka potvrdu"
+
+#: includes/admin/overview.php:81
+msgid "awaiting review"
+msgstr "čeka pregled"
+
+#: includes/admin/overview.php:81
+msgid "deactivated"
+msgstr "deaktivirano"
+
+#: includes/admin/overview.php:82
+msgid "Upcoming events"
+msgstr "Predstojeći događaji"
+
+#: includes/admin/overview.php:82
+msgid "Published and in progress"
+msgstr "Objavljeno i u toku"
+
+#: includes/admin/overview.php:83
+#: templates/registrations/event-registrations.php:13
+msgid "Event registrations"
+msgstr "Prijave na događaje"
+
+#: includes/admin/overview.php:83
+msgid "active all time"
+msgstr "aktivnih ukupno"
+
+#: includes/admin/overview.php:84
+msgid "Confirmed B2B meetings"
+msgstr "Potvrđeni B2B sastanci"
+
+#: includes/admin/overview.php:84
+msgid "confirmed all time (including completed)"
+msgstr "potvrđenih ukupno (uključujući završene)"
+
+#: includes/admin/overview.php:87
+msgid "Next events"
+msgstr "Naredni događaji"
+
+#: includes/admin/overview.php:87
+#: templates/meetings/request.php:28
+#: templates/registrations/event-registrations.php:14
+msgid "Date"
+msgstr "Datum"
+
+#: includes/admin/overview.php:87
+#: includes/admin/overview.php:90
+#: templates/events/registration-card.php:21
+msgid "Registrations"
+msgstr "Prijave"
+
+#: includes/admin/overview.php:87
+#: templates/events/registration-card.php:41
+msgid "Places left"
+msgstr "Slobodna mjesta"
+
+#: includes/admin/overview.php:87
+msgid "Administration"
+msgstr "Administracija"
+
+#: includes/admin/overview.php:90
+msgid "Unlimited"
+msgstr "Neograničeno"
+
+#: includes/admin/overview.php:90
+msgid "Meetings"
+msgstr "Sastanci"
+
+#: includes/admin/overview.php:92
+msgid "No upcoming events."
+msgstr "Nema predstojećih događaja."
+
+#: includes/auth/company-accounts.php:36
+msgid "Thank you for registering your company. We have sent an activation link to your business email. Verify your email, then wait for administrator approval before logging in."
+msgstr "Hvala vam što ste registrovali kompaniju. Poslali smo link za aktivaciju na vaš poslovni email. Potvrdite email, a zatim sačekajte odobrenje administratora prije prijave."
+
+#: includes/auth/company-accounts.php:64
+msgid "Agriculture"
+msgstr "Poljoprivreda"
+
+#: includes/auth/company-accounts.php:64
+msgid "Construction"
+msgstr "Građevinarstvo"
+
+#: includes/auth/company-accounts.php:64
+msgid "Energy"
+msgstr "Energetika"
+
+#: includes/auth/company-accounts.php:64
+msgid "Food and beverage"
+msgstr "Hrana i piće"
+
+#: includes/auth/company-accounts.php:64
+msgid "IT and telecommunications"
+msgstr "IT i telekomunikacije"
+
+#: includes/auth/company-accounts.php:65
+msgid "Manufacturing"
+msgstr "Proizvodnja"
+
+#: includes/auth/company-accounts.php:65
+msgid "Metal industry"
+msgstr "Metalna industrija"
+
+#: includes/auth/company-accounts.php:65
+msgid "Services"
+msgstr "Usluge"
+
+#: includes/auth/company-accounts.php:65
+msgid "Tourism and hospitality"
+msgstr "Turizam i ugostiteljstvo"
+
+#: includes/auth/company-accounts.php:65
+msgid "Trade"
+msgstr "Trgovina"
+
+#: includes/auth/company-accounts.php:66
+msgid "Transport and logistics"
+msgstr "Transport i logistika"
+
+#: includes/auth/company-accounts.php:66
+msgid "Wood industry"
+msgstr "Drvna industrija"
+
+#: includes/auth/company-accounts.php:66
+#: includes/events/events.php:115
+msgid "Other"
+msgstr "Ostalo"
+
+#: includes/auth/company-approval.php:27
+msgid "The review record could not be saved."
+msgstr "Zapis o pregledu nije sačuvan."
+
+#: includes/auth/company-approval.php:32
+msgid "The account status could not be saved."
+msgstr "Status računa nije sačuvan."
+
+#: includes/auth/company-approval.php:97
+msgid "The email verification link is invalid or expired."
+msgstr "Link za potvrdu emaila nije važeći ili je istekao."
+
+#: includes/auth/company-approval.php:100
+msgid "Could not start email verification."
+msgstr "Nije moguće započeti potvrdu emaila."
+
+#: includes/auth/company-approval.php:107
+msgid "The verification link could not be consumed."
+msgstr "Link za potvrdu nije moguće iskoristiti."
+
+#: includes/auth/company-approval.php:110
+msgid "Email verification could not be committed."
+msgstr "Potvrda emaila nije sačuvana u bazi podataka."
+
+#: includes/auth/company-approval.php:118
+msgid "Your account is awaiting review"
+msgstr "Vaš račun čeka pregled"
+
+#: includes/auth/company-approval.php:118
+msgid "Your email is verified. Your company account is awaiting administrator approval. We will email you when a decision is made."
+msgstr "Vaš email je potvrđen. Račun kompanije čeka odobrenje administratora. Poslat ćemo vam email kada odluka bude donesena."
+
+#: includes/auth/company-approval.php:136
+msgid "EventExpo B2B: company awaiting review"
+msgstr "EventExpo B2B: kompanija čeka pregled"
+
+#: includes/auth/company-approval.php:137
+msgid "A verified company application is ready for review:"
+msgstr "Prijava kompanije s potvrđenim emailom spremna je za pregled:"
+
+#: includes/auth/company-approval.php:149
+msgid "Only administrators can review company applications. Administrator accounts are protected."
+msgstr "Samo administratori mogu pregledati prijave kompanija. Administratorski računi su zaštićeni."
+
+#: includes/auth/company-approval.php:150
+msgid "Invalid review action."
+msgstr "Nevažeća radnja pregleda."
+
+#: includes/auth/company-approval.php:152
+msgid "Rejection requires a reason of up to 1,000 characters."
+msgstr "Za odbijanje je obavezan razlog do 1.000 znakova."
+
+#: includes/auth/company-approval.php:154
+msgid "Company ownership changed. Reload and review the application again."
+msgstr "Vlasništvo kompanije je promijenjeno. Osvježite stranicu i ponovo pregledajte prijavu."
+
+#: includes/auth/company-approval.php:161
+msgid "This application is not eligible for this action. Email verification and an open review are required before approval or rejection."
+msgstr "Ova radnja nije dostupna za prijavu. Za odobravanje ili odbijanje potrebni su potvrđen email i otvoren pregled."
+
+#: includes/auth/company-approval.php:163
+msgid "Could not start the review."
+msgstr "Nije moguće započeti pregled."
+
+#: includes/auth/company-approval.php:171
+msgid "The company status could not be saved."
+msgstr "Status kompanije nije sačuvan."
+
+#: includes/auth/company-approval.php:172
+msgid "Review history could not be saved."
+msgstr "Historija pregleda nije sačuvana."
+
+#: includes/auth/company-approval.php:173
+msgid "The review could not be committed."
+msgstr "Pregled nije potvrđen u bazi podataka."
+
+#: includes/auth/company-approval.php:182
+msgid "Your company account is approved"
+msgstr "Vaš račun kompanije je odobren"
+
+#: includes/auth/company-approval.php:182
+msgid "Your company application was rejected"
+msgstr "Vaša prijava kompanije je odbijena"
+
+#: includes/auth/company-approval.php:182
+msgid "Your company application is under review again"
+msgstr "Vaša prijava kompanije je ponovo na pregledu"
+
+#: includes/auth/company-approval.php:183
+msgid "Your company account is approved. You can now log in:"
+msgstr "Vaš račun kompanije je odobren. Sada se možete prijaviti:"
+
+#: includes/auth/company-approval.php:184
+msgid "Your application was not approved.\n\nReason:"
+msgstr "Vaša prijava nije odobrena.\n\nRazlog:"
+
+#: includes/auth/company-approval.php:186
+msgid "Your application has been reopened. We will email you when a decision is made."
+msgstr "Vaša prijava je ponovo otvorena. Poslat ćemo vam email kada odluka bude donesena."
+
+#: includes/auth/company-approval.php:225
+msgid "Your company account is awaiting administrator approval. We will email you when a decision is made."
+msgstr "Vaš račun kompanije čeka odobrenje administratora. Poslat ćemo vam email kada odluka bude donesena."
+
+#: includes/auth/company-approval.php:226
+msgid "Your company account is awaiting email verification. Open the verification link in your email, then wait for administrator approval."
+msgstr "Vaš račun kompanije čeka potvrdu emaila. Otvorite link za potvrdu u emailu, a zatim sačekajte odobrenje administratora."
+
+#: includes/auth/company-approval.php:227
+msgid "Your company application was rejected. Check your email for the reason or contact info@eventexpo.ba."
+msgstr "Vaša prijava kompanije je odbijena. Razlog pročitajte u emailu ili kontaktirajte info@eventexpo.ba."
+
+#: includes/auth/company-auth.php:47
+#: includes/auth/company-auth.php:148
+#: templates/companies/company-profile.php:14
+#: templates/events/participants.php:18
+msgid "Company name"
+msgstr "Naziv kompanije"
+
+#: includes/auth/company-auth.php:48
+msgid "Company ID / tax identification number"
+msgstr "Matični / porezni broj kompanije"
+
+#: includes/auth/company-auth.php:49
+msgid "Your company registration or tax number. One account is allowed per company."
+msgstr "Registracijski ili porezni broj kompanije. Dozvoljen je jedan račun po kompaniji."
+
+#: includes/auth/company-auth.php:51
+#: templates/companies/company-profile.php:18
+msgid "Select industry"
+msgstr "Odaberite djelatnost"
+
+#: includes/auth/company-auth.php:54
+msgid "Company website"
+msgstr "Web-stranica kompanije"
+
+#: includes/auth/company-auth.php:56
+msgid "Company description"
+msgstr "Opis kompanije"
+
+#: includes/auth/company-auth.php:60
+msgid "First name"
+msgstr "Ime"
+
+#: includes/auth/company-auth.php:61
+msgid "Last name"
+msgstr "Prezime"
+
+#: includes/auth/company-auth.php:62
+#: includes/auth/company-auth.php:297
+msgid "Business email"
+msgstr "Poslovni email"
+
+#: includes/auth/company-auth.php:64
+msgid "Phone number"
+msgstr "Broj telefona"
+
+#: includes/auth/company-auth.php:65
+msgid "Password"
+msgstr "Lozinka"
+
+#: includes/auth/company-auth.php:66
+msgid "Confirm password"
+msgstr "Potvrdite lozinku"
+
+#: includes/auth/company-auth.php:67
+msgid "Terms and privacy"
+msgstr "Uslovi korištenja i privatnost"
+
+#: includes/auth/company-auth.php:68
+#: includes/auth/language-integration.php:29
+msgid "I accept the terms of use and privacy policy"
+msgstr "Prihvatam uslove korištenja i politiku privatnosti"
+
+#: includes/auth/company-auth.php:71
+#: templates/companies/company-profile.php:13
+msgid "Company information"
+msgstr "Podaci o kompaniji"
+
+#: includes/auth/company-auth.php:72
+msgid "Company representative"
+msgstr "Predstavnik kompanije"
+
+#: includes/auth/company-auth.php:99
+msgid "EventExpo could not rename the registration page. Check whether another page already uses register-company."
+msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite koristi li druga stranica adresu register-company."
+
+#: includes/auth/company-auth.php:110
+#: includes/auth/company-auth.php:307
+#: includes/shared/languages.php:122
+#: templates/auth/company-login.php:13
+#: templates/auth/company-signup.php:31
+#: templates/auth/layout.php:29
+#: templates/auth/layout.php:56
+#: templates/landing/landing.php:39
+#: templates/landing/landing.php:210
+#: templates/shared/app.php:25
+msgid "Register company"
+msgstr "Registruj kompaniju"
+
+#: includes/auth/company-auth.php:112
+#: includes/auth/company-auth.php:302
+#: includes/auth/language-integration.php:45
+#: includes/shared/languages.php:122
+#: templates/auth/company-login.php:19
+#: templates/auth/company-signup.php:26
+#: templates/auth/layout.php:27
+#: templates/auth/layout.php:56
+#: templates/landing/landing.php:37
+#: templates/landing/landing.php:209
+#: templates/shared/app.php:25
+msgid "Log in"
+msgstr "Prijavi se"
+
+#: includes/auth/company-auth.php:152
+#, php-format
+msgid "%s is required."
+msgstr "Polje %s je obavezno."
+
+#: includes/auth/company-auth.php:160
+msgid "Enter a website address starting with http:// or https://."
+msgstr "Unesite adresu web-stranice koja počinje s http:// ili https://."
+
+#: includes/auth/company-auth.php:167
+msgid "Enter a company ID / tax number of 5 to 20 letters or digits."
+msgstr "Unesite matični / porezni broj kompanije od 5 do 20 slova ili cifara."
+
+#: includes/auth/company-auth.php:172
+msgid "Registration is busy. Please try again."
+msgstr "Registracija je trenutno zauzeta. Pokušajte ponovo."
+
+#: includes/auth/company-auth.php:178
+msgid "A company with this company ID / tax number is already registered. Log in or contact EventExpo."
+msgstr "Kompanija s ovim matičnim / poreznim brojem je već registrovana. Prijavite se ili kontaktirajte EventExpo."
+
+#: includes/auth/company-auth.php:222
+#, php-format
+msgid "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\n%s"
+msgstr "Račun kompanije je kreiran, ali profil kompanije nije.\n\nID korisnika: %d\nGreška: %s\n\n%s\n\n%s"
+
+#: includes/auth/company-auth.php:231
+msgid "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists."
+msgstr "Administrator može ponoviti kreiranje kompanije s profila ovog korisnika. Prijava ne može biti odobrena dok kompanija ne postoji."
+
+#: includes/auth/company-auth.php:231
+msgid "The user can retry from My company."
+msgstr "Korisnik može ponoviti postupak na stranici Moja kompanija."
+
+#: includes/auth/company-auth.php:232
+msgid "EventExpo B2B: company setup failed"
+msgstr "EventExpo B2B: kreiranje kompanije nije uspjelo"
+
+#: includes/auth/company-auth.php:271
+msgid "Please enter a valid email address."
+msgstr "Unesite važeću email adresu."
+
+#: includes/auth/company-auth.php:280
+msgid "An account with this email address already exists. Please log in or reset your password."
+msgstr "Račun s ovom email adresom već postoji. Prijavite se ili obnovite lozinku."
+
+#: includes/auth/language-integration.php:44
+msgid "Activate your company account"
+msgstr "Aktivirajte račun kompanije"
+
+#: includes/auth/language-integration.php:44
+msgid "Thank you for registering. Verify your email using the link below. Your application will then be reviewed by an administrator."
+msgstr "Hvala vam na registraciji. Potvrdite email putem linka ispod. Administrator će zatim pregledati vašu prijavu."
+
+#: includes/auth/language-integration.php:44
+msgid "Verify email"
+msgstr "Potvrdi email"
+
+#: includes/auth/language-integration.php:45
+msgid "Welcome to EventExpo"
+msgstr "Dobro došli na EventExpo"
+
+#: includes/auth/language-integration.php:45
+msgid "Your company account is ready. Log in to join events and arrange B2B meetings."
+msgstr "Vaš račun kompanije je spreman. Prijavite se za učešće na događajima i dogovaranje B2B sastanaka."
+
+#: includes/auth/language-integration.php:46
+#: includes/shared/languages.php:122
+#: templates/shared/document.php:31
+msgid "Reset your password"
+msgstr "Obnovite lozinku"
+
+#: includes/auth/language-integration.php:46
+msgid "We received a password reset request for your account. Use the link below to choose a new password. If you did not request this, ignore this email."
+msgstr "Primili smo zahtjev za obnovu lozinke vašeg računa. Putem linka ispod odaberite novu lozinku. Ako niste poslali ovaj zahtjev, zanemarite ovaj email."
+
+#: includes/auth/language-integration.php:47
+msgid "Your password has changed"
+msgstr "Vaša lozinka je promijenjena"
+
+#: includes/auth/language-integration.php:47
+msgid "Your account password has been changed. If you did not make this change, contact EventExpo."
+msgstr "Lozinka vašeg računa je promijenjena. Ako niste izvršili ovu promjenu, kontaktirajte EventExpo."
+
+#: includes/auth/language-integration.php:47
+#: includes/landing/landing-admin.php:166
+#: templates/landing/landing.php:26
+msgid "Contact"
+msgstr "Kontakt"
+
+#: includes/auth/language-integration.php:68
+msgid "Only fill in if you are not human"
+msgstr "Popunite samo ako niste čovjek"
+
+#: includes/companies/companies-directory.php:6
+msgid "The company directory is no longer available."
+msgstr "Imenik kompanija više nije dostupan."
+
+#: includes/companies/companies.php:13
+msgid "Companies"
+msgstr "Kompanije"
+
+#: includes/companies/companies.php:15
+msgid "Add New"
+msgstr "Dodaj"
+
+#: includes/companies/companies.php:16
+msgid "Add New Company"
+msgstr "Dodaj kompaniju"
+
+#: includes/companies/companies.php:17
+msgid "Edit Company"
+msgstr "Uredi kompaniju"
+
+#: includes/companies/companies.php:18
+msgid "New Company"
+msgstr "Nova kompanija"
+
+#: includes/companies/companies.php:19
+msgid "View Company"
+msgstr "Pogledaj kompaniju"
+
+#: includes/companies/companies.php:20
+msgid "Search Companies"
+msgstr "Pretraži kompanije"
+
+#: includes/companies/companies.php:21
+msgid "No companies found"
+msgstr "Nema pronađenih kompanija"
+
+#: includes/companies/companies.php:60
+#: includes/companies/companies.php:70
+msgid "Industries"
+msgstr "Djelatnosti"
+
+#: includes/companies/companies.php:62
+msgid "Search Industries"
+msgstr "Pretraži djelatnosti"
+
+#: includes/companies/companies.php:63
+msgid "All Industries"
+msgstr "Sve djelatnosti"
+
+#: includes/companies/companies.php:64
+msgid "Parent Industry"
+msgstr "Nadređena djelatnost"
+
+#: includes/companies/companies.php:65
+msgid "Parent Industry:"
+msgstr "Nadređena djelatnost:"
+
+#: includes/companies/companies.php:66
+msgid "Edit Industry"
+msgstr "Uredi djelatnost"
+
+#: includes/companies/companies.php:67
+msgid "Update Industry"
+msgstr "Ažuriraj djelatnost"
+
+#: includes/companies/companies.php:68
+msgid "Add New Industry"
+msgstr "Dodaj djelatnost"
+
+#: includes/companies/companies.php:69
+msgid "New Industry Name"
+msgstr "Naziv nove djelatnosti"
+
+#: includes/companies/companies.php:101
+msgid "Not found."
+msgstr "Nije pronađeno."
+
+#: includes/companies/companies.php:101
+msgid "Not found"
+msgstr "Nije pronađeno"
+
+#: includes/companies/company-profile.php:14
+msgid "Please log in to view your company."
+msgstr "Prijavite se da biste vidjeli svoju kompaniju."
+
+#: includes/companies/company-profile.php:39
+msgid "You do not have permission to access this company."
+msgstr "Nemate dozvolu za pristup ovoj kompaniji."
+
+#: includes/companies/company-profile.php:169
+msgid "Company profile updated successfully."
+msgstr "Profil kompanije je uspješno ažuriran."
+
+#: includes/companies/company-profile.php:175
+#: includes/companies/company-service.php:80
+msgid "Company name is required."
+msgstr "Naziv kompanije je obavezan."
+
+#: includes/companies/company-profile.php:197
+#: includes/registrations/registration-requests.php:72
+msgid "Security check failed. Reload the page and try again."
+msgstr "Sigurnosna provjera nije uspjela. Osvježite stranicu i pokušajte ponovo."
+
+#: includes/companies/company-profile.php:201
+msgid "Your company profile has been created."
+msgstr "Profil vaše kompanije je kreiran."
+
+#: includes/companies/company-service.php:72
+msgid "A registered user is required."
+msgstr "Potreban je registrovan korisnik."
+
+#: includes/companies/company-service.php:91
+msgid "Your company could not be created right now. Please try again."
+msgstr "Vaša kompanija trenutno ne može biti kreirana. Pokušajte ponovo."
+
+#: includes/companies/company-service.php:97
+msgid "A company with this company ID / tax number is already registered."
+msgstr "Kompanija s ovim matičnim / poreznim brojem je već registrovana."
+
+#: includes/companies/company-service.php:126
+msgid "Your company profile could not be connected. Please contact EventExpo."
+msgstr "Profil kompanije nije povezan. Kontaktirajte EventExpo."
+
+#: includes/companies/company-service.php:139
+msgid "The company profile could not be updated."
+msgstr "Profil kompanije nije ažuriran."
+
+#: includes/events/event-admin.php:17
+msgid "Event details"
+msgstr "Podaci o događaju"
+
+#: includes/events/event-admin.php:20
+#: includes/events/events.php:22
+#: templates/admin/event-details.php:38
+msgid "Event image"
+msgstr "Slika događaja"
+
+#: includes/events/event-admin.php:192
+msgid "The event was saved as a draft, not published. Fix these details to publish it:"
+msgstr "Događaj je sačuvan kao nacrt i nije objavljen. Za objavljivanje ispravite sljedeće:"
+
+#: includes/events/event-admin.php:193
+msgid "The event is still published with its previous details. These changes were not saved:"
+msgstr "Događaj je i dalje objavljen s prethodnim podacima. Sljedeće promjene nisu sačuvane:"
+
+#: includes/events/event-admin.php:194
+msgid "Saved. Before this event can be published, fix these details:"
+msgstr "Sačuvano. Prije objavljivanja događaja ispravite sljedeće podatke:"
+
+#: includes/events/event-admin.php:217
+#: templates/admin/event-details.php:49
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Starts"
+msgstr "Počinje"
+
+#: includes/events/event-admin.php:218
+#: templates/admin/event-details.php:109
+msgid "Event status"
+msgstr "Status događaja"
+
+#: includes/events/event-list.php:70
+#: includes/events/event-public-profile.php:79
+#: includes/events/event-service.php:12
+#: includes/notifications/event-notifications.php:73
+#: includes/notifications/event-notifications.php:150
+#: templates/events/event-public.php:29
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/admin-list.php:16
+#: templates/meetings/calendar.php:21
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:15
+#: templates/meetings/request.php:36
+#: templates/meetings/row.php:10
+msgid "Online"
+msgstr "Online"
+
+#: includes/events/event-list.php:81
+msgid "Events are available to registered companies. Please log in."
+msgstr "Događaji su dostupni registrovanim kompanijama. Prijavite se."
+
+#: includes/events/event-list.php:106
+#: includes/shared/languages.php:114
+#: includes/shared/presentation.php:141
+#: templates/registrations/my-registrations.php:45
+msgid "My registrations"
+msgstr "Moje prijave"
+
+#: includes/events/event-list.php:107
+#: includes/shared/languages.php:115
+#: includes/shared/presentation.php:140
+#: templates/meetings/my-meetings.php:2
+msgid "My meetings"
+msgstr "Moji sastanci"
+
+#: includes/events/event-list.php:108
+#: includes/shared/languages.php:115
+#: templates/notifications/notifications.php:15
+#: templates/shared/app.php:21
+msgid "Notifications"
+msgstr "Obavijesti"
+
+#: includes/events/event-public-profile.php:16
+msgid "Event not found."
+msgstr "Događaj nije pronađen."
+
+#: includes/events/event-public-profile.php:25
+msgid "Company not found."
+msgstr "Kompanija nije pronađena."
+
+#: includes/events/event-public-profile.php:38
+msgid "Participants are shown to companies registered for this event."
+msgstr "Učesnici su prikazani kompanijama prijavljenim na ovaj događaj."
+
+#: includes/events/event-service.php:12
+#: templates/events/event-public.php:29
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/admin-list.php:16
+#: templates/meetings/calendar.php:21
+#: templates/meetings/request.php:15
+#: templates/meetings/row.php:10
+msgid "In person"
+msgstr "Uživo"
+
+#: includes/events/event-service.php:12
+msgid "Hybrid"
+msgstr "Hibridno"
+
+#: includes/events/event-service.php:17
+#: includes/shared/presentation.php:190
+msgid "Draft"
+msgstr "Nacrt"
+
+#: includes/events/event-service.php:18
+#: includes/shared/presentation.php:190
+msgid "Published"
+msgstr "Objavljeno"
+
+#: includes/events/event-service.php:19
+msgid "In progress"
+msgstr "U toku"
+
+#: includes/events/event-service.php:20
+#: includes/meetings/meeting-storage.php:101
+msgid "Completed"
+msgstr "Završeno"
+
+#: includes/events/event-service.php:123
+msgid "The event must end after it starts."
+msgstr "Događaj mora završiti nakon početka."
+
+#: includes/events/event-service.php:126
+msgid "The registration deadline must be before the event starts."
+msgstr "Rok za prijavu mora biti prije početka događaja."
+
+#: includes/events/event-service.php:139
+msgid "Enter the event name."
+msgstr "Unesite naziv događaja."
+
+#: includes/events/event-service.php:142
+msgid "Enter the detailed description."
+msgstr "Unesite detaljan opis."
+
+#: includes/events/event-service.php:145
+msgid "Choose an event type."
+msgstr "Odaberite vrstu događaja."
+
+#: includes/events/event-service.php:148
+msgid "Enter a short description."
+msgstr "Unesite kratak opis."
+
+#: includes/events/event-service.php:150
+msgid "Keep the short description to 300 characters."
+msgstr "Kratak opis može imati najviše 300 znakova."
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:100
+msgid "start"
+msgstr "početak"
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:101
+msgid "end"
+msgstr "završetak"
+
+#: includes/events/event-service.php:153
+#: includes/notifications/event-notifications.php:102
+msgid "registration deadline"
+msgstr "rok za prijavu"
+
+#: includes/events/event-service.php:159
+#, php-format
+msgid "Enter the %s date and time."
+msgstr "Unesite datum i vrijeme za %s."
+
+#: includes/events/event-service.php:160
+#, php-format
+msgid "Enter a valid %s date and time."
+msgstr "Unesite važeći datum i vrijeme za %s."
+
+#: includes/events/event-service.php:166
+msgid "Choose the event format."
+msgstr "Odaberite format događaja."
+
+#: includes/events/event-service.php:168
+msgid "venue"
+msgstr "mjesto održavanja"
+
+#: includes/events/event-service.php:168
+msgid "city"
+msgstr "grad"
+
+#: includes/events/event-service.php:168
+msgid "country"
+msgstr "državu"
+
+#: includes/events/event-service.php:170
+#, php-format
+msgid "Enter the %s: it is required unless the event is online."
+msgstr "Unesite %s: podatak je obavezan osim za online događaje."
+
+#: includes/events/event-service.php:175
+msgid "In-person meetings need an in-person or hybrid event."
+msgstr "Za sastanke uživo potreban je događaj uživo ili hibridni događaj."
+
+#: includes/events/event-service.php:178
+msgid "Enter the maximum number of companies as a whole number above zero, or leave it empty."
+msgstr "Unesite maksimalan broj kompanija kao cijeli broj veći od nule ili ostavite prazno."
+
+#: includes/events/event-service.php:263
+msgid "Only a published or running event can be cancelled."
+msgstr "Moguće je otkazati samo objavljen događaj ili događaj u toku."
+
+#: includes/events/event-service.php:288
+#: includes/shared/presentation.php:184
+msgid "Date to be announced"
+msgstr "Datum će biti objavljen naknadno"
+
+#: includes/events/events.php:15
+msgid "Search Events"
+msgstr "Pretraži događaje"
+
+#: includes/events/events.php:16
+msgid "All Events"
+msgstr "Svi događaji"
+
+#: includes/events/events.php:17
+msgid "Edit Event"
+msgstr "Uredi događaj"
+
+#: includes/events/events.php:18
+msgid "Add New Event"
+msgstr "Dodaj događaj"
+
+#: includes/events/events.php:19
+msgid "New Event"
+msgstr "Novi događaj"
+
+#: includes/events/events.php:23
+msgid "Set event image"
+msgstr "Postavi sliku događaja"
+
+#: includes/events/events.php:24
+msgid "Remove event image"
+msgstr "Ukloni sliku događaja"
+
+#: includes/events/events.php:25
+msgid "Use as event image"
+msgstr "Koristi kao sliku događaja"
+
+#: includes/events/events.php:69
+#: includes/events/events.php:79
+msgid "Event Types"
+msgstr "Vrste događaja"
+
+#: includes/events/events.php:70
+msgid "Event Type"
+msgstr "Vrsta događaja"
+
+#: includes/events/events.php:71
+msgid "Search Event Types"
+msgstr "Pretraži vrste događaja"
+
+#: includes/events/events.php:72
+msgid "All Event Types"
+msgstr "Sve vrste događaja"
+
+#: includes/events/events.php:73
+msgid "Parent Event Type"
+msgstr "Nadređena vrsta događaja"
+
+#: includes/events/events.php:74
+msgid "Parent Event Type:"
+msgstr "Nadređena vrsta događaja:"
+
+#: includes/events/events.php:75
+msgid "Edit Event Type"
+msgstr "Uredi vrstu događaja"
+
+#: includes/events/events.php:76
+msgid "Update Event Type"
+msgstr "Ažuriraj vrstu događaja"
+
+#: includes/events/events.php:77
+msgid "Add New Event Type"
+msgstr "Dodaj vrstu događaja"
+
+#: includes/events/events.php:78
+msgid "New Event Type Name"
+msgstr "Naziv nove vrste događaja"
+
+#: includes/events/events.php:115
+msgid "Trade fair"
+msgstr "Sajam"
+
+#: includes/events/events.php:115
+msgid "Conference"
+msgstr "Konferencija"
+
+#: includes/events/events.php:115
+msgid "Business forum"
+msgstr "Poslovni forum"
+
+#: includes/events/events.php:115
+msgid "Workshop"
+msgstr "Radionica"
+
+#: includes/events/events.php:115
+msgid "Networking event"
+msgstr "Događaj umrežavanja"
+
+#: includes/events/manage-event.php:14
+#: includes/events/manage-event.php:39
+#: includes/events/manage-event.php:59
+#: includes/registrations/registration-tools.php:50
+msgid "Access denied."
+msgstr "Pristup je odbijen."
+
+#: includes/events/manage-event.php:35
+msgid "Please log in to manage an event."
+msgstr "Prijavite se da biste upravljali događajem."
+
+#: includes/events/manage-event.php:52
+msgid "Invalid event."
+msgstr "Nevažeći događaj."
+
+#: includes/events/manage-event.php:67
+msgid "Registration field added successfully."
+msgstr "Polje za prijavu je uspješno dodano."
+
+#: includes/events/manage-event.php:68
+msgid "Registration field updated successfully."
+msgstr "Polje za prijavu je uspješno ažurirano."
+
+#: includes/events/manage-event.php:69
+msgid "Registration field deleted. Historical answers are preserved."
+msgstr "Polje za prijavu je obrisano. Raniji odgovori su sačuvani."
+
+#: includes/landing/landing-admin.php:7
+#: includes/landing/landing-admin.php:125
+msgid "Landing page"
+msgstr "Početna stranica"
+
+#: includes/landing/landing-admin.php:49
+msgid "The map link was not saved. Use the embed link from Google Maps (Share → Embed a map), starting with https://www.google.com/maps/embed."
+msgstr "Link mape nije sačuvan. Koristite link za ugrađivanje iz Google Maps (Podijeli → Ugradi mapu), koji počinje s https://www.google.com/maps/embed."
+
+#: includes/landing/landing-admin.php:53
+msgid "The email address was not saved because it is not valid."
+msgstr "Email adresa nije sačuvana jer nije važeća."
+
+#: includes/landing/landing-admin.php:96
+msgid "Remove"
+msgstr "Ukloni"
+
+#: includes/landing/landing-admin.php:101
+msgid "Choose photos"
+msgstr "Odaberi fotografije"
+
+#: includes/landing/landing-admin.php:101
+msgid "Choose photo"
+msgstr "Odaberi fotografiju"
+
+#: includes/landing/landing-admin.php:103
+msgid "Choose gallery photos"
+msgstr "Odaberi fotografije galerije"
+
+#: includes/landing/landing-admin.php:103
+msgid "Choose a photo"
+msgstr "Odaberi fotografiju"
+
+#: includes/landing/landing-admin.php:126
+#, php-format
+msgid "The public home page of the site. The association name is the site title (%s). Sections without content are not shown; events are never listed publicly."
+msgstr "Javna početna stranica. Naziv udruženja je naslov stranice (%s). Odjeljci bez sadržaja se ne prikazuju; događaji se nikada ne prikazuju javno."
+
+#: includes/landing/landing-admin.php:126
+msgid "Settings → General"
+msgstr "Postavke → Općenito"
+
+#: includes/landing/landing-admin.php:128
+#, php-format
+msgid "The landing page is not the site’s front page. Choose the page with %1$s under %2$s."
+msgstr "Odredišna stranica nije početna stranica web-stranice. Odaberite stranicu s %1$s u %2$s."
+
+#: includes/landing/landing-admin.php:128
+msgid "Settings → Reading"
+msgstr "Postavke → Čitanje"
+
+#: includes/landing/landing-admin.php:132
+msgid "Main text fields are Bosnian. English fields fall back to the main text when left empty. Photos and contact details are shared."
+msgstr "Glavna tekstualna polja su na bosanskom. Ako su engleska polja prazna, koristi se glavni tekst. Fotografije i kontakt podaci su zajednički."
+
+#: includes/landing/landing-admin.php:133
+msgid "Hero"
+msgstr "Uvodni dio"
+
+#: includes/landing/landing-admin.php:135
+#: includes/landing/landing-admin.php:136
+msgid "Headline"
+msgstr "Glavni naslov"
+
+#: includes/landing/landing-admin.php:136
+#: includes/landing/landing-admin.php:138
+#: includes/landing/landing-admin.php:144
+#: includes/landing/landing-admin.php:169
+#: includes/landing/landing-admin.php:173
+#, php-format
+msgid "%s (English)"
+msgstr "%s (engleski)"
+
+#: includes/landing/landing-admin.php:137
+#: includes/landing/landing-admin.php:138
+msgid "Introduction"
+msgstr "Uvod"
+
+#: includes/landing/landing-admin.php:139
+msgid "Background photo"
+msgstr "Pozadinska fotografija"
+
+#: includes/landing/landing-admin.php:141
+#: templates/landing/landing.php:23
+#: templates/landing/landing.php:87
+msgid "About us"
+msgstr "O nama"
+
+#: includes/landing/landing-admin.php:143
+#: includes/landing/landing-admin.php:144
+msgid "About the association"
+msgstr "O udruženju"
+
+#: includes/landing/landing-admin.php:143
+msgid "One paragraph per line: when it was founded, who its members are, which region it serves."
+msgstr "Jedan odlomak po redu: kada je osnovano, ko su članovi, koju regiju pokriva."
+
+#: includes/landing/landing-admin.php:145
+msgid "Photo"
+msgstr "Fotografija"
+
+#: includes/landing/landing-admin.php:147
+msgid "Event types"
+msgstr "Vrste događaja"
+
+#: includes/landing/landing-admin.php:148
+msgid "Leave a title empty to hide that card."
+msgstr "Ostavite naslov prazan da sakrijete karticu."
+
+#: includes/landing/landing-admin.php:152
+#: includes/meetings/meeting-admin.php:38
+#: templates/events/event-public.php:86
+#: templates/meetings/admin-list.php:8
+#: templates/meetings/request.php:36
+msgid "Type"
+msgstr "Vrsta"
+
+#: includes/landing/landing-admin.php:154
+msgid "Title"
+msgstr "Naslov"
+
+#: includes/landing/landing-admin.php:156
+msgid "Title (English)"
+msgstr "Naslov (engleski)"
+
+#: includes/landing/landing-admin.php:157
+msgid "Description (English)"
+msgstr "Opis (engleski)"
+
+#: includes/landing/landing-admin.php:163
+#: templates/landing/landing.php:25
+#: templates/landing/landing.php:131
+msgid "Gallery"
+msgstr "Galerija"
+
+#: includes/landing/landing-admin.php:164
+msgid "Photos from past events, up to 24. The photo caption from the media library is shown under each photo."
+msgstr "Fotografije s ranijih događaja, najviše 24. Opis fotografije iz medijske biblioteke prikazuje se ispod svake fotografije."
+
+#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:173
+#: templates/landing/landing.php:31
+msgid "Working hours"
+msgstr "Radno vrijeme"
+
+#: includes/landing/landing-admin.php:172
+msgid "For example: Monday–Friday, 9:00–17:00"
+msgstr "Naprimjer: ponedjeljak–petak, 9:00–17:00"
+
+#: includes/landing/landing-admin.php:174
+msgid "Map embed link"
+msgstr "Link za ugrađivanje mape"
+
+#: includes/landing/landing-admin.php:174
+msgid "Optional. In Google Maps choose Share → Embed a map and paste the link from the src=\"…\" part."
+msgstr "Nije obavezno. U Google Maps odaberite Podijeli → Ugradi mapu i zalijepite link iz dijela src=\"…\"."
+
+#: includes/landing/landing.php:18
+msgid "Where companies meet the right partners"
+msgstr "Mjesto gdje kompanije pronalaze prave partnere"
+
+#: includes/landing/landing.php:19
+msgid "We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants."
+msgstr "Organizujemo sajmove, konferencije, poslovne forume i događaje umrežavanja. Registrujte kompaniju jednom, učestvujte na našim događajima i dogovarajte B2B sastanke s drugim učesnicima."
+
+#: includes/landing/landing.php:24
+msgid "Trade fairs"
+msgstr "Sajmovi"
+
+#: includes/landing/landing.php:24
+msgid "Exhibit your products and meet buyers and suppliers face to face."
+msgstr "Predstavite proizvode i upoznajte kupce i dobavljače uživo."
+
+#: includes/landing/landing.php:25
+msgid "Conferences"
+msgstr "Konferencije"
+
+#: includes/landing/landing.php:25
+msgid "Talks and panels on the topics that shape your industry."
+msgstr "Predavanja i paneli o temama koje oblikuju vašu djelatnost."
+
+#: includes/landing/landing.php:26
+msgid "Business forums"
+msgstr "Poslovni forumi"
+
+#: includes/landing/landing.php:26
+msgid "Focused discussions between companies, institutions and experts."
+msgstr "Usmjerene diskusije između kompanija, institucija i stručnjaka."
+
+#: includes/landing/landing.php:27
+msgid "Networking events"
+msgstr "Događaji umrežavanja"
+
+#: includes/landing/landing.php:27
+msgid "Informal evenings to meet people from other companies."
+msgstr "Neformalne večeri za upoznavanje ljudi iz drugih kompanija."
+
+#: includes/landing/landing.php:132
+#: includes/shared/languages.php:113
+#: templates/auth/layout.php:41
+msgid "Home"
+msgstr "Početna"
+
+#: includes/meetings/meeting-admin.php:34
+msgid "You are not allowed to export these meetings."
+msgstr "Nemate dozvolu za izvoz ovih sastanaka."
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Meeting ID"
+msgstr "ID sastanka"
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Sender"
+msgstr "Pošiljalac"
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Recipient"
+msgstr "Primalac"
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Start (Europe/Sarajevo)"
+msgstr "Početak (Europe/Sarajevo)"
+
+#: includes/meetings/meeting-admin.php:38
+msgid "End (Europe/Sarajevo)"
+msgstr "Završetak (Europe/Sarajevo)"
+
+#: includes/meetings/meeting-admin.php:38
+msgid "Place or link"
+msgstr "Mjesto ili link"
+
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/request.php:31
+msgid "Message"
+msgstr "Poruka"
+
+#: includes/meetings/meeting-admin.php:38
+#: templates/meetings/action.php:7
+msgid "Cancellation reason"
+msgstr "Razlog otkazivanja"
+
+#: includes/meetings/meeting-admin.php:65
+msgid "Enter valid interval times."
+msgstr "Unesite važeća vremena intervala."
+
+#: includes/meetings/meeting-admin.php:69
+#, php-format
+msgid "Last %d minutes unused."
+msgstr "Posljednjih %d minuta nije iskorišteno."
+
+#: includes/meetings/meeting-admin.php:71
+#, php-format
+msgid "%d confirmed meetings fall outside the proposed times. Existing meetings are kept; review and cancel them in the event workspace if needed."
+msgstr "%d potvrđenih sastanaka je izvan predloženih termina. Postojeći sastanci su sačuvani; po potrebi ih pregledajte i otkažite u radnom prostoru događaja."
+
+#: includes/meetings/meeting-notifications.php:25
+msgid "New B2B invitation"
+msgstr "Novi B2B poziv"
+
+#: includes/meetings/meeting-notifications.php:25
+msgid "Invitation accepted"
+msgstr "Poziv je prihvaćen"
+
+#: includes/meetings/meeting-notifications.php:26
+msgid "Invitation declined"
+msgstr "Poziv je odbijen"
+
+#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:27
+msgid "Meeting cancelled"
+msgstr "Sastanak je otkazan"
+
+#: includes/meetings/meeting-notifications.php:27
+msgid "Upcoming meeting"
+msgstr "Predstojeći sastanak"
+
+#: includes/meetings/meeting-notifications.php:30
+#, php-format
+msgid "%1$s: meeting with %2$s for %3$s on %4$s (Europe/Sarajevo)."
+msgstr "%1$s: sastanak s kompanijom %2$s za %3$s, %4$s (Europe/Sarajevo)."
+
+#: includes/meetings/meeting-notifications.php:34
+msgid "Online; meeting link to follow."
+msgstr "Online; link sastanka slijedi naknadno."
+
+#: includes/meetings/meeting-pages.php:8
+msgid "Both companies must be registered for this event to request a meeting."
+msgstr "Obje kompanije moraju biti prijavljene na događaj da bi zatražile sastanak."
+
+#: includes/meetings/meeting-pages.php:65
+msgid "Log in with a company account to see your meetings."
+msgstr "Prijavite se računom kompanije da biste vidjeli svoje sastanke."
+
+#: includes/meetings/meeting-pages.php:86
+msgid "Meeting updated."
+msgstr "Sastanak je ažuriran."
+
+#: includes/meetings/meeting-pages.php:93
+msgid "Invitation sent. The time is reserved when the recipient accepts."
+msgstr "Poziv je poslan. Termin se rezerviše kada primalac prihvati poziv."
+
+#: includes/meetings/meeting-service.php:5
+msgid "This meeting is not available to your company."
+msgstr "Ovaj sastanak nije dostupan vašoj kompaniji."
+
+#: includes/meetings/meeting-service.php:6
+msgid "Both companies must have an active registration for this event."
+msgstr "Obje kompanije moraju imati aktivnu prijavu na ovaj događaj."
+
+#: includes/meetings/meeting-service.php:7
+msgid "Choose another company for your meeting."
+msgstr "Odaberite drugu kompaniju za sastanak."
+
+#: includes/meetings/meeting-service.php:8
+msgid "This meeting type is not available for the event."
+msgstr "Ova vrsta sastanka nije dostupna za događaj."
+
+#: includes/meetings/meeting-service.php:9
+msgid "Choose a future start time on the hour or half hour, between 08:00 and 20:00 Sarajevo time."
+msgstr "Odaberite budući termin na puni sat ili pola sata, između 08:00 i 20:00 po sarajevskom vremenu."
+
+#: includes/meetings/meeting-service.php:10
+msgid "Choose one of the available event time slots."
+msgstr "Odaberite jedan od dostupnih termina događaja."
+
+#: includes/meetings/meeting-service.php:11
+msgid "One of the companies already has a confirmed meeting at this time. The invitation remains pending if it has already been sent."
+msgstr "Jedna kompanija već ima potvrđen sastanak u ovom terminu. Ako je poziv već poslan, ostaje na čekanju."
+
+#: includes/meetings/meeting-service.php:12
+msgid "The meeting area is full at this time. Choose another slot."
+msgstr "Prostor za sastanke je popunjen u ovom terminu. Odaberite drugi termin."
+
+#: includes/meetings/meeting-service.php:13
+msgid "You have already sent this company an invitation for this time."
+msgstr "Ovoj kompaniji ste već poslali poziv za ovaj termin."
+
+#: includes/meetings/meeting-service.php:14
+msgid "Keep your message to 500 characters."
+msgstr "Poruka može imati najviše 500 znakova."
+
+#: includes/meetings/meeting-service.php:15
+msgid "This action is no longer available. Refresh to see the current meeting status."
+msgstr "Ova radnja više nije dostupna. Osvježite stranicu za trenutni status sastanka."
+
+#: includes/meetings/meeting-service.php:16
+msgid "Enter a valid meeting link starting with https:// or http://."
+msgstr "Unesite važeći link sastanka koji počinje s https:// ili http://."
+
+#: includes/meetings/meeting-service.php:17
+msgid "Enter a reason for cancelling this meeting (up to 500 characters)."
+msgstr "Unesite razlog otkazivanja sastanka (najviše 500 znakova)."
+
+#: includes/meetings/meeting-service.php:18
+msgid "Meetings are temporarily unavailable. Please try again."
+msgstr "Sastanci su privremeno nedostupni. Pokušajte ponovo."
+
+#: includes/meetings/meeting-service.php:19
+msgid "Confirm this action and try again."
+msgstr "Potvrdite ovu radnju i pokušajte ponovo."
+
+#: includes/meetings/meeting-service.php:143
+msgid "Event registration cancelled."
+msgstr "Prijava na događaj je otkazana."
+
+#: includes/meetings/meeting-service.php:143
+msgid "Event cancelled."
+msgstr "Događaj je otkazan."
+
+#: includes/meetings/meeting-slots.php:27
+msgid "Enter a whole number above zero, or leave empty for no limit."
+msgstr "Unesite cijeli broj veći od nule ili ostavite prazno za neograničeno."
+
+#: includes/meetings/meeting-slots.php:30
+msgid "Add at least one B2B meeting interval before publishing."
+msgstr "Dodajte barem jedan interval B2B sastanaka prije objavljivanja."
+
+#: includes/meetings/meeting-slots.php:36
+msgid "Enter valid times with the end after the start."
+msgstr "Unesite važeće vrijeme završetka nakon početka."
+
+#: includes/meetings/meeting-slots.php:37
+msgid "The interval must fall within the event dates and times."
+msgstr "Interval mora biti unutar datuma i vremena događaja."
+
+#: includes/meetings/meeting-slots.php:38
+msgid "An interval must contain at least one complete 30-minute slot."
+msgstr "Interval mora sadržavati barem jedan puni termin od 30 minuta."
+
+#: includes/meetings/meeting-slots.php:41
+msgid "Meeting intervals must not overlap."
+msgstr "Intervali sastanaka ne smiju se preklapati."
+
+#: includes/meetings/meeting-storage.php:101
+#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:197
+#: templates/registrations/event-registrations.php:10
+msgid "Pending"
+msgstr "Na čekanju"
+
+#: includes/meetings/meeting-storage.php:101
+#: templates/meetings/my-meetings.php:4
+msgid "Confirmed"
+msgstr "Potvrđeno"
+
+#: includes/meetings/meeting-storage.php:101
+msgid "Declined"
+msgstr "Odbijeno"
+
+#: includes/meetings/meeting-storage.php:101
+msgid "Expired"
+msgstr "Isteklo"
+
+#: includes/notifications/event-notifications.php:25
+#: includes/registrations/notifications.php:39
+msgid "EventExpo B2B:"
+msgstr "EventExpo B2B:"
+
+#: includes/notifications/event-notifications.php:62
+#, php-format
+msgid "Your company is registered for %s."
+msgstr "Vaša kompanija je prijavljena na %s."
+
+#: includes/notifications/event-notifications.php:63
+msgid "Registration confirmed"
+msgstr "Prijava je potvrđena"
+
+#: includes/notifications/event-notifications.php:64
+#, php-format
+msgid "Your company %s is registered for %s.\n\nWhen: %s\nWhere: %s\n\nSee the event: %s\nYour registrations: %s"
+msgstr "Vaša kompanija %s je prijavljena na %s.\n\nVrijeme: %s\nMjesto: %s\n\nPogledajte događaj: %s\nVaše prijave: %s"
+
+#: includes/notifications/event-notifications.php:73
+#: includes/notifications/event-notifications.php:150
+msgid "To be announced"
+msgstr "Bit će objavljeno naknadno"
+
+#: includes/notifications/event-notifications.php:85
+#, php-format
+msgid "%s has been cancelled."
+msgstr "%s je otkazan."
+
+#: includes/notifications/event-notifications.php:86
+#: templates/events/registration-card.php:20
+#: templates/registrations/my-registrations.php:15
+msgid "Event cancelled"
+msgstr "Događaj je otkazan"
+
+#: includes/notifications/event-notifications.php:87
+#, php-format
+msgid "%s has been cancelled. Your company's registration no longer applies.\n\nSee the event: %s"
+msgstr "%s je otkazan. Prijava vaše kompanije više ne važi.\n\nPogledajte događaj: %s"
+
+#: includes/notifications/event-notifications.php:99
+msgid "name"
+msgstr "naziv"
+
+#: includes/notifications/event-notifications.php:103
+msgid "format"
+msgstr "format"
+
+#: includes/notifications/event-notifications.php:104
+msgid "location"
+msgstr "lokacija"
+
+#: includes/notifications/event-notifications.php:140
+#, php-format
+msgid "%s has changed: %s."
+msgstr "Promjene za %s: %s."
+
+#: includes/notifications/event-notifications.php:141
+msgid "Event changed"
+msgstr "Događaj je promijenjen"
+
+#: includes/notifications/event-notifications.php:142
+#, php-format
+msgid "%s has changed: %s.\n\nWhen: %s\nWhere: %s\nRegistration deadline: %s\n\nSee the event: %s"
+msgstr "Promjene za %s: %s.\n\nVrijeme: %s\nMjesto: %s\nRok za prijavu: %s\n\nPogledajte događaj: %s"
+
+#: includes/notifications/event-notifications.php:151
+msgid "None"
+msgstr "Nema"
+
+#: includes/notifications/notification-center.php:146
+msgid "Please log in to see your notifications."
+msgstr "Prijavite se da biste vidjeli obavijesti."
+
+#: includes/registrations/company-registrations.php:116
+msgid "Your company is registered for this event."
+msgstr "Vaša kompanija je prijavljena na ovaj događaj."
+
+#: includes/registrations/company-registrations.php:117
+msgid "Only registered companies can register for events."
+msgstr "Samo registrovane kompanije mogu se prijaviti na događaje."
+
+#: includes/registrations/company-registrations.php:118
+msgid "This event is not available."
+msgstr "Ovaj događaj nije dostupan."
+
+#: includes/registrations/company-registrations.php:119
+#: templates/events/event-public.php:39
+#: templates/events/registration-card.php:24
+msgid "This event has been cancelled."
+msgstr "Ovaj događaj je otkazan."
+
+#: includes/registrations/company-registrations.php:120
+msgid "Registration has closed: the event has already started."
+msgstr "Prijave su zatvorene: događaj je već počeo."
+
+#: includes/registrations/company-registrations.php:121
+msgid "Registration is not open for this event."
+msgstr "Prijave na ovaj događaj nisu otvorene."
+
+#: includes/registrations/company-registrations.php:122
+msgid "The registration deadline has passed."
+msgstr "Rok za prijavu je istekao."
+
+#: includes/registrations/company-registrations.php:123
+msgid "Your company is already registered for this event."
+msgstr "Vaša kompanija je već prijavljena na ovaj događaj."
+
+#: includes/registrations/company-registrations.php:124
+msgid "This event is full."
+msgstr "Ovaj događaj je popunjen."
+
+#: includes/registrations/company-registrations.php:125
+msgid "Registration is temporarily unavailable. Please try again."
+msgstr "Prijave su privremeno nedostupne. Pokušajte ponovo."
+
+#: includes/registrations/company-registrations.php:126
+msgid "Your registration has been cancelled."
+msgstr "Vaša prijava je otkazana."
+
+#: includes/registrations/company-registrations.php:127
+msgid "This registration could not be found or is already cancelled."
+msgstr "Prijava nije pronađena ili je već otkazana."
+
+#: includes/registrations/company-registrations.php:128
+msgid "This registration can no longer be cancelled: the event has started or was cancelled."
+msgstr "Prijavu više nije moguće otkazati: događaj je počeo ili je otkazan."
+
+#: includes/registrations/email-identity.php:69
+msgid "WordPress posts"
+msgstr "WordPress objave"
+
+#: includes/registrations/email-identity.php:69
+msgid "WordPress metadata"
+msgstr "WordPress metapodaci"
+
+#: includes/registrations/email-identity.php:69
+msgid "Email uniqueness index"
+msgstr "Indeks jedinstvenih email adresa"
+
+#: includes/registrations/email-identity.php:75
+#: includes/registrations/email-identity.php:85
+msgid "Unavailable"
+msgstr "Nedostupno"
+
+#: includes/registrations/email-identity.php:86
+#, php-format
+msgid "%s could not be found or inspected. Ask your host to check table access and CREATE/ALTER permissions for the WordPress database user."
+msgstr "%s nije pronađeno ili se ne može provjeriti. Zatražite od pružaoca hostinga provjeru pristupa tabeli i CREATE/ALTER dozvola za WordPress korisnika baze podataka."
+
+#: includes/registrations/email-identity.php:89
+#, php-format
+msgid "%1$s uses %2$s, but InnoDB is required. Ask your host to review and convert the affected table after confirming your backup. EventExpo does not convert it automatically."
+msgstr "%1$s koristi %2$s, ali je potreban InnoDB. Nakon provjere sigurnosne kopije zatražite od pružaoca hostinga pregled i konverziju tabele. EventExpo to ne radi automatski."
+
+#: includes/registrations/email-identity.php:115
+msgid "The database could not save the schema version. Check WordPress options-table write permissions."
+msgstr "Verzija šeme baze nije sačuvana. Provjerite dozvole pisanja za WordPress tabelu opcija."
+
+#: includes/registrations/email-identity.php:124
+msgid "Registration is not available."
+msgstr "Prijava nije dostupna."
+
+#: includes/registrations/email-identity.php:128
+msgid "Please enter a valid attendee email address."
+msgstr "Unesite važeću email adresu učesnika."
+
+#: includes/registrations/email-identity.php:130
+msgid "Registration is temporarily unavailable. Please try again later."
+msgstr "Prijave su privremeno nedostupne. Pokušajte kasnije."
+
+#: includes/registrations/email-identity.php:136
+#: includes/registrations/event-registrations.php:200
+msgid "Registration is temporarily busy. Please try again."
+msgstr "Prijava je privremeno zauzeta. Pokušajte ponovo."
+
+#: includes/registrations/email-identity.php:152
+msgid "You have already registered for this event using this email address."
+msgstr "Već ste se prijavili na ovaj događaj ovom email adresom."
+
+#: includes/registrations/email-identity.php:156
+msgid "Registration - Event"
+msgstr "Prijava – događaj"
+
+#: includes/registrations/email-identity.php:169
+msgid "Could not save registration. Your answers are retained; please try again."
+msgstr "Prijava nije sačuvana. Odgovori su zadržani; pokušajte ponovo."
+
+#: includes/registrations/email-migration.php:35
+msgid "Another migration or registration write is running. Wait briefly and retry."
+msgstr "U toku je druga migracija ili upis prijave. Sačekajte kratko i pokušajte ponovo."
+
+#: includes/registrations/email-migration.php:36
+msgid "The database could not acquire the migration lock. Ask your host whether MySQL GET_LOCK and RELEASE_LOCK are supported for this database user."
+msgstr "Baza podataka nije uspjela zaključati migraciju. Provjerite kod pružaoca hostinga podržava li korisnik baze MySQL GET_LOCK i RELEASE_LOCK."
+
+#: includes/registrations/email-migration.php:97
+msgid "Could not read the registrations list. Check database read permissions."
+msgstr "Lista prijava nije učitana. Provjerite dozvole čitanja baze podataka."
+
+#: includes/registrations/email-migration.php:98
+msgid "Could not start a database transaction. Ask your host to check transaction support."
+msgstr "Transakcija baze nije započeta. Provjerite podršku za transakcije kod pružaoca hostinga."
+
+#: includes/registrations/email-migration.php:99
+msgid "Could not write to the email uniqueness index. Check its schema and INSERT/UPDATE permissions."
+msgstr "Upis u indeks jedinstvenih email adresa nije uspio. Provjerite šemu i INSERT/UPDATE dozvole."
+
+#: includes/registrations/email-migration.php:100
+msgid "Could not save normalized email metadata. Check postmeta write permissions and metadata-filter plugins."
+msgstr "Normalizovani email metapodaci nisu sačuvani. Provjerite dozvole pisanja u postmeta i dodatke koji filtriraju metapodatke."
+
+#: includes/registrations/email-migration.php:101
+msgid "Could not save migration review flags. Check postmeta write permissions and metadata-filter plugins."
+msgstr "Oznake pregleda migracije nisu sačuvane. Provjerite dozvole pisanja u postmeta i dodatke koji filtriraju metapodatke."
+
+#: includes/registrations/email-migration.php:102
+msgid "Could not commit a migration transaction. Check database connectivity and transaction support."
+msgstr "Transakcija migracije nije potvrđena. Provjerite vezu s bazom i podršku za transakcije."
+
+#: includes/registrations/email-migration.php:103
+msgid "Could not save migration completion. Check options-table write permissions."
+msgstr "Završetak migracije nije sačuvan. Provjerite dozvole pisanja u tabelu opcija."
+
+#: includes/registrations/email-migration.php:105
+msgid "Migration stopped unexpectedly. Ask your host to inspect the PHP error log; do not share logs containing attendee data."
+msgstr "Migracija je neočekivano prekinuta. Zatražite od pružaoca hostinga pregled PHP dnevnika grešaka; ne dijelite dnevnike s podacima učesnika."
+
+#: includes/registrations/event-registration-fields.php:31
+msgid "Attendee email"
+msgstr "Email učesnika"
+
+#: includes/registrations/event-registration-fields.php:40
+#: includes/registrations/registration-requests.php:70
+msgid "You are not authorized to manage these fields."
+msgstr "Nemate dozvolu za upravljanje ovim poljima."
+
+#: includes/registrations/event-registration-fields.php:43
+msgid "Invalid field action."
+msgstr "Nevažeća radnja za polje."
+
+#: includes/registrations/event-registration-fields.php:49
+#: includes/registrations/registration-requests.php:78
+msgid "Invalid field identifier."
+msgstr "Nevažeći identifikator polja."
+
+#: includes/registrations/event-registration-fields.php:53
+msgid "Duplicate field identifier. No changes saved."
+msgstr "Identifikator polja se ponavlja. Promjene nisu sačuvane."
+
+#: includes/registrations/event-registration-fields.php:57
+msgid "This field no longer exists. Reload the form and try again."
+msgstr "Ovo polje više ne postoji. Osvježite obrazac i pokušajte ponovo."
+
+#: includes/registrations/event-registration-fields.php:61
+msgid "The attendee email field must remain required and cannot be deleted or changed to another type."
+msgstr "Polje emaila učesnika mora ostati obavezno i ne može biti obrisano niti promijenjeno u drugu vrstu."
+
+#: includes/registrations/event-registration-fields.php:70
+msgid "Could not preserve field history. Nothing was deleted."
+msgstr "Historija polja nije sačuvana. Ništa nije obrisano."
+
+#: includes/registrations/event-registration-fields.php:78
+msgid "Enter a label, a supported field type, and a valid required setting."
+msgstr "Unesite naziv, podržanu vrstu polja i važeću postavku obaveznosti."
+
+#: includes/registrations/event-registration-fields.php:81
+msgid "Field label is required."
+msgstr "Naziv polja je obavezan."
+
+#: includes/registrations/event-registration-fields.php:91
+msgid "Could not save registration fields. Please try again."
+msgstr "Polja za prijavu nisu sačuvana. Pokušajte ponovo."
+
+#: includes/registrations/event-registration-fields.php:140
+msgid "(historical field)"
+msgstr "(ranije polje)"
+
+#: includes/registrations/event-registrations.php:15
+msgid "Event Registrations"
+msgstr "Prijave na događaje"
+
+#: includes/registrations/event-registrations.php:16
+msgid "Event Registration"
+msgstr "Prijava na događaj"
+
+#: includes/registrations/event-registrations.php:46
+msgid "Invalid registration data."
+msgstr "Nevažeći podaci prijave."
+
+#: includes/registrations/event-registrations.php:62
+msgid "Registration Details"
+msgstr "Podaci prijave"
+
+#: includes/registrations/event-registrations.php:101
+msgid "Unknown event"
+msgstr "Nepoznat događaj"
+
+#: includes/registrations/event-registrations.php:178
+msgid "Invalid registration."
+msgstr "Nevažeća prijava."
+
+#: includes/registrations/event-registrations.php:191
+msgid "Invalid registration status."
+msgstr "Nevažeći status prijave."
+
+#: includes/registrations/event-registrations.php:212
+msgid "You cannot manage this registration."
+msgstr "Ne možete upravljati ovom prijavom."
+
+#: includes/registrations/event-registrations.php:219
+msgid "Could not update registration status."
+msgstr "Status prijave nije ažuriran."
+
+#: includes/registrations/my-registrations.php:9
+msgid "Event registrations are available to registered companies."
+msgstr "Prijave na događaje su dostupne registrovanim kompanijama."
+
+#: includes/registrations/notifications.php:10
+msgid "Registration received"
+msgstr "Prijava je primljena"
+
+#: includes/registrations/notifications.php:10
+msgid "Your registration has been received and is awaiting review."
+msgstr "Vaša prijava je primljena i čeka pregled."
+
+#: includes/registrations/notifications.php:11
+msgid "Registration approved"
+msgstr "Prijava je odobrena"
+
+#: includes/registrations/notifications.php:11
+msgid "Your registration has been approved."
+msgstr "Vaša prijava je odobrena."
+
+#: includes/registrations/notifications.php:12
+msgid "Registration not approved"
+msgstr "Prijava nije odobrena"
+
+#: includes/registrations/notifications.php:12
+msgid "Your registration has not been approved."
+msgstr "Vaša prijava nije odobrena."
+
+#: includes/registrations/notifications.php:13
+msgid "Registration returned to review"
+msgstr "Prijava je vraćena na pregled"
+
+#: includes/registrations/notifications.php:13
+msgid "Your registration has returned to review and is awaiting a new decision. It is not currently approved."
+msgstr "Vaša prijava je vraćena na pregled i čeka novu odluku. Trenutno nije odobrena."
+
+#: includes/registrations/notifications.php:29
+#, php-format
+msgid "Event: %s\nRegistration: #%d\n\n%s\n\n%s\n\nEventExpo B2B"
+msgstr "Događaj: %s\nPrijava: #%d\n\n%s\n\n%s\n\nEventExpo B2B"
+
+#: includes/registrations/registration-admin.php:30
+msgid "(deleted company)"
+msgstr "(obrisana kompanija)"
+
+#: includes/registrations/registration-admin.php:62
+msgid "You are not allowed to export these registrations."
+msgstr "Nemate dozvolu za izvoz ovih prijava."
+
+#: includes/registrations/registration-admin.php:74
+#: templates/registrations/registered-companies.php:28
+msgid "Contact person"
+msgstr "Kontakt osoba"
+
+#: includes/registrations/registration-admin.php:74
+msgid "Registered at"
+msgstr "Datum prijave"
+
+#: includes/registrations/registration-admin.php:74
+msgid "Cancelled at"
+msgstr "Datum otkazivanja"
+
+#: includes/registrations/registration-requests.php:34
+msgid "Security check failed."
+msgstr "Sigurnosna provjera nije uspjela."
+
+#: includes/registrations/registration-requests.php:39
+msgid "Invalid registration for this event."
+msgstr "Nevažeća prijava za ovaj događaj."
+
+#: includes/registrations/registration-requests.php:48
+msgid "Registration status updated successfully."
+msgstr "Status prijave je uspješno ažuriran."
+
+#: includes/registrations/registration-requests.php:74
+msgid "Invalid required setting."
+msgstr "Nevažeća postavka obaveznosti."
+
+#: includes/registrations/registration-requests.php:76
+msgid "Confirm deletion before deleting this field."
+msgstr "Potvrdite brisanje prije nego što obrišete ovo polje."
+
+#: includes/registrations/registration-tools.php:15
+#: templates/admin/email-review.php:24
+#: templates/registrations/event-registrations.php:14
+msgid "Registration"
+msgstr "Prijava"
+
+#: includes/registrations/registration-tools.php:23
+msgid "Historical EventExpo registration emails have not been migrated. Review them in"
+msgstr "Raniji EventExpo emailovi prijava nisu migrirani. Pregledajte ih u"
+
+#: includes/registrations/registration-tools.php:23
+msgid "Tools → Registration email review"
+msgstr "Alati → Pregled emailova prijava"
+
+#: includes/registrations/registration-tools.php:23
+msgid ". Public event registration is currently unavailable."
+msgstr ". Javna prijava na događaje trenutno nije dostupna."
+
+#: includes/registrations/registration-tools.php:28
+#: templates/admin/email-review.php:3
+msgid "Registration email review"
+msgstr "Pregled emailova prijava"
+
+#: includes/shared/languages.php:56
+msgid "Invalid language."
+msgstr "Nevažeći jezik."
+
+#: includes/shared/languages.php:114
+#: includes/shared/presentation.php:138
+#: templates/companies/company-profile.php:5
+#: templates/companies/company-profile.php:6
+#: templates/companies/company-setup.php:5
+#: templates/shared/app.php:32
+msgid "My company"
+msgstr "Moja kompanija"
+
+#: includes/shared/languages.php:116
+#: includes/shared/presentation.php:144
+#: templates/events/manage-event-list.php:4
+#: templates/events/manage-event.php:5
+msgid "Event administration"
+msgstr "Administracija događaja"
+
+#: includes/shared/languages.php:142
+msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails and notifications."
+msgstr "Instalirajte bosanski jezički paket za WordPress u Postavke → Općenito prije omogućavanja emailova i obavijesti na bosanskom."
+
+#: includes/shared/presentation.php:13
+msgid "Invalid template name."
+msgstr "Nevažeći naziv predloška."
+
+#: includes/shared/presentation.php:19
+msgid "Template not found:"
+msgstr "Predložak nije pronađen:"
+
+#: includes/shared/presentation.php:184
+msgid "TBA"
+msgstr "Naknadno"
+
+#: includes/shared/presentation.php:197
+#: templates/registrations/event-registrations.php:10
+msgid "Approved"
+msgstr "Odobreno"
+
+#: includes/shared/presentation.php:199
+#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:36
+msgid "Paused"
+msgstr "Pauzirano"
+
+#: includes/shared/presentation.php:200
+msgid "Reactivated"
+msgstr "Ponovo aktivirano"
+
+#: includes/shared/presentation.php:202
+msgid "Review reopened"
+msgstr "Pregled je ponovo otvoren"
+
+#: includes/shared/presentation.php:202
+msgid "Text"
+msgstr "Tekst"
+
+#: includes/shared/presentation.php:203
+msgid "Number"
+msgstr "Broj"
+
+#: includes/shared/presentation.php:210
+#: templates/registrations/registered-companies.php:22
+msgid "Show"
+msgstr "Prikaži"
+
+#: includes/shared/presentation.php:210
+msgid "Hide"
+msgstr "Sakrij"
+
+#: includes/shared/presentation.php:211
+msgid "Show password"
+msgstr "Prikaži lozinku"
+
+#: includes/shared/presentation.php:211
+msgid "Hide password"
+msgstr "Sakrij lozinku"
+
+#: includes/shared/presentation.php:212
+msgid "Selected company logo"
+msgstr "Odabrani logotip kompanije"
+
+#: includes/shared/presentation.php:212
+#: templates/meetings/request.php:8
+msgid "Sarajevo"
+msgstr "Sarajevo"
+
+#: templates/admin/email-review.php:3
+msgid "Migration preserves all historical answers and reserves every usable legacy email. Multiple possible addresses and existing duplicates require manual review. Missing addresses cannot be matched retrospectively."
+msgstr "Migracija čuva sve ranije odgovore i rezerviše svaki upotrebljivi raniji email. Više mogućih adresa i postojeći duplikati zahtijevaju ručni pregled. Adrese koje nedostaju nije moguće naknadno povezati."
+
+#: templates/admin/email-review.php:4
+msgid "Migration complete. Review any records listed below."
+msgstr "Migracija je završena. Pregledajte dolje navedene zapise."
+
+#: templates/admin/email-review.php:6
+msgid "Migration could not finish. Existing registrations remain intact."
+msgstr "Migracija nije završena. Postojeće prijave ostaju sačuvane."
+
+#: templates/admin/email-review.php:8
+msgid "Reason:"
+msgstr "Razlog:"
+
+#: templates/admin/email-review.php:12
+msgid "Database checks (read only)"
+msgstr "Provjere baze podataka (samo čitanje)"
+
+#: templates/admin/email-review.php:16
+msgid "All three tables must use InnoDB. An unavailable email index before the first successful installation may indicate missing CREATE permissions. These checks do not alter table engines."
+msgstr "Sve tri tabele moraju koristiti InnoDB. Nedostupan indeks emaila prije prve uspješne instalacije može ukazivati na nedostatak CREATE dozvola. Ove provjere ne mijenjaju mehanizme tabela."
+
+#: templates/admin/email-review.php:20
+msgid "Run or resume email migration"
+msgstr "Pokreni ili nastavi migraciju emaila"
+
+#: templates/admin/email-review.php:21
+msgid "For large sites use"
+msgstr "Za velike web-stranice koristite"
+
+#: templates/admin/email-review.php:21
+msgid ". Pause other registration imports and writers during migration."
+msgstr ". Pauzirajte druge uvoze i upise prijava tokom migracije."
+
+#: templates/admin/email-review.php:22
+msgid "Records requiring review ("
+msgstr "Zapisi za pregled ("
+
+#: templates/admin/email-review.php:27
+#: templates/registrations/event-registrations.php:40
+msgid "Previous"
+msgstr "Prethodno"
+
+#: templates/admin/email-review.php:28
+#: templates/registrations/event-registrations.php:42
+msgid "Next"
+msgstr "Sljedeće"
+
+#: templates/admin/event-details.php:38
+#, php-format
+msgid "Fields marked * are required before the event can be published. Times use the site time zone (%1$s). Add a cover image in the %2$s box in the sidebar; a landscape photo at least 1600 px wide works best."
+msgstr "Polja označena sa * obavezna su prije objavljivanja događaja. Vrijeme koristi vremensku zonu web-stranice (%1$s). Dodajte sliku u odjeljak %2$s u bočnoj traci; preporučuje se vodoravna fotografija široka najmanje 1600 px."
+
+#: templates/admin/event-details.php:41
+msgid "Short description *"
+msgstr "Kratak opis *"
+
+#: templates/admin/event-details.php:43
+msgid "Shown on event lists. Up to 300 characters; use the editor above for the detailed description."
+msgstr "Prikazuje se na listama događaja. Najviše 300 znakova; za detaljan opis koristite uređivač iznad."
+
+#: templates/admin/event-details.php:47
+msgid "Date and registration"
+msgstr "Datum i prijava"
+
+#: templates/admin/event-details.php:49
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Ends"
+msgstr "Završava"
+
+#: templates/admin/event-details.php:49
+#: templates/events/event-public.php:87
+msgid "Registration deadline"
+msgstr "Rok za prijavu"
+
+#: templates/admin/event-details.php:53
+#, php-format
+msgid "%s date"
+msgstr "%s – datum"
+
+#: templates/admin/event-details.php:54
+#, php-format
+msgid "%s time"
+msgstr "%s – vrijeme"
+
+#: templates/admin/event-details.php:56
+msgid "Companies can register until this time. It must be before the event starts."
+msgstr "Kompanije se mogu prijaviti do ovog vremena. Mora biti prije početka događaja."
+
+#: templates/admin/event-details.php:61
+msgid "Maximum number of companies"
+msgstr "Maksimalan broj kompanija"
+
+#: templates/admin/event-details.php:63
+#: templates/meetings/admin-settings.php:5
+msgid "Leave empty for no limit."
+msgstr "Ostavite prazno za neograničeno."
+
+#: templates/admin/event-details.php:68
+msgid "Format and location"
+msgstr "Format i lokacija"
+
+#: templates/admin/event-details.php:71
+msgid "Format *"
+msgstr "Format *"
+
+#: templates/admin/event-details.php:73
+msgid "Choose a format"
+msgstr "Odaberite format"
+
+#: templates/admin/event-details.php:81
+msgid "Venue"
+msgstr "Mjesto održavanja"
+
+#: templates/admin/event-details.php:97
+msgid "Venue, city and country are required unless the event is online."
+msgstr "Mjesto održavanja, grad i država su obavezni osim za online događaje."
+
+#: templates/admin/event-details.php:99
+#: templates/admin/event-details.php:101
+#: templates/events/event-public.php:90
+#: templates/meetings/admin-list.php:2
+msgid "B2B meetings"
+msgstr "B2B sastanci"
+
+#: templates/admin/event-details.php:102
+msgid "In-person B2B meetings enabled"
+msgstr "Omogućeni B2B sastanci uživo"
+
+#: templates/admin/event-details.php:104
+msgid "Online B2B meetings enabled"
+msgstr "Omogućeni online B2B sastanci"
+
+#: templates/admin/event-details.php:111
+#, php-format
+msgid "on %s"
+msgstr "dana %s"
+
+#: templates/admin/event-details.php:113
+msgid "Cancel this event when I click Update"
+msgstr "Otkaži događaj kada kliknem Ažuriraj"
+
+#: templates/admin/event-details.php:118
+msgid "Cancellation is final. Companies see this event as cancelled."
+msgstr "Otkazivanje je konačno. Kompanije će vidjeti događaj kao otkazan."
+
+#: templates/admin/event-details.php:120
+msgid "Companies will see the event as cancelled. Cancellation cannot be undone."
+msgstr "Kompanije će vidjeti događaj kao otkazan. Otkazivanje nije moguće poništiti."
+
+#: templates/admin/event-details.php:122
+msgid "In progress and Completed follow from the dates once the event is published."
+msgstr "Statusi U toku i Završeno određuju se iz datuma nakon objavljivanja događaja."
+
+#: templates/admin/event-details.php:124
+msgid "This event has registrations, so it can be cancelled but not deleted."
+msgstr "Ovaj događaj ima prijave pa može biti otkazan, ali ne i obrisan."
+
+#: templates/admin/event-details.php:127
+msgid "Manage historical registrations and registration fields"
+msgstr "Upravljaj ranijim prijavama i poljima za prijavu"
+
+#: templates/admin/registration-details.php:6
+msgid "Event:"
+msgstr "Događaj:"
+
+#: templates/admin/registration-details.php:7
+msgid "Status:"
+msgstr "Status:"
+
+#: templates/admin/registration-details.php:9
+msgid "Submitted Answers"
+msgstr "Poslani odgovori"
+
+#: templates/admin/registration-details.php:11
+msgid "No answers available."
+msgstr "Nema dostupnih odgovora."
+
+#: templates/auth/check-email.php:6
+#: templates/auth/company-signup.php:19
+msgid "Confirm your email"
+msgstr "Potvrdite email"
+
+#: templates/auth/check-email.php:7
+msgid "Approval"
+msgstr "Odobrenje"
+
+#: templates/auth/check-email.php:8
+#: templates/auth/company-signup.php:22
+msgid "Join events"
+msgstr "Učestvujte na događajima"
+
+#: templates/auth/check-email.php:13
+#: templates/auth/company-signup.php:10
+msgid "Check your email"
+msgstr "Provjerite email"
+
+#: templates/auth/check-email.php:14
+msgid "Open the link we sent to your business email to confirm your address."
+msgstr "Otvorite link koji smo poslali na vaš poslovni email da potvrdite adresu."
+
+#: templates/auth/check-email.php:15
+msgid "Your registration"
+msgstr "Vaša registracija"
+
+#: templates/auth/check-email.php:19
+msgid "(done)"
+msgstr "(završeno)"
+
+#: templates/auth/check-email.php:24
+msgid "No email? Check your spam folder or write to"
+msgstr "Nema emaila? Provjerite neželjenu poštu ili pišite na"
+
+#: templates/auth/company-login.php:5
+msgid "Your email is verified. Your company account is awaiting administrator approval."
+msgstr "Vaš email je potvrđen. Račun kompanije čeka odobrenje administratora."
+
+#: templates/auth/company-login.php:6
+msgid "Email verification could not be completed. Please try your verification link again or contact info@eventexpo.ba."
+msgstr "Potvrda emaila nije završena. Pokušajte ponovo otvoriti link za potvrdu ili kontaktirajte info@eventexpo.ba."
+
+#: templates/auth/company-login.php:10
+msgid "New to EventExpo?"
+msgstr "Prvi put ste na EventExpo?"
+
+#: templates/auth/company-login.php:11
+msgid "Register your company to see published events, sign up for them and meet other companies."
+msgstr "Registrujte kompaniju da vidite objavljene događaje, prijavite se na njih i upoznate druge kompanije."
+
+#: templates/auth/company-login.php:15
+msgid "Just registered? Verify your email and wait for administrator approval before logging in."
+msgstr "Upravo ste se registrovali? Potvrdite email i sačekajte odobrenje administratora prije prijave."
+
+#: templates/auth/company-login.php:20
+msgid "Log in with the business email you registered with."
+msgstr "Prijavite se poslovnim emailom koji ste koristili pri registraciji."
+
+#: templates/auth/company-signup.php:17
+msgid "After you register"
+msgstr "Nakon registracije"
+
+#: templates/auth/company-signup.php:19
+msgid "Open the verification link sent to your business email."
+msgstr "Otvorite link za potvrdu poslan na vaš poslovni email."
+
+#: templates/auth/company-signup.php:20
+msgid "Wait for approval"
+msgstr "Sačekajte odobrenje"
+
+#: templates/auth/company-signup.php:20
+msgid "An administrator reviews your company. We email you the decision before you can log in."
+msgstr "Administrator pregleda kompaniju. Odluku šaljemo emailom prije nego što se možete prijaviti."
+
+#: templates/auth/company-signup.php:21
+msgid "Complete your profile"
+msgstr "Dopunite profil"
+
+#: templates/auth/company-signup.php:21
+msgid "Add products, services and business activities so other companies can find you."
+msgstr "Dodajte proizvode, usluge i poslovne aktivnosti kako bi vas druge kompanije pronašle."
+
+#: templates/auth/company-signup.php:22
+msgid "Published events are visible to registered companies."
+msgstr "Objavljeni događaji su vidljivi registrovanim kompanijama."
+
+#: templates/auth/company-signup.php:25
+msgid "Already registered?"
+msgstr "Već ste registrovani?"
+
+#: templates/auth/company-signup.php:32
+msgid "One account per company. Website and description are optional; everything else is required."
+msgstr "Jedan račun po kompaniji. Web-stranica i opis nisu obavezni; svi ostali podaci jesu."
+
+#: templates/auth/layout.php:24
+msgid "Back to home"
+msgstr "Nazad na početnu"
+
+#: templates/auth/layout.php:40
+#: templates/events/event-participants.php:13
+#: templates/events/event-public.php:31
+msgid "Breadcrumb"
+msgstr "Putanja stranice"
+
+#: templates/auth/layout.php:48
+#, php-format
+msgid "%s form"
+msgstr "Obrazac: %s"
+
+#: templates/auth/layout.php:56
+#: templates/shared/app.php:32
+msgid "Footer"
+msgstr "Podnožje"
+
+#: templates/auth/layout.php:56
+#: templates/shared/app.php:32
+msgid "Privacy"
+msgstr "Privatnost"
+
+#: templates/companies/company-profile.php:10
+#: templates/shared/language-switcher.php:4
+msgid "Language"
+msgstr "Jezik"
+
+#: templates/companies/company-profile.php:15
+msgid "Contact EventExpo to change your company ID."
+msgstr "Za promjenu matičnog broja kompanije kontaktirajte EventExpo."
+
+#: templates/companies/company-profile.php:20
+msgid "For example: furniture production, export, contract manufacturing."
+msgstr "Naprimjer: proizvodnja namještaja, izvoz, ugovorna proizvodnja."
+
+#: templates/companies/company-profile.php:22
+msgid "Location"
+msgstr "Lokacija"
+
+#: templates/companies/company-profile.php:28
+msgid "Contact information"
+msgstr "Kontakt podaci"
+
+#: templates/companies/company-profile.php:29
+msgid "Company email"
+msgstr "Email kompanije"
+
+#: templates/companies/company-profile.php:33
+msgid "Company logo"
+msgstr "Logotip kompanije"
+
+#: templates/companies/company-profile.php:33
+msgid "Logo image"
+msgstr "Slika logotipa"
+
+#: templates/companies/company-profile.php:35
+msgid "Save changes"
+msgstr "Sačuvaj promjene"
+
+#: templates/companies/company-setup.php:10
+msgid "Your company profile was not created"
+msgstr "Profil vaše kompanije nije kreiran"
+
+#: templates/companies/company-setup.php:10
+msgid "Try again, or contact EventExpo if this keeps happening."
+msgstr "Pokušajte ponovo ili kontaktirajte EventExpo ako se problem ponavlja."
+
+#: templates/companies/company-setup.php:11
+msgid "Try again"
+msgstr "Pokušaj ponovo"
+
+#: templates/companies/company-setup.php:13
+msgid "No company connected"
+msgstr "Nema povezane kompanije"
+
+#: templates/companies/company-setup.php:13
+msgid "No company profile is connected to your account."
+msgstr "Nijedan profil kompanije nije povezan s vašim računom."
+
+#: templates/events/event-list.php:20
+msgid "Upcoming events your company can register for."
+msgstr "Predstojeći događaji na koje se vaša kompanija može prijaviti."
+
+#: templates/events/event-list.php:20
+msgid "Upcoming published events."
+msgstr "Predstojeći objavljeni događaji."
+
+#: templates/events/event-list.php:26
+msgid "Filter events"
+msgstr "Filtriraj događaje"
+
+#: templates/events/event-list.php:27
+msgid "Event type"
+msgstr "Vrsta događaja"
+
+#: templates/events/event-list.php:29
+#: templates/meetings/admin-list.php:8
+msgid "All types"
+msgstr "Sve vrste"
+
+#: templates/events/event-list.php:35
+msgid "Starting from"
+msgstr "Početak od"
+
+#: templates/events/event-list.php:36
+msgid "Starting by"
+msgstr "Početak do"
+
+#: templates/events/event-list.php:38
+msgid "Filter"
+msgstr "Filtriraj"
+
+#: templates/events/event-list.php:39
+#: templates/events/participants.php:29
+msgid "Clear"
+msgstr "Poništi"
+
+#: templates/events/event-list.php:42
+#, php-format
+msgid "%s event"
+msgid_plural "%s events"
+msgstr[0] "%s događaj"
+msgstr[1] "%s događaja"
+msgstr[2] "%s događaja"
+
+#: templates/events/event-list.php:54
+#: templates/events/event-public.php:61
+#: templates/events/manage-event.php:6
+#: templates/registrations/my-registrations.php:26
+msgid "Location to be announced"
+msgstr "Lokacija će biti objavljena naknadno"
+
+#: templates/events/event-list.php:56
+msgid "Register by"
+msgstr "Prijavite se do"
+
+#: templates/events/event-list.php:66
+msgid "Event pages"
+msgstr "Stranice događaja"
+
+#: templates/events/event-list.php:77
+msgid "No events match these filters"
+msgstr "Nema događaja koji odgovaraju filterima"
+
+#: templates/events/event-list.php:77
+msgid "No upcoming events"
+msgstr "Nema predstojećih događaja"
+
+#: templates/events/event-list.php:77
+msgid "Try another type or date range."
+msgstr "Pokušajte odabrati drugu vrstu ili raspon datuma."
+
+#: templates/events/event-list.php:77
+msgid "New events appear here when they are published."
+msgstr "Novi događaji se ovdje pojavljuju nakon objavljivanja."
+
+#: templates/events/event-participants.php:19
+#: templates/events/event-participants.php:23
+#: templates/events/participant-profile.php:13
+#: templates/meetings/request.php:7
+msgid "Participants"
+msgstr "Učesnici"
+
+#: templates/events/event-public.php:29
+msgctxt "meeting formats"
+msgid "and"
+msgstr "i"
+
+#: templates/events/event-public.php:65
+msgid "See participants"
+msgstr "Pogledaj učesnike"
+
+#: templates/events/event-public.php:71
+msgid "About this event"
+msgstr "O događaju"
+
+#: templates/events/event-public.php:72
+msgid "No event description provided."
+msgstr "Opis događaja nije unesen."
+
+#: templates/events/event-public.php:76
+msgid "Event registration"
+msgstr "Prijava na događaj"
+
+#: templates/events/event-public.php:87
+msgid "(passed)"
+msgstr "(istekao)"
+
+#: templates/events/event-public.php:88
+msgid "Format"
+msgstr "Format"
+
+#: templates/events/event-public.php:89
+#: templates/events/manage-event.php:9
+msgid "Places"
+msgstr "Mjesta"
+
+#: templates/events/event-public.php:89
+#: templates/events/participants.php:32
+#, php-format
+msgid "%s company"
+msgid_plural "%s companies"
+msgstr[0] "%s kompanija"
+msgstr[1] "%s kompanije"
+msgstr[2] "%s kompanija"
+
+#: templates/events/event-public.php:93
+msgid "Edit event"
+msgstr "Uredi događaj"
+
+#: templates/events/manage-event-list.php:4
+msgid "Historical registrations and registration fields"
+msgstr "Ranije prijave i polja za prijavu"
+
+#: templates/events/manage-event-list.php:4
+msgid "Create event in WordPress Admin"
+msgstr "Kreiraj događaj u WordPress administraciji"
+
+#: templates/events/manage-event-list.php:11
+#: templates/events/manage-event.php:6
+msgid "View event"
+msgstr "Pogledaj događaj"
+
+#: templates/events/manage-event-list.php:11
+msgid "Manage"
+msgstr "Upravljaj"
+
+#: templates/events/manage-event-list.php:15
+msgid "No events to manage"
+msgstr "Nema događaja za upravljanje"
+
+#: templates/events/manage-event-list.php:15
+msgid "Create an event in WordPress Admin."
+msgstr "Kreirajte događaj u WordPress administraciji."
+
+#: templates/events/manage-event.php:6
+msgid "Edit in WordPress Admin"
+msgstr "Uredi u WordPress administraciji"
+
+#: templates/events/manage-event.php:9
+#: templates/events/registration-card.php:41
+msgid "No limit"
+msgstr "Bez ograničenja"
+
+#: templates/events/manage-event.php:9
+msgid "Cancelled registrations"
+msgstr "Otkazane prijave"
+
+#: templates/events/manage-event.php:11
+msgid "Event management"
+msgstr "Upravljanje događajem"
+
+#: templates/events/manage-event.php:13
+msgid "Historical registrations"
+msgstr "Ranije prijave"
+
+#: templates/events/manage-event.php:14
+msgid "Registration form"
+msgstr "Obrazac za prijavu"
+
+#: templates/events/participant-profile.php:18
+#: templates/events/participants.php:40
+msgid "Your company"
+msgstr "Vaša kompanija"
+
+#: templates/events/participant-profile.php:22
+msgid "(opens in a new tab)"
+msgstr "(otvara se u novoj kartici)"
+
+#: templates/events/participant-profile.php:27
+#: templates/events/participants.php:42
+#: templates/meetings/request.php:7
+msgid "Request a meeting"
+msgstr "Zatraži sastanak"
+
+#: templates/events/participant-profile.php:31
+msgid "About"
+msgstr "O kompaniji"
+
+#: templates/events/participant-profile.php:31
+msgid "No description yet."
+msgstr "Opis još nije unesen."
+
+#: templates/events/participant-profile.php:36
+msgid "Participating in"
+msgstr "Učestvuje na"
+
+#: templates/events/participants.php:16
+msgid "Participant list"
+msgstr "Lista učesnika"
+
+#: templates/events/participants.php:17
+msgid "Filter participants"
+msgstr "Filtriraj učesnike"
+
+#: templates/events/participants.php:28
+#: templates/registrations/event-registrations.php:11
+msgid "Search"
+msgstr "Pretraži"
+
+#: templates/events/participants.php:47
+msgid "Participant pages"
+msgstr "Stranice učesnika"
+
+#: templates/events/participants.php:54
+msgid "No participants match these filters."
+msgstr "Nema učesnika koji odgovaraju filterima."
+
+#: templates/events/participants.php:54
+msgid "No companies have registered yet."
+msgstr "Još nema prijavljenih kompanija."
+
+#: templates/events/registration-action.php:13
+msgid "Full"
+msgstr "Popunjeno"
+
+#: templates/events/registration-action.php:13
+msgid "Closed"
+msgstr "Zatvoreno"
+
+#: templates/events/registration-action.php:22
+#: templates/events/registration-card.php:52
+#, php-format
+msgid "Register for %s"
+msgstr "Prijavi se na %s"
+
+#: templates/events/registration-action.php:22
+#: templates/events/registration-card.php:52
+msgid "Register"
+msgstr "Prijavi kompaniju"
+
+#: templates/events/registration-action.php:28
+msgid "No places left"
+msgstr "Nema slobodnih mjesta"
+
+#: templates/events/registration-action.php:28
+#, php-format
+msgid "%s place left"
+msgid_plural "%s places left"
+msgstr[0] "Još %s slobodno mjesto"
+msgstr[1] "Još %s slobodna mjesta"
+msgstr[2] "Još %s slobodnih mjesta"
+
+#: templates/events/registration-card.php:16
+#: templates/events/registration-card.php:34
+msgid "Join this event"
+msgstr "Učestvujte na događaju"
+
+#: templates/events/registration-card.php:17
+msgid "You are registered"
+msgstr "Prijavljeni ste"
+
+#: templates/events/registration-card.php:18
+msgid "Fully booked"
+msgstr "Sva mjesta su popunjena"
+
+#: templates/events/registration-card.php:19
+msgid "Registration closed"
+msgstr "Prijave su zatvorene"
+
+#: templates/events/registration-card.php:26
+msgid "All places have been taken."
+msgstr "Sva mjesta su zauzeta."
+
+#: templates/events/registration-card.php:27
+msgid "Companies register here. Administrators cannot register."
+msgstr "Ovdje se prijavljuju kompanije. Administratori se ne mogu prijaviti."
+
+#: templates/events/registration-card.php:28
+msgid "Only registered companies can register."
+msgstr "Samo registrovane kompanije mogu se prijaviti."
+
+#: templates/events/registration-card.php:38
+#, php-format
+msgid "%s of %s"
+msgstr "%s od %s"
+
+#: templates/events/registration-card.php:54
+msgid "Confirmed straight away"
+msgstr "Odmah potvrđeno"
+
+#: templates/landing/landing.php:35
+#: templates/landing/landing.php:72
+msgid "View events"
+msgstr "Pogledaj događaje"
+
+#: templates/landing/landing.php:45
+msgid "Skip to content"
+msgstr "Preskoči na sadržaj"
+
+#: templates/landing/landing.php:50
+#: templates/shared/app.php:13
+msgid "Toggle navigation"
+msgstr "Otvori ili zatvori navigaciju"
+
+#: templates/landing/landing.php:51
+msgid "Page sections"
+msgstr "Odjeljci stranice"
+
+#: templates/landing/landing.php:75
+#: templates/landing/landing.php:121
+msgid "Register your company"
+msgstr "Registrujte kompaniju"
+
+#: templates/landing/landing.php:77
+msgid "Already registered? Log in"
+msgstr "Već ste registrovani? Prijavite se"
+
+#: templates/landing/landing.php:92
+msgid "Throughout the year we bring companies together at trade fairs, conferences, business forums and networking events, and help them find suppliers, customers and partners."
+msgstr "Tokom cijele godine povezujemo kompanije na sajmovima, konferencijama, poslovnim forumima i događajima umrežavanja te im pomažemo da pronađu dobavljače, kupce i partnere."
+
+#: templates/landing/landing.php:100
+msgid "Events we organise"
+msgstr "Događaji koje organizujemo"
+
+#: templates/landing/landing.php:101
+msgid "Registered companies see the full programme, dates and participants after logging in."
+msgstr "Registrovane kompanije nakon prijave vide cijeli program, datume i učesnike."
+
+#: templates/landing/landing.php:119
+msgid "How it works"
+msgstr "Kako funkcioniše"
+
+#: templates/landing/landing.php:121
+msgid "Fill in your company details once and confirm your email address. Your company profile is ready straight away."
+msgstr "Unesite podatke kompanije jednom i potvrdite email adresu. Profil kompanije je odmah spreman."
+
+#: templates/landing/landing.php:122
+msgid "Join our events"
+msgstr "Učestvujte na našim događajima"
+
+#: templates/landing/landing.php:122
+msgid "See upcoming events and register with one click. Your place is confirmed immediately."
+msgstr "Pogledajte predstojeće događaje i prijavite se jednim klikom. Mjesto se potvrđuje odmah."
+
+#: templates/landing/landing.php:123
+msgid "Arrange B2B meetings"
+msgstr "Dogovorite B2B sastanke"
+
+#: templates/landing/landing.php:123
+msgid "See who else is taking part and invite them to 30-minute meetings, in person at the event or online."
+msgstr "Pogledajte ko još učestvuje i pozovite ih na sastanke od 30 minuta, uživo na događaju ili online."
+
+#: templates/landing/landing.php:130
+msgid "From our past events"
+msgstr "S naših ranijih događaja"
+
+#: templates/landing/landing.php:150
+msgid "Ready to meet new business partners?"
+msgstr "Spremni za nove poslovne partnere?"
+
+#: templates/landing/landing.php:151
+msgid "Registration is free and takes a few minutes."
+msgstr "Registracija je besplatna i traje nekoliko minuta."
+
+#: templates/landing/landing.php:161
+msgid "Get in touch with us"
+msgstr "Kontaktirajte nas"
+
+#: templates/landing/landing.php:162
+msgid "Questions about our events or your company account? Write or call us."
+msgstr "Imate pitanja o događajima ili računu kompanije? Pišite nam ili nas nazovite."
+
+#: templates/landing/landing.php:185
+#, php-format
+msgid "Map: %s"
+msgstr "Mapa: %s"
+
+#: templates/landing/landing.php:198
+msgid "Footer sections"
+msgstr "Odjeljci podnožja"
+
+#: templates/landing/landing.php:199
+msgid "Links"
+msgstr "Linkovi"
+
+#: templates/landing/landing.php:204
+msgid "Footer account"
+msgstr "Račun u podnožju"
+
+#: templates/landing/landing.php:212
+msgid "Privacy policy"
+msgstr "Politika privatnosti"
+
+#: templates/landing/landing.php:215
+msgid "EventExpo B2B. All rights reserved."
+msgstr "EventExpo B2B. Sva prava zadržana."
+
+#: templates/meetings/action.php:6
+msgid "Meeting link"
+msgstr "Link sastanka"
+
+#: templates/meetings/action.php:8
+#, php-format
+msgid "Confirm: %s"
+msgstr "Potvrdi: %s"
+
+#: templates/meetings/admin-list.php:7
+#: templates/registrations/event-registrations.php:10
+msgid "All statuses"
+msgstr "Svi statusi"
+
+#: templates/meetings/admin-list.php:9
+msgid "All companies"
+msgstr "Sve kompanije"
+
+#: templates/meetings/admin-list.php:14
+msgid "Filter meetings"
+msgstr "Filtriraj sastanke"
+
+#: templates/meetings/admin-list.php:14
+msgid "Export schedule"
+msgstr "Izvezi raspored"
+
+#: templates/meetings/admin-list.php:15
+#, php-format
+msgid "%d meeting"
+msgid_plural "%d meetings"
+msgstr[0] "%d sastanak"
+msgstr[1] "%d sastanka"
+msgstr[2] "%d sastanaka"
+
+#: templates/meetings/admin-list.php:18
+#: templates/meetings/row.php:21
+msgid "Cancel meeting"
+msgstr "Otkaži sastanak"
+
+#: templates/meetings/admin-list.php:19
+#: templates/meetings/my-meetings.php:9
+msgid "Meeting pages"
+msgstr "Stranice sastanaka"
+
+#: templates/meetings/admin-settings.php:2
+#: templates/meetings/admin-settings.php:13
+msgid "Add interval"
+msgstr "Dodaj interval"
+
+#: templates/meetings/admin-settings.php:2
+msgid "Preview unavailable. Save the event to validate these times."
+msgstr "Pregled nije dostupan. Sačuvajte događaj za provjeru ovih termina."
+
+#: templates/meetings/admin-settings.php:3
+msgid "B2B meeting times"
+msgstr "Termini B2B sastanaka"
+
+#: templates/meetings/admin-settings.php:4
+msgid "Add intervals for each event day. Times use Europe/Sarajevo. Only complete 30-minute slots are offered."
+msgstr "Dodajte intervale za svaki dan događaja. Vrijeme je u zoni Europe/Sarajevo. Dostupni su samo puni termini od 30 minuta."
+
+#: templates/meetings/admin-settings.php:5
+msgid "Simultaneous meetings"
+msgstr "Istovremeni sastanci"
+
+#: templates/meetings/admin-settings.php:8
+#: templates/meetings/admin-settings.php:17
+msgid "Day"
+msgstr "Dan"
+
+#: templates/meetings/admin-settings.php:9
+#: templates/meetings/admin-settings.php:17
+msgid "Remove interval"
+msgstr "Ukloni interval"
+
+#: templates/meetings/admin-settings.php:20
+#, php-format
+msgid "%d confirmed meetings fall outside the current times. Existing meetings are kept when times change; review them in the event workspace."
+msgstr "%d potvrđenih sastanaka je izvan trenutnih termina. Postojeći sastanci ostaju sačuvani nakon promjene termina; pregledajte ih u radnom prostoru događaja."
+
+#: templates/meetings/calendar.php:12
+msgid "Calendar week"
+msgstr "Sedmica kalendara"
+
+#: templates/meetings/calendar.php:12
+msgid "Previous week"
+msgstr "Prethodna sedmica"
+
+#: templates/meetings/calendar.php:12
+msgid "Next week"
+msgstr "Sljedeća sedmica"
+
+#: templates/meetings/calendar.php:13
+msgid "Confirmed meetings · Europe/Sarajevo · 30-minute rows"
+msgstr "Potvrđeni sastanci · Europe/Sarajevo · redovi od 30 minuta"
+
+#: templates/meetings/calendar.php:23
+msgid "No meetings"
+msgstr "Nema sastanaka"
+
+#: templates/meetings/my-meetings.php:2
+msgid "Invitations and meetings across all your events. Times use Europe/Sarajevo."
+msgstr "Pozivi i sastanci sa svih vaših događaja. Vrijeme je u zoni Europe/Sarajevo."
+
+#: templates/meetings/my-meetings.php:4
+msgid "Meeting lists"
+msgstr "Liste sastanaka"
+
+#: templates/meetings/my-meetings.php:4
+msgid "Incoming"
+msgstr "Primljeno"
+
+#: templates/meetings/my-meetings.php:4
+msgid "Sent"
+msgstr "Poslano"
+
+#: templates/meetings/my-meetings.php:5
+msgid "List"
+msgstr "Lista"
+
+#: templates/meetings/my-meetings.php:5
+msgid "Week calendar"
+msgstr "Sedmični kalendar"
+
+#: templates/meetings/my-meetings.php:7
+msgid "No meetings here yet"
+msgstr "Ovdje još nema sastanaka"
+
+#: templates/meetings/my-meetings.php:7
+msgid "Request a meeting from an event’s participant list, or check another tab."
+msgstr "Zatražite sastanak s liste učesnika događaja ili provjerite drugu karticu."
+
+#: templates/meetings/my-meetings.php:7
+#: templates/registrations/my-registrations.php:46
+#: templates/registrations/my-registrations.php:56
+msgid "Browse events"
+msgstr "Pregledaj događaje"
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:36
+msgid "In person · B2B area"
+msgstr "Uživo · B2B prostor"
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:27
+msgid "Choose a date and time"
+msgstr "Odaberite datum i vrijeme"
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:19
+msgid "Choose a time slot"
+msgstr "Odaberite termin"
+
+#: templates/meetings/request.php:8
+#: templates/meetings/request.php:23
+msgid "Free"
+msgstr "Slobodno"
+
+#: templates/meetings/request.php:8
+msgid "Selected"
+msgstr "Odabrano"
+
+#: templates/meetings/request.php:12
+msgid "Review meeting details"
+msgstr "Pregledaj podatke sastanka"
+
+#: templates/meetings/request.php:13
+#, php-format
+msgid "Request a meeting with %s"
+msgstr "Zatraži sastanak s kompanijom %s"
+
+#: templates/meetings/request.php:13
+msgid "View profile"
+msgstr "Pogledaj profil"
+
+#: templates/meetings/request.php:14
+msgid "Meeting type"
+msgstr "Vrsta sastanka"
+
+#: templates/meetings/request.php:16
+msgid "At the B2B meeting area, in one of the event's time slots"
+msgstr "U prostoru za B2B sastanke, u jednom od termina događaja"
+
+#: templates/meetings/request.php:16
+msgid "Any future time; one of you adds the meeting link"
+msgstr "Bilo koji budući termin; neko od vas dodaje link sastanka"
+
+#: templates/meetings/request.php:20
+msgid "No free in-person slots remain. Check again later or choose online if available."
+msgstr "Nema slobodnih termina za sastanke uživo. Provjerite kasnije ili odaberite online ako je dostupno."
+
+#: templates/meetings/request.php:25
+msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
+msgstr "Prikazani su samo slobodni termini. Pozivi na čekanju ne rezervišu vrijeme. Vrijeme je u zoni Europe/Sarajevo."
+
+#: templates/meetings/request.php:29
+msgid "Start time"
+msgstr "Vrijeme početka"
+
+#: templates/meetings/request.php:30
+msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
+msgstr "Vrijeme Europe/Sarajevo (CET/CEST). Početak na puni sat ili pola sata, 08:00–20:00. Sastanak traje 30 minuta."
+
+#: templates/meetings/request.php:31
+msgid "(optional)"
+msgstr "(nije obavezno)"
+
+#: templates/meetings/request.php:33
+msgid "Meeting summary"
+msgstr "Sažetak sastanka"
+
+#: templates/meetings/request.php:34
+msgid "With"
+msgstr "S kompanijom"
+
+#: templates/meetings/request.php:37
+msgid "Duration"
+msgstr "Trajanje"
+
+#: templates/meetings/request.php:37
+msgid "30 minutes"
+msgstr "30 minuta"
+
+#: templates/meetings/request.php:38
+msgid "When"
+msgstr "Kada"
+
+#: templates/meetings/request.php:38
+msgid "Choose a time"
+msgstr "Odaberite vrijeme"
+
+#: templates/meetings/request.php:39
+msgid "Send invitation"
+msgstr "Pošalji poziv"
+
+#: templates/meetings/request.php:39
+#, php-format
+msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
+msgstr "%s može prihvatiti ili odbiti poziv do početka sastanka. Termin se rezerviše tek nakon prihvatanja."
+
+#: templates/meetings/row.php:8
+msgid "Former participant"
+msgstr "Bivši učesnik"
+
+#: templates/meetings/row.php:12
+msgid "Open meeting link"
+msgstr "Otvori link sastanka"
+
+#: templates/meetings/row.php:12
+msgid "Meeting link to follow."
+msgstr "Link sastanka slijedi naknadno."
+
+#: templates/meetings/row.php:19
+msgid "Accept"
+msgstr "Prihvati"
+
+#: templates/meetings/row.php:19
+msgid "Decline"
+msgstr "Odbij"
+
+#: templates/meetings/row.php:19
+msgid "Withdraw"
+msgstr "Povuci"
+
+#: templates/meetings/row.php:22
+msgid "Add or change link"
+msgstr "Dodaj ili promijeni link"
+
+#: templates/notifications/notifications.php:15
+#, php-format
+msgid "%s unread notification"
+msgid_plural "%s unread notifications"
+msgstr[0] "%s nepročitana obavijest"
+msgstr[1] "%s nepročitane obavijesti"
+msgstr[2] "%s nepročitanih obavijesti"
+
+#: templates/notifications/notifications.php:15
+msgid "You are up to date."
+msgstr "Sve ste pročitali."
+
+#: templates/notifications/notifications.php:20
+msgid "Mark all as read"
+msgstr "Označi sve kao pročitano"
+
+#: templates/notifications/notifications.php:29
+msgid "Unread:"
+msgstr "Nepročitano:"
+
+#: templates/notifications/notifications.php:37
+msgid "Notification pages"
+msgstr "Stranice obavijesti"
+
+#: templates/notifications/notifications.php:44
+msgid "No notifications yet"
+msgstr "Još nema obavijesti"
+
+#: templates/notifications/notifications.php:44
+msgid "Registration confirmations and event updates appear here."
+msgstr "Ovdje se prikazuju potvrde prijava i promjene događaja."
+
+#: templates/registrations/cancel-form.php:11
+#, php-format
+msgid "Cancel your registration for %s? Your place will be released."
+msgstr "Otkazati prijavu na %s? Vaše mjesto će biti oslobođeno."
+
+#: templates/registrations/cancel-form.php:16
+#, php-format
+msgid "Cancel registration for %s"
+msgstr "Otkaži prijavu na %s"
+
+#: templates/registrations/cancel-form.php:16
+msgid "Cancel registration"
+msgstr "Otkaži prijavu"
+
+#: templates/registrations/event-registration-fields.php:6
+msgid "Registration fields"
+msgstr "Polja za prijavu"
+
+#: templates/registrations/event-registration-fields.php:7
+msgid "Changes apply to future submissions. Existing answers are preserved."
+msgstr "Promjene se odnose na buduće prijave. Postojeći odgovori su sačuvani."
+
+#: templates/registrations/event-registration-fields.php:16
+msgid "System · Required"
+msgstr "Sistemsko · Obavezno"
+
+#: templates/registrations/event-registration-fields.php:16
+#: templates/registrations/event-registration-fields.php:26
+#: templates/registrations/event-registration-fields.php:53
+msgid "Required"
+msgstr "Obavezno"
+
+#: templates/registrations/event-registration-fields.php:16
+msgid "Optional"
+msgstr "Nije obavezno"
+
+#: templates/registrations/event-registration-fields.php:19
+msgid "Edit"
+msgstr "Uredi"
+
+#: templates/registrations/event-registration-fields.php:24
+#: templates/registrations/event-registration-fields.php:51
+msgid "Field label"
+msgstr "Naziv polja"
+
+#: templates/registrations/event-registration-fields.php:25
+#: templates/registrations/event-registration-fields.php:52
+msgid "Field type"
+msgstr "Vrsta polja"
+
+#: templates/registrations/event-registration-fields.php:26
+msgid "System attendee email: label can be edited; type and required status are fixed."
+msgstr "Sistemski email učesnika: naziv se može mijenjati; vrsta i obaveznost su fiksni."
+
+#: templates/registrations/event-registration-fields.php:27
+msgid "Type and required changes affect new submissions only. Historical answers keep their original values."
+msgstr "Promjene vrste i obaveznosti važe samo za nove prijave. Raniji odgovori zadržavaju izvorne vrijednosti."
+
+#: templates/registrations/event-registration-fields.php:28
+msgid "Save field"
+msgstr "Sačuvaj polje"
+
+#: templates/registrations/event-registration-fields.php:32
+msgid "Delete"
+msgstr "Obriši"
+
+#: templates/registrations/event-registration-fields.php:37
+#, php-format
+msgid "Remove “%s” from future registrations? Existing answers will remain available."
+msgstr "Ukloniti „%s“ iz budućih prijava? Postojeći odgovori ostat će dostupni."
+
+#: templates/registrations/event-registration-fields.php:38
+msgid "I confirm deletion of this field."
+msgstr "Potvrđujem brisanje ovog polja."
+
+#: templates/registrations/event-registration-fields.php:39
+msgid "Delete field"
+msgstr "Obriši polje"
+
+#: templates/registrations/event-registration-fields.php:45
+msgid "No fields yet"
+msgstr "Još nema polja"
+
+#: templates/registrations/event-registration-fields.php:45
+msgid "No registration fields have been added."
+msgstr "Nijedno polje za prijavu nije dodano."
+
+#: templates/registrations/event-registration-fields.php:48
+msgid "Add a field"
+msgstr "Dodaj polje"
+
+#: templates/registrations/event-registration-fields.php:54
+msgid "Add field"
+msgstr "Dodaj polje"
+
+#: templates/registrations/event-registrations.php:9
+msgid "Search registration answers or number"
+msgstr "Pretraži odgovore ili broj prijave"
+
+#: templates/registrations/event-registrations.php:9
+msgid "Search answers or #number…"
+msgstr "Pretraži odgovore ili #broj…"
+
+#: templates/registrations/event-registrations.php:10
+#: templates/registrations/registered-companies.php:15
+msgid "Registration status"
+msgstr "Status prijave"
+
+#: templates/registrations/event-registrations.php:14
+msgid "Submitted answers"
+msgstr "Poslani odgovori"
+
+#: templates/registrations/event-registrations.php:14
+msgid "Actions"
+msgstr "Radnje"
+
+#: templates/registrations/event-registrations.php:22
+msgid "Reset to pending"
+msgstr "Vrati na čekanje"
+
+#: templates/registrations/event-registrations.php:28
+#, php-format
+msgid "%1$s registration %2$s"
+msgstr "%1$s prijavu %2$s"
+
+#: templates/registrations/event-registrations.php:36
+msgid "No registrations match your filters."
+msgstr "Nema prijava koje odgovaraju filterima."
+
+#: templates/registrations/event-registrations.php:38
+#, php-format
+msgid "%1$s shown · %2$s matching registrations"
+msgstr "Prikazano: %1$s · Odgovarajućih prijava: %2$s"
+
+#: templates/registrations/event-registrations.php:39
+msgid "Registration pages"
+msgstr "Stranice prijava"
+
+#: templates/registrations/event-registrations.php:41
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr "Stranica %1$s od %2$s"
+
+#: templates/registrations/event-registrations.php:44
+msgid "No registrations yet"
+msgstr "Još nema prijava"
+
+#: templates/registrations/event-registrations.php:44
+msgid "Submitted registrations will appear here."
+msgstr "Poslane prijave će se ovdje prikazivati."
+
+#: templates/registrations/my-registrations.php:12
+msgid "Cancelled by you"
+msgstr "Otkazali ste"
+
+#: templates/registrations/my-registrations.php:15
+#: templates/registrations/my-registrations.php:16
+msgid "Event ended"
+msgstr "Događaj je završen"
+
+#: templates/registrations/my-registrations.php:27
+#, php-format
+msgid "Registered on %s"
+msgstr "Prijavljeno dana %s"
+
+#: templates/registrations/my-registrations.php:28
+#, php-format
+msgid "Cancelled on %s"
+msgstr "Otkazano dana %s"
+
+#: templates/registrations/my-registrations.php:45
+msgid "Events your company has registered for."
+msgstr "Događaji na koje je vaša kompanija prijavljena."
+
+#: templates/registrations/my-registrations.php:52
+msgid "Upcoming"
+msgstr "Predstojeće"
+
+#: templates/registrations/my-registrations.php:56
+msgid "No upcoming registrations"
+msgstr "Nema predstojećih prijava"
+
+#: templates/registrations/my-registrations.php:56
+#, php-format
+msgid "%s to register your company."
+msgstr "%s da prijavite kompaniju."
+
+#: templates/registrations/my-registrations.php:61
+msgid "Past and cancelled"
+msgstr "Ranije i otkazane"
+
+#: templates/registrations/registered-companies.php:17
+msgid "All"
+msgstr "Sve"
+
+#: templates/registrations/registered-companies.php:23
+msgid "Export CSV"
+msgstr "Izvezi CSV"
+
+#: templates/registrations/registered-companies.php:44
+msgid "No companies here yet"
+msgstr "Ovdje još nema kompanija"
+
+#: templates/registrations/registered-companies.php:44
+msgid "Companies appear here when they register for this event."
+msgstr "Kompanije se ovdje prikazuju nakon prijave na događaj."
+
+#: templates/shared/app.php:21
+#, php-format
+msgid "Notifications, %s unread"
+msgid_plural "Notifications, %s unread"
+msgstr[0] "Obavijesti, %s nepročitana"
+msgstr[1] "Obavijesti, %s nepročitane"
+msgstr[2] "Obavijesti, %s nepročitanih"
+
+#: templates/shared/app.php:23
+msgid "My company profile"
+msgstr "Profil moje kompanije"
+
+#: templates/shared/app.php:32
+msgid "Log out"
+msgstr "Odjavi se"

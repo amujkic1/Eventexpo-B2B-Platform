@@ -28,7 +28,7 @@ function b2b_get_event_registration_fields( $event_id ) {
     }
     unset( $field );
     if ( ! $found ) {
-        array_unshift( $fields, array( 'name' => $identity, 'label' => 'Attendee email', 'type' => 'email', 'required' => true, 'system' => true ) );
+        array_unshift( $fields, array( 'name' => $identity, 'label' => __( 'Attendee email', 'eventexpo' ), 'type' => 'email', 'required' => true, 'system' => true ) );
     }
     return $fields;
 }
@@ -37,28 +37,28 @@ function b2b_get_event_registration_fields( $event_id ) {
 function b2b_mutate_registration_field( $event_id, $action, $name, $values = array() ) {
     if ( 'event' !== get_post_type( $event_id ) || ! is_user_logged_in()
         || ! b2b_user_can_edit_event( get_current_user_id(), $event_id ) ) {
-        return new WP_Error( 'forbidden', 'You are not authorized to manage these fields.' );
+        return new WP_Error( 'forbidden', __( 'You are not authorized to manage these fields.', 'eventexpo' ) );
     }
     if ( ! in_array( $action, array( 'add', 'edit', 'delete' ), true ) ) {
-        return new WP_Error( 'invalid_action', 'Invalid field action.' );
+        return new WP_Error( 'invalid_action', __( 'Invalid field action.', 'eventexpo' ) );
     }
     $fields = b2b_get_event_registration_fields( $event_id );
     $index = null;
     if ( 'add' !== $action ) {
         if ( ! is_string( $name ) || '' === $name || sanitize_key( $name ) !== $name ) {
-            return new WP_Error( 'invalid_field', 'Invalid field identifier.' );
+            return new WP_Error( 'invalid_field', __( 'Invalid field identifier.', 'eventexpo' ) );
         }
         foreach ( $fields as $key => $field ) {
             if ( isset( $field['name'] ) && $field['name'] === $name ) {
-                if ( null !== $index ) { return new WP_Error( 'invalid_field', 'Duplicate field identifier. No changes saved.' ); }
+                if ( null !== $index ) { return new WP_Error( 'invalid_field', __( 'Duplicate field identifier. No changes saved.', 'eventexpo' ) ); }
                 $index = $key;
             }
         }
-        if ( null === $index ) { return new WP_Error( 'invalid_field', 'This field no longer exists. Reload the form and try again.' ); }
+        if ( null === $index ) { return new WP_Error( 'invalid_field', __( 'This field no longer exists. Reload the form and try again.', 'eventexpo' ) ); }
     }
     if ( null !== $index && ! empty( $fields[ $index ]['system'] )
         && ( 'delete' === $action || 'email' !== ( $values['type'] ?? '' ) || true !== ( $values['required'] ?? false ) ) ) {
-        return new WP_Error( 'system_field', 'The attendee email field must remain required and cannot be deleted or changed to another type.' );
+        return new WP_Error( 'system_field', __( 'The attendee email field must remain required and cannot be deleted or changed to another type.', 'eventexpo' ) );
     }
     if ( 'delete' === $action ) {
         $archive = get_post_meta( $event_id, 'registration_fields_archive', true );
@@ -67,7 +67,7 @@ function b2b_mutate_registration_field( $event_id, $action, $name, $values = arr
         // Save the definition first, so a failed archive write cannot hide history.
         if ( ! update_post_meta( $event_id, 'registration_fields_archive', $archive )
             && get_post_meta( $event_id, 'registration_fields_archive', true ) !== $archive ) {
-            return new WP_Error( 'save_failed', 'Could not preserve field history. Nothing was deleted.' );
+            return new WP_Error( 'save_failed', __( 'Could not preserve field history. Nothing was deleted.', 'eventexpo' ) );
         }
         unset( $fields[ $index ] );
         $fields = array_values( $fields );
@@ -75,10 +75,10 @@ function b2b_mutate_registration_field( $event_id, $action, $name, $values = arr
         if ( ! is_string( $values['label'] ?? null ) || ! is_string( $values['type'] ?? null )
             || ! in_array( $values['type'], array( 'text', 'email', 'number' ), true )
             || ! is_bool( $values['required'] ?? null ) ) {
-            return new WP_Error( 'invalid_field', 'Enter a label, a supported field type, and a valid required setting.' );
+            return new WP_Error( 'invalid_field', __( 'Enter a label, a supported field type, and a valid required setting.', 'eventexpo' ) );
         }
         $label = sanitize_text_field( $values['label'] );
-        if ( '' === $label ) { return new WP_Error( 'invalid_label', 'Field label is required.' ); }
+        if ( '' === $label ) { return new WP_Error( 'invalid_label', __( 'Field label is required.', 'eventexpo' ) ); }
         if ( 'add' === $action ) {
             $name = 'field_' . str_replace( '-', '', wp_generate_uuid4() );
             $fields[] = array( 'name' => $name, 'label' => $label, 'type' => $values['type'], 'required' => $values['required'] );
@@ -88,7 +88,7 @@ function b2b_mutate_registration_field( $event_id, $action, $name, $values = arr
     }
     if ( ! update_post_meta( $event_id, 'registration_fields', $fields )
         && get_post_meta( $event_id, 'registration_fields', true ) !== $fields ) {
-        return new WP_Error( 'save_failed', 'Could not save registration fields. Please try again.' );
+        return new WP_Error( 'save_failed', __( 'Could not save registration fields. Please try again.', 'eventexpo' ) );
     }
     return true;
 }
@@ -137,7 +137,7 @@ function b2b_registration_answer_rows( array $fields, $answers ) {
     // Legacy or externally removed field definitions must not hide stored answers.
     foreach ( $answers as $name => $value ) {
         if ( ! isset( $seen[ $name ] ) && is_scalar( $value ) ) {
-            $rows[] = array( 'label' => (string) $name . ' (historical field)', 'value' => (string) $value );
+            $rows[] = array( 'label' => (string) $name . ' ' . __( '(historical field)', 'eventexpo' ), 'value' => (string) $value );
         }
     }
 

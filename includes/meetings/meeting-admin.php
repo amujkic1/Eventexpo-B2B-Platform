@@ -35,7 +35,7 @@ function b2b_handle_export_meetings() {
     $result = b2b_admin_meetings( get_current_user_id(), $event_id, b2b_meeting_admin_filters( $_GET ), 1, true );
     nocache_headers(); header( 'Content-Type: text/csv; charset=UTF-8' ); header( 'Content-Disposition: attachment; filename="event-' . $event_id . '-meetings.csv"' ); header( 'X-Content-Type-Options: nosniff' );
     $out = fopen( 'php://output', 'w' ); fwrite( $out, "\xEF\xBB\xBF" );
-    fputcsv( $out, array( 'Meeting ID', 'Event', 'Sender', 'Recipient', 'Type', 'Start (Europe/Sarajevo)', 'End (Europe/Sarajevo)', 'Status', 'Place or link', 'Message', 'Cancellation reason' ), ',', '"', '' );
+    fputcsv( $out, array( __( 'Meeting ID', 'eventexpo' ), __( 'Event', 'eventexpo' ), __( 'Sender', 'eventexpo' ), __( 'Recipient', 'eventexpo' ), __( 'Type', 'eventexpo' ), __( 'Start (Europe/Sarajevo)', 'eventexpo' ), __( 'End (Europe/Sarajevo)', 'eventexpo' ), __( 'Status', 'eventexpo' ), __( 'Place or link', 'eventexpo' ), __( 'Message', 'eventexpo' ), __( 'Cancellation reason', 'eventexpo' ) ), ',', '"', '' );
     foreach ( $result['items'] as $m ) {
         fputcsv( $out, array_map( 'b2b_csv_cell', array( $m->id, b2b_notification_event_title( $m->event_id ), b2b_notification_event_title( $m->sender_company_id ), b2b_notification_event_title( $m->receiver_company_id ), $m->type,
             b2b_meeting_date( 'Y-m-d H:i T', b2b_meeting_timestamp( $m->start_at ) ), b2b_meeting_date( 'Y-m-d H:i T', b2b_meeting_timestamp( $m->end_at ) ), b2b_meeting_status( $m ),

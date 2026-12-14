@@ -78,8 +78,8 @@ try {
     $check( gmmktime( 7, 0, 0, 6, 10, 2031 ) === b2b_event_timestamp( $event, 'start' ) && gmmktime( 21, 59, 0, 6, 1, 2031 ) === b2b_event_timestamp( $event, 'deadline' ),
         'timestamps are UTC instants of the site-time values (Sarajevo is UTC+2 in June)' );
     $check( array_merge( $valid, array( 'meetings_in_person' => true ) ) == b2b_stored_event_details( $event ), 'stored details read back as entered' );
-    $check( '10 Jun 2031, 09:00 – 11 Jun 2031, 17:30' === b2b_format_event_range( $data['start_at'], $data['end_at'] )
-        && '10 Jun 2031, 09:00 – 17:00' === b2b_format_event_range( '2031-06-10 09:00', '2031-06-10 17:00' ), 'date ranges read naturally' );
+    $check( '10 June 2031, 09:00 – 11 June 2031, 17:30' === b2b_format_event_range( $data['start_at'], $data['end_at'] )
+        && '10 June 2031, 09:00 – 17:00' === b2b_format_event_range( '2031-06-10 09:00', '2031-06-10 17:00' ), 'date ranges read naturally' );
 
     // Lifecycle.
     $start = b2b_event_timestamp( $event, 'start' );

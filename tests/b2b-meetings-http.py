@@ -53,7 +53,7 @@ def login(name):
 def form(html, action=None):
     for content in re.findall(r'<form\b[^>]*>(.*?)</form>', html, re.S):
         fields = {unescape(n): unescape(v) for n, v in re.findall(r'<input[^>]*name="([^"]+)"[^>]*value="([^"]*)"', content)}
-        if action is None or fields.get('meeting_action') == action:
+        if (action is None and 'b2b_send_meeting' in fields) or (action is not None and fields.get('meeting_action') == action):
             return fields
     raise AssertionError('Missing form: ' + str(action))
 

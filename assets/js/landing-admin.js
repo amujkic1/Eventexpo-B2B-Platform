@@ -21,7 +21,7 @@
 
     field.querySelector('.b2b-landing-choose').addEventListener('click', () => {
       if (!frame) {
-        frame = wp.media({ title: multiple ? 'Choose gallery photos' : 'Choose a photo', multiple: multiple ? 'add' : false, library: { type: 'image' } });
+        frame = wp.media({ title: field.dataset.pickerTitle, multiple: multiple ? 'add' : false, library: { type: 'image' } });
         frame.on('open', () => {
           const selection = frame.state().get('selection');
           selection.reset();

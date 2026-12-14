@@ -98,3 +98,10 @@
 @media(prefers-reduced-motion:reduce){.ee-app *{transition:none!important;scroll-behavior:auto!important}}
 
 .ee-notice-error{background:var(--ee-danger-tint);border-color:var(--ee-danger);color:var(--ee-danger)}.ee-notice-error ul{padding-left:20px;margin-top:8px}.ee-app .ee-notice-error a,.ee-field-error{color:var(--ee-danger)}.ee-field-error{font-size:13px}.ee-app [aria-invalid=true]{border-color:var(--ee-danger)}
+
+/* Compact language controls wrap with the header on narrow screens. */
+.ee-language-switcher { display:flex; align-items:center; gap:4px; margin:0; flex-shrink:0; }
+.ee-language-switcher button { font:inherit; font-size:12px; padding:7px 9px; min-height:36px; border:1px solid currentColor; border-radius:4px; background:transparent; color:inherit; cursor:pointer; }
+.ee-language-switcher button[aria-pressed="true"] { background:var(--ee-primary); color:#fff; }
+.ee-language-switcher button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:700px) { .ee-header-in { flex-wrap:wrap; } .ee-language-switcher { margin-left:auto; } }

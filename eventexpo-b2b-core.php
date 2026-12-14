@@ -4,6 +4,8 @@
  * Plugin Name: EventExpo B2B Core
  * Description: Company accounts, administrator-managed events, and historical registrations.
  * Version: 1.0.0
+ * Text Domain: eventexpo
+ * Domain Path: /languages
  * Author: EventExpo
  */
 
@@ -12,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/shared/presentation.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/shared/languages.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/shared/language-content.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/auth/language-integration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/companies.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/company-service.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/auth/company-accounts.php';

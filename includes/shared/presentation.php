@@ -10,13 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 function b2b_render_template( $template, array $context = array() ) {
 
     if ( ! preg_match( '/\A[a-z0-9]+(?:[-\/][a-z0-9]+)*\z/', $template ) ) {
-        throw new InvalidArgumentException( 'Invalid template name.' );
+        throw new InvalidArgumentException( __( 'Invalid template name.', 'eventexpo' ) );
     }
 
     $template_path = dirname( __DIR__, 2 ) . '/templates/' . $template . '.php';
 
     if ( ! is_file( $template_path ) ) {
-        throw new InvalidArgumentException( 'Template not found: ' . $template );
+        throw new InvalidArgumentException( __( 'Template not found:', 'eventexpo' ) . ' ' . $template );
     }
 
     extract( $context, EXTR_SKIP );
@@ -68,7 +68,7 @@ function b2b_is_app_page() {
         return false;
     }
     // Use UM's assigned pages, so login and registration also work with custom slugs.
-    if ( function_exists( 'um_is_core_page' ) && ( um_is_core_page( 'register' ) || um_is_core_page( 'login' ) ) ) {
+    if ( function_exists( 'um_is_core_page' ) && ( um_is_core_page( 'register' ) || um_is_core_page( 'login' ) || um_is_core_page( 'password-reset' ) || um_is_core_page( 'account' ) ) ) {
         return true;
     }
     $page = get_queried_object();
@@ -133,15 +133,15 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
     $navigation = array();
     $user_id = get_current_user_id();
     if ( b2b_user_can_view_events( $user_id ) ) {
-        $navigation['events'] = array( 'label' => 'Events', 'url' => b2b_page_url( 'b2b_events', 'events' ) );
+        $navigation['events'] = array( 'label' => __( 'Events', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_events', 'events' ) );
     }
-    $navigation['company'] = array( 'label' => 'My company', 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) );
+    $navigation['company'] = array( 'label' => __( 'My company', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) );
     if ( b2b_get_user_company_id( $user_id ) && b2b_user_is_company( $user_id ) ) {
         $navigation['meetings'] = array( 'label' => __( 'My meetings', 'eventexpo' ), 'url' => b2b_my_meetings_url() );
-        $navigation['registrations'] = array( 'label' => 'My registrations', 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );
+        $navigation['registrations'] = array( 'label' => __( 'My registrations', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );
     }
     if ( current_user_can( 'manage_options' ) ) {
-        $navigation['manage'] = array( 'label' => 'Event administration', 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
+        $navigation['manage'] = array( 'label' => __( 'Event administration', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
     }
     $profile_url = b2b_page_url( 'b2b_my_company', 'my-company' );
     $notifications = $user_id ? array(
@@ -181,12 +181,37 @@ function b2b_icon( $name ) {
 function b2b_date_parts( $value ) {
     $date = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $value );
     if ( ! $date || $date->format( 'Y-m-d' ) !== $value ) {
-        return array( 'month' => 'TBA', 'day' => '-', 'label' => 'Date to be announced' );
+        return array( 'month' => __( 'TBA', 'eventexpo' ), 'day' => '-', 'label' => __( 'Date to be announced', 'eventexpo' ) );
     }
-    return array( 'month' => $date->format( 'M' ), 'day' => $date->format( 'j' ), 'label' => $date->format( 'j M Y' ) );
+    return array( 'month' => b2b_local_date( b2b_date_format( 'M' ), $date->getTimestamp() ), 'day' => $date->format( 'j' ), 'label' => b2b_local_date( b2b_date_format( 'j M Y' ), $date->getTimestamp() ) );
 }
 
 function b2b_status_label( $status ) {
-    $labels = array( 'publish' => 'Published', 'pending' => 'Pending', 'draft' => 'Draft' );
-    return $labels[ $status ] ?? ucfirst( $status );
+    $labels = array( 'publish' => __( 'Published', 'eventexpo' ), 'pending' => __( 'Pending', 'eventexpo' ), 'draft' => __( 'Draft', 'eventexpo' ) );
+    return $labels[ $status ] ?? b2b_display_label( $status );
+}
+
+/** Labels for stored enum values; database keys and history stay language independent. */
+function b2b_display_label( $value ) {
+    $labels = array(
+        'pending' => __( 'Pending', 'eventexpo' ), 'approved' => __( 'Approved', 'eventexpo' ),
+        'active' => __( 'Active', 'eventexpo' ), 'rejected' => __( 'Rejected', 'eventexpo' ),
+        'cancelled' => __( 'Cancelled', 'eventexpo' ), 'paused' => __( 'Paused', 'eventexpo' ),
+        'deactivated' => __( 'Deactivated', 'eventexpo' ), 'reactivated' => __( 'Reactivated', 'eventexpo' ),
+        'deactivate' => __( 'Deactivate', 'eventexpo' ), 'reactivate' => __( 'Reactivate', 'eventexpo' ),
+        'review reopened' => __( 'Review reopened', 'eventexpo' ), 'text' => __( 'Text', 'eventexpo' ),
+        'email' => __( 'Email', 'eventexpo' ), 'number' => __( 'Number', 'eventexpo' ),
+    );
+    return $labels[ $value ] ?? ucfirst( $value );
+}
+
+function b2b_ui_language_attributes() {
+    $labels = array(
+        'show' => __( 'Show', 'eventexpo' ), 'hide' => __( 'Hide', 'eventexpo' ),
+        'showPassword' => __( 'Show password', 'eventexpo' ), 'hidePassword' => __( 'Hide password', 'eventexpo' ),
+        'logo' => __( 'Selected company logo', 'eventexpo' ), 'timezone' => __( 'Sarajevo', 'eventexpo' ),
+    );
+    $attributes = array();
+    foreach ( $labels as $name => $label ) { $attributes[] = 'data-ee-' . strtolower( preg_replace( '/([A-Z])/', '-$1', $name ) ) . '="' . esc_attr( $label ) . '"'; }
+    return implode( ' ', $attributes );
 }

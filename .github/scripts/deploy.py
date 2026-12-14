@@ -14,7 +14,7 @@ def main():
 
     root = Path(__file__).resolve().parents[2]
     files = []
-    for directory in ("assets", "includes", "templates"):
+    for directory in ("assets", "includes", "templates", "languages"):
         files.extend(sorted(p for p in (root / directory).rglob("*") if p.is_file()))
     # Switch the bootstrap only after its new dependencies have been uploaded.
     files.append(root / "eventexpo-b2b-core.php")

@@ -10,19 +10,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 function b2b_register_event_post_type() {
 
     $labels = array(
-        'name'              => 'Events',
-        'singular_name'     => 'Event',
-        'search_items'      => 'Search Events',
-        'all_items'         => 'All Events',
-        'edit_item'         => 'Edit Event',
-        'add_new_item'      => 'Add New Event',
-        'new_item_name'     => 'New Event',
-        'menu_name'         => 'Events',
+        'name'              => __( 'Events', 'eventexpo' ),
+        'singular_name'     => __( 'Event', 'eventexpo' ),
+        'search_items'      => __( 'Search Events', 'eventexpo' ),
+        'all_items'         => __( 'All Events', 'eventexpo' ),
+        'edit_item'         => __( 'Edit Event', 'eventexpo' ),
+        'add_new_item'      => __( 'Add New Event', 'eventexpo' ),
+        'new_item_name'     => __( 'New Event', 'eventexpo' ),
+        'menu_name'         => __( 'Events', 'eventexpo' ),
         // The featured image is the event's cover image on the event page.
-        'featured_image'        => 'Event image',
-        'set_featured_image'    => 'Set event image',
-        'remove_featured_image' => 'Remove event image',
-        'use_featured_image'    => 'Use as event image',
+        'featured_image'        => __( 'Event image', 'eventexpo' ),
+        'set_featured_image'    => __( 'Set event image', 'eventexpo' ),
+        'remove_featured_image' => __( 'Remove event image', 'eventexpo' ),
+        'use_featured_image'    => __( 'Use as event image', 'eventexpo' ),
     );
 
     $args = array(
@@ -66,17 +66,17 @@ add_action(
 function b2b_register_event_type_taxonomy() {
 
     $labels = array(
-        'name'              => 'Event Types',
-        'singular_name'     => 'Event Type',
-        'search_items'      => 'Search Event Types',
-        'all_items'         => 'All Event Types',
-        'parent_item'       => 'Parent Event Type',
-        'parent_item_colon' => 'Parent Event Type:',
-        'edit_item'         => 'Edit Event Type',
-        'update_item'       => 'Update Event Type',
-        'add_new_item'      => 'Add New Event Type',
-        'new_item_name'     => 'New Event Type Name',
-        'menu_name'         => 'Event Types',
+        'name'              => __( 'Event Types', 'eventexpo' ),
+        'singular_name'     => __( 'Event Type', 'eventexpo' ),
+        'search_items'      => __( 'Search Event Types', 'eventexpo' ),
+        'all_items'         => __( 'All Event Types', 'eventexpo' ),
+        'parent_item'       => __( 'Parent Event Type', 'eventexpo' ),
+        'parent_item_colon' => __( 'Parent Event Type:', 'eventexpo' ),
+        'edit_item'         => __( 'Edit Event Type', 'eventexpo' ),
+        'update_item'       => __( 'Update Event Type', 'eventexpo' ),
+        'add_new_item'      => __( 'Add New Event Type', 'eventexpo' ),
+        'new_item_name'     => __( 'New Event Type Name', 'eventexpo' ),
+        'menu_name'         => __( 'Event Types', 'eventexpo' ),
     );
 
     $args = array(
@@ -112,7 +112,7 @@ function b2b_setup_events() {
         return;
     }
     if ( ! get_terms( array( 'taxonomy' => 'event_type', 'hide_empty' => false, 'number' => 1, 'fields' => 'ids' ) ) ) {
-        $types = apply_filters( 'b2b_default_event_types', array( 'Trade fair', 'Conference', 'Business forum', 'Workshop', 'Networking event', 'Other' ) );
+        $types = apply_filters( 'b2b_default_event_types', array( __( 'Trade fair', 'eventexpo' ), __( 'Conference', 'eventexpo' ), __( 'Business forum', 'eventexpo' ), __( 'Workshop', 'eventexpo' ), __( 'Networking event', 'eventexpo' ), __( 'Other', 'eventexpo' ) ) );
         foreach ( $types as $type ) {
             wp_insert_term( $type, 'event_type' );
         }

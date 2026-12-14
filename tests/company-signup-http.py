@@ -42,7 +42,7 @@ def prepare(tax_id, **overrides):
     """Open the signup page and build a filled submission; UM rejects posts made too quickly."""
     client, jar = browser()
     html = client.open(BASE + '/register-company/').read().decode()
-    form = re.search(r'<form[^>]*>(.*?)</form>', html, re.S).group(1)
+    form = next(form for form in re.findall(r'<form[^>]*>(.*?)</form>', html, re.S) if 'name="form_id"' in form)
     data = {}
     for tag in re.findall(r'<input[^>]*>', form):
         name, kind = re.search(r'name="([^"]+)"', tag), re.search(r'type="([^"]+)"', tag)

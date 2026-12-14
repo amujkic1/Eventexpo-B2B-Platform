@@ -66,13 +66,13 @@ function b2b_email_storage_diagnostics() {
     $suppressed = $wpdb->suppress_errors( true );
     $results = array();
     try {
-        foreach ( array( 'WordPress posts' => $wpdb->posts, 'WordPress metadata' => $wpdb->postmeta, 'Email uniqueness index' => b2b_email_table() ) as $role => $table ) {
+        foreach ( array( __( 'WordPress posts', 'eventexpo' ) => $wpdb->posts, __( 'WordPress metadata', 'eventexpo' ) => $wpdb->postmeta, __( 'Email uniqueness index', 'eventexpo' ) => b2b_email_table() ) as $role => $table ) {
             $engine = $wpdb->get_var( $wpdb->prepare( 'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s', $table ) );
             if ( ! $engine ) {
                 $status = $wpdb->get_row( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $table ), ARRAY_A );
                 $engine = is_array( $status ) ? ( $status['Engine'] ?? '' ) : '';
             }
-            $results[ $role ] = is_string( $engine ) && preg_match( '/^[a-zA-Z0-9_]+$/D', $engine ) ? $engine : 'Unavailable';
+            $results[ $role ] = is_string( $engine ) && preg_match( '/^[a-zA-Z0-9_]+$/D', $engine ) ? $engine : __( 'Unavailable', 'eventexpo' );
         }
         return $results;
     } finally {
@@ -82,11 +82,11 @@ function b2b_email_storage_diagnostics() {
 
 function b2b_email_storage_check() {
     foreach ( b2b_email_storage_diagnostics() as $role => $engine ) {
-        if ( 'Unavailable' === $engine ) {
-            return new WP_Error( 'table_unavailable', $role . ' could not be found or inspected. Ask your host to check table access and CREATE/ALTER permissions for the WordPress database user.' );
+        if ( __( 'Unavailable', 'eventexpo' ) === $engine ) {
+            return new WP_Error( 'table_unavailable', sprintf( __( '%s could not be found or inspected. Ask your host to check table access and CREATE/ALTER permissions for the WordPress database user.', 'eventexpo' ), $role ) );
         }
         if ( 'innodb' !== strtolower( $engine ) ) {
-            return new WP_Error( 'non_transactional_table', $role . ' uses ' . $engine . ', but InnoDB is required. Ask your host to review and convert the affected table after confirming your backup. EventExpo does not convert it automatically.' );
+            return new WP_Error( 'non_transactional_table', sprintf( __( '%1$s uses %2$s, but InnoDB is required. Ask your host to review and convert the affected table after confirming your backup. EventExpo does not convert it automatically.', 'eventexpo' ), $role, $engine ) );
         }
     }
     return true;
@@ -112,7 +112,7 @@ function b2b_install_email_storage() {
     update_option( 'b2b_email_schema_version', '1', false );
     $check = b2b_email_storage_check();
     if ( is_wp_error( $check ) ) { return $check; }
-    if ( '1' !== get_option( 'b2b_email_schema_version' ) ) { return new WP_Error( 'schema_version_failed', 'The database could not save the schema version. Check WordPress options-table write permissions.' ); }
+    if ( '1' !== get_option( 'b2b_email_schema_version' ) ) { return new WP_Error( 'schema_version_failed', __( 'The database could not save the schema version. Check WordPress options-table write permissions.', 'eventexpo' ) ); }
     return true;
 }
 
@@ -121,19 +121,19 @@ function b2b_save_unique_registration( $event_id, array $answers ) {
     global $wpdb;
     $event_id = b2b_registration_event_id( $event_id );
     if ( ! $event_id || 'event' !== get_post_type( $event_id ) || 'publish' !== get_post_status( $event_id ) ) {
-        return new WP_Error( 'invalid_event', 'Registration is not available.' );
+        return new WP_Error( 'invalid_event', __( 'Registration is not available.', 'eventexpo' ) );
     }
     $name = b2b_attendee_email_field_name( $event_id );
     $email = $name ? b2b_normalize_attendee_email( $answers[ $name ] ?? null ) : '';
-    if ( ! $email ) { return new WP_Error( 'invalid_email', 'Please enter a valid attendee email address.' ); }
+    if ( ! $email ) { return new WP_Error( 'invalid_email', __( 'Please enter a valid attendee email address.', 'eventexpo' ) ); }
     if ( '1' !== get_option( 'b2b_email_migration_version' ) || ! b2b_email_storage_ready() ) {
-        return new WP_Error( 'storage_unavailable', 'Registration is temporarily unavailable. Please try again later.' );
+        return new WP_Error( 'storage_unavailable', __( 'Registration is temporarily unavailable. Please try again later.', 'eventexpo' ) );
     }
     $lock = 'ee-email-migrate-' . md5( $wpdb->prefix );
     $suppressed = $wpdb->suppress_errors( true );
     if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $lock ) ) ) {
         $wpdb->suppress_errors( $suppressed );
-        return new WP_Error( 'storage_busy', 'Registration is temporarily busy. Please try again.' );
+        return new WP_Error( 'storage_busy', __( 'Registration is temporarily busy. Please try again.', 'eventexpo' ) );
     }
     $reconnect_retries = $wpdb->reconnect_retries;
     $wpdb->reconnect_retries = 0;
@@ -149,11 +149,11 @@ function b2b_save_unique_registration( $event_id, array $answers ) {
             $owner = $wpdb->get_var( $wpdb->prepare( "SELECT registration_id FROM $table WHERE event_id = %d AND email_hash = %s", $event_id, $hash ) );
             if ( null !== $owner ) {
                 $wpdb->query( 'ROLLBACK' );
-                return new WP_Error( 'duplicate_registration', 'You have already registered for this event using this email address.' );
+                return new WP_Error( 'duplicate_registration', __( 'You have already registered for this event using this email address.', 'eventexpo' ) );
             }
             throw new RuntimeException( 'claim' );
         }
-        $registration_id = wp_insert_post( array( 'post_type' => 'event_registration', 'post_status' => 'private', 'post_title' => 'Registration - Event ' . $event_id ), true );
+        $registration_id = wp_insert_post( array( 'post_type' => 'event_registration', 'post_status' => 'private', 'post_title' => __( 'Registration - Event', 'eventexpo' ) . ' ' . $event_id ), true );
         if ( is_wp_error( $registration_id ) || ! $registration_id ) { $registration_id = 0; throw new RuntimeException( 'insert' ); }
         foreach ( array( 'event_id' => $event_id, 'registration_answers' => $answers, 'registration_status' => 'pending',
             'registration_field_snapshot' => b2b_get_event_registration_fields( $event_id ), '_b2b_attendee_email' => $email ) as $key => $value ) {
@@ -166,7 +166,7 @@ function b2b_save_unique_registration( $event_id, array $answers ) {
     } catch ( Throwable $error ) {
         $wpdb->query( 'ROLLBACK' );
         if ( $registration_id ) { clean_post_cache( $registration_id ); }
-        return new WP_Error( 'save_failed', 'Could not save registration. Your answers are retained; please try again.' );
+        return new WP_Error( 'save_failed', __( 'Could not save registration. Your answers are retained; please try again.', 'eventexpo' ) );
     } finally {
         $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
         $wpdb->reconnect_retries = $reconnect_retries;

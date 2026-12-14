@@ -708,7 +708,8 @@ The remaining business decisions were not explicitly finalized. Except for the c
 ### 12.10. Which languages should the platform support?
 
 - [ ] Bosnian and English.
-- [x] Bosnian, English, and German.
+- [x] Bosnian and English. Bosnian Latin (ijekavian) is the default.
+- German is deferred; see [language support](languages.md) for the extension requirements.
 - [ ] Bosnian only.
 - [ ] English only.
 

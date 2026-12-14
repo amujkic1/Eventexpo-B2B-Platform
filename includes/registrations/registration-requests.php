@@ -31,12 +31,12 @@ function b2b_handle_registration_status_request( $event_id ) {
                 'b2b_update_registration_' . $registration_id
             )
         ) {
-            $message = 'Security check failed.';
+            $message = __( 'Security check failed.', 'eventexpo' );
         } elseif (
             (int) get_post_meta( $registration_id, 'event_id', true )
             !== (int) $event_id
         ) {
-            $message = 'Invalid registration for this event.';
+            $message = __( 'Invalid registration for this event.', 'eventexpo' );
         } else {
             $result = b2b_update_registration_status(
                 $registration_id,
@@ -45,7 +45,7 @@ function b2b_handle_registration_status_request( $event_id ) {
 
             $message = is_wp_error( $result )
                 ? $result->get_error_message()
-                : 'Registration status updated successfully.';
+                : __( 'Registration status updated successfully.', 'eventexpo' );
         }
     }
 
@@ -67,15 +67,15 @@ function b2b_handle_registration_field_request() {
     );
     $error = '';
     if ( ! $event_id || ! is_user_logged_in() || ! b2b_user_can_edit_event( get_current_user_id(), $event_id ) ) {
-        $error = 'You are not authorized to manage these fields.';
+        $error = __( 'You are not authorized to manage these fields.', 'eventexpo' );
     } elseif ( ! wp_verify_nonce( $nonce, 'b2b_registration_field_' . $event_id . '_' . $action . '_' . $name ) ) {
-        $error = 'Security check failed. Reload the page and try again.';
+        $error = __( 'Security check failed. Reload the page and try again.', 'eventexpo' );
     } elseif ( isset( $_POST['field_required'] ) && ( ! is_string( $_POST['field_required'] ) || '1' !== $_POST['field_required'] ) ) {
-        $error = 'Invalid required setting.';
+        $error = __( 'Invalid required setting.', 'eventexpo' );
     } elseif ( 'delete' === $action && ( $_POST['confirm_delete'] ?? null ) !== '1' ) {
-        $error = 'Confirm deletion before deleting this field.';
+        $error = __( 'Confirm deletion before deleting this field.', 'eventexpo' );
     } elseif ( isset( $_POST['field_name'] ) && ! is_string( $_POST['field_name'] ) ) {
-        $error = 'Invalid field identifier.';
+        $error = __( 'Invalid field identifier.', 'eventexpo' );
     } else {
         $result = b2b_mutate_registration_field( $event_id, $action, $name, $values );
         if ( is_wp_error( $result ) ) { $error = $result->get_error_message(); }

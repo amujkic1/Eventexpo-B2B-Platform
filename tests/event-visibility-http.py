@@ -154,8 +154,8 @@ try:
 
     company, landed, html = login('ee-vis-company-' + TOKEN, fixture['event_url'])
     check(landed == fixture['event_url'] and TITLE in html, 'after logging in, a company returns to the event it asked for')
-    check('Short summary ' + TOKEN in html and '10 Jun 2031, 09:00 – 11 Jun 2031, 17:30' in html and 'Hybrid' in html
-          and '1 Jun 2031, 23:59' in html and '80 companies' in html, 'the event page shows the short description, times, format, deadline and places')
+    check('Short summary ' + TOKEN in html and '10 June 2031, 09:00 – 11 June 2031, 17:30' in html and 'Hybrid' in html
+          and '1 June 2031, 23:59' in html and '80 companies' in html, 'the event page shows the short description, times, format, deadline and places')
     for url in [fixture['draft_url'], fixture['draft_url'] + '&preview=true']:
         status, _, _, html = request(company, url)
         check(status == 404 and TITLE + ' draft' not in html, 'a company cannot open a draft event, even as a preview')

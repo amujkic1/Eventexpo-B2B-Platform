@@ -6,7 +6,7 @@ function b2b_my_registrations_page() {
     $user_id = get_current_user_id();
     $company_id = b2b_get_user_company_id( $user_id );
     if ( ! $company_id || ! b2b_user_is_company( $user_id ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Event registrations are available to registered companies.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Event registrations are available to registered companies.', 'eventexpo' ) ) );
     }
     $items = array_map( static function ( $item ) use ( $user_id ) {
         return array_merge( $item, array( 'event' => b2b_event_summary( $item['event_id'], $user_id ) ) );

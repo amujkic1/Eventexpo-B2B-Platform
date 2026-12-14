@@ -143,7 +143,7 @@ function b2b_notification_open_url( $id ) {
 function b2b_notifications_page() {
     $user_id = get_current_user_id();
     if ( ! $user_id ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Please log in to see your notifications.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Please log in to see your notifications.', 'eventexpo' ) ) );
     }
     $page = isset( $_GET['pg'] ) ? max( 1, (int) $_GET['pg'] ) : 1;
     $result = b2b_get_notifications( $user_id, $page );

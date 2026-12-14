@@ -9,16 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  */
 
 function b2b_event_formats() {
-    return array( 'in_person' => 'In person', 'online' => 'Online', 'hybrid' => 'Hybrid' );
+    return array( 'in_person' => __( 'In person', 'eventexpo' ), 'online' => __( 'Online', 'eventexpo' ), 'hybrid' => __( 'Hybrid', 'eventexpo' ) );
 }
 
 function b2b_event_status_labels() {
     return array(
-        'draft'       => 'Draft',
-        'published'   => 'Published',
-        'in_progress' => 'In progress',
-        'completed'   => 'Completed',
-        'cancelled'   => 'Cancelled',
+        'draft'       => __( 'Draft', 'eventexpo' ),
+        'published'   => __( 'Published', 'eventexpo' ),
+        'in_progress' => __( 'In progress', 'eventexpo' ),
+        'completed'   => __( 'Completed', 'eventexpo' ),
+        'cancelled'   => __( 'Cancelled', 'eventexpo' ),
     );
 }
 
@@ -120,10 +120,10 @@ function b2b_stored_event_details( $event_id ) {
 function b2b_validate_event_dates( $start, $end, $deadline ) {
     $errors = array();
     if ( $start && $end && $end <= $start ) {
-        $errors['end'] = 'The event must end after it starts.';
+        $errors['end'] = __( 'The event must end after it starts.', 'eventexpo' );
     }
     if ( $start && $deadline && $deadline > $start ) {
-        $errors['deadline'] = 'The registration deadline must be before the event starts.';
+        $errors['deadline'] = __( 'The registration deadline must be before the event starts.', 'eventexpo' );
     }
     return $errors;
 }
@@ -136,46 +136,46 @@ function b2b_validate_event_dates( $start, $end, $deadline ) {
 function b2b_validate_event_details( array $details, array $post ) {
     $errors = array();
     if ( '' === trim( (string) ( $post['post_title'] ?? '' ) ) ) {
-        $errors['title'] = 'Enter the event name.';
+        $errors['title'] = __( 'Enter the event name.', 'eventexpo' );
     }
     if ( '' === trim( wp_strip_all_tags( (string) ( $post['post_content'] ?? '' ) ) ) ) {
-        $errors['content'] = 'Enter the detailed description.';
+        $errors['content'] = __( 'Enter the detailed description.', 'eventexpo' );
     }
     if ( empty( $post['event_types'] ) ) {
-        $errors['event_type'] = 'Choose an event type.';
+        $errors['event_type'] = __( 'Choose an event type.', 'eventexpo' );
     }
     if ( '' === trim( $details['short_description'] ) ) {
-        $errors['short_description'] = 'Enter a short description.';
+        $errors['short_description'] = __( 'Enter a short description.', 'eventexpo' );
     } elseif ( mb_strlen( $details['short_description'] ) > 300 ) {
-        $errors['short_description'] = 'Keep the short description to 300 characters.';
+        $errors['short_description'] = __( 'Keep the short description to 300 characters.', 'eventexpo' );
     }
 
-    $dates = array( 'start' => 'start', 'end' => 'end', 'deadline' => 'registration deadline' );
+    $dates = array( 'start' => __( 'start', 'eventexpo' ), 'end' => __( 'end', 'eventexpo' ), 'deadline' => __( 'registration deadline', 'eventexpo' ) );
     $parsed = array();
     foreach ( $dates as $key => $label ) {
         $parsed[ $key ] = b2b_parse_event_datetime( $details[ $key . '_date' ], $details[ $key . '_time' ] );
         if ( ! $parsed[ $key ] ) {
             $errors[ $key ] = '' === $details[ $key . '_date' ] && '' === $details[ $key . '_time' ]
-                ? 'Enter the ' . $label . ' date and time.'
-                : 'Enter a valid ' . $label . ' date and time.';
+                ? sprintf( __( 'Enter the %s date and time.', 'eventexpo' ), $label )
+                : sprintf( __( 'Enter a valid %s date and time.', 'eventexpo' ), $label );
         }
     }
     $errors += b2b_validate_event_dates( $parsed['start'], $parsed['end'], $parsed['deadline'] );
 
     if ( '' === $details['format'] ) {
-        $errors['format'] = 'Choose the event format.';
+        $errors['format'] = __( 'Choose the event format.', 'eventexpo' );
     } elseif ( 'online' !== $details['format'] ) {
-        foreach ( array( 'location' => 'venue', 'city' => 'city', 'country' => 'country' ) as $key => $label ) {
+        foreach ( array( 'location' => __( 'venue', 'eventexpo' ), 'city' => __( 'city', 'eventexpo' ), 'country' => __( 'country', 'eventexpo' ) ) as $key => $label ) {
             if ( '' === trim( $details[ $key ] ) ) {
-                $errors[ $key ] = 'Enter the ' . $label . ': it is required unless the event is online.';
+                $errors[ $key ] = sprintf( __( 'Enter the %s: it is required unless the event is online.', 'eventexpo' ), $label );
             }
         }
     }
     if ( $details['meetings_in_person'] && 'online' === $details['format'] ) {
-        $errors['meetings_in_person'] = 'In-person meetings need an in-person or hybrid event.';
+        $errors['meetings_in_person'] = __( 'In-person meetings need an in-person or hybrid event.', 'eventexpo' );
     }
     if ( '' !== $details['max_companies'] && ! preg_match( '/^[1-9][0-9]{0,5}$/', $details['max_companies'] ) ) {
-        $errors['max_companies'] = 'Enter the maximum number of companies as a whole number above zero, or leave it empty.';
+        $errors['max_companies'] = __( 'Enter the maximum number of companies as a whole number above zero, or leave it empty.', 'eventexpo' );
     }
     return $errors + b2b_validate_meeting_settings( $details );
 }
@@ -260,7 +260,7 @@ function b2b_cancel_event( $event_id ) {
 function b2b_cancel_event_locked( $event_id ) {
     $status = b2b_get_event_status( $event_id );
     if ( ! in_array( $status, array( 'published', 'in_progress' ), true ) ) {
-        return new WP_Error( 'event_not_cancellable', 'Only a published or running event can be cancelled.' );
+        return new WP_Error( 'event_not_cancellable', __( 'Only a published or running event can be cancelled.', 'eventexpo' ) );
     }
     update_post_meta( $event_id, 'b2b_cancelled_at', time() );
     /** Registered companies are notified from here in phase 4. */
@@ -285,13 +285,13 @@ function b2b_format_event_range( $start_at, $end_at ) {
     $start = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $start_at, wp_timezone() );
     $end   = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $end_at, wp_timezone() );
     if ( ! $start ) {
-        return 'Date to be announced';
+        return __( 'Date to be announced', 'eventexpo' );
     }
-    $label = $start->format( 'j M Y, H:i' );
+    $label = b2b_local_date( b2b_date_format( 'j M Y, H:i' ), $start->getTimestamp() );
     if ( ! $end ) {
         return $label;
     }
-    return $label . ' – ' . ( $end->format( 'Y-m-d' ) === $start->format( 'Y-m-d' ) ? $end->format( 'H:i' ) : $end->format( 'j M Y, H:i' ) );
+    return $label . ' – ' . ( $end->format( 'Y-m-d' ) === $start->format( 'Y-m-d' ) ? $end->format( 'H:i' ) : b2b_local_date( b2b_date_format( 'j M Y, H:i' ), $end->getTimestamp() ) );
 }
 
 /** Historical organizer metadata never grants event access. */

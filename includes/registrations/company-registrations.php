@@ -113,19 +113,19 @@ function b2b_event_registration_closed_reason( $event_id, $now = null ) {
 
 function b2b_registration_messages() {
     return array(
-        'registered'       => 'Your company is registered for this event.',
-        'not_company'      => 'Only registered companies can register for events.',
-        'invalid_event'    => 'This event is not available.',
-        'event_cancelled'  => 'This event has been cancelled.',
-        'event_started'    => 'Registration has closed: the event has already started.',
-        'not_open'         => 'Registration is not open for this event.',
-        'deadline_passed'  => 'The registration deadline has passed.',
-        'already_registered' => 'Your company is already registered for this event.',
-        'event_full'       => 'This event is full.',
-        'unavailable'      => 'Registration is temporarily unavailable. Please try again.',
-        'registration_cancelled' => 'Your registration has been cancelled.',
-        'registration_not_found' => 'This registration could not be found or is already cancelled.',
-        'cancel_closed'    => 'This registration can no longer be cancelled: the event has started or was cancelled.',
+        'registered'       => __( 'Your company is registered for this event.', 'eventexpo' ),
+        'not_company'      => __( 'Only registered companies can register for events.', 'eventexpo' ),
+        'invalid_event'    => __( 'This event is not available.', 'eventexpo' ),
+        'event_cancelled'  => __( 'This event has been cancelled.', 'eventexpo' ),
+        'event_started'    => __( 'Registration has closed: the event has already started.', 'eventexpo' ),
+        'not_open'         => __( 'Registration is not open for this event.', 'eventexpo' ),
+        'deadline_passed'  => __( 'The registration deadline has passed.', 'eventexpo' ),
+        'already_registered' => __( 'Your company is already registered for this event.', 'eventexpo' ),
+        'event_full'       => __( 'This event is full.', 'eventexpo' ),
+        'unavailable'      => __( 'Registration is temporarily unavailable. Please try again.', 'eventexpo' ),
+        'registration_cancelled' => __( 'Your registration has been cancelled.', 'eventexpo' ),
+        'registration_not_found' => __( 'This registration could not be found or is already cancelled.', 'eventexpo' ),
+        'cancel_closed'    => __( 'This registration can no longer be cancelled: the event has started or was cancelled.', 'eventexpo' ),
     );
 }
 
@@ -415,13 +415,13 @@ function b2b_get_event_participants( $event_id, $search = '', $industry = 0, $pa
 /** Business fields only: never account data, the tax ID or private contact details. */
 function b2b_get_participant_profile( $company_id ) {
     $data = b2b_get_company_data( $company_id );
-    $industries = wp_get_post_terms( $company_id, 'industry', array( 'fields' => 'names' ) );
+    $industries = wp_get_post_terms( $company_id, 'industry' );
     return array(
         'id'                  => (int) $company_id,
         'name'                => get_the_title( $company_id ),
         'description'         => $data['company']->post_content,
         'logo'                => get_the_post_thumbnail( $company_id, 'medium', array( 'class' => 'ee-company-logo', 'alt' => '' ) ),
-        'industry'            => is_wp_error( $industries ) ? '' : implode( ', ', array_map( 'wp_specialchars_decode', $industries ) ),
+        'industry'            => is_wp_error( $industries ) ? '' : implode( ', ', array_map( 'b2b_term_name', $industries ) ),
         'city'                => $data['city'],
         'country'             => $data['country'],
         'website'             => $data['website'],

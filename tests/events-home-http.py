@@ -88,7 +88,7 @@ try:
     # UM login must work even while the saved role URL still points to the retired dashboard.
     um = browser()
     _, _, html = request(um, fixture['login'])
-    form = re.search(r'<form[^>]*>(.*?)</form>', html, re.S).group(1)
+    form = next(form for form in re.findall(r'<form[^>]*>(.*?)</form>', html, re.S) if 'name="form_id"' in form)
     fields = {}
     for tag in re.findall(r'<input[^>]*>', form):
         name = re.search(r'name="([^"]+)"', tag)

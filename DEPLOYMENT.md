@@ -83,3 +83,10 @@ rejection reasons, bulk approval and SMTP delivery with controlled accounts.
 Follow [docs/events-home.md](docs/events-home.md). An administrator visit applies
 company account setup version 3 and the Events-home redirect migration. Existing
 company dashboard URLs redirect to Events; company setup retry moves to My company.
+
+## Language support
+
+Before deploying language support, install the Bosnian WordPress core language pack
+and review the draft translations and authored content. See [docs/languages.md](docs/languages.md)
+for setup, cache exclusions, catalog checks and the screen review list. Translation
+catalogs ship through the normal upload workflow.

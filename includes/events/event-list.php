@@ -61,13 +61,13 @@ function b2b_event_summary( $event_id, $user_id ) {
         'id'           => $event_id,
         'title'        => get_the_title( $event_id ),
         'url'          => get_permalink( $event_id ),
-        'type'         => $types && ! is_wp_error( $types ) ? $types[0]->name : '',
+        'type'         => $types && ! is_wp_error( $types ) ? b2b_term_name( $types[0] ) : '',
         'short'        => $data['short_description'],
         'date_label'   => b2b_format_event_range( $data['start_at'], $data['end_at'] ),
         'date_parts'   => b2b_date_parts( $data['start_date'] ),
         'format'       => $data['format'],
         'format_label' => $formats[ $data['format'] ] ?? '',
-        'location'     => 'online' === $data['format'] ? 'Online' : implode( ', ', array_filter( array( $data['city'], $data['country'] ) ) ),
+        'location'     => 'online' === $data['format'] ? __( 'Online', 'eventexpo' ) : implode( ', ', array_filter( array( $data['city'], $data['country'] ) ) ),
         'deadline'     => $data['registration_deadline'] ? b2b_format_event_range( $data['registration_deadline'], '' ) : '',
         'max'          => $data['max_companies'],
         'registration' => b2b_event_registration_state( $event_id, $user_id ),
@@ -78,7 +78,7 @@ function b2b_events_list() {
     $user_id = get_current_user_id();
     if ( ! b2b_user_can_view_events( $user_id ) ) {
         // The page itself is guarded too; this covers the shortcode used elsewhere.
-        return b2b_render_app( 'shared/message', array( 'message' => 'Events are available to registered companies. Please log in.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Events are available to registered companies. Please log in.', 'eventexpo' ) ) );
     }
     $filters = b2b_event_list_filters( $_GET );
     $query   = b2b_query_event_list( $filters );
@@ -102,10 +102,10 @@ add_shortcode( 'b2b_events', 'b2b_events_list' );
 /** Shortcode pages for companies: created once each, and guests are sent to log in. */
 function b2b_company_pages() {
     return array(
-        'b2b_events'           => array( 'Events', 'events' ),
-        'b2b_my_registrations' => array( 'My registrations', 'my-registrations' ),
-        'b2b_my_meetings' => array( 'My meetings', 'my-meetings' ),
-        'b2b_notifications'    => array( 'Notifications', 'notifications' ),
+        'b2b_events'           => array( __( 'Events', 'eventexpo' ), 'events' ),
+        'b2b_my_registrations' => array( __( 'My registrations', 'eventexpo' ), 'my-registrations' ),
+        'b2b_my_meetings' => array( __( 'My meetings', 'eventexpo' ), 'my-meetings' ),
+        'b2b_notifications'    => array( __( 'Notifications', 'eventexpo' ), 'notifications' ),
     );
 }
 

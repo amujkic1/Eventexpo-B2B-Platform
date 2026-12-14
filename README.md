@@ -80,6 +80,10 @@ for review actions, notifications, migration and rollout checks.
 The company dashboard has been retired. Events is the company login destination;
 old dashboard URLs redirect there. See [docs/events-home.md](docs/events-home.md).
 
+Bosnian and English language preferences, translation catalogs and recipient-language
+messages are described in [docs/languages.md](docs/languages.md). Bosnian translations
+are drafts pending native-speaker review.
+
 ## Folder structure
 
 ```text

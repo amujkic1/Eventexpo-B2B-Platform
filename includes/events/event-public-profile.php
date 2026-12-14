@@ -13,7 +13,7 @@ function b2b_event_public_profile( $event_id ) {
 
     // Same rule as the request guard, so no other caller can show an event to the wrong user.
     if ( ! b2b_user_can_view_event( $user_id, $event_id ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'Event not found.' ) );
+        return b2b_render_app( 'shared/message', array( 'message' => __( 'Event not found.', 'eventexpo' ) ) );
     }
 
     if ( b2b_requested_meeting_form() ) { return $GLOBALS['b2b_meeting_form_html'] ?? b2b_meeting_request_page( $event_id ); }
@@ -22,7 +22,7 @@ function b2b_event_public_profile( $event_id ) {
     $participant = b2b_requested_participant();
     if ( $participant ) {
         if ( ! b2b_user_can_view_participant( $user_id, $event_id, $participant ) ) {
-            return b2b_render_app( 'shared/message', array( 'message' => 'Company not found.' ), 'events' );
+            return b2b_render_app( 'shared/message', array( 'message' => __( 'Company not found.', 'eventexpo' ) ), 'events' );
         }
         return b2b_render_app( 'events/participant-profile', array(
             'event_id'    => $event_id,
@@ -35,7 +35,7 @@ function b2b_event_public_profile( $event_id ) {
     // The participant list has its own page (REG-08, REG-09), linked from the event page.
     if ( b2b_requested_participants_view() ) {
         if ( ! b2b_user_can_view_participants( $user_id, $event_id ) ) {
-            return b2b_render_app( 'shared/message', array( 'message' => 'Participants are shown to companies registered for this event.' ), 'events' );
+            return b2b_render_app( 'shared/message', array( 'message' => __( 'Participants are shown to companies registered for this event.', 'eventexpo' ) ), 'events' );
         }
         $base     = b2b_event_participants_url( $event_id );
         $search   = isset( $_GET['participant_search'] ) ? sanitize_text_field( wp_unslash( $_GET['participant_search'] ) ) : '';
@@ -76,7 +76,7 @@ function b2b_event_public_profile( $event_id ) {
             'events_url'    => b2b_page_url( 'b2b_events', 'events' ),
             'deadline'      => $data['registration_deadline'] ? b2b_format_event_range( $data['registration_deadline'], '' ) : '',
             'deadline_passed' => ( b2b_event_timestamp( $event_id, 'deadline' ) ?? PHP_INT_MAX ) <= time(),
-            'location'      => 'online' === $data['format'] ? 'Online' : implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ),
+            'location'      => 'online' === $data['format'] ? __( 'Online', 'eventexpo' ) : implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ),
             'event_types'   => get_the_terms( $event_id, 'event_type' ),
             'summary'       => b2b_event_summary( $event_id, $user_id ),
             'notice'        => b2b_registration_result_notice(),

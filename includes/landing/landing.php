@@ -13,18 +13,18 @@ const B2B_LANDING_PAGE_VERSION = 1;
 const B2B_LANDING_TYPE_COUNT = 4;
 
 /** Stored values merged over the defaults; every key is always present. */
-function b2b_landing_content() {
-    $defaults = array(
-        'headline'    => 'Where companies meet the right partners',
-        'intro'       => 'We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants.',
+function b2b_landing_defaults() {
+    return array(
+        'headline'    => __( 'Where companies meet the right partners', 'eventexpo' ),
+        'intro'       => __( 'We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants.', 'eventexpo' ),
         'hero_image'  => 0,
         'about'       => '',
         'about_image' => 0,
         'types'       => array(
-            array( 'title' => 'Trade fairs', 'text' => 'Exhibit your products and meet buyers and suppliers face to face.', 'image' => 0 ),
-            array( 'title' => 'Conferences', 'text' => 'Talks and panels on the topics that shape your industry.', 'image' => 0 ),
-            array( 'title' => 'Business forums', 'text' => 'Focused discussions between companies, institutions and experts.', 'image' => 0 ),
-            array( 'title' => 'Networking events', 'text' => 'Informal evenings to meet people from other companies.', 'image' => 0 ),
+            array( 'title' => __( 'Trade fairs', 'eventexpo' ), 'text' => __( 'Exhibit your products and meet buyers and suppliers face to face.', 'eventexpo' ), 'image' => 0 ),
+            array( 'title' => __( 'Conferences', 'eventexpo' ), 'text' => __( 'Talks and panels on the topics that shape your industry.', 'eventexpo' ), 'image' => 0 ),
+            array( 'title' => __( 'Business forums', 'eventexpo' ), 'text' => __( 'Focused discussions between companies, institutions and experts.', 'eventexpo' ), 'image' => 0 ),
+            array( 'title' => __( 'Networking events', 'eventexpo' ), 'text' => __( 'Informal evenings to meet people from other companies.', 'eventexpo' ), 'image' => 0 ),
         ),
         'gallery'     => array(),
         'address'     => '',
@@ -33,14 +33,32 @@ function b2b_landing_content() {
         'hours'       => '',
         'map_url'     => '',
     );
+}
+function b2b_landing_content( $localized = true ) {
+    $defaults = $localized ? b2b_landing_defaults() : b2b_with_locale( 'bs_BA', 'b2b_landing_defaults' );
+    $english_defaults = b2b_with_locale( 'en_US', 'b2b_landing_defaults' );
     $stored = get_option( B2B_LANDING_OPTION, array() );
+    $stored = is_array( $stored ) ? $stored : array();
+    foreach ( array( 'headline', 'intro', 'about', 'address', 'hours' ) as $key ) {
+        $defaults[ $key . '_en' ] = $stored[ $key ] ?? $english_defaults[ $key ];
+    }
     $content = array_merge( $defaults, is_array( $stored ) ? array_intersect_key( $stored, $defaults ) : array() );
     $types = is_array( $content['types'] ) ? array_values( $content['types'] ) : array();
     $content['types'] = array();
     for ( $i = 0; $i < B2B_LANDING_TYPE_COUNT; $i++ ) {
-        $content['types'][] = array_merge( $defaults['types'][ $i ], isset( $types[ $i ] ) && is_array( $types[ $i ] ) ? $types[ $i ] : array() );
+        $type = array_merge( $defaults['types'][ $i ], isset( $types[ $i ] ) && is_array( $types[ $i ] ) ? $types[ $i ] : array() );
+        foreach ( array( 'title', 'text' ) as $key ) {
+            $type[ $key . '_en' ] = $type[ $key . '_en' ] ?? ( $types[ $i ][ $key ] ?? $english_defaults['types'][ $i ][ $key ] );
+            if ( $localized && 'en_US' === determine_locale() && '' !== $type[ $key . '_en' ] ) { $type[ $key ] = $type[ $key . '_en' ]; }
+        }
+        $content['types'][] = $type;
     }
     $content['gallery'] = array_values( array_filter( array_map( 'absint', (array) $content['gallery'] ) ) );
+    if ( $localized && 'en_US' === determine_locale() ) {
+        foreach ( array( 'headline', 'intro', 'about', 'address', 'hours' ) as $key ) {
+            if ( '' !== $content[ $key . '_en' ] ) { $content[ $key ] = $content[ $key . '_en' ]; }
+        }
+    }
     return apply_filters( 'b2b_landing_content', $content );
 }
 
@@ -111,7 +129,7 @@ function b2b_setup_landing_page() {
         }
     }
     if ( ! $page_id ) {
-        $page_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Home', 'post_name' => 'home', 'post_content' => '[b2b_landing]' ), true );
+        $page_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => __( 'Home', 'eventexpo' ), 'post_name' => 'home', 'post_content' => '[b2b_landing]' ), true );
         if ( is_wp_error( $page_id ) ) {
             return;
         }

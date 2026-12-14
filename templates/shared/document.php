@@ -27,6 +27,8 @@ while ( have_posts() ) {
         echo b2b_render_template( 'auth/company-login', array(
             'login_content' => apply_filters( 'the_content', get_the_content() ),
         ) );
+    } elseif ( function_exists( 'um_is_core_page' ) && ( um_is_core_page( 'password-reset' ) || um_is_core_page( 'account' ) ) ) {
+        echo b2b_render_template( 'auth/layout', array( 'view' => 'account', 'title' => um_is_core_page( 'account' ) ? __( 'Account', 'eventexpo' ) : __( 'Reset your password', 'eventexpo' ), 'intro' => '', 'form' => apply_filters( 'the_content', get_the_content() ), 'aside' => '' ) );
     } else {
         the_content();
     }
