@@ -95,6 +95,9 @@ try:
     time.sleep(3)
     url, errors = submit(first)
     check('message=checkmail' in url and not errors, 'a valid signup asks the company to activate by email')
+    sent = urllib.request.urlopen(url).read().decode()
+    check('Check your email' in sent and 'aria-current="step"' in sent and 'um-field-label' not in sent,
+          'after signup the page shows the check-your-email steps instead of the form')
     created = php(f'$u = get_user_by( "email", {json.dumps(first[3])} ); $c = (int) get_user_meta( $u->ID, "company_id", true );'
                   'um_fetch_user( $u->ID ); echo json_encode( array( "roles" => $u->roles, "tax" => get_post_meta( $c, "tax_id", true ),'
                   '"activate" => UM()->permalinks()->activate_url() ) );')
