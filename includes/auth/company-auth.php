@@ -219,7 +219,7 @@ function b2b_record_company_setup_result( $user_id, $result ) {
     update_user_meta( $user_id, 'b2b_company_setup_error', $result->get_error_code() );
     $body = sprintf( "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\n%s",
         $user_id, $result->get_error_code(), admin_url( 'user-edit.php?user_id=' . (int) $user_id ),
-        b2b_company_application_state( $user_id ) ? "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists." : 'The user can retry from their dashboard.' );
+        b2b_company_application_state( $user_id ) ? "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists." : 'The user can retry from My company.' );
     if ( ! wp_mail( get_option( 'admin_email' ), 'EventExpo B2B: company setup failed', $body ) ) {
         error_log( sprintf( 'EventExpo signup: user=%d error=setup_failure_mail_failed', $user_id ) );
     }
@@ -230,14 +230,14 @@ function b2b_company_login_redirect( $redirect, $requested_redirect, $user ) {
     if ( ! $user instanceof WP_User || user_can( $user, 'manage_options' ) ) { return $redirect; }
     // Return companies to the page they asked for, such as an event, but never to WP Admin.
     if ( $requested_redirect && wp_validate_redirect( $requested_redirect, false )
-        && 0 !== strpos( $requested_redirect, admin_url() ) ) {
+        && 0 !== strpos( $requested_redirect, admin_url() ) && ! b2b_is_company_dashboard_url( $requested_redirect ) ) {
         return $requested_redirect;
     }
     $company_id = (int) get_user_meta( $user->ID, 'company_id', true );
     $company = $company_id ? get_post( $company_id ) : null;
     if ( ( $company && 'company' === $company->post_type && (int) $company->post_author === (int) $user->ID )
         || in_array( B2B_COMPANY_ROLE, (array) $user->roles, true ) ) {
-        return b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' );
+        return b2b_page_url( 'b2b_events', 'events' );
     }
     return $redirect;
 }

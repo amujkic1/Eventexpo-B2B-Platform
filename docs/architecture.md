@@ -14,7 +14,7 @@ WordPress persistence. Templates receive prepared context.
 | `auth/company-auth.php` | Versioned PRD §4.2 signup form, signup validation and tax ID lock, company creation hook with failure recording, company login redirect and login form wording. |
 | `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
 | `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
-| `companies/company-profile.php` | Signed-in owner checks, profile validation and rendering. |
+| `companies/company-profile.php` | Signed-in owner checks, profile validation, rendering and company-setup retry. |
 | `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
 | `events/events.php` | Event CPT (no REST, excluded from search) with administrator-only write capabilities; admin-only event types and their seed. |
 | `events/event-admin.php` | Event details meta box, validation on save (draft, publish and live-update rules), cancellation, list columns and the no-delete-with-registrations rule. |
@@ -40,13 +40,13 @@ WordPress persistence. Templates receive prepared context.
 | `meetings/meeting-service.php` | Invitation and action authorization, cross-event overlap/capacity checks, unique pending invitations and registration/event cancellation cleanup. |
 | `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
 | `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
-| `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves legacy UM role URLs from the site root to the dashboard; managed application verification redirects to the login review notice. |
+| `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves legacy UM role URLs from the site root or retired dashboard to Events; managed application verification redirects to the login review notice. |
 | `landing/landing-admin.php` | EventExpo → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
 | `meetings/meeting-admin.php` | Authorized event meeting queries/counts, filters, cancellation/export UI and DST-aware admin interval previews. |
 | `admin/company-status.php` | Owner/status copy and one-time backfill; shared transactional deactivate/reactivate service, UM status-write interception, session/login protection, ordered company/event locking. |
 | `admin/companies-admin.php` | Native company columns, combined filters, sorting, count batching, read-only detail, events/history boxes, confirmed nonce-protected row/bulk access actions and notices. |
 | `admin/overview.php` | EventExpo menu, administrator login destination, cached aggregate figures, legacy event dates, invalidation and next-event capacity links. |
-| `dashboard/dashboard.php` | Owned-company summary and completeness; no organizer event reads. |
+| `events/company-home.php` | Events as the company login destination, role redirect migration, and retired dashboard URL/shortcode compatibility. |
 | `shared/presentation.php` | Template rendering, assets, navigation, country suggestions and display helpers. UM's login and register pages are app routes. |
 
 ## Visual theme

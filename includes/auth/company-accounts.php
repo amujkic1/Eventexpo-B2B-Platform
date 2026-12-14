@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 const B2B_COMPANY_ROLE = 'company';
-const B2B_COMPANY_ACCOUNTS_VERSION = 2;
+const B2B_COMPANY_ACCOUNTS_VERSION = 3;
 
 /** Runs on activation and every init, so the role exists before Ultimate Member reads it. */
 function b2b_add_company_role() {
@@ -25,7 +25,7 @@ function b2b_setup_company_accounts() {
     b2b_add_company_role();
 
     // AUTH-09/10: verification is followed by administrator review.
-    $dashboard = b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' );
+    $events = b2b_page_url( 'b2b_events', 'events' );
     $role_meta = get_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta', array() );
     $base = get_option( 'um_role_subscriber_meta', array() );
     update_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta', array_merge( is_array( $base ) ? $base : array(), is_array( $role_meta ) ? $role_meta : array(), array(
@@ -35,9 +35,9 @@ function b2b_setup_company_accounts() {
         '_um_checkmail_action' => 'show_message',
         '_um_checkmail_message' => 'Thank you for registering your company. We have sent an activation link to your business email. Verify your email, then wait for administrator approval before logging in.',
         '_um_login_email_activate' => 0,
-        '_um_url_email_activate' => $dashboard,
+        '_um_url_email_activate' => $events,
         '_um_after_login' => 'redirect_url',
-        '_um_login_redirect_url' => $dashboard,
+        '_um_login_redirect_url' => $events,
     ) ) );
     UM()->options()->update( 'checkmail_email_on', true );
     UM()->options()->update( 'welcome_email_on', true );

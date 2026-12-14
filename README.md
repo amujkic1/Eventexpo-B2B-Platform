@@ -13,8 +13,8 @@ administrators.
   with their business email. The registration hook creates the company from every
   signup field.
 - Company users can edit their own profile, products and services, business
-  activities and logo. Their dashboard shows the company and profile
-  completeness, and offers a retry if the company could not be created.
+  activities and logo. Companies land on Events after login; My company offers
+  a retry if the company profile could not be created.
 - Only administrators (`manage_options`) can create or edit events, in WordPress
   Admin with the classic editor. Events carry the PRD §4.4 data: short
   description, start and end date and time (site time zone), format, location
@@ -77,6 +77,9 @@ Company applications follow email verification → administrator review → appr
 or rejection. See [docs/company-account-approval.md](docs/company-account-approval.md)
 for review actions, notifications, migration and rollout checks.
 
+The company dashboard has been retired. Events is the company login destination;
+old dashboard URLs redirect there. See [docs/events-home.md](docs/events-home.md).
+
 ## Folder structure
 
 ```text
@@ -89,7 +92,6 @@ includes/
   notifications/           In-app notifications and company emails for event changes
   meetings/                Slots, invitations, responses, company/admin views and reminders
   admin/                   Company database, account lifecycle and administrator overview
-  dashboard/               Company dashboard
   shared/                  Rendering, navigation, assets and display helpers
 templates/                 Views grouped by feature
 assets/                    CSS, JavaScript, fonts and icons
@@ -121,7 +123,7 @@ Company ID / tax numbers are compared without spaces, punctuation or case and mu
 be 5–20 letters or digits. A tax ID is locked from validation until its company is
 saved, so simultaneous signups cannot register it twice. If company creation
 still fails, the account records the error code, administrators are emailed (IDs
-and codes only) and the user can retry from the dashboard. Terms acceptance is
+and codes only) and the user can retry from My company. Terms acceptance is
 stored as `b2b_terms_accepted_at` and `b2b_terms_version` user meta.
 
 A daily task removes accounts created by this signup that have not activated
@@ -157,6 +159,7 @@ python3 tests/administration-portal-http.py
 python3 tests/administration-portal-performance.py
 ./local/wp.sh eval-file - < tests/company-approval.php
 python3 tests/company-approval-http.py
+python3 tests/events-home-http.py
 ```
 
 Tests use disposable fixtures and suppress outgoing mail. The storage suite

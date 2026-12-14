@@ -26,7 +26,7 @@ try {
     $company_id = b2b_create_company_after_registration( $user_id, array() );
     $check( ! is_wp_error( $company_id ) && $company_id === b2b_create_company_after_registration( $user_id, array() ), 'Company creation stays idempotent' );
     wp_set_current_user( $user_id );
-    $check( b2b_company_login_redirect( '/wp-admin/', '', get_userdata( $user_id ) ) === b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ), 'Company login still redirects to its dashboard' );
+    $check( b2b_company_login_redirect( '/wp-admin/', '', get_userdata( $user_id ) ) === b2b_page_url( 'b2b_events', 'events' ), 'Company login defaults to Events' );
     $event_id = wp_insert_post( array( 'post_type' => 'event', 'post_status' => 'publish', 'post_title' => 'Cleanup fixture event' ) );
     update_post_meta( $event_id, 'organizer_company_id', $company_id );
     $admin = get_user_by( 'login', 'localadmin' );
@@ -43,7 +43,7 @@ try {
     $check( false === has_action( 'template_redirect', 'b2b_handle_event_registration_request' ) && ! function_exists( 'b2b_render_event_registration_form' ), 'Public registration handler and renderer removed' );
     $check( is_wp_error( b2b_mutate_registration_field( $event_id, 'add', '', array( 'label' => 'Blocked', 'type' => 'text', 'required' => false ) ) ), 'Company cannot edit registration fields' );
     $check( ! get_post_type_object( 'company' )->publicly_queryable && ! get_post_type_object( 'company' )->show_in_rest && ! get_taxonomy( 'industry' )->public, 'Company pages, REST and industry archives are private' );
-    $check( false === strpos( b2b_dashboard(), 'Cleanup fixture event' ) && false === strpos( b2b_dashboard(), 'View public profile' ), 'Dashboard exposes no organizer events or public profile links' );
+    $check( ! function_exists( 'b2b_dashboard' ) && shortcode_exists( 'b2b_dashboard' ), 'Company dashboard is removed while legacy shortcode links remain supported' );
     $check( false === strpos( b2b_companies_directory(), 'Cleanup fixture company' ), 'Retired directory exposes no company data' );
 
     // Model a saved historical registration; public HTTP writes are disabled.

@@ -8,7 +8,7 @@ the recommendations in the December 11, 2026 plan's seven decision items.
 
 EventExpo contains Overview, Companies and Landing page. The standard WP Admin
 home and default administrator login destination open Overview; explicit login
-return URLs remain usable. Company accounts retain their front-end dashboard.
+return URLs remain usable. Company accounts land on the front-end Events page.
 All screens and account actions require `manage_options`.
 
 Companies uses the native WordPress list with 20 rows per page, name search,
@@ -129,5 +129,5 @@ has no production deployment side effects.
       the meeting cancellation notices with the site's SMTP configuration.
 - [ ] Compare dashboard figures and next-event capacity with database/workspace
       counts; check invalidation after a registration, meeting and status change.
-- [ ] Confirm companies cannot open admin screens and keep their front-end
-      dashboard after login.
+- [ ] Confirm companies cannot open admin screens and land on front-end
+      Events after login.

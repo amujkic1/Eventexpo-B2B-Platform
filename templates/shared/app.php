@@ -8,7 +8,7 @@ $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'registe
 <div class="ee-app ee-view-<?php echo esc_attr( sanitize_html_class( $active ?: 'public' ) ); ?>">
     <header class="ee-header">
         <div class="ee-header-in">
-            <a class="ee-brand" href="<?php echo esc_url( $navigation['dashboard']['url'] ); ?>"><span class="ee-mark">EE</span><span>EventExpo</span><small>B2B</small></a>
+            <a class="ee-brand" href="<?php echo esc_url( b2b_page_url( 'b2b_events', 'events' ) ); ?>"><span class="ee-mark">EE</span><span>EventExpo</span><small>B2B</small></a>
             <button class="ee-icon-button ee-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-ee-menu><?php echo b2b_icon( 'menu' ); ?></button>
             <nav class="ee-nav" aria-label="EventExpo">
                 <?php foreach ( $navigation as $key => $item ) : ?>

@@ -96,8 +96,8 @@ try:
     # Even a cryptographically valid old session cookie cannot authorize a pending account.
     stale, stale_jar = browser()
     stale_jar.set_cookie(http.cookiejar.Cookie(0, fixture['cookie_name'], fixture['stale_cookie'], None, False, 'localhost.local', False, False, '/', True, False, None, False, None, None, {}))
-    _, _, html = request(stale, BASE + 'b2b-dashboard/')
-    check('Welcome,' not in html and 'ReviewHTTP ' + TOKEN not in html, 'stale session cannot access company dashboard')
+    _, _, html = request(stale, BASE + 'events/')
+    check('<h1>Events</h1>' not in html and 'ReviewHTTP ' + TOKEN not in html, 'stale session cannot access Events')
     listing = BASE + 'wp-admin/edit.php?post_type=company&b2b_account_status=awaiting_admin_review&s=' + TOKEN
     _, _, html = request(admin, listing)
     check('Awaiting review' in html and all('ReviewHTTP ' + TOKEN + ' ' + str(i) in html for i in (0, 2, 3)) and 'ReviewHTTP ' + TOKEN + ' 1</a>' not in html, 'company review queue contains only verified pending profiles')
@@ -127,7 +127,7 @@ try:
     history = php('echo wp_json_encode(get_post_meta(%d,"_b2b_access_history"));' % c)
     check(state(0) == 'approved' and sum(row['action'] == 'approved' for row in history) == 1 and len(history) == 3, 'concurrent administrators produce exactly one approval and history entry')
     approved, approved_jar, response = login('ee-reviewhttp-0-' + TOKEN)
-    check(any(cookie.name.startswith('wordpress_logged_in') for cookie in approved_jar) and 'Welcome,' in response[2], 'approved company can log in to its dashboard')
+    check(any(cookie.name.startswith('wordpress_logged_in') for cookie in approved_jar) and '/events/' in response[1], 'approved company logs in to Events')
     check(request(anon, BASE + 'wp-json/wp/v2/users/me', headers={'Authorization': basic})[0] == 200, 'application password works after explicit approval')
     # Bulk approval reports each result and never approves an unverified account.
     mixed = [fixture['companies'][str(i)] for i in (0, 1, 2)]

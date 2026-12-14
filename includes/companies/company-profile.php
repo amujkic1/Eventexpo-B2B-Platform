@@ -15,18 +15,16 @@ function b2b_my_company() {
     }
 
     $user_id = get_current_user_id();
+    $setup_message = b2b_handle_company_setup_retry( $user_id );
 
      /*
      * Read company data.
      */
-    $company_id = get_user_meta(
-        $user_id,
-        'company_id',
-        true
-    );
+    $company_id = b2b_get_user_company_id( $user_id );
 
     if ( empty( $company_id ) ) {
-        return b2b_render_app( 'shared/message', array( 'message' => 'No company profile is connected to your account.' ) );
+        $setup_failed = '' !== (string) get_user_meta( $user_id, 'b2b_company_setup_error', true );
+        return b2b_render_app( 'companies/company-setup', compact( 'user_id', 'setup_failed', 'setup_message' ), 'company' );
     }
 
     $data = b2b_get_company_data( $company_id );
@@ -70,7 +68,7 @@ function b2b_my_company() {
         ? $company_industries[0]
         : 0;
 
-    $message = '';
+    $message = $setup_message;
 
     /*
      * Check and process form submission.
@@ -190,3 +188,15 @@ add_shortcode(
     'b2b_my_company',
     'b2b_my_company'
 );
+
+/** Retry a failed company setup for the signed-in user (POST from My company). */
+function b2b_handle_company_setup_retry( $user_id ) {
+    if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['b2b_retry_company_setup'] ) ) { return ''; }
+    $nonce = isset( $_POST['b2b_setup_nonce'] ) && is_string( $_POST['b2b_setup_nonce'] ) ? wp_unslash( $_POST['b2b_setup_nonce'] ) : '';
+    if ( ! wp_verify_nonce( $nonce, 'b2b_retry_company_setup_' . $user_id ) ) {
+        return 'Security check failed. Reload the page and try again.';
+    }
+    $result = b2b_create_company_after_registration( $user_id );
+    b2b_record_company_setup_result( $user_id, $result );
+    return is_wp_error( $result ) ? $result->get_error_message() : 'Your company profile has been created.';
+}

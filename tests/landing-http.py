@@ -69,8 +69,8 @@ try:
     delete_option('b2b_landing_page_version'); update_option('show_on_front', 'page');
     update_option('page_on_front', (int) get_page_by_path('b2b-dashboard')->ID);
     b2b_setup_landing_page(); $first = (int) get_option('page_on_front');
-    $fixed = get_option('um_role_company_meta'); $dash = get_permalink(get_page_by_path('b2b-dashboard'));
-    $redirects = $fixed['_um_url_email_activate'] === $dash && $fixed['_um_login_redirect_url'] === $dash; update_option('um_role_company_meta', $role);
+    $fixed = get_option('um_role_company_meta'); $events = b2b_page_url('b2b_events','events');
+    $redirects = $fixed['_um_url_email_activate'] === $events && $fixed['_um_login_redirect_url'] === $events; update_option('um_role_company_meta', $role);
     delete_option('b2b_landing_page_version'); b2b_setup_landing_page();
     $pages = array_filter(get_posts(array('post_type' => 'page', 'posts_per_page' => -1, 's' => '[b2b_landing')), function ($p) { return has_shortcode($p->post_content, 'b2b_landing'); });
     $own = wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Own front page', 'post_content' => 'Hello'));
@@ -78,10 +78,10 @@ try:
     update_option('page_on_front', $first); wp_delete_post($own, true);
     echo wp_json_encode(array('front_is_landing' => has_shortcode(get_post_field('post_content', $first), 'b2b_landing'), 'pages' => count($pages), 'kept' => $kept === $own, 'redirects' => $redirects));
     ''')
-    check(setup['front_is_landing'], 'setup replaces the dashboard front page with the landing page')
+    check(setup['front_is_landing'], 'setup replaces the event list front page with the landing page')
     check(setup['pages'] == 1, 'running setup again does not create a second landing page')
     check(setup['kept'], 'setup keeps a front page the administrator chose')
-    check(setup['redirects'], 'company login and activation redirects move from the site root to the dashboard')
+    check(setup['redirects'], 'company role redirects move from the site root to Events')
 
     # Sanitizing: only image attachments, only Google Maps embed links, valid email.
     clean = php('''
@@ -113,7 +113,7 @@ try:
     check(login in html and 'Log in' in html, 'guests get a login link (LP-07)')
     check('name="viewport"' in html and '@media' in Path(ROOT / 'assets/css/landing.css').read_text(), 'page is responsive (LP-08)')
     check(EVENT not in html, 'no event is listed publicly (PRD §9.1)')
-    check('Go to dashboard' not in html, 'guests are not offered the dashboard')
+    check('View events' not in html, 'guests are not offered the event list')
 
     # Empty sections are left out, along with their navigation links.
     set_content({'gallery': ''})
@@ -121,13 +121,13 @@ try:
     check('id="gallery"' not in html and 'href="#gallery"' not in html, 'gallery and its link are hidden without photos')
     check('id="contact"' not in html and 'href="#contact"' not in html, 'contact and its link are hidden without details')
 
-    # Signed-in company: dashboard link instead of registration, no shared caching.
+    # Signed-in company: Events link instead of registration, no shared caching.
     company = browser()
     request(company, BASE + 'wp-login.php')
     request(company, BASE + 'wp-login.php', {'log': 'ee-landing-' + TOKEN, 'pwd': PASSWORD, 'testcookie': '1'})
     status, headers, html = request(company, BASE)
-    dashboard = php('echo wp_json_encode(b2b_page_url("b2b_dashboard", "b2b-dashboard"));')
-    check(status == 200 and 'Go to dashboard' in html and dashboard in html, 'signed-in companies get a dashboard link')
+    events_url = php('echo wp_json_encode(b2b_page_url("b2b_events", "events"));')
+    check(status == 200 and 'View events' in html and events_url in html, 'signed-in companies get an Events link')
     check(signup not in html and 'Ready to meet new business partners' not in html, 'signed-in companies are not asked to register')
     check('no-cache' in headers.get('Cache-Control', '') or 'no-store' in headers.get('Cache-Control', ''), 'signed-in landing page is not cached')
 finally:
