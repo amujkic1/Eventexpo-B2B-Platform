@@ -607,3 +607,56 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-meeting-calendar-item { font-size: 14px; padding: 14px; }
   .ee-meeting-calendar-empty { display: block; padding: 12px; margin: 0; }
 }
+
+/* Signup sent (?message=checkmail): one centred panel with the registration steps. */
+.ee-view-auth .ee-main.ee-auth-panel {
+  max-width: none; width: 100%; padding: 72px 24px 96px;
+  background: linear-gradient(var(--ee-tint) 0, var(--ee-tint) 280px, #fff 280px);
+  display: grid; justify-items: center; align-content: start; gap: 28px;
+}
+.ee-checkmail {
+  width: 100%; max-width: 760px; padding: 56px 64px; text-align: center;
+  display: grid; justify-items: center; gap: 16px;
+  background: #fff; border-radius: 16px; box-shadow: 0 20px 48px rgba(91, 66, 20, .10);
+}
+.ee-checkmail-icon {
+  position: relative; display: grid; place-items: center; width: 96px; height: 96px;
+  border-radius: 50%; background: var(--ee-cream); color: var(--ee-primary);
+}
+.ee-app .ee-checkmail-icon > .ee-icon { width: 44px; height: 44px; stroke-width: 1.5; }
+.ee-checkmail-tick {
+  position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff;
+  background: var(--ee-success); color: #fff;
+}
+.ee-app .ee-checkmail-tick .ee-icon { width: 14px; height: 14px; stroke-width: 3; }
+.ee-app .ee-checkmail h1 { margin-top: 8px; font-size: 40px; font-weight: 600; color: var(--ee-ink); }
+.ee-checkmail-lead { max-width: 520px; font-size: 18px; line-height: 1.7; color: var(--ee-body); }
+.ee-checkmail-steps {
+  width: 100%; margin: 24px 0 0 !important; padding: 32px 0 0; border-top: 1px solid #efe7dc;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; text-align: left;
+}
+.ee-checkmail-step { position: relative; display: grid; justify-items: start; align-content: start; gap: 10px; }
+.ee-checkmail-dot {
+  position: relative; display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; border: 2px solid #d9c9ae; color: #6f6252; font-size: 14px; font-weight: 600;
+}
+/* Line from each step's dot to the next step. */
+.ee-checkmail-step:not(:last-child)::after {
+  content: ""; position: absolute; top: 15px; left: 42px; right: -6px; height: 2px; background: #e5dccb;
+}
+.ee-checkmail-step.is-done::after { background: var(--ee-success) !important; }
+.ee-checkmail-step.is-done .ee-checkmail-dot { border-color: var(--ee-success); background: var(--ee-success); color: #fff; }
+.ee-app .ee-checkmail-step.is-done .ee-icon { width: 16px; height: 16px; stroke-width: 3; }
+.ee-checkmail-step.is-current .ee-checkmail-dot { border-color: var(--ee-primary); background: var(--ee-primary); color: #fff; box-shadow: 0 0 0 5px #f3e6c8; }
+.ee-checkmail-step strong { font-weight: 600; color: var(--ee-ink); font-size: 15px; }
+.ee-checkmail-step.is-current strong { color: var(--ee-primary); }
+.ee-checkmail-help { text-align: center; font-size: 15px; color: var(--ee-muted); }
+.ee-app .ee-checkmail-help a { font-weight: 500; }
+@media (max-width: 760px) {
+  .ee-view-auth .ee-main.ee-auth-panel { padding: 40px 16px 64px; }
+  .ee-checkmail { padding: 40px 24px; }
+  .ee-app .ee-checkmail h1 { font-size: 30px; }
+  .ee-checkmail-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .ee-checkmail-step::after { content: none !important; }
+}

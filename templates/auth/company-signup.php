@@ -3,6 +3,15 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $login_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'login' ) : '';
 $login_url = $login_url ?: wp_login_url();
+// UM returns here with ?message=checkmail once the signup is saved: show the next steps instead of the form.
+if ( isset( $_GET['message'] ) && 'checkmail' === $_GET['message'] ) {
+    echo b2b_render_template( 'auth/layout', array(
+        'view'  => 'checkmail',
+        'title' => 'Check your email',
+        'panel' => b2b_render_template( 'auth/check-email' ),
+    ) );
+    return;
+}
 ob_start();
 ?>
 <h2>After you register</h2>
