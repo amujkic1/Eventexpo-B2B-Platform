@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $location_values = array( 'country' => $country, 'city' => $city, 'address' => $address );
 ?>
-<div class="ee-crumb"><a href="<?php echo esc_url( b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ) ); ?>">Dashboard</a><?php echo b2b_icon( 'chevron-right' ); ?><span>My company</span></div>
+<div class="ee-crumb"><a href="<?php echo esc_url( b2b_page_url( 'b2b_events', 'events' ) ); ?>">Events</a><?php echo b2b_icon( 'chevron-right' ); ?><span>My company</span></div>
 <div class="ee-page-heading"><div><h1>My company</h1><p><?php echo esc_html( $company->post_title ); ?></p></div></div>
 <?php if ( $message ) : ?><div class="ee-notice" role="status"><?php echo esc_html( $message ); ?></div><?php endif; ?>
 <form method="post" enctype="multipart/form-data" class="ee-form">

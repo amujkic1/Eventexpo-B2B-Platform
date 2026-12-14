@@ -161,7 +161,7 @@ try:
     form = action_form(admin, [ca], 'reactivate')
     request(admin, endpoint, dict(form, confirmed='1'))
     company, response = login('ee-adminhttp-0-' + TOKEN)
-    check('/wp-admin/' not in response[1] and request(company, fixture['participants'])[0] == 200, 'reactivation restores login, company dashboard and event participation')
+    check('/wp-admin/' not in response[1] and request(company, fixture['participants'])[0] == 200, 'reactivation restores login, Events and event participation')
     # Native saves respect the read-only admin detail contract.
     _, _, native_html = request(admin, detail)
     native_nonce = re.search(r'id="_wpnonce" name="_wpnonce" value="([^"]+)"', native_html).group(1)

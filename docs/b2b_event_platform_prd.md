@@ -84,9 +84,8 @@ B2B Event Platform
 │   ├── Login
 │   └── Registration
 ├── Company portal
-│   ├── Dashboard
+│   ├── Events (default after login)
 │   ├── Company profile
-│   ├── Upcoming events
 │   ├── My registrations
 │   ├── B2B meetings
 │   └── Notifications
@@ -632,7 +631,7 @@ The proposed development sequence is organized into epics according to their dep
 | 05 | B2B Slot Management | Administrator-defined intervals, slot generation, and availability checks. |
 | 06 | B2B Meeting Management | Invitations, acceptance, rejection, cancellation, and conflict prevention. |
 | 07 | Notifications | In-app notifications and basic email notifications. |
-| 08 | Dashboards and Landing Page | Public website, company dashboard, administrator dashboard, and final UX. |
+| 08 | Dashboards and Landing Page | Public website, Events as the company home page, administrator dashboard, and final UX. |
 | 09 | Testing and Deployment | Integration, security and concurrency testing, and deployment. |
 
 ### 11.1. Out of Scope for MVP

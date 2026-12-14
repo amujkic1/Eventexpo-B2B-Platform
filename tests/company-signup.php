@@ -73,8 +73,8 @@ try {
     $role = get_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta' );
     $check( 'checkmail' === $role['_um_status'] && empty( $role['_um_login_email_activate'] ) && UM()->options()->get( 'checkmail_email_on' ),
         'company accounts require email verification and remain logged out until administrator approval' );
-    $check( b2b_company_login_redirect( '/wp-admin/', '', get_userdata( $owner ) ) === b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ),
-        'company accounts are redirected to the dashboard after login' );
+    $check( b2b_company_login_redirect( '/wp-admin/', '', get_userdata( $owner ) ) === b2b_page_url( 'b2b_events', 'events' ),
+        'company accounts are redirected to Events after login' );
 
     $stale = $new_user( array( 'company_name' => 'Stale unverified', 'account_status' => 'awaiting_email_confirmation', 'b2b_signup_version' => '2' ) );
     $stale_company = b2b_create_company_after_registration( $stale );

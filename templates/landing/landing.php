@@ -8,7 +8,7 @@
  * @var string $map_url       Validated Google Maps embed URL, or ''.
  * @var string $login_url
  * @var string $signup_url    '' when UM has no registration page.
- * @var string $dashboard_url Set for signed-in visitors only.
+ * @var string $events_url Set for signed-in visitors only.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -30,9 +30,9 @@ $contact_rows = array(
     'email'   => array( 'mail', 'Email' ),
     'hours'   => array( 'calendar-days', 'Working hours' ),
 );
-$account_links = static function ( $class = '' ) use ( $dashboard_url, $login_url, $signup_url ) {
-    if ( $dashboard_url ) {
-        return '<div class="ee-actions ' . esc_attr( $class ) . '"><a class="ee-button" href="' . esc_url( $dashboard_url ) . '">Go to dashboard</a></div>';
+$account_links = static function ( $class = '' ) use ( $events_url, $login_url, $signup_url ) {
+    if ( $events_url ) {
+        return '<div class="ee-actions ' . esc_attr( $class ) . '"><a class="ee-button" href="' . esc_url( $events_url ) . '">View events</a></div>';
     }
     $html = '<div class="ee-actions ' . esc_attr( $class ) . '"><a class="ee-button ee-button-outline" href="' . esc_url( $login_url ) . '">Log in</a>';
     if ( $signup_url ) {
@@ -67,8 +67,8 @@ $account_links = static function ( $class = '' ) use ( $dashboard_url, $login_ur
                         <p class="ee-landing-lead"><?php echo esc_html( $content['intro'] ); ?></p>
                     <?php endif; ?>
                     <div class="ee-landing-hero-actions">
-                        <?php if ( $dashboard_url ) : ?>
-                            <a class="ee-landing-hero-cta" href="<?php echo esc_url( $dashboard_url ); ?>">Go to dashboard</a>
+                        <?php if ( $events_url ) : ?>
+                            <a class="ee-landing-hero-cta" href="<?php echo esc_url( $events_url ); ?>">View events</a>
                         <?php else : ?>
                             <?php if ( $signup_url ) : ?>
                                 <a class="ee-landing-hero-cta" href="<?php echo esc_url( $signup_url ); ?>">Register your company</a>
@@ -142,7 +142,7 @@ $account_links = static function ( $class = '' ) use ( $dashboard_url, $login_ur
             </section>
         <?php endif; ?>
 
-        <?php if ( ! $dashboard_url ) : ?>
+        <?php if ( ! $events_url ) : ?>
             <section class="ee-landing-cta" aria-labelledby="ee-landing-cta-heading">
                 <div class="ee-landing-wrap">
                     <div>
@@ -202,8 +202,8 @@ $account_links = static function ( $class = '' ) use ( $dashboard_url, $login_ur
             </nav>
             <nav aria-label="Footer account">
                 <span>Account</span>
-                <?php if ( $dashboard_url ) : ?>
-                    <a href="<?php echo esc_url( $dashboard_url ); ?>">Dashboard</a>
+                <?php if ( $events_url ) : ?>
+                    <a href="<?php echo esc_url( $events_url ); ?>">Events</a>
                 <?php else : ?>
                     <a href="<?php echo esc_url( $login_url ); ?>">Log in</a>
                     <?php if ( $signup_url ) : ?><a href="<?php echo esc_url( $signup_url ); ?>">Register company</a><?php endif; ?>

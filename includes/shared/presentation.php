@@ -103,6 +103,7 @@ add_filter( 'body_class', 'b2b_app_body_class' );
  * Resolve navigation against published shortcode pages, including custom slugs.
  */
 function b2b_page_url( $shortcode, $fallback ) {
+    if ( 'b2b_dashboard' === $shortcode ) { return b2b_page_url( 'b2b_events', 'events' ); }
     static $urls = array();
     if ( 'b2b_manage_event' === $shortcode ) {
         $event_path = apply_filters( 'b2b_manage_event_page_path', 'manage-event' );
@@ -129,14 +130,12 @@ function b2b_page_url( $shortcode, $fallback ) {
 function b2b_render_app( $template, array $context = array(), $active = '' ) {
     $content = b2b_render_template( $template, $context );
     $account = wp_get_current_user();
-    $navigation = array(
-        'dashboard' => array( 'label' => 'Dashboard', 'url' => b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ) ),
-        'company' => array( 'label' => 'My company', 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) ),
-    );
+    $navigation = array();
     $user_id = get_current_user_id();
     if ( b2b_user_can_view_events( $user_id ) ) {
         $navigation['events'] = array( 'label' => 'Events', 'url' => b2b_page_url( 'b2b_events', 'events' ) );
     }
+    $navigation['company'] = array( 'label' => 'My company', 'url' => b2b_page_url( 'b2b_my_company', 'my-company' ) );
     if ( b2b_get_user_company_id( $user_id ) && b2b_user_is_company( $user_id ) ) {
         $navigation['meetings'] = array( 'label' => __( 'My meetings', 'eventexpo' ), 'url' => b2b_my_meetings_url() );
         $navigation['registrations'] = array( 'label' => 'My registrations', 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );

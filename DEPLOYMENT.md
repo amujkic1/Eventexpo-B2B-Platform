@@ -77,3 +77,9 @@ An administrator visit applies account setup version 2 and enrolls existing
 unactivated company accounts. Active/deactivated accounts retain their lifecycle.
 Verify existing activation links, the pending queue, decision emails, required
 rejection reasons, bulk approval and SMTP delivery with controlled accounts.
+
+## Events as company home
+
+Follow [docs/events-home.md](docs/events-home.md). An administrator visit applies
+company account setup version 3 and the Events-home redirect migration. Existing
+company dashboard URLs redirect to Events; company setup retry moves to My company.

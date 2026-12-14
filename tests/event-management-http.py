@@ -100,7 +100,7 @@ wp_set_current_user(0);
 echo wp_json_encode(array('owner'=>$owner,'admin'=>$admin,'company'=>$company,'foreign_company'=>$foreign_company,'event'=>$event,'registration'=>$registration,'identity'=>$identity,'directory'=>$directory,
  'directory_url'=>get_permalink($directory),'company_slug'=>get_post_field('post_name',$foreign_company),
  'home'=>home_url('/'),'login'=>wp_login_url(),'profile'=>b2b_page_url('b2b_my_company','my-company'),
- 'events'=>b2b_page_url('b2b_manage_event','manage-event'),'dashboard'=>b2b_page_url('b2b_dashboard','b2b-dashboard'),
+ 'events'=>b2b_page_url('b2b_manage_event','manage-event'),'company_events'=>b2b_page_url('b2b_events','events'),
  'public'=>get_permalink($event),'um_login'=>um_get_core_page('login'),
  'event_type'=>(int)get_terms(array('taxonomy'=>'event_type','hide_empty'=>false,'number'=>1,'fields'=>'ids'))[0],'manage'=>b2b_get_manage_event_url($event),
  'legacy_nonce'=>wp_create_nonce('b2b_submit_registration_'.$event)));
@@ -135,14 +135,14 @@ try:
     assert php('echo wp_json_encode((bool)get_post_thumbnail_id(%d));' % fixture['company'])
     print('PASS: company owner can save their profile and upload a logo without public-profile links')
 
-    status, _, html = request(owner, fixture['dashboard'])
-    assert status == 200 and 'Profile completeness' in html
-    assert 'Cleanup Event ' + token not in html and 'Event administration' not in html and 'View public profile' not in html
+    status, _, html = request(owner, fixture['company_events'])
+    assert status == 200 and 'Profile completeness' not in html and '>Dashboard</a>' not in html
+    assert 'Event administration' not in html and 'View public profile' not in html
     for client in [anonymous, owner]:
         for url in [fixture['events'], fixture['manage']]:
             status, _, html = request(client, url)
             assert status == 403 and 'Registration form' not in html and 'attendee-' + token not in html
-    print('PASS: company dashboard contains no organizer tools; guests and companies cannot open event management')
+    print('PASS: Events contains no organizer tools; guests and companies cannot open event management')
 
     before = php('echo wp_json_encode(wp_count_posts("event"));')
     for client in [anonymous, owner, admin]:

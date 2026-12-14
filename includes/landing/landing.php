@@ -77,7 +77,7 @@ function b2b_landing_shortcode() {
         'map_url'       => b2b_landing_map_url( $content['map_url'] ),
         'login_url'     => $login_url ?: wp_login_url(),
         'signup_url'    => function_exists( 'um_get_core_page' ) ? um_get_core_page( 'register' ) : '',
-        'dashboard_url' => is_user_logged_in() ? b2b_page_url( 'b2b_dashboard', 'b2b-dashboard' ) : '',
+        'events_url'    => is_user_logged_in() ? b2b_page_url( 'b2b_events', 'events' ) : '',
     ) );
 }
 add_shortcode( 'b2b_landing', 'b2b_landing_shortcode' );
@@ -129,32 +129,16 @@ function b2b_setup_landing_page() {
 }
 add_action( 'admin_init', 'b2b_setup_landing_page', 6 );
 
-/**
- * Ultimate Member stores the company role's after-login and after-activation
- * URLs. While the dashboard was the front page they were saved as the site
- * root, which is now the landing page: point them at the dashboard page.
- */
+/** Repoint role URLs left at the former dashboard/front page to Events. */
 function b2b_landing_repoint_company_redirects() {
-    $dashboard = 0;
-    foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 's' => '[b2b_dashboard', 'posts_per_page' => -1 ) ) as $page ) {
-        if ( has_shortcode( $page->post_content, 'b2b_dashboard' ) ) {
-            $dashboard = $page->ID;
-            break;
-        }
-    }
-    $url = $dashboard ? get_permalink( $dashboard ) : '';
+    $url = b2b_page_url( 'b2b_events', 'events' );
     $meta = get_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta' );
-    if ( ! $url || untrailingslashit( $url ) === untrailingslashit( home_url() ) || ! is_array( $meta ) ) {
-        return;
-    }
+    if ( ! is_array( $meta ) ) { return; }
     $changed = false;
     foreach ( array( '_um_url_email_activate', '_um_login_redirect_url' ) as $key ) {
-        if ( isset( $meta[ $key ] ) && untrailingslashit( (string) $meta[ $key ] ) === untrailingslashit( home_url() ) ) {
-            $meta[ $key ] = $url;
-            $changed = true;
+        if ( isset( $meta[ $key ] ) && ( untrailingslashit( (string) $meta[ $key ] ) === untrailingslashit( home_url() ) || b2b_is_company_dashboard_url( (string) $meta[ $key ] ) ) ) {
+            $meta[ $key ] = $url; $changed = true;
         }
     }
-    if ( $changed ) {
-        update_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta', $meta );
-    }
+    if ( $changed ) { update_option( 'um_role_' . B2B_COMPANY_ROLE . '_meta', $meta ); }
 }
