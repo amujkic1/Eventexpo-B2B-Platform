@@ -50,11 +50,10 @@ administrators.
   companies hold an active registration for that event.
 - Administrators see the registered companies in the event workspace, filter by
   status and export them as CSV (formula-like cells are escaped).
-- Notifications: the user who registered gets a confirmation email and in-app
-  notice; every registered company is told when an event's name, dates,
-  deadline, format or location changes, or when it is cancelled. In-app
-  notifications live in `{prefix}b2b_notifications` and show on the
-  `[b2b_notifications]` page and the header bell with an unread count.
+- Email notifications: the registering user receives a confirmation; every
+  registered company receives email when the event's name, dates, deadline,
+  format or location changes, or when it is cancelled. Meeting invitations,
+  acceptances, cancellations and reminders also use email.
 - Company profiles and industry archives are not publicly queryable or exposed
   through REST. The retired `[b2b_companies_directory]` shortcode renders an
   unavailable message; standalone pages containing it return HTTP 410.
@@ -93,7 +92,7 @@ includes/
   companies/               Private company profiles and retired directory response
   events/                  Event CPT, administration, public pages and admin workspace
   registrations/           Company event registrations, participants, admin export; historical answers and fields
-  notifications/           In-app notifications and company emails for event changes
+  notifications/           Company emails for registrations and event changes
   meetings/                Slots, invitations, responses, company/admin views and reminders
   admin/                   Company database, account lifecycle and administrator overview
   shared/                  Rendering, navigation, assets and display helpers
@@ -177,3 +176,6 @@ separate SMTP acceptance checks.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) before rollout. Pushing to `main` deploys to
 production; local verification does not require a push.
+
+The in-app notification feature has been removed. See [docs/removed-notifications.md](docs/removed-notifications.md)
+for retirement of the old pages and stored history.

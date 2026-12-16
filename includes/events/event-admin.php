@@ -138,7 +138,7 @@ function b2b_save_event_details( $post_id ) {
     if ( $state['notify'] && ! $cancelling && 'cancelled' !== b2b_get_event_status( $post_id ) ) {
         $changes = b2b_event_changes( $state['before'], array_merge( $state['details'], array( 'title' => $state['title'] ) ) );
         if ( $changes ) {
-            /** Registered companies are told by email and in-app (event-notifications.php). */
+            /** Registered companies are told by email (event-notifications.php). */
             do_action( 'b2b_event_changed', $post_id, $changes );
         }
     }

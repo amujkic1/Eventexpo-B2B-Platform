@@ -78,7 +78,7 @@ try {
     $check( 'status' === $code( b2b_act_on_meeting( $users['B'], $one, 'accept' ) ), 'cancelled meeting cannot be accepted' );
     $mail = array();
     $check( 'ok' === $code( b2b_act_on_meeting( $users['B'], $two, 'decline' ) ), 'recipient declines' );
-    $check( ! $mail, 'decline sends an in-app notice without email' );
+    $check( ! $mail, 'decline updates the meeting without sending email' );
     $decline = b2b_get_meeting( $two ); $check( $decline->responded_at && null === $decline->pending_key, 'decline records response and frees duplicate key' );
     $online_time = $start + 5 * DAY_IN_SECONDS; // independent of event dates, same Sarajevo clock in this fixture.
     $online_time = b2b_parse_meeting_local( b2b_meeting_date( 'Y-m-d', $online_time ), '11:00' )->getTimestamp();
@@ -115,9 +115,7 @@ try {
     $wpdb->update( b2b_meeting_table(), array( 'start_at' => b2b_meeting_utc( time() + DAY_IN_SECONDS - 30 ), 'end_at' => b2b_meeting_utc( time() + DAY_IN_SECONDS + 1770 ) ), array( 'id' => $reminder ) );
     $mail = array(); b2b_send_meeting_reminders(); b2b_send_meeting_reminders();
     $check( 2 === count( $mail ) && b2b_get_meeting( $reminder )->reminded_at, 'repeated reminder runs notify both sides exactly once' );
-    $before = b2b_get_notifications( $users['B'] )['items'];
-    $meeting_notes = array_filter( $before, static function ( $n ) { return (int) $n->meeting_id > 0; } );
-    $check( count( $meeting_notes ) > 0, 'meeting notifications retain a meeting deep link' );
+    $check( str_contains( $mail[0]['message'], b2b_my_meetings_url( $reminder ) ), 'meeting reminder emails retain a direct meeting link' );
     for ( $i = 0; $i < 21; $i++ ) {
         $day = b2b_meeting_date( 'Y-m-d', $online_time + ( $i + 1 ) * DAY_IN_SECONDS );
         $at = b2b_parse_meeting_local( $day, '11:00' )->getTimestamp();
@@ -138,5 +136,5 @@ try {
     require_once ABSPATH . 'wp-admin/includes/user.php';
     foreach ( $events as $id ) { $wpdb->delete( b2b_meeting_table(), array( 'event_id' => $id ) ); $wpdb->delete( b2b_interval_table(), array( 'event_id' => $id ) ); $wpdb->delete( b2b_company_registration_table(), array( 'event_id' => $id ) ); wp_delete_post( $id, true ); }
     foreach ( $companies as $id ) { wp_delete_post( $id, true ); }
-    foreach ( $users as $id ) { $wpdb->delete( b2b_notification_table(), array( 'user_id' => $id ) ); wp_delete_user( $id ); }
+    foreach ( $users as $id ) { wp_delete_user( $id ); }
 }

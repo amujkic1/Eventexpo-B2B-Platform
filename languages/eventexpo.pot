@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T20:26:58+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:33:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -165,7 +165,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:107
 #: includes/landing/landing-admin.php:171
 #: includes/registrations/registration-admin.php:74
-#: includes/shared/presentation.php:203
+#: includes/shared/presentation.php:199
 #: templates/landing/landing.php:30
 #: templates/registrations/registered-companies.php:28
 msgid "Email"
@@ -228,7 +228,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:149
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:195
 #: templates/events/registration-action.php:13
 #: templates/registrations/registered-companies.php:17
 #: templates/registrations/registered-companies.php:36
@@ -257,12 +257,12 @@ msgid "No reason given."
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:201
+#: includes/shared/presentation.php:197
 msgid "Deactivate"
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:201
+#: includes/shared/presentation.php:197
 msgid "Reactivate"
 msgstr ""
 
@@ -454,7 +454,7 @@ msgid "Reject company applications individually in EventExpo → Companies, prov
 msgstr ""
 
 #: includes/admin/company-status.php:21
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:194
 msgid "Active"
 msgstr ""
 
@@ -463,7 +463,7 @@ msgid "Awaiting email confirmation"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:200
+#: includes/shared/presentation.php:196
 msgid "Deactivated"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgid "No account"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:194
 #: templates/registrations/event-registrations.php:10
 msgid "Rejected"
 msgstr ""
@@ -940,7 +940,7 @@ msgstr ""
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
-#: templates/shared/app.php:25
+#: templates/shared/app.php:22
 msgid "Register company"
 msgstr ""
 
@@ -954,7 +954,7 @@ msgstr ""
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
-#: templates/shared/app.php:25
+#: templates/shared/app.php:22
 msgid "Log in"
 msgstr ""
 
@@ -1224,8 +1224,8 @@ msgstr ""
 #: includes/events/event-list.php:70
 #: includes/events/event-public-profile.php:79
 #: includes/events/event-service.php:12
-#: includes/notifications/event-notifications.php:73
-#: includes/notifications/event-notifications.php:150
+#: includes/notifications/event-notifications.php:72
+#: includes/notifications/event-notifications.php:147
 #: templates/events/event-public.php:29
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
@@ -1255,13 +1255,6 @@ msgstr ""
 msgid "My meetings"
 msgstr ""
 
-#: includes/events/event-list.php:108
-#: includes/shared/languages.php:115
-#: templates/notifications/notifications.php:15
-#: templates/shared/app.php:21
-msgid "Notifications"
-msgstr ""
-
 #: includes/events/event-public-profile.php:16
 msgid "Event not found."
 msgstr ""
@@ -1289,12 +1282,12 @@ msgid "Hybrid"
 msgstr ""
 
 #: includes/events/event-service.php:17
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:186
 msgid "Draft"
 msgstr ""
 
 #: includes/events/event-service.php:18
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:186
 msgid "Published"
 msgstr ""
 
@@ -1336,17 +1329,17 @@ msgid "Keep the short description to 300 characters."
 msgstr ""
 
 #: includes/events/event-service.php:153
-#: includes/notifications/event-notifications.php:100
+#: includes/notifications/event-notifications.php:98
 msgid "start"
 msgstr ""
 
 #: includes/events/event-service.php:153
-#: includes/notifications/event-notifications.php:101
+#: includes/notifications/event-notifications.php:99
 msgid "end"
 msgstr ""
 
 #: includes/events/event-service.php:153
-#: includes/notifications/event-notifications.php:102
+#: includes/notifications/event-notifications.php:100
 msgid "registration deadline"
 msgstr ""
 
@@ -1394,7 +1387,7 @@ msgid "Only a published or running event can be cancelled."
 msgstr ""
 
 #: includes/events/event-service.php:288
-#: includes/shared/presentation.php:184
+#: includes/shared/presentation.php:180
 msgid "Date to be announced"
 msgstr ""
 
@@ -1773,33 +1766,28 @@ msgstr ""
 msgid "%d confirmed meetings fall outside the proposed times. Existing meetings are kept; review and cancel them in the event workspace if needed."
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:25
+#: includes/meetings/meeting-notifications.php:26
 msgid "New B2B invitation"
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:25
+#: includes/meetings/meeting-notifications.php:26
 msgid "Invitation accepted"
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:26
-msgid "Invitation declined"
-msgstr ""
-
-#: includes/meetings/meeting-notifications.php:26
 #: includes/meetings/meeting-notifications.php:27
 msgid "Meeting cancelled"
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:27
+#: includes/meetings/meeting-notifications.php:28
 msgid "Upcoming meeting"
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:30
+#: includes/meetings/meeting-notifications.php:31
 #, php-format
 msgid "%1$s: meeting with %2$s for %3$s on %4$s (Europe/Sarajevo)."
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:34
+#: includes/meetings/meeting-notifications.php:33
 msgid "Online; meeting link to follow."
 msgstr ""
 
@@ -1912,8 +1900,8 @@ msgid "Meeting intervals must not overlap."
 msgstr ""
 
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:190
-#: includes/shared/presentation.php:197
+#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:193
 #: templates/registrations/event-registrations.php:10
 msgid "Pending"
 msgstr ""
@@ -1937,15 +1925,10 @@ msgid "EventExpo B2B:"
 msgstr ""
 
 #: includes/notifications/event-notifications.php:62
-#, php-format
-msgid "Your company is registered for %s."
-msgstr ""
-
-#: includes/notifications/event-notifications.php:63
 msgid "Registration confirmed"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:64
+#: includes/notifications/event-notifications.php:63
 #, php-format
 msgid ""
 "Your company %s is registered for %s.\n"
@@ -1957,23 +1940,18 @@ msgid ""
 "Your registrations: %s"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:73
-#: includes/notifications/event-notifications.php:150
+#: includes/notifications/event-notifications.php:72
+#: includes/notifications/event-notifications.php:147
 msgid "To be announced"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:85
-#, php-format
-msgid "%s has been cancelled."
-msgstr ""
-
-#: includes/notifications/event-notifications.php:86
+#: includes/notifications/event-notifications.php:84
 #: templates/events/registration-card.php:20
 #: templates/registrations/my-registrations.php:15
 msgid "Event cancelled"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:87
+#: includes/notifications/event-notifications.php:85
 #, php-format
 msgid ""
 "%s has been cancelled. Your company's registration no longer applies.\n"
@@ -1981,28 +1959,23 @@ msgid ""
 "See the event: %s"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:99
+#: includes/notifications/event-notifications.php:97
 msgid "name"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:103
+#: includes/notifications/event-notifications.php:101
 msgid "format"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:104
+#: includes/notifications/event-notifications.php:102
 msgid "location"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:140
-#, php-format
-msgid "%s has changed: %s."
-msgstr ""
-
-#: includes/notifications/event-notifications.php:141
+#: includes/notifications/event-notifications.php:138
 msgid "Event changed"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:142
+#: includes/notifications/event-notifications.php:139
 #, php-format
 msgid ""
 "%s has changed: %s.\n"
@@ -2014,12 +1987,8 @@ msgid ""
 "See the event: %s"
 msgstr ""
 
-#: includes/notifications/event-notifications.php:151
+#: includes/notifications/event-notifications.php:148
 msgid "None"
-msgstr ""
-
-#: includes/notifications/notification-center.php:146
-msgid "Please log in to see your notifications."
 msgstr ""
 
 #: includes/registrations/company-registrations.php:116
@@ -2384,7 +2353,7 @@ msgstr ""
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
-#: templates/shared/app.php:32
+#: templates/shared/app.php:29
 msgid "My company"
 msgstr ""
 
@@ -2396,7 +2365,7 @@ msgid "Event administration"
 msgstr ""
 
 #: includes/shared/languages.php:142
-msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails and notifications."
+msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails."
 msgstr ""
 
 #: includes/shared/presentation.php:13
@@ -2407,59 +2376,59 @@ msgstr ""
 msgid "Template not found:"
 msgstr ""
 
-#: includes/shared/presentation.php:184
+#: includes/shared/presentation.php:180
 msgid "TBA"
 msgstr ""
 
-#: includes/shared/presentation.php:197
+#: includes/shared/presentation.php:193
 #: templates/registrations/event-registrations.php:10
 msgid "Approved"
 msgstr ""
 
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:195
 #: templates/registrations/registered-companies.php:17
 #: templates/registrations/registered-companies.php:36
 msgid "Paused"
 msgstr ""
 
-#: includes/shared/presentation.php:200
+#: includes/shared/presentation.php:196
 msgid "Reactivated"
 msgstr ""
 
-#: includes/shared/presentation.php:202
+#: includes/shared/presentation.php:198
 msgid "Review reopened"
 msgstr ""
 
-#: includes/shared/presentation.php:202
+#: includes/shared/presentation.php:198
 msgid "Text"
 msgstr ""
 
-#: includes/shared/presentation.php:203
+#: includes/shared/presentation.php:199
 msgid "Number"
 msgstr ""
 
-#: includes/shared/presentation.php:210
+#: includes/shared/presentation.php:206
 #: templates/registrations/registered-companies.php:22
 msgid "Show"
 msgstr ""
 
-#: includes/shared/presentation.php:210
+#: includes/shared/presentation.php:206
 msgid "Hide"
 msgstr ""
 
-#: includes/shared/presentation.php:211
+#: includes/shared/presentation.php:207
 msgid "Show password"
 msgstr ""
 
-#: includes/shared/presentation.php:211
+#: includes/shared/presentation.php:207
 msgid "Hide password"
 msgstr ""
 
-#: includes/shared/presentation.php:212
+#: includes/shared/presentation.php:208
 msgid "Selected company logo"
 msgstr ""
 
-#: includes/shared/presentation.php:212
+#: includes/shared/presentation.php:208
 #: templates/meetings/request.php:8
 msgid "Sarajevo"
 msgstr ""
@@ -2756,12 +2725,12 @@ msgid "%s form"
 msgstr ""
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:32
+#: templates/shared/app.php:29
 msgid "Footer"
 msgstr ""
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:32
+#: templates/shared/app.php:29
 msgid "Privacy"
 msgstr ""
 
@@ -3496,37 +3465,6 @@ msgstr ""
 msgid "Add or change link"
 msgstr ""
 
-#: templates/notifications/notifications.php:15
-#, php-format
-msgid "%s unread notification"
-msgid_plural "%s unread notifications"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/notifications/notifications.php:15
-msgid "You are up to date."
-msgstr ""
-
-#: templates/notifications/notifications.php:20
-msgid "Mark all as read"
-msgstr ""
-
-#: templates/notifications/notifications.php:29
-msgid "Unread:"
-msgstr ""
-
-#: templates/notifications/notifications.php:37
-msgid "Notification pages"
-msgstr ""
-
-#: templates/notifications/notifications.php:44
-msgid "No notifications yet"
-msgstr ""
-
-#: templates/notifications/notifications.php:44
-msgid "Registration confirmations and event updates appear here."
-msgstr ""
-
 #: templates/registrations/cancel-form.php:11
 #, php-format
 msgid "Cancel your registration for %s? Your place will be released."
@@ -3734,17 +3672,10 @@ msgstr ""
 msgid "Companies appear here when they register for this event."
 msgstr ""
 
-#: templates/shared/app.php:21
-#, php-format
-msgid "Notifications, %s unread"
-msgid_plural "Notifications, %s unread"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/shared/app.php:23
+#: templates/shared/app.php:20
 msgid "My company profile"
 msgstr ""
 
-#: templates/shared/app.php:32
+#: templates/shared/app.php:29
 msgid "Log out"
 msgstr ""

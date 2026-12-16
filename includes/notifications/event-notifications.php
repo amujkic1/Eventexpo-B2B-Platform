@@ -1,6 +1,6 @@
 <?php
 /**
- * Company notifications for event registration (PRD §7): email plus in-app.
+ * Company notifications for event registration (PRD §7): email delivery.
  *
  * - Successful event registration: the user who registered.
  * - Event cancelled or changed: every company with an active registration.
@@ -59,7 +59,6 @@ function b2b_notify_company_registered( $registration_id, $event_id, $company_id
     return b2b_with_user_locale( $user_id, function () use ( $registration_id, $event_id, $company_id, $user_id ) {
     $title = b2b_notification_event_title( $event_id );
     $data = b2b_get_event_data( $event_id );
-    b2b_add_notification( $user_id, 'registration_confirmed', sprintf( __( 'Your company is registered for %s.', 'eventexpo' ), $title ), $event_id );
     b2b_send_company_email( $user_id, __( 'Registration confirmed', 'eventexpo' ), sprintf(
         __( 'Your company %s is registered for %s.
 
@@ -82,7 +81,6 @@ function b2b_notify_event_cancelled( $event_id ) {
     $title = b2b_notification_event_title( $event_id );
     foreach ( b2b_event_notification_recipients( $event_id ) as $user_id ) {
         b2b_with_user_locale( $user_id, function () use ( $user_id, $event_id, $title ) {
-        b2b_add_notification( $user_id, 'event_cancelled', sprintf( __( '%s has been cancelled.', 'eventexpo' ), $title ), $event_id );
         b2b_send_company_email( $user_id, __( 'Event cancelled', 'eventexpo' ), sprintf(
             __( '%s has been cancelled. Your company\'s registration no longer applies.
 
@@ -137,7 +135,6 @@ function b2b_notify_event_changed( $event_id, array $changed ) {
     foreach ( b2b_event_notification_recipients( $event_id ) as $user_id ) {
         b2b_with_user_locale( $user_id, function () use ( $user_id, $event_id, $title, $data, $changed ) {
         $what = implode( ', ', array_intersect_key( b2b_event_change_labels(), array_flip( $changed ) ) );
-        b2b_add_notification( $user_id, 'event_changed', sprintf( __( '%s has changed: %s.', 'eventexpo' ), $title, $what ), $event_id );
         b2b_send_company_email( $user_id, __( 'Event changed', 'eventexpo' ), sprintf(
             __( '%s has changed: %s.
 

@@ -12,28 +12,26 @@ function b2b_meeting_recipient_user( $meeting, $company_id ) {
 }
 /** Called only after successful state changes (or a conditional reminder claim). */
 function b2b_notify_meeting( $meeting, $action, $actor = 0, $both = false ) {
-    if ( ! $meeting ) { return; }
-    if ( ! in_array( $action, array( 'invited', 'accept', 'decline', 'withdraw', 'cancel', 'reminder' ), true ) ) { return; }
+    // Declines remain visible in the meeting list and do not send email.
+    if ( ! $meeting || ! in_array( $action, array( 'invited', 'accept', 'withdraw', 'cancel', 'reminder' ), true ) ) { return; }
     $companies = array( (int) $meeting->sender_company_id, (int) $meeting->receiver_company_id );
     if ( 'invited' === $action ) { $companies = array( (int) $meeting->receiver_company_id ); }
-    elseif ( in_array( $action, array( 'accept', 'decline' ), true ) ) { $companies = array( (int) $meeting->sender_company_id ); }
+    elseif ( 'accept' === $action ) { $companies = array( (int) $meeting->sender_company_id ); }
     elseif ( ! $both && 'reminder' !== $action ) { $companies = array_diff( $companies, array( b2b_get_user_company_id( $actor ) ) ); }
     foreach ( $companies as $company ) {
-        $user = b2b_meeting_recipient_user( $meeting, $company ); if ( ! $user ) { continue; }
+        $user = b2b_meeting_recipient_user( $meeting, $company );
+        if ( ! $user ) { continue; }
         b2b_with_user_locale( $user, function () use ( $meeting, $action, $company, $user ) {
-    $labels = array(
-        'invited' => __( 'New B2B invitation', 'eventexpo' ), 'accept' => __( 'Invitation accepted', 'eventexpo' ),
-        'decline' => __( 'Invitation declined', 'eventexpo' ), 'withdraw' => __( 'Meeting cancelled', 'eventexpo' ),
-        'cancel' => __( 'Meeting cancelled', 'eventexpo' ), 'reminder' => __( 'Upcoming meeting', 'eventexpo' ),
-    );
-        $other = (int) $company === (int) $meeting->sender_company_id ? $meeting->receiver_company_id : $meeting->sender_company_id;
-        $summary = sprintf( __( '%1$s: meeting with %2$s for %3$s on %4$s (Europe/Sarajevo).', 'eventexpo' ), $labels[ $action ],
-            b2b_notification_event_title( $other ), b2b_notification_event_title( $meeting->event_id ), b2b_meeting_date( 'j M Y, H:i T', b2b_meeting_timestamp( $meeting->start_at ) ) );
-        b2b_add_notification( $user, 'meeting_' . $action, $summary, $meeting->event_id, $meeting->id );
-        if ( 'decline' !== $action ) {
+            $labels = array(
+                'invited' => __( 'New B2B invitation', 'eventexpo' ), 'accept' => __( 'Invitation accepted', 'eventexpo' ),
+                'withdraw' => __( 'Meeting cancelled', 'eventexpo' ), 'cancel' => __( 'Meeting cancelled', 'eventexpo' ),
+                'reminder' => __( 'Upcoming meeting', 'eventexpo' ),
+            );
+            $other = (int) $company === (int) $meeting->sender_company_id ? $meeting->receiver_company_id : $meeting->sender_company_id;
+            $summary = sprintf( __( '%1$s: meeting with %2$s for %3$s on %4$s (Europe/Sarajevo).', 'eventexpo' ), $labels[ $action ],
+                b2b_notification_event_title( $other ), b2b_notification_event_title( $meeting->event_id ), b2b_meeting_date( 'j M Y, H:i T', b2b_meeting_timestamp( $meeting->start_at ) ) );
             $place = 'online' === $meeting->type ? ( $meeting->link ?: __( 'Online; meeting link to follow.', 'eventexpo' ) ) : get_post_meta( $meeting->event_id, 'location', true );
             b2b_send_company_email( $user, $labels[ $action ], $summary . "\n\n" . $place . "\n" . $meeting->cancellation_reason . "\n\n" . b2b_my_meetings_url( $meeting->id ), 'meeting_' . $action . ':' . $meeting->id );
-        }
         } );
     }
 }

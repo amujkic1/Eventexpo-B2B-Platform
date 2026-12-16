@@ -1,4 +1,4 @@
-"""Local HTTP checks for Phase 4: my registrations, cancelling, participants and profiles, notifications and the admin CSV export."""
+"""Local HTTP checks for Phase 4: my registrations, cancelling, participants and profiles, email confirmations and the admin CSV export."""
 from html import unescape
 from pathlib import Path
 import http.cookiejar
@@ -57,11 +57,6 @@ def cancel_form(html):
     return {unescape(n): unescape(v) for n, v in re.findall(r'<input[^>]*name="([^"]+)"[^>]*value="([^"]*)"', match.group(1))}
 
 
-def bell(html):
-    match = re.search(r'class="ee-bell-count"[^>]*>([^<]+)<', html)
-    return match.group(1) if match else '0'
-
-
 fixture = php('''
 if ( 'local' !== wp_get_environment_type() ) { throw new RuntimeException( 'Local tests only' ); }
 $token = %s; $password = %s; $title = %s;
@@ -86,11 +81,13 @@ b2b_save_event_details_meta( $event, array( 'short_description' => 'Summary', 's
 foreach ( array( 'alpha', 'beta' ) as $name ) { b2b_register_company_for_event( $ids['users'][ $name ], $event ); }
 // A formula-like company name checks the CSV escaping end to end.
 wp_update_post( array( 'ID' => $ids['companies']['beta'], 'post_title' => '=Participation beta ' . $token ) );
+$ids['retired_page'] = wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Retired inbox ' . $token,'post_name'=>'retired-inbox-' . $token,'post_content'=>'[b2b_notifications]'));
+$ids['retired_url'] = get_permalink($ids['retired_page']);
+delete_option('b2b_in_app_notifications_removed');
 $ids['event'] = $event;
 $ids['event_url'] = get_permalink( $event );
 $ids['participants_url'] = b2b_event_participants_url( $event );
 $ids['mine'] = b2b_page_url( 'b2b_my_registrations', 'my-registrations' );
-$ids['notifications'] = b2b_page_url( 'b2b_notifications', 'notifications' );
 $ids['manage'] = b2b_get_manage_event_url( $event );
 $ids['login'] = um_get_core_page( 'login' );
 echo wp_json_encode( $ids );
@@ -105,18 +102,21 @@ def status_of(name):
 
 
 try:
-    for key in ('mine', 'notifications'):
+    for key in ('mine',):
         _, url, _, _ = request(browser(), fixture[key])
         check(url.startswith(fixture['login']), 'guests opening %s are sent to log in' % key)
 
     alpha, beta, gamma = (login('ee-parthttp-%s-%s' % (n, TOKEN)) for n in ('alpha', 'beta', 'gamma'))
 
-    # My registrations and the bell.
+    # My registrations; in-app notification controls have been removed.
     status, _, html, _ = request(alpha, fixture['mine'])
     check(status == 200 and '>My registrations</a>' in html and TITLE in html and cancel_form(html), 'My registrations lists the event with a Cancel button')
-    check(bell(html) == '1', 'the bell shows one unread notification after registering')
+    check('ee-bell' not in html and 'b2b_open_notification' not in html, 'registered companies have no in-app notification controls')
+    for client in (browser(), alpha):
+        status, _, _, _ = request(client, BASE + 'wp-admin/admin-post.php', {'action':'b2b_open_notification','notification':'1'})
+        check(status == 400, 'retired notification actions are unavailable to guests and companies')
     _, _, html, _ = request(gamma, fixture['mine'])
-    check('ee-bell-count' not in html and TITLE not in html, 'a company without registrations sees no events and no unread count')
+    check('ee-bell' not in html and TITLE not in html, 'a company without registrations sees no registered events or notification bell')
 
     # Participants and profiles.
     _, _, html, _ = request(alpha, fixture['event_url'])
@@ -143,15 +143,6 @@ try:
     _, url, _, _ = request(browser(), participant('beta'))
     check(url.startswith(fixture['login']), 'guests opening a profile are sent to log in')
 
-    # Notifications.
-    _, _, html, _ = request(alpha, fixture['notifications'])
-    links = [unescape(h) for h in re.findall(r'href="([^"]*b2b_open_notification[^"]*)"', html)]
-    check('Your company is registered for ' + TITLE in html and 'is-unread' in html and len(links) == 1, 'the notifications page lists the unread confirmation')
-    status, _, _, _ = request(beta, links[0])
-    check(bell(request(alpha, fixture['notifications'])[2]) == '1', 'another user cannot open or mark someone else\'s notification')
-    _, url, html, _ = request(alpha, links[0])
-    check(url.rstrip('/') == fixture['event_url'].rstrip('/') and bell(html) == '0', 'opening a notification marks it read and goes to the event')
-
     # Cancelling.
     form = cancel_form(request(alpha, fixture['mine'])[2])
     _, url, html, _ = request(beta, BASE + 'wp-admin/admin-post.php', form)
@@ -167,6 +158,7 @@ try:
 
     # Administrators.
     admin = login('ee-parthttp-admin-' + TOKEN)
+    check(request(admin, fixture['retired_url'])[0] == 404 and request(browser(), fixture['retired_url'])[0] == 404, 'administrator cleanup retires the old inbox URL for every visitor')
     _, _, html, _ = request(admin, fixture['manage'])
     export = unescape(re.search(r'href="([^"]*action=b2b_export_registrations[^"]*)"', html).group(1))
     company_panel = re.search(r'<section id="ee-companies".*?</section>', html, re.S).group(0)
@@ -186,8 +178,8 @@ finally:
     require_once ABSPATH . 'wp-admin/includes/user.php';
     global $wpdb; $ids = json_decode( %s, true );
     $wpdb->delete( b2b_company_registration_table(), array( 'event_id' => $ids['event'] ), array( '%%d' ) );
-    $wpdb->query( 'DELETE FROM ' . b2b_notification_table() . ' WHERE user_id IN (' . implode( ',', array_map( 'intval', $ids['users'] ) ) . ')' );
     wp_delete_post( $ids['event'], true );
+    wp_delete_post( $ids['retired_page'], true );
     foreach ( $ids['companies'] as $id ) { wp_delete_post( $id, true ); }
     foreach ( $ids['users'] as $id ) { wp_delete_user( $id ); }
     echo 'null';

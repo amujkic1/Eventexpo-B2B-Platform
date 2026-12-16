@@ -340,25 +340,9 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-event-about { margin-top: 40px; padding-top: 32px; }
 }
 
-/* Phase 4: notifications, participants and my registrations. */
-.ee-app .ee-bell {
-  position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px;
-  border-radius: 50%; color: var(--ee-ink);
-}
-.ee-app .ee-bell:hover, .ee-app .ee-bell[aria-current] { background: var(--ee-tint); text-decoration: none; }
-.ee-bell .ee-icon { width: 20px; height: 20px; }
-.ee-bell-count {
-  position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
-  background: var(--ee-danger); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
-}
-.ee-notification-list, .ee-participant-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ee-line); }
-.ee-notification-list li, .ee-participant-list li { border-bottom: 1px solid var(--ee-line); }
-.ee-app .ee-notification-list a {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 12px; color: var(--ee-body);
-}
-.ee-app .ee-notification-list a:hover { background: var(--ee-tint); text-decoration: none; }
-.ee-notification-list .is-unread a { color: var(--ee-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--ee-accent); }
-.ee-notification-list time { color: var(--ee-muted); font-size: 13px; font-weight: 400; }
+/* Participants and my registrations. */
+.ee-participant-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ee-line); }
+.ee-participant-list li { border-bottom: 1px solid var(--ee-line); }
 .ee-participant-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 14px 0; }
 .ee-app .ee-participant-list a { font-weight: 600; color: var(--ee-ink); }
 .ee-participant-list .ee-meta { flex-basis: 100%; margin: 0; }

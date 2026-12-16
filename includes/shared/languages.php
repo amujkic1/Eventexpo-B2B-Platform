@@ -112,7 +112,7 @@ add_filter( 'document_title_parts', function ( $parts ) {
     $titles = array(
         'b2b_landing' => __( 'Home', 'eventexpo' ), 'b2b_events' => __( 'Events', 'eventexpo' ),
         'b2b_my_company' => __( 'My company', 'eventexpo' ), 'b2b_my_registrations' => __( 'My registrations', 'eventexpo' ),
-        'b2b_my_meetings' => __( 'My meetings', 'eventexpo' ), 'b2b_notifications' => __( 'Notifications', 'eventexpo' ),
+        'b2b_my_meetings' => __( 'My meetings', 'eventexpo' ),
         'b2b_manage_event' => __( 'Event administration', 'eventexpo' ),
     );
     foreach ( $titles as $shortcode => $title ) {
@@ -139,6 +139,6 @@ add_action( 'template_redirect', function () {
 
 add_action( 'admin_notices', function () {
     if ( current_user_can( 'manage_options' ) && ! in_array( 'bs_BA', get_available_languages(), true ) ) {
-        echo '<div class="notice notice-warning"><p>' . esc_html__( 'Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails and notifications.', 'eventexpo' ) . '</p></div>';
+        echo '<div class="notice notice-warning"><p>' . esc_html__( 'Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails.', 'eventexpo' ) . '</p></div>';
     }
 } );

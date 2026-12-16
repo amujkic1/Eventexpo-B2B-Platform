@@ -191,7 +191,7 @@ function b2b_register_company_for_event_locked( $user_id, $event_id ) {
         $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
         $wpdb->suppress_errors( $suppressed );
     }
-    /** Email and in-app notifications hook in here in phase 4. */
+    /** Registration confirmation emails hook in here. */
     do_action( 'b2b_company_registered', $registration_id, $event_id, $company_id, $user_id );
     return $registration_id;
 }
