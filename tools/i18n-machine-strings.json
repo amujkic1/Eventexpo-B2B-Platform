@@ -67,6 +67,7 @@
   "Content-Disposition: attachment; filename=\"event-": "Mail or HTTP protocol header",
   "Content-Type: text/csv; charset=UTF-8": "Mail or HTTP protocol header",
   "Content-Type: text/plain; charset=UTF-8": "Mail or HTTP protocol header",
+  "DROP TABLE IF EXISTS %i": "SQL statement used only to remove retired in-app storage",
   "Decembra": "Bosnian core month spelling normalized for display",
   "Engine": "Database or cookie identifier",
   "Europe/Sarajevo": "Timezone or DateTime parsing syntax",

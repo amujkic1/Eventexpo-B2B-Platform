@@ -47,9 +47,6 @@ try {
         $check( is_int( $registration ), 'fixture company registers: ' . $locale );
         $expected = 'en_US' === $locale ? 'Registration confirmed' : 'Prijava je potvrđena';
         $check( count( $mail ) === 1 && str_contains( $mail[0]['subject'], $expected ), 'registration email follows the recipient, opposite to the actor: ' . $locale );
-        $notices = b2b_get_notifications( $user );
-        $expected = 'en_US' === $locale ? 'Your company is registered for' : 'Vaša kompanija je prijavljena na';
-        $check( str_contains( $notices['items'][0]->message, $expected ), 'notification is saved in the recipient language: ' . $locale );
     }
     $mail = array();
     b2b_with_locale( 'bs_BA', static function () use ( $event ) { b2b_notify_event_changed( $event, array( 'deadline', 'start' ) ); } );
@@ -108,7 +105,7 @@ try {
         delete_post_meta( $event, 'b2b_cancelled_at' ); wp_delete_post( $event, true );
     }
     require_once ABSPATH . 'wp-admin/includes/user.php';
-    foreach ( $users as $user ) { $wpdb->delete( b2b_notification_table(), array( 'user_id' => $user ) ); wp_delete_user( $user ); }
+    foreach ( $users as $user ) { wp_delete_user( $user ); }
     foreach ( $companies as $company ) { if ( is_int( $company ) ) { wp_delete_post( $company, true ); } }
     if ( $term ) { wp_delete_term( $term, 'industry' ); }
     false === $landing ? delete_option( B2B_LANDING_OPTION ) : update_option( B2B_LANDING_OPTION, $landing );

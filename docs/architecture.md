@@ -20,7 +20,7 @@ WordPress persistence. Templates receive prepared context.
 | `events/event-admin.php` | Event details meta box, validation on save (draft, publish and live-update rules), cancellation, list columns and the no-delete-with-registrations rule. |
 | `events/event-service.php` | Event data in site time with UTC timestamps, validation, lifecycle status, cancellation, registration check, administrator-only access and manageable-event query. |
 | `events/event-access.php` | Who can see events (PRD §9.1): request guard with login redirect, 404s for feeds, embeds and unauthorised users, oEmbed and sitemap exclusion. |
-| `events/event-list.php` | `[b2b_events]` list for companies: upcoming events, type and date filters, 12 per page. Guest login redirect and one-time setup for the company pages (Events, My registrations, Notifications). |
+| `events/event-list.php` | `[b2b_events]` list for companies: upcoming events, type and date filters, 12 per page. Guest login redirect and one-time setup for the company pages (Events, My registrations, My meetings). |
 | `events/event-public-profile.php` | Event page for companies and administrators, including status and cancellation; the participant list and participant profiles (`?participant=`), with a 404 guard. |
 | `events/manage-event.php` | Administrator-only workspace: registered companies (status filter, CSV link), historical registrations and the field builder. No frontend event lifecycle or detail writes. |
 | `registrations/event-registrations.php` | Administrator-only native registration administration, authorized reads/status changes and retained internal writer orchestration. |
@@ -32,13 +32,12 @@ WordPress persistence. Templates receive prepared context.
 | `registrations/company-registrations.php` | Company event registration: table (one active registration per company and event by unique key), registration service under a per-event lock (deadline, capacity, duplicate and status checks), registration states for the UI, the admin-post Register action and the no-delete rule for registered events. Phase 4: cancellation until the event starts, a company's registrations, participant access (REG-08, CMP-08), the participant query and business-only profile. |
 | `registrations/my-registrations.php` | `[b2b_my_registrations]` page. |
 | `registrations/registration-admin.php` | Registered-company rows for administrators and the nonce-checked CSV export. |
-| `notifications/notification-center.php` | `{prefix}b2b_notifications` table, unread count, list, mark read, open (nonce, recipient only) and the `[b2b_notifications]` page. |
-| `notifications/event-notifications.php` | Email plus in-app notices on `b2b_company_registered`, `b2b_event_cancelled` and `b2b_event_changed`; best-effort, logged with IDs only. |
+| `notifications/event-notifications.php` | Email notifications on `b2b_company_registered`, `b2b_event_cancelled` and `b2b_event_changed`; best-effort, logged with IDs only. |
 | `registrations/notifications.php` | Best-effort attendee notifications after successful persistence; former organizer delivery removed. |
 | `meetings/meeting-storage.php` | Versioned InnoDB tables, effective statuses and ordered event/company advisory locks with reconnect suppression. |
 | `meetings/meeting-slots.php` | Sarajevo interval parsing/validation, UTC slot generation, draft input, interval persistence and affected-confirmed-meeting counts. |
 | `meetings/meeting-service.php` | Invitation and action authorization, cross-event overlap/capacity checks, unique pending invitations and registration/event cancellation cleanup. |
-| `meetings/meeting-notifications.php` | Meeting notifications with deep links, email, daily status updates and hourly claimed 24-hour reminders. |
+| `meetings/meeting-notifications.php` | Meeting emails with direct meeting links, daily status updates and hourly claimed 24-hour reminders. |
 | `meetings/meeting-pages.php` | Registered-participant request route, company-scoped paginated lists/calendar, confirmed actions and POST/redirect/get results. |
 | `landing/landing.php` | `[b2b_landing]` public landing page (PRD §4.1): content from the `b2b_landing` option over defaults, sections without content left out, no event listings. One-time setup creates the Home page, makes it the front page unless the administrator chose another one, and moves legacy UM role URLs from the site root or retired dashboard to Events; managed application verification redirects to the login review notice. |
 | `landing/landing-admin.php` | EventExpo → Landing page (`manage_options`): texts, media-library photos, event types, gallery and contact details, with sanitizing (image attachments only, Google Maps embed links only). |
@@ -116,3 +115,6 @@ the same event, checked on every request (`b2b_user_can_view_participant()`).
 Historical emails never grant access. Meeting scheduling is the next stage; it
 should listen to `b2b_registration_cancelled` to cancel a company's meetings.
 See [cleanup.md](cleanup.md) for rollout and removed remote paths.
+
+`shared/retired-notifications.php` removes retired in-app notification history and
+shortcode pages once on an administrator visit; it exposes no notification API.

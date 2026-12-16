@@ -185,6 +185,6 @@ global $wpdb; $events = %s; $companies = %s; $users = %s;
 require_once ABSPATH . 'wp-admin/includes/user.php';
 foreach ($events as $id) { $wpdb->delete(b2b_meeting_table(), array('event_id'=>$id)); $wpdb->delete(b2b_interval_table(), array('event_id'=>$id)); $wpdb->delete(b2b_company_registration_table(), array('event_id'=>$id)); wp_delete_post($id,true); }
 foreach ($companies as $id) { wp_delete_post($id,true); }
-foreach ($users as $id) { $wpdb->delete(b2b_notification_table(),array('user_id'=>$id)); wp_delete_user($id); }
+foreach ($users as $id) { wp_delete_user($id); }
 echo 'true';
 ''' % tuple('json_decode(' + json.dumps(json.dumps(list(v.values()) if isinstance(v,dict) else v)) + ',true)' for v in (fixture['events'], fixture['companies'], fixture['users'])))

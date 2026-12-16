@@ -105,7 +105,6 @@ function b2b_company_pages() {
         'b2b_events'           => array( __( 'Events', 'eventexpo' ), 'events' ),
         'b2b_my_registrations' => array( __( 'My registrations', 'eventexpo' ), 'my-registrations' ),
         'b2b_my_meetings' => array( __( 'My meetings', 'eventexpo' ), 'my-meetings' ),
-        'b2b_notifications'    => array( __( 'Notifications', 'eventexpo' ), 'notifications' ),
     );
 }
 

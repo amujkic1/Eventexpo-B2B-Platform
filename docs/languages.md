@@ -16,12 +16,11 @@ official pack in WordPress's language directory takes precedence. This fallback
 covers signup/login validation, password reset, account fields and country names;
 it does not translate Ultimate Member's full configuration interface.
 
-Plugin emails, event notifications, meeting invitations, responses and reminders
+Registration and event emails, meeting invitations, responses and reminders
 are built inside a recipient locale scope and restore the previous locale even
 if construction fails. UM activation, welcome, password reset and password-change
 messages have bilingual subjects/content. Existing approval-email suppression
-still applies. Historical notifications and administrator-written reasons remain
-as originally saved.
+still applies. Administrator-written reasons remain as originally saved.
 
 Landing page main text fields are Bosnian; `_en` fields hold English. Images,
 phone numbers, email and map URLs are shared. Existing content is retained and is
@@ -96,7 +95,7 @@ focus, wrapped buttons/table headings and browser document titles:
 - Events list/filters, event page, registration/full/closed/cancelled states.
 - My company, profile save, logo preview and language preference.
 - Participants, participant profile, meeting request and live summary.
-- My registrations, cancellation confirmation, notices and notification bell.
+- My registrations, cancellation confirmation, and confirmation notices.
 - My meetings, list/calendar, actions, invitations, reminders and meeting links.
 - Administrator overview, company list/detail, approval/rejection/access actions.
 - Event editor, meeting intervals, registration fields/export and landing settings.

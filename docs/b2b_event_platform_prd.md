@@ -87,8 +87,7 @@ B2B Event Platform
 │   ├── Events (default after login)
 │   ├── Company profile
 │   ├── My registrations
-│   ├── B2B meetings
-│   └── Notifications
+│   └── B2B meetings
 └── Administration portal
     ├── Dashboard
     ├── Manage events
@@ -469,22 +468,22 @@ Within each event, administrators can access basic information, registered compa
 
 Exporting event participants and meeting schedules to CSV or Excel is recommended to support operational preparation for trade fairs and conferences.
 
-## 7. Notification System
+## 7. Email Notifications
 
-Because the application relies on communication between companies, notifications are recommended for the MVP.
+Company communication uses email. In-app notifications were removed by product decision on December 16, 2026.
 
 | Trigger | Recipient | Channel |
 |---|---|---|
 | Successful account registration | Registered company | Email |
-| Successful event registration | Registered company | Email + in-app |
-| New B2B invitation | Recipient | Email + in-app |
-| Invitation accepted | Sender | Email + in-app |
-| Invitation declined | Sender | In-app |
-| Meeting cancelled | Other company | Email + in-app |
-| Upcoming meeting | Both companies | Email + in-app |
-| Event changed or cancelled | Registered companies | Email + in-app |
+| Successful event registration | Registered company | Email |
+| New B2B invitation | Recipient | Email |
+| Invitation accepted | Sender | Email |
+| Invitation declined | Sender | Meeting status in My meetings; no email |
+| Meeting cancelled | Other company | Email |
+| Upcoming meeting | Both companies | Email |
+| Event changed or cancelled | Registered companies | Email |
 
-Each in-app notification should have a read/unread status and link to the relevant event or meeting.
+Emails link directly to the relevant event or meeting. There is no notification inbox, bell or read/unread state.
 
 ## 8. Conceptual Data Model
 
@@ -500,7 +499,6 @@ erDiagram
     MEETING_SLOT o|--o{ MEETING : assigned_to
     COMPANY ||--o{ MEETING : sends
     COMPANY ||--o{ MEETING : receives
-    USER ||--o{ NOTIFICATION : receives
 ```
 
 | Entity | Responsibility | Illustrative attributes |
@@ -511,7 +509,6 @@ erDiagram
 | EventRegistration | Relationship between company and event | id, event_id, company_id, status, registered_at |
 | MeetingSlot | Allowed in-person meeting times | id, event_id, start_time, end_time, capacity (optional) |
 | Meeting | Invitation and meeting lifecycle | id, event_id, sender_company_id, receiver_company_id, slot_id (nullable), start_time, end_time, type, status |
-| Notification | User notifications | Recipient, message, read status, related resource |
 
 The `User` entity should remain separate from `Company`, even if the MVP allows only one account per company. This preserves the option to support multiple employees in the future. Administrator accounts do not require a company association.
 
@@ -598,7 +595,7 @@ As a meeting invitation recipient, I want to accept or decline a request so that
 - [ ] Only the recipient can accept or decline the invitation.
 - [ ] Availability is rechecked upon acceptance.
 - [ ] The meeting status is updated.
-- [ ] The sender receives a notification.
+- [ ] The sender receives an acceptance email; declined invitations are visible in My meetings.
 
 ### US-06 — Administrator Event Management
 
@@ -630,7 +627,7 @@ The proposed development sequence is organized into epics according to their dep
 | 04 | Event Registration | Event discovery, registration, cancellation, and participant lists. |
 | 05 | B2B Slot Management | Administrator-defined intervals, slot generation, and availability checks. |
 | 06 | B2B Meeting Management | Invitations, acceptance, rejection, cancellation, and conflict prevention. |
-| 07 | Notifications | In-app notifications and basic email notifications. |
+| 07 | Email notifications | Registration, event and meeting emails and reminders. |
 | 08 | Dashboards and Landing Page | Public website, Events as the company home page, administrator dashboard, and final UX. |
 | 09 | Testing and Deployment | Integration, security and concurrency testing, and deployment. |
 
@@ -744,4 +741,4 @@ This PRD is technology-independent and can be used for either the existing WordP
 
 The core requirements are the association landing page, company-only registration, upcoming events, event participation, visibility of event participants, 30-minute B2B meetings, administrator-defined in-person slots, flexible online meeting scheduling, invitation acceptance and rejection, administrator event CRUD, and exclusive administrator access to the full company database.
 
-Company-account email verification and administrator approval in §12.2 were confirmed on December 13, 2026. Other additional features such as registration cancellation, notifications, capacity limits, administrator meeting oversight, and the remaining options in Section 12 are proposed requirements rather than explicitly approved product decisions. They should be validated before implementation.
+Company-account email verification and administrator approval in §12.2 were confirmed on December 13, 2026. Other additional features such as registration cancellation, capacity limits, administrator meeting oversight, and the remaining options in Section 12 are proposed requirements rather than explicitly approved product decisions. They should be validated before implementation.

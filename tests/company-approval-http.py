@@ -173,6 +173,6 @@ finally:
     if ('local' !== wp_get_environment_type()) { throw new RuntimeException('Local only'); }
     $f=json_decode(%s,true); global $wpdb; wp_set_current_user($f['admin']); require_once ABSPATH.'wp-admin/includes/user.php';
     foreach($f['accounts'] as $id) { $c=b2b_get_user_company_id($id); if($c) { wp_delete_post($c,true); } }
-    foreach($f['users'] as $id) { $wpdb->delete(b2b_notification_table(),array('user_id'=>$id)); wp_delete_user($id); }
+    foreach($f['users'] as $id) { wp_delete_user($id); }
     echo 'true';
     ''' % json.dumps(json.dumps(fixture)))

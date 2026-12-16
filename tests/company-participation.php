@@ -1,7 +1,7 @@
 <?php
 /**
  * Local checks for Phase 4: my registrations, cancellation, participants and
- * their profiles, notifications and emails, and the admin CSV cells
+ * their profiles, email confirmations, and the admin CSV cells
  * (REG-06 to REG-09, CMP-08, EVT-09, PRD §7). Creates and removes its own fixtures.
  */
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || 'local' !== wp_get_environment_type() ) {
@@ -56,26 +56,20 @@ $new_company = static function ( $name, $industry_id = 0 ) use ( &$users, &$comp
     $companies[] = $company;
     return $id;
 };
-$notes = static function ( $user_id ) {
-    return wp_list_pluck( b2b_get_notifications( $user_id )['items'], 'type' );
-};
 $code = static function ( $result ) {
     return is_wp_error( $result ) ? $result->get_error_code() : 'ok';
 };
 
 try {
-    $check( b2b_notifications_ready(), 'the notifications table is installed' );
     $alpha = $new_company( 'Alpha ' . $tag, $industry );
     $beta = $new_company( 'Beta ' . $tag, $other_industry );
     $gamma = $new_company( 'Gamma ' . $tag, $industry );
     $outsider = $new_company( 'Outsider ' . $tag );
     $event = $new_event( 30, array( 'max_companies' => '2' ) );
 
-    // Registration confirmation: in-app and by email to the user who registered.
+    // Registration confirmation by email to the user who registered.
     $mail = array();
     $alpha_reg = b2b_register_company_for_event( $alpha, $event );
-    $check( array( 'registration_confirmed' ) === $notes( $alpha ) && 1 === b2b_count_unread_notifications( $alpha ),
-        'registering adds an unread confirmation notification for the user who registered' );
     $check( 1 === count( $mail ) && get_userdata( $alpha )->user_email === $mail[0]['to'] && false !== strpos( $mail[0]['subject'], 'Registration confirmed' )
         && false !== strpos( $mail[0]['message'], get_the_title( $event ) ) && false !== strpos( $mail[0]['message'], 'Hall A, Sarajevo' ),
         'registering emails a confirmation with the event and its place' );
@@ -160,8 +154,6 @@ try {
     sort( $expected );
     $check( 'Mostar' === get_post_meta( $event, 'city', true ) && $expected === $recipients && false !== strpos( $mail[0]['message'], 'has changed: location' ),
         'changing the location of a live event emails every registered company' );
-    $check( 'event_changed' === $notes( $beta )[0] && 'event_changed' === $notes( $alpha )[0] && ! in_array( 'event_changed', $notes( $gamma ), true ),
-        'registered companies get an in-app notice of the change; others do not' );
     $mail = array();
     $_POST = wp_slash( array_merge( $fields, array( 'post_ID' => $event, 'b2b_event_details_nonce' => wp_create_nonce( 'b2b_save_event_details' ) ) ) );
     wp_update_post( wp_slash( array( 'ID' => $event, 'post_status' => 'publish', 'tax_input' => array( 'event_type' => array( $type ) ) ) ) );
@@ -171,8 +163,8 @@ try {
     // Event cancelled.
     $mail = array();
     b2b_cancel_event( $event );
-    $check( 2 === count( $mail ) && 'event_cancelled' === $notes( $beta )[0] && false !== strpos( $mail[0]['subject'], 'Event cancelled' ),
-        'cancelling an event tells every registered company by email and in-app' );
+    $check( 2 === count( $mail ) && false !== strpos( $mail[0]['subject'], 'Event cancelled' ),
+        'cancelling an event tells every registered company by email' );
     $check( 'cancel_closed' === $code( b2b_cancel_company_registration( $beta, (int) b2b_get_active_registration( $event, $beta_company )->id ) ),
         'registrations for a cancelled event cannot be cancelled' );
 
@@ -184,21 +176,6 @@ try {
         'a failed email does not undo the registration' );
     remove_filter( 'pre_wp_mail', '__return_false' );
     add_filter( 'pre_wp_mail', $capture, 10, 2 );
-
-    // Notifications: read state and ownership.
-    $unread = b2b_count_unread_notifications( $beta );
-    $first = b2b_get_notifications( $beta )['items'][0];
-    $check( 0 === b2b_mark_notifications_read( $alpha, $first->id ) && $unread === b2b_count_unread_notifications( $beta ), 'a user cannot mark another user\'s notification as read' );
-    $check( 1 === b2b_mark_notifications_read( $beta, $first->id ) && $unread - 1 === b2b_count_unread_notifications( $beta ), 'opening one notification marks only it read' );
-    b2b_mark_notifications_read( $beta );
-    $check( 0 === b2b_count_unread_notifications( $beta ), 'mark all as read clears the unread count' );
-    for ( $i = 0; $i < 21; $i++ ) { b2b_add_notification( $outsider, 'test', 'Note ' . $i, 0 ); }
-    $page_two = b2b_get_notifications( $outsider, 2 );
-    $check( 21 === $page_two['total'] && 2 === $page_two['pages'] && 1 === count( $page_two['items'] ) && 'Note 0' === $page_two['items'][0]->message,
-        'notifications are listed newest first, 20 per page' );
-    $plain = b2b_add_notification( $outsider, 'test', '<b>Plain</b> <script>x</script>text' );
-    $check( 'Plain text' === $wpdb->get_var( $wpdb->prepare( 'SELECT message FROM ' . b2b_notification_table() . ' WHERE id = %d', $plain ) ),
-        'notification messages are stored as plain text' );
 
     // Admin rows and CSV cells.
     $rows = b2b_get_event_registration_rows( $event );
@@ -215,9 +192,6 @@ try {
     require_once ABSPATH . 'wp-admin/includes/user.php';
     if ( $events ) {
         $wpdb->query( "DELETE FROM $table WHERE event_id IN (" . implode( ',', array_map( 'intval', $events ) ) . ')' );
-    }
-    if ( $users && b2b_notifications_ready() ) {
-        $wpdb->query( 'DELETE FROM ' . b2b_notification_table() . ' WHERE user_id IN (' . implode( ',', array_map( 'intval', $users ) ) . ')' );
     }
     foreach ( $events as $id ) { $wpdb->delete( b2b_interval_table(), array( 'event_id' => $id ) ); }
     foreach ( array_merge( $events, $companies ) as $id ) { if ( $id && ! is_wp_error( $id ) ) { wp_delete_post( $id, true ); } }

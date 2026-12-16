@@ -90,7 +90,6 @@ try {
 } finally {
     wp_set_current_user( $admin );
     if ( $events ) { $in = implode( ',', array_map( 'intval', $events ) ); $wpdb->query( "DELETE FROM $regs WHERE event_id IN ($in)" ); $wpdb->query( "DELETE FROM $meetings WHERE event_id IN ($in)" ); $wpdb->query( 'DELETE FROM ' . b2b_interval_table() . " WHERE event_id IN ($in)" ); }
-    if ( $users ) { $wpdb->query( 'DELETE FROM ' . b2b_notification_table() . ' WHERE user_id IN (' . implode( ',', array_map( 'intval', $users ) ) . ')' ); }
     foreach ( array_merge( $companies, $events ) as $id ) { wp_delete_post( $id, true ); }
     require_once ABSPATH . 'wp-admin/includes/user.php'; foreach ( $users as $id ) { wp_delete_user( $id ); }
     remove_filter( 'pre_wp_mail', $capture, 10 ); b2b_clear_admin_overview();

@@ -186,7 +186,7 @@ finally:
     $f=json_decode(%s,true); global $wpdb; wp_set_current_user($f['users'][0]); require_once ABSPATH.'wp-admin/includes/user.php';
     foreach($f['events'] as $id) { $wpdb->delete(b2b_meeting_table(),array('event_id'=>$id)); $wpdb->delete(b2b_interval_table(),array('event_id'=>$id)); $wpdb->delete(b2b_company_registration_table(),array('event_id'=>$id)); wp_delete_post($id,true); }
     foreach($f['companies'] as $id) { wp_delete_post($id,true); }
-    foreach($f['users'] as $id) { $wpdb->delete(b2b_notification_table(),array('user_id'=>$id)); wp_delete_user($id); }
+    foreach($f['users'] as $id) { wp_delete_user($id); }
     foreach($f['terms'] as $id) { wp_delete_term($id,'industry'); }
     echo 'true';
     ''' % json.dumps(json.dumps(fixture)))

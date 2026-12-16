@@ -77,7 +77,7 @@ if ('local' !== wp_get_environment_type()) { throw new RuntimeException('Local t
 $user=wp_insert_user(array('user_login'=>%s,'user_email'=>%s,'user_pass'=>%s,'role'=>'company'));
 update_user_meta($user,'locale','en_US'); update_user_meta($user,'company_name','Language HTTP');
 $company=b2b_create_company_after_registration($user);
-echo json_encode(array('user'=>$user,'company'=>$company,'profile'=>b2b_page_url('b2b_my_company','my-company'),'login'=>um_get_core_page('login'),'signup'=>um_get_core_page('register'),'reset'=>um_get_core_page('password-reset'),'industry'=>b2b_industry_options()[0],'pages'=>array('Događaji'=>b2b_page_url('b2b_events','events'),'Moje prijave'=>b2b_page_url('b2b_my_registrations','my-registrations'),'Moji sastanci'=>b2b_my_meetings_url(),'Obavijesti'=>b2b_page_url('b2b_notifications','notifications'))));
+echo json_encode(array('user'=>$user,'company'=>$company,'profile'=>b2b_page_url('b2b_my_company','my-company'),'login'=>um_get_core_page('login'),'signup'=>um_get_core_page('register'),'reset'=>um_get_core_page('password-reset'),'industry'=>b2b_industry_options()[0],'pages'=>array('Događaji'=>b2b_page_url('b2b_events','events'),'Moje prijave'=>b2b_page_url('b2b_my_registrations','my-registrations'),'Moji sastanci'=>b2b_my_meetings_url())));
 ''' % tuple(json.dumps(value) for value in (f'language-http-{TOKEN}', f'language-http-{TOKEN}@example.test', PASSWORD)))
 try:
     guest, jar = browser()
@@ -160,6 +160,6 @@ finally:
 require_once ABSPATH.'wp-admin/includes/user.php';
 $ids=array(%d); foreach(array(%s,%s) as $email){$signup=get_user_by('email',$email); if($signup){$ids[]=$signup->ID;}}
 global $wpdb;
-foreach($ids as $id){$company=b2b_get_user_company_id($id); $wpdb->delete(b2b_notification_table(),array('user_id'=>$id)); wp_delete_user($id); if($company){wp_delete_post($company,true);}}
+foreach($ids as $id){$company=b2b_get_user_company_id($id); wp_delete_user($id); if($company){wp_delete_post($company,true);}}
 echo json_encode(true);
 ''' % (fixture['user'], json.dumps(SIGNUP_EMAIL), json.dumps(SIGNUP_BS_EMAIL)))

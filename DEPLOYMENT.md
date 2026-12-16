@@ -58,8 +58,7 @@ local source changes.
 ## B2B meetings release
 
 Use the phase-by-phase [meeting rollout checklist](docs/b2b-meetings.md#production-rollout-checklist).
-An administrator visit installs the meeting tables and notification deep-link
-column and creates My meetings. Configure server cron to invoke WP-Cron every
+An administrator visit installs the meeting tables and creates My meetings. Configure server cron to invoke WP-Cron every
 15 minutes for timely reminders; verify real email delivery separately.
 
 ## Administration portal release
@@ -90,3 +89,9 @@ Before deploying language support, install the Bosnian WordPress core language p
 and review the draft translations and authored content. See [docs/languages.md](docs/languages.md)
 for setup, cache exclusions, catalog checks and the screen review list. Translation
 catalogs ship through the normal upload workflow.
+
+## In-app notification removal
+
+See [docs/removed-notifications.md](docs/removed-notifications.md). The next administrator
+visit removes old notification history and retires its pages. Email delivery and
+meeting reminders remain enabled.

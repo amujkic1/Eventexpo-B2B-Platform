@@ -75,7 +75,7 @@ function b2b_is_app_page() {
     if ( ! $page instanceof WP_Post ) {
         return false;
     }
-    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_notifications', 'b2b_landing' ) as $shortcode ) {
+    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_landing' ) as $shortcode ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) {
             return true;
         }
@@ -144,11 +144,7 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
         $navigation['manage'] = array( 'label' => __( 'Event administration', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
     }
     $profile_url = b2b_page_url( 'b2b_my_company', 'my-company' );
-    $notifications = $user_id ? array(
-        'url'    => b2b_page_url( 'b2b_notifications', 'notifications' ),
-        'unread' => b2b_count_unread_notifications( $user_id ),
-    ) : null;
-    return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active', 'notifications' ) );
+    return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active' ) );
 }
 
 function b2b_initials( $name ) {
@@ -165,7 +161,7 @@ function b2b_initials( $name ) {
 }
 
 function b2b_icon( $name ) {
-    $icons = array( 'arrow-right', 'arrow-left', 'bell', 'building-2', 'download', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'image', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
+    $icons = array( 'arrow-right', 'arrow-left', 'building-2', 'download', 'calendar-days', 'check', 'chevron-right', 'external-link', 'globe', 'image', 'mail', 'map-pin', 'menu', 'phone', 'plus', 'rotate-ccw', 'save', 'search', 'settings-2', 'users', 'x' );
     if ( ! in_array( $name, $icons, true ) ) {
         return '';
     }
