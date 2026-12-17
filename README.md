@@ -25,9 +25,11 @@ administrators.
 - Event lifecycle: Draft, Published, In progress and Completed (from the dates),
   and Cancelled (set by an administrator; final). Events with registrations can
   be cancelled but not deleted.
-- `[b2b_manage_event]` remains an administrator-only workspace for historical
-  registration review, status changes and registration-field editing. Event
-  details are edited in WordPress Admin, which links back to this workspace.
+- All administration lives in WP Admin under EventExpo. Events have Registrations
+  and Meetings links; historical registrations and their form fields are separate
+  tabs. The frontend `[b2b_manage_event]` workspace is retired; old GET links
+  redirect administrators to WP Admin and old POSTs are refused. See
+  [administration portal](docs/administration-portal.md).
 - Published events are visible only to registered companies (the `company` role,
   or an account that owns its company) and administrators (PRD §9.1). Guests are
   sent to log in and back; other accounts get a 404. Events have no REST routes

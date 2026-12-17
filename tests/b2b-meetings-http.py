@@ -77,7 +77,7 @@ for ($i = 0; $i < 2; $i++) {
 $event = $out['events'][0]; $out['event'] = $event;
 $out['request'] = b2b_meeting_request_url($event, $out['companies']['b']);
 $out['event_url'] = get_permalink($event); $out['participants'] = b2b_event_participants_url($event);
-$out['mine'] = b2b_my_meetings_url(); $out['manage'] = b2b_get_manage_event_url($event);
+$out['mine'] = b2b_my_meetings_url(); $out['manage'] = b2b_get_admin_event_url($event, 'meetings');
 $out['day'] = $day; $out['start'] = b2b_get_meeting_slots($event)[0]['start'];
 echo wp_json_encode($out);
 ''' % (json.dumps(TOKEN), json.dumps(PASSWORD)))
@@ -134,13 +134,15 @@ try:
     check('Meeting updated' in act(b, meeting_id, 'accept')[2] and state(meeting_id)['status'] == 'accepted', 'recipient accepts through nonce-checked form')
     check('ee-meeting-calendar' in request(a, query({'tab':'confirmed','display':'calendar'}))[2], 'confirmed tab has a native weekly calendar')
     check(request(a, fixture['manage'])[0] == 403, 'companies cannot open admin workspace')
-    _, _, admin_html, _ = request(admin, fixture['manage'])
+    _, _, admin_html, _ = request(admin, fixture['manage'] + '&meeting_status=accepted&meeting_type=in_person&meeting_page=1')
     export = unescape(re.search(r'href="([^"]*action=b2b_export_meetings[^"]*)"', admin_html).group(1))
     status, _, csv, headers = request(admin, export)
     check(status == 200 and 'text/csv' in headers.get('Content-Type','') and "'=Meet" in csv and 'A message that must be retained' in csv, 'admin CSV includes schedule and message with formula escaping')
     check(request(a, export)[0] == 403 and request(browser(), export)[0] == 403, 'company and guest cannot export meetings')
     fields_cancel = form(admin_html, 'cancel'); fields_cancel.update({'confirm':'1', 'value':'Admin schedule change'})
-    request(admin, BASE + 'wp-admin/admin-post.php', fields_cancel)
+    _, cancel_url, cancel_html, _ = request(admin, BASE + 'wp-admin/admin-post.php', fields_cancel)
+    cancel_query = urllib.parse.parse_qs(urllib.parse.urlparse(cancel_url).query)
+    check(cancel_query['page'] == ['b2b-event-meetings'] and cancel_query['meeting_status'] == ['accepted'] and cancel_query['meeting_type'] == ['in_person'] and cancel_query['meeting_page'] == ['1'] and 'Meeting updated.' in cancel_html, 'admin cancellation returns to the same filtered WP Admin screen')
     check(state(meeting_id)['status'] == 'cancelled', 'admin cancels with a reason')
     # Online POST outside event dates.
     online_fields = form(request(a, fixture['request'])[2]); online_fields.update({'type':'online','date':fixture['day'], 'time':'19:00','message':'Online invitation'})

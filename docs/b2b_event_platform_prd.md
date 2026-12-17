@@ -420,7 +420,11 @@ Suggested UI tabs:
 
 ### 6.1. Administrator Dashboard
 
-The dashboard provides an overview of key platform metrics.
+All platform administration is inside WordPress Admin under EventExpo (December 17, 2026 decision). Overview remains the administrator landing screen. The frontend application is for company workflows; administrators may preview event pages.
+
+Events, Companies, Landing page, Industries and Event Types share this menu. Each event links to its registrations and meetings. Current company registrations remain automatically confirmed; historical attendee registrations and their field builder use separate tabs. Retired frontend management URLs redirect administrators to WP Admin and cannot accept writes.
+
+The WP Admin overview provides key platform metrics.
 
 | Metric | Illustrative value |
 |---|---:|

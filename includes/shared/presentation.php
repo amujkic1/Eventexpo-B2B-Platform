@@ -75,7 +75,7 @@ function b2b_is_app_page() {
     if ( ! $page instanceof WP_Post ) {
         return false;
     }
-    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_manage_event', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_landing' ) as $shortcode ) {
+    foreach ( array( 'b2b_dashboard', 'b2b_companies_directory', 'b2b_my_company', 'b2b_events', 'b2b_my_registrations', 'b2b_my_meetings', 'b2b_landing' ) as $shortcode ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) {
             return true;
         }
@@ -105,12 +105,7 @@ add_filter( 'body_class', 'b2b_app_body_class' );
 function b2b_page_url( $shortcode, $fallback ) {
     if ( 'b2b_dashboard' === $shortcode ) { return b2b_page_url( 'b2b_events', 'events' ); }
     static $urls = array();
-    if ( 'b2b_manage_event' === $shortcode ) {
-        $event_path = apply_filters( 'b2b_manage_event_page_path', 'manage-event' );
-        if ( 'manage-event' !== $event_path ) {
-            return apply_filters( 'b2b_page_url', home_url( '/' . trailingslashit( $event_path ) ), $shortcode );
-        }
-    }
+    if ( 'b2b_manage_event' === $shortcode ) { return admin_url( 'edit.php?post_type=event' ); }
     if ( ! isset( $urls[ $shortcode ] ) ) {
         $urls[ $shortcode ] = home_url( '/' . $fallback . '/' );
         $pages = get_posts( array(
@@ -139,9 +134,6 @@ function b2b_render_app( $template, array $context = array(), $active = '' ) {
     if ( b2b_get_user_company_id( $user_id ) && b2b_user_is_company( $user_id ) ) {
         $navigation['meetings'] = array( 'label' => __( 'My meetings', 'eventexpo' ), 'url' => b2b_my_meetings_url() );
         $navigation['registrations'] = array( 'label' => __( 'My registrations', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_my_registrations', 'my-registrations' ) );
-    }
-    if ( current_user_can( 'manage_options' ) ) {
-        $navigation['manage'] = array( 'label' => __( 'Event administration', 'eventexpo' ), 'url' => b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
     }
     $profile_url = b2b_page_url( 'b2b_my_company', 'my-company' );
     return b2b_render_template( 'shared/app', compact( 'content', 'account', 'navigation', 'profile_url', 'active' ) );

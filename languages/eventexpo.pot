@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T19:33:49+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:48:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -34,7 +34,7 @@ msgstr ""
 #: includes/companies/companies.php:14
 #: includes/registrations/registration-admin.php:73
 #: templates/meetings/admin-list.php:9
-#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:29
 msgid "Company"
 msgstr ""
 
@@ -71,9 +71,9 @@ msgstr ""
 #: templates/registrations/my-registrations.php:12
 #: templates/registrations/my-registrations.php:15
 #: templates/registrations/my-registrations.php:16
-#: templates/registrations/registered-companies.php:17
-#: templates/registrations/registered-companies.php:28
-#: templates/registrations/registered-companies.php:36
+#: templates/registrations/registered-companies.php:18
+#: templates/registrations/registered-companies.php:29
+#: templates/registrations/registered-companies.php:37
 msgid "Registered"
 msgstr ""
 
@@ -83,7 +83,8 @@ msgstr ""
 #: includes/events/events.php:13
 #: includes/events/events.php:20
 #: includes/shared/languages.php:113
-#: includes/shared/presentation.php:136
+#: includes/shared/presentation.php:131
+#: templates/admin/event-workspace.php:4
 #: templates/companies/company-profile.php:5
 #: templates/events/event-list.php:19
 #: templates/events/event-participants.php:15
@@ -111,7 +112,7 @@ msgid "Company details"
 msgstr ""
 
 #: includes/admin/companies-admin.php:94
-#: includes/shared/languages.php:122
+#: includes/shared/languages.php:121
 #: templates/landing/landing.php:205
 #: templates/shared/document.php:31
 msgid "Account"
@@ -165,9 +166,9 @@ msgstr ""
 #: includes/admin/companies-admin.php:107
 #: includes/landing/landing-admin.php:171
 #: includes/registrations/registration-admin.php:74
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:191
 #: templates/landing/landing.php:30
-#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:29
 msgid "Email"
 msgstr ""
 
@@ -176,7 +177,7 @@ msgstr ""
 #: includes/registrations/registration-admin.php:74
 #: templates/companies/company-profile.php:30
 #: templates/landing/landing.php:29
-#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:29
 msgid "Phone"
 msgstr ""
 
@@ -213,7 +214,7 @@ msgstr ""
 #: templates/events/event-public.php:85
 #: templates/meetings/admin-list.php:7
 #: templates/registrations/event-registrations.php:14
-#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:29
 msgid "Status"
 msgstr ""
 
@@ -228,11 +229,11 @@ msgstr ""
 #: includes/admin/companies-admin.php:149
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:195
+#: includes/shared/presentation.php:187
 #: templates/events/registration-action.php:13
-#: templates/registrations/registered-companies.php:17
-#: templates/registrations/registered-companies.php:36
+#: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
+#: templates/registrations/registered-companies.php:38
 msgid "Cancelled"
 msgstr ""
 
@@ -257,12 +258,12 @@ msgid "No reason given."
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:197
+#: includes/shared/presentation.php:189
 msgid "Deactivate"
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:197
+#: includes/shared/presentation.php:189
 msgid "Reactivate"
 msgstr ""
 
@@ -271,6 +272,12 @@ msgstr ""
 #: includes/admin/company-review.php:39
 #: includes/admin/company-review.php:102
 #: includes/admin/company-review.php:113
+#: includes/admin/events-admin.php:36
+#: includes/admin/events-admin.php:42
+#: includes/admin/events-admin.php:45
+#: includes/admin/events-admin.php:63
+#: includes/admin/events-admin.php:114
+#: includes/admin/events-admin.php:164
 #: includes/admin/overview.php:76
 msgid "Forbidden"
 msgstr ""
@@ -454,7 +461,7 @@ msgid "Reject company applications individually in EventExpo → Companies, prov
 msgstr ""
 
 #: includes/admin/company-status.php:21
-#: includes/shared/presentation.php:194
+#: includes/shared/presentation.php:186
 msgid "Active"
 msgstr ""
 
@@ -463,7 +470,7 @@ msgid "Awaiting email confirmation"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:196
+#: includes/shared/presentation.php:188
 msgid "Deactivated"
 msgstr ""
 
@@ -472,7 +479,7 @@ msgid "No account"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:194
+#: includes/shared/presentation.php:186
 #: templates/registrations/event-registrations.php:10
 msgid "Rejected"
 msgstr ""
@@ -584,6 +591,61 @@ msgstr ""
 msgid "Your company account is deactivated. Contact info@eventexpo.ba."
 msgstr ""
 
+#: includes/admin/events-admin.php:44
+#: includes/admin/events-admin.php:116
+#: includes/admin/events-admin.php:169
+msgid "Invalid event."
+msgstr ""
+
+#: includes/admin/events-admin.php:68
+#: includes/admin/events-admin.php:100
+#: includes/admin/overview.php:87
+#: includes/admin/overview.php:90
+#: templates/events/registration-card.php:21
+msgid "Registrations"
+msgstr ""
+
+#: includes/admin/events-admin.php:68
+#: includes/admin/events-admin.php:101
+#: includes/admin/overview.php:90
+msgid "Meetings"
+msgstr ""
+
+#: includes/admin/events-admin.php:73
+#: includes/companies/companies.php:60
+#: includes/companies/companies.php:70
+msgid "Industries"
+msgstr ""
+
+#: includes/admin/events-admin.php:74
+#: includes/events/events.php:70
+#: includes/events/events.php:80
+msgid "Event Types"
+msgstr ""
+
+#: includes/admin/events-admin.php:124
+msgid "Registration field added successfully."
+msgstr ""
+
+#: includes/admin/events-admin.php:124
+msgid "Registration field updated successfully."
+msgstr ""
+
+#: includes/admin/events-admin.php:124
+msgid "Registration field deleted. Historical answers are preserved."
+msgstr ""
+
+#: includes/admin/events-admin.php:126
+#: includes/registrations/registration-requests.php:51
+msgid "Registration status updated successfully."
+msgstr ""
+
+#: includes/admin/events-admin.php:165
+#: includes/registrations/registration-requests.php:8
+#: includes/registrations/registration-tools.php:50
+msgid "Access denied."
+msgstr ""
+
 #: includes/admin/overview.php:19
 #: includes/admin/overview.php:79
 msgid "EventExpo overview"
@@ -603,10 +665,10 @@ msgid "Upcoming events are published events that have not ended, excluding cance
 msgstr ""
 
 #: includes/admin/overview.php:81
-#: templates/events/manage-event.php:9
-#: templates/events/manage-event.php:12
+#: templates/admin/event-workspace.php:6
+#: templates/admin/event-workspace.php:12
 #: templates/events/registration-card.php:38
-#: templates/registrations/registered-companies.php:26
+#: templates/registrations/registered-companies.php:27
 msgid "Registered companies"
 msgstr ""
 
@@ -658,12 +720,6 @@ msgid "Date"
 msgstr ""
 
 #: includes/admin/overview.php:87
-#: includes/admin/overview.php:90
-#: templates/events/registration-card.php:21
-msgid "Registrations"
-msgstr ""
-
-#: includes/admin/overview.php:87
 #: templates/events/registration-card.php:41
 msgid "Places left"
 msgstr ""
@@ -674,10 +730,6 @@ msgstr ""
 
 #: includes/admin/overview.php:90
 msgid "Unlimited"
-msgstr ""
-
-#: includes/admin/overview.php:90
-msgid "Meetings"
 msgstr ""
 
 #: includes/admin/overview.php:92
@@ -737,7 +789,7 @@ msgid "Wood industry"
 msgstr ""
 
 #: includes/auth/company-accounts.php:66
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Other"
 msgstr ""
 
@@ -933,7 +985,7 @@ msgstr ""
 
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
-#: includes/shared/languages.php:122
+#: includes/shared/languages.php:121
 #: templates/auth/company-login.php:13
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:29
@@ -947,7 +999,7 @@ msgstr ""
 #: includes/auth/company-auth.php:112
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
-#: includes/shared/languages.php:122
+#: includes/shared/languages.php:121
 #: templates/auth/company-login.php:19
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:27
@@ -1033,7 +1085,7 @@ msgid "Your company account is ready. Log in to join events and arrange B2B meet
 msgstr ""
 
 #: includes/auth/language-integration.php:46
-#: includes/shared/languages.php:122
+#: includes/shared/languages.php:121
 #: templates/shared/document.php:31
 msgid "Reset your password"
 msgstr ""
@@ -1096,11 +1148,6 @@ msgstr ""
 msgid "No companies found"
 msgstr ""
 
-#: includes/companies/companies.php:60
-#: includes/companies/companies.php:70
-msgid "Industries"
-msgstr ""
-
 #: includes/companies/companies.php:62
 msgid "Search Industries"
 msgstr ""
@@ -1159,7 +1206,7 @@ msgid "Company name is required."
 msgstr ""
 
 #: includes/companies/company-profile.php:197
-#: includes/registrations/registration-requests.php:72
+#: includes/registrations/registration-requests.php:76
 msgid "Security check failed. Reload the page and try again."
 msgstr ""
 
@@ -1243,14 +1290,14 @@ msgstr ""
 
 #: includes/events/event-list.php:106
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:141
+#: includes/shared/presentation.php:136
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr ""
 
 #: includes/events/event-list.php:107
 #: includes/shared/languages.php:115
-#: includes/shared/presentation.php:140
+#: includes/shared/presentation.php:135
 #: templates/meetings/my-meetings.php:2
 msgid "My meetings"
 msgstr ""
@@ -1282,12 +1329,12 @@ msgid "Hybrid"
 msgstr ""
 
 #: includes/events/event-service.php:17
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:178
 msgid "Draft"
 msgstr ""
 
 #: includes/events/event-service.php:18
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:178
 msgid "Published"
 msgstr ""
 
@@ -1387,7 +1434,7 @@ msgid "Only a published or running event can be cancelled."
 msgstr ""
 
 #: includes/events/event-service.php:288
-#: includes/shared/presentation.php:180
+#: includes/shared/presentation.php:172
 msgid "Date to be announced"
 msgstr ""
 
@@ -1423,92 +1470,60 @@ msgstr ""
 msgid "Use as event image"
 msgstr ""
 
-#: includes/events/events.php:69
-#: includes/events/events.php:79
-msgid "Event Types"
-msgstr ""
-
-#: includes/events/events.php:70
+#: includes/events/events.php:71
 msgid "Event Type"
 msgstr ""
 
-#: includes/events/events.php:71
+#: includes/events/events.php:72
 msgid "Search Event Types"
 msgstr ""
 
-#: includes/events/events.php:72
+#: includes/events/events.php:73
 msgid "All Event Types"
 msgstr ""
 
-#: includes/events/events.php:73
+#: includes/events/events.php:74
 msgid "Parent Event Type"
 msgstr ""
 
-#: includes/events/events.php:74
+#: includes/events/events.php:75
 msgid "Parent Event Type:"
 msgstr ""
 
-#: includes/events/events.php:75
+#: includes/events/events.php:76
 msgid "Edit Event Type"
 msgstr ""
 
-#: includes/events/events.php:76
+#: includes/events/events.php:77
 msgid "Update Event Type"
 msgstr ""
 
-#: includes/events/events.php:77
+#: includes/events/events.php:78
 msgid "Add New Event Type"
 msgstr ""
 
-#: includes/events/events.php:78
+#: includes/events/events.php:79
 msgid "New Event Type Name"
 msgstr ""
 
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Trade fair"
 msgstr ""
 
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Conference"
 msgstr ""
 
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Business forum"
 msgstr ""
 
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Workshop"
 msgstr ""
 
-#: includes/events/events.php:115
+#: includes/events/events.php:116
 msgid "Networking event"
-msgstr ""
-
-#: includes/events/manage-event.php:14
-#: includes/events/manage-event.php:39
-#: includes/events/manage-event.php:59
-#: includes/registrations/registration-tools.php:50
-msgid "Access denied."
-msgstr ""
-
-#: includes/events/manage-event.php:35
-msgid "Please log in to manage an event."
-msgstr ""
-
-#: includes/events/manage-event.php:52
-msgid "Invalid event."
-msgstr ""
-
-#: includes/events/manage-event.php:67
-msgid "Registration field added successfully."
-msgstr ""
-
-#: includes/events/manage-event.php:68
-msgid "Registration field updated successfully."
-msgstr ""
-
-#: includes/events/manage-event.php:69
-msgid "Registration field deleted. Historical answers are preserved."
 msgstr ""
 
 #: includes/landing/landing-admin.php:7
@@ -1748,7 +1763,7 @@ msgid "Message"
 msgstr ""
 
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/action.php:7
+#: templates/meetings/action.php:8
 msgid "Cancellation reason"
 msgstr ""
 
@@ -1900,8 +1915,8 @@ msgid "Meeting intervals must not overlap."
 msgstr ""
 
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:186
-#: includes/shared/presentation.php:193
+#: includes/shared/presentation.php:178
+#: includes/shared/presentation.php:185
 #: templates/registrations/event-registrations.php:10
 msgid "Pending"
 msgstr ""
@@ -2150,7 +2165,7 @@ msgid "Attendee email"
 msgstr ""
 
 #: includes/registrations/event-registration-fields.php:40
-#: includes/registrations/registration-requests.php:70
+#: includes/registrations/registration-requests.php:74
 msgid "You are not authorized to manage these fields."
 msgstr ""
 
@@ -2159,7 +2174,7 @@ msgid "Invalid field action."
 msgstr ""
 
 #: includes/registrations/event-registration-fields.php:49
-#: includes/registrations/registration-requests.php:78
+#: includes/registrations/registration-requests.php:82
 msgid "Invalid field identifier."
 msgstr ""
 
@@ -2289,7 +2304,7 @@ msgid "You are not allowed to export these registrations."
 msgstr ""
 
 #: includes/registrations/registration-admin.php:74
-#: templates/registrations/registered-companies.php:28
+#: templates/registrations/registered-companies.php:29
 msgid "Contact person"
 msgstr ""
 
@@ -2301,23 +2316,19 @@ msgstr ""
 msgid "Cancelled at"
 msgstr ""
 
-#: includes/registrations/registration-requests.php:34
+#: includes/registrations/registration-requests.php:36
 msgid "Security check failed."
 msgstr ""
 
-#: includes/registrations/registration-requests.php:39
+#: includes/registrations/registration-requests.php:41
 msgid "Invalid registration for this event."
 msgstr ""
 
-#: includes/registrations/registration-requests.php:48
-msgid "Registration status updated successfully."
-msgstr ""
-
-#: includes/registrations/registration-requests.php:74
+#: includes/registrations/registration-requests.php:78
 msgid "Invalid required setting."
 msgstr ""
 
-#: includes/registrations/registration-requests.php:76
+#: includes/registrations/registration-requests.php:80
 msgid "Confirm deletion before deleting this field."
 msgstr ""
 
@@ -2349,7 +2360,7 @@ msgid "Invalid language."
 msgstr ""
 
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:138
+#: includes/shared/presentation.php:133
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
@@ -2357,14 +2368,7 @@ msgstr ""
 msgid "My company"
 msgstr ""
 
-#: includes/shared/languages.php:116
-#: includes/shared/presentation.php:144
-#: templates/events/manage-event-list.php:4
-#: templates/events/manage-event.php:5
-msgid "Event administration"
-msgstr ""
-
-#: includes/shared/languages.php:142
+#: includes/shared/languages.php:141
 msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails."
 msgstr ""
 
@@ -2376,59 +2380,59 @@ msgstr ""
 msgid "Template not found:"
 msgstr ""
 
-#: includes/shared/presentation.php:180
+#: includes/shared/presentation.php:172
 msgid "TBA"
 msgstr ""
 
-#: includes/shared/presentation.php:193
+#: includes/shared/presentation.php:185
 #: templates/registrations/event-registrations.php:10
 msgid "Approved"
 msgstr ""
 
-#: includes/shared/presentation.php:195
-#: templates/registrations/registered-companies.php:17
-#: templates/registrations/registered-companies.php:36
+#: includes/shared/presentation.php:187
+#: templates/registrations/registered-companies.php:18
+#: templates/registrations/registered-companies.php:37
 msgid "Paused"
 msgstr ""
 
-#: includes/shared/presentation.php:196
+#: includes/shared/presentation.php:188
 msgid "Reactivated"
 msgstr ""
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:190
 msgid "Review reopened"
 msgstr ""
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:190
 msgid "Text"
 msgstr ""
 
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:191
 msgid "Number"
 msgstr ""
 
-#: includes/shared/presentation.php:206
-#: templates/registrations/registered-companies.php:22
+#: includes/shared/presentation.php:198
+#: templates/registrations/registered-companies.php:23
 msgid "Show"
 msgstr ""
 
-#: includes/shared/presentation.php:206
+#: includes/shared/presentation.php:198
 msgid "Hide"
 msgstr ""
 
-#: includes/shared/presentation.php:207
+#: includes/shared/presentation.php:199
 msgid "Show password"
 msgstr ""
 
-#: includes/shared/presentation.php:207
+#: includes/shared/presentation.php:199
 msgid "Hide password"
 msgstr ""
 
-#: includes/shared/presentation.php:208
+#: includes/shared/presentation.php:200
 msgid "Selected company logo"
 msgstr ""
 
-#: includes/shared/presentation.php:208
+#: includes/shared/presentation.php:200
 #: templates/meetings/request.php:8
 msgid "Sarajevo"
 msgstr ""
@@ -2556,6 +2560,7 @@ msgstr ""
 
 #: templates/admin/event-details.php:99
 #: templates/admin/event-details.php:101
+#: templates/admin/event-workspace.php:6
 #: templates/events/event-public.php:90
 #: templates/meetings/admin-list.php:2
 msgid "B2B meetings"
@@ -2596,6 +2601,38 @@ msgstr ""
 
 #: templates/admin/event-details.php:127
 msgid "Manage historical registrations and registration fields"
+msgstr ""
+
+#: templates/admin/event-workspace.php:4
+#: templates/events/event-public.php:93
+msgid "Edit event"
+msgstr ""
+
+#: templates/admin/event-workspace.php:4
+msgid "View event"
+msgstr ""
+
+#: templates/admin/event-workspace.php:5
+msgid "Event management"
+msgstr ""
+
+#: templates/admin/event-workspace.php:6
+#: templates/admin/event-workspace.php:15
+msgid "Historical registrations"
+msgstr ""
+
+#: templates/admin/event-workspace.php:6
+msgid "Registration form"
+msgstr ""
+
+#: templates/admin/event-workspace.php:12
+#: templates/events/event-public.php:89
+msgid "Places"
+msgstr ""
+
+#: templates/admin/event-workspace.php:12
+#: templates/events/registration-card.php:41
+msgid "No limit"
 msgstr ""
 
 #: templates/admin/registration-details.php:6
@@ -2838,7 +2875,6 @@ msgstr[1] ""
 
 #: templates/events/event-list.php:54
 #: templates/events/event-public.php:61
-#: templates/events/manage-event.php:6
 #: templates/registrations/my-registrations.php:26
 msgid "Location to be announced"
 msgstr ""
@@ -2904,71 +2940,12 @@ msgid "Format"
 msgstr ""
 
 #: templates/events/event-public.php:89
-#: templates/events/manage-event.php:9
-msgid "Places"
-msgstr ""
-
-#: templates/events/event-public.php:89
 #: templates/events/participants.php:32
 #, php-format
 msgid "%s company"
 msgid_plural "%s companies"
 msgstr[0] ""
 msgstr[1] ""
-
-#: templates/events/event-public.php:93
-msgid "Edit event"
-msgstr ""
-
-#: templates/events/manage-event-list.php:4
-msgid "Historical registrations and registration fields"
-msgstr ""
-
-#: templates/events/manage-event-list.php:4
-msgid "Create event in WordPress Admin"
-msgstr ""
-
-#: templates/events/manage-event-list.php:11
-#: templates/events/manage-event.php:6
-msgid "View event"
-msgstr ""
-
-#: templates/events/manage-event-list.php:11
-msgid "Manage"
-msgstr ""
-
-#: templates/events/manage-event-list.php:15
-msgid "No events to manage"
-msgstr ""
-
-#: templates/events/manage-event-list.php:15
-msgid "Create an event in WordPress Admin."
-msgstr ""
-
-#: templates/events/manage-event.php:6
-msgid "Edit in WordPress Admin"
-msgstr ""
-
-#: templates/events/manage-event.php:9
-#: templates/events/registration-card.php:41
-msgid "No limit"
-msgstr ""
-
-#: templates/events/manage-event.php:9
-msgid "Cancelled registrations"
-msgstr ""
-
-#: templates/events/manage-event.php:11
-msgid "Event management"
-msgstr ""
-
-#: templates/events/manage-event.php:13
-msgid "Historical registrations"
-msgstr ""
-
-#: templates/events/manage-event.php:14
-msgid "Registration form"
-msgstr ""
 
 #: templates/events/participant-profile.php:18
 #: templates/events/participants.php:40
@@ -3198,11 +3175,11 @@ msgstr ""
 msgid "EventExpo B2B. All rights reserved."
 msgstr ""
 
-#: templates/meetings/action.php:6
+#: templates/meetings/action.php:7
 msgid "Meeting link"
 msgstr ""
 
-#: templates/meetings/action.php:8
+#: templates/meetings/action.php:9
 #, php-format
 msgid "Confirm: %s"
 msgstr ""
@@ -3569,7 +3546,7 @@ msgid "Search answers or #number…"
 msgstr ""
 
 #: templates/registrations/event-registrations.php:10
-#: templates/registrations/registered-companies.php:15
+#: templates/registrations/registered-companies.php:16
 msgid "Registration status"
 msgstr ""
 
@@ -3656,19 +3633,19 @@ msgstr ""
 msgid "Past and cancelled"
 msgstr ""
 
-#: templates/registrations/registered-companies.php:17
+#: templates/registrations/registered-companies.php:18
 msgid "All"
 msgstr ""
 
-#: templates/registrations/registered-companies.php:23
+#: templates/registrations/registered-companies.php:24
 msgid "Export CSV"
 msgstr ""
 
-#: templates/registrations/registered-companies.php:44
+#: templates/registrations/registered-companies.php:45
 msgid "No companies here yet"
 msgstr ""
 
-#: templates/registrations/registered-companies.php:44
+#: templates/registrations/registered-companies.php:45
 msgid "Companies appear here when they register for this event."
 msgstr ""
 

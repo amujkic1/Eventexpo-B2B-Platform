@@ -6,7 +6,7 @@ the standard WordPress `locale` user preference for signed-in accounts. Signup
 copies the visitor preference before activation mail is built. Login refreshes
 the cookie from the account. My company also includes a language field.
 Application URLs stay unchanged. Native WordPress administration retains its
-normal account/site language rules. App pages send no-cache headers; exclude them
+normal account/site language rules, including the event registration and meeting screens. App pages send no-cache headers; exclude them
 from any host/CDN page cache as well.
 
 The plugin loads `languages/eventexpo-bs_BA.mo`; English is the source language.

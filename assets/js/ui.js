@@ -2,7 +2,7 @@
   const initialize = () => {
     // Action results arrive as one-time query arguments: drop them once shown, so a refresh does not repeat the message.
     const url = new URL(window.location.href);
-    const results = ['b2b_registration', 'field_result', 'meeting_result'].filter(name => url.searchParams.has(name));
+    const results = ['b2b_registration', 'meeting_result'].filter(name => url.searchParams.has(name));
     if (results.length) {
       results.forEach(name => url.searchParams.delete(name));
       history.replaceState(history.state, '', url);
@@ -40,37 +40,6 @@
       app.querySelectorAll('form[data-ee-confirm]').forEach(form => {
         form.addEventListener('submit', event => {
           if (!window.confirm(form.dataset.eeConfirm)) event.preventDefault();
-        });
-      });
-
-      app.querySelectorAll('[data-ee-tabs]').forEach(group => {
-        const tabs = [...group.querySelectorAll('[role="tab"]')];
-        const panels = [...group.querySelectorAll('[role="tabpanel"]')];
-        const activate = (tab, updateHash = false) => {
-          tabs.forEach(item => {
-            const selected = item === tab;
-            item.setAttribute('aria-selected', String(selected));
-            item.tabIndex = selected ? 0 : -1;
-          });
-          panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
-          if (updateHash) history.replaceState(history.state, '', `#${tab.getAttribute('aria-controls')}`);
-        };
-        const fromHash = tabs.find(tab => `#${tab.getAttribute('aria-controls')}` === location.hash);
-        activate(fromHash || tabs[0]);
-        window.addEventListener('hashchange', () => {
-          const tab = tabs.find(item => `#${item.getAttribute('aria-controls')}` === location.hash);
-          if (tab) activate(tab);
-        });
-        tabs.forEach((tab, index) => {
-          tab.addEventListener('click', () => activate(tab, true));
-          tab.addEventListener('keydown', event => {
-            let next;
-            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-            if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-            if (event.key === 'Home') next = 0;
-            if (event.key === 'End') next = tabs.length - 1;
-            if (next !== undefined) { event.preventDefault(); activate(tabs[next], true); tabs[next].focus(); }
-          });
         });
       });
 

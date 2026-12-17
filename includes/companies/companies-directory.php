@@ -13,9 +13,5 @@ add_action( 'template_redirect', function () {
         status_header( 410 );
         nocache_headers();
     }
-    if ( is_page() && $page instanceof WP_Post && has_shortcode( $page->post_content, 'b2b_manage_event' ) && ! current_user_can( 'manage_options' ) ) {
-        status_header( 403 );
-        nocache_headers();
-    }
     if ( is_user_logged_in() && b2b_is_app_page() ) { nocache_headers(); }
 } );

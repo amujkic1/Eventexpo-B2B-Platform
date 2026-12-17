@@ -95,14 +95,17 @@ wp_set_current_user($admin);
 $identity=b2b_attendee_email_field_name($event);
 $registration=b2b_save_unique_registration($event,array($identity=>%s));
 if (is_wp_error($registration)) { throw new RuntimeException('Legacy registration fixture failed'); }
+$legacy_page=wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Old admin custom slug '.wp_generate_uuid4(),'post_content'=>'Private admin content [b2b_manage_event]'));
+$escaped_page=wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Escaped admin shortcode '.wp_generate_uuid4(),'post_content'=>'[[b2b_manage_event]]'));
 $directory=wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Retired directory fixture','post_name'=>%s,'post_content'=>'[b2b_companies_directory]'));
 wp_set_current_user(0);
 echo wp_json_encode(array('owner'=>$owner,'admin'=>$admin,'company'=>$company,'foreign_company'=>$foreign_company,'event'=>$event,'registration'=>$registration,'identity'=>$identity,'directory'=>$directory,
- 'directory_url'=>get_permalink($directory),'company_slug'=>get_post_field('post_name',$foreign_company),
+ 'legacy_page'=>$legacy_page,'legacy_url'=>get_permalink($legacy_page),'escaped_page'=>$escaped_page,'escaped_url'=>get_permalink($escaped_page),'directory_url'=>get_permalink($directory),'company_slug'=>get_post_field('post_name',$foreign_company),
  'home'=>home_url('/'),'login'=>wp_login_url(),'profile'=>b2b_page_url('b2b_my_company','my-company'),
- 'events'=>b2b_page_url('b2b_manage_event','manage-event'),'company_events'=>b2b_page_url('b2b_events','events'),
+ 'events'=>home_url('/manage-event/'),'company_events'=>b2b_page_url('b2b_events','events'),
  'public'=>get_permalink($event),'um_login'=>um_get_core_page('login'),
  'event_type'=>(int)get_terms(array('taxonomy'=>'event_type','hide_empty'=>false,'number'=>1,'fields'=>'ids'))[0],'manage'=>b2b_get_manage_event_url($event),
+ 'fields'=>b2b_get_admin_event_url($event,'fields'),'historical'=>b2b_get_admin_event_url($event,'historical'),'meetings'=>b2b_get_admin_event_url($event,'meetings'),
  'legacy_nonce'=>wp_create_nonce('b2b_submit_registration_'.$event)));
 ''' % tuple(json.dumps(v) for v in (
     'ee-cleanup-' + token, 'ee-cleanup-' + token + '@example.com', password,
@@ -139,7 +142,7 @@ try:
     assert status == 200 and 'Profile completeness' not in html and '>Dashboard</a>' not in html
     assert 'Event administration' not in html and 'View public profile' not in html
     for client in [anonymous, owner]:
-        for url in [fixture['events'], fixture['manage']]:
+        for url in [fixture['events'], fixture['legacy_url']]:
             status, _, html = request(client, url)
             assert status == 403 and 'Registration form' not in html and 'attendee-' + token not in html
     print('PASS: Events contains no organizer tools; guests and companies cannot open event management')
@@ -191,30 +194,58 @@ try:
         assert '[b2b_companies_directory]' not in html and 'Private Company ' + token not in html
     print('PASS: direct company URLs, REST, search, feeds, sitemaps and the retired directory expose no company profiles')
 
-    _, _, html = request(admin, fixture['manage'])
-    assert 'Registered companies' in html and 'Historical registrations' in html and 'Registration form' in html and 'Edit in WordPress Admin' in html
+    status, admin_url, html = request(admin, fixture['manage'])
+    assert status == 200, (status, admin_url, html[-1800:])
+    assert 'Registered companies' in html and 'Historical registrations' in html and 'Registration form' in html and 'Edit event' in html
+    assert re.search(r'<li[^>]*class="[^"]*wp-has-current-submenu[^"]*"[^>]*id="toplevel_page_b2b-overview"', html)
+    assert 'wp-admin' in fixture['manage'] and 'eventexpo-admin-css' in html and 'eventexpo-b2b-css' not in html
+    assert 'Event administration' not in request(admin, fixture['company_events'])[2]
+    assert request(owner, fixture['manage'])[0] == 403
+    assert request(anonymous, fixture['manage'])[1].startswith(fixture['login'])
+    assert request(admin, fixture['events'])[1].startswith(fixture['home'] + 'wp-admin/edit.php?post_type=event')
+    assert request(admin, fixture['events'] + '?event_id=' + str(fixture['event']))[1] == fixture['manage']
+    assert request(admin, fixture['events'] + '?event_id=999999999')[0] == 404
+    assert request(admin, fixture['events'] + '?event_id[]=1')[0] == 404
+    assert request(admin, fixture['events'], {'b2b_field_action':'add'})[0] == 405
+    assert request(admin, fixture['home'] + 'wp-admin/admin.php?page=b2b-event-registrations&event_id=999999999')[0] == 404
+    assert request(admin, fixture['legacy_url'] + '?event_id=' + str(fixture['event']))[1] == fixture['manage']
+    assert request(admin, fixture['legacy_url'], {'b2b_field_action':'add'})[0] == 405
+    assert request(anonymous, fixture['escaped_url'])[0] == 200
+    filtered = fixture['manage'] + '&company_status=all'
+    get_form = form_with(request(admin, filtered)[2], 'company_status')
+    assert get_form['page'] == 'b2b-event-registrations' and get_form['section'] == 'companies' and get_form['company_status'] == 'all'
+    print('PASS: native admin screens, styles, permissions, filter routes and retired URL redirects work')
+    _, _, html = request(admin, fixture['fields'])
     assert 'b2b_save_event' not in html and 'b2b_submit_event' not in html
     # Select the add form explicitly; the system email also has an edit form.
     add = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'add')
-    _, _, html = request(admin, fixture['manage'], dict(add, field_label='Admin-only field', field_type='text'))
+    _, _, html = request(admin, fixture['fields'], dict(add, field_label='Admin-only field', field_type='text'))
     assert 'Registration field added successfully.' in html
     edit = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'edit' and f.get('field_label') == 'Admin-only field')
     fields_before = php('echo wp_json_encode(get_post_meta(%d,"registration_fields",true));' % fixture['event'])
-    request(owner, fixture['manage'], dict(edit, field_label='FORGED FIELD'))
+    request(owner, fixture['fields'], dict(edit, field_label='FORGED FIELD'))
     assert php('echo wp_json_encode(get_post_meta(%d,"registration_fields",true));' % fixture['event']) == fields_before
-    assert 'Security check failed.' in request(admin, fixture['manage'], dict(edit, b2b_field_nonce='invalid'))[2]
-    _, _, html = request(admin, fixture['manage'], dict(edit, field_label='Renamed admin field'))
+    invalid_html = request(admin, fixture['fields'], dict(edit, field_label='Retained invalid field label', b2b_field_nonce='invalid'))[2]
+    assert 'Security check failed.' in invalid_html and 'value="Retained invalid field label"' in invalid_html
+    assert php('echo wp_json_encode(get_post_meta(%d,"registration_fields",true));' % fixture['event']) == fields_before
+    _, _, html = request(admin, fixture['fields'], dict(edit, field_label='Renamed admin field'))
     assert 'Registration field updated successfully.' in html
     delete = next(f for f in Forms(html).forms if f.get('b2b_field_action') == 'delete' and f.get('field_name') == edit['field_name'])
-    assert 'Registration field deleted.' in request(admin, fixture['manage'], dict(delete, confirm_delete='1'))[2]
+    assert 'Registration field deleted.' in request(admin, fixture['fields'], dict(delete, confirm_delete='1'))[2]
     print('PASS: only administrator can add, edit and delete fields; nonce protection remains active')
 
-    _, _, html = request(admin, fixture['manage'])
+    history_url = fixture['historical'] + '&registration_search=attendee-' + token + '&registration_status=pending&registration_page=1'
+    _, _, html = request(admin, history_url)
+    history_filter = form_with(html, 'registration_search')
+    assert history_filter['page'] == 'b2b-event-registrations' and history_filter['section'] == 'historical'
     approve = next(f for f in Forms(html).forms if f.get('new_status') == 'approved')
-    request(owner, fixture['manage'], approve)
+    request(owner, fixture['historical'], approve)
     assert php('echo wp_json_encode(get_post_meta(%d,"registration_status",true));' % fixture['registration']) == 'pending'
-    assert 'Security check failed.' in request(admin, fixture['manage'], dict(approve, b2b_status_nonce='invalid'))[2]
-    assert 'Registration status updated successfully.' in request(admin, fixture['manage'], approve)[2]
+    assert 'Security check failed.' in request(admin, fixture['historical'], dict(approve, b2b_status_nonce='invalid'))[2]
+    _, result_url, result_html = request(admin, history_url, approve)
+    assert 'Registration status updated successfully.' in result_html
+    assert 'registration_search=attendee-' + token in result_url and 'registration_status=pending' in result_url
+    assert 'Registration status updated successfully.' in request(admin, result_url)[2]
     assert php('echo wp_json_encode(get_post_meta(%d,"registration_status",true));' % fixture['registration']) == 'approved'
     print('PASS: administrator can review and change historical registrations; company cannot replay an admin action')
 
@@ -251,10 +282,11 @@ try:
 finally:
     php('''
     require_once ABSPATH.'wp-admin/includes/user.php';
+    foreach(array(__ADMIN_LEGACY_IDS__) as $id) {wp_delete_post($id,true);}
     wp_delete_post(%d,true);
     global $wpdb; $wpdb->delete(b2b_email_table(),array('event_id'=>%d),array('%%d'));
     wp_delete_post(%d,true); wp_delete_post(%d,true);
     foreach(get_posts(array('post_type'=>'attachment','post_status'=>'inherit','post_parent'=>%d,'posts_per_page'=>-1)) as $attachment) {wp_delete_attachment($attachment->ID,true);}
     wp_delete_post(%d,true); wp_delete_post(%d,true); wp_delete_user(%d); wp_delete_user(%d); echo 'true';
-    ''' % (fixture['registration'], fixture['event'], fixture['event'], fixture['directory'], fixture['company'], fixture['company'], fixture['foreign_company'], fixture['owner'], fixture['admin']))
+    '''.replace('__ADMIN_LEGACY_IDS__', str(fixture['legacy_page']) + ',' + str(fixture['escaped_page'])) % (fixture['registration'], fixture['event'], fixture['event'], fixture['directory'], fixture['company'], fixture['company'], fixture['foreign_company'], fixture['owner'], fixture['admin']))
     print('PASS: disposable HTTP fixtures removed')

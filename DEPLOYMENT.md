@@ -95,3 +95,13 @@ catalogs ship through the normal upload workflow.
 See [docs/removed-notifications.md](docs/removed-notifications.md). The next administrator
 visit removes old notification history and retires its pages. Email delivery and
 meeting reminders remain enabled.
+
+### WP Admin event workspace consolidation
+
+The frontend event administration workspace is retired; see
+[administration portal](docs/administration-portal.md#event-administration-in-wp-admin).
+Deploy the full change together. No database migration is required. After the
+new bootstrap is installed, the obsolete `includes/events/manage-event.php`,
+`templates/events/manage-event.php` and `templates/events/manage-event-list.php`
+can be deleted from the remote plugin. The uploader does not delete remote files.
+Old management pages and all business data remain intact.

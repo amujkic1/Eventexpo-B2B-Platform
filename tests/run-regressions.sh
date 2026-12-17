@@ -7,7 +7,7 @@ cp tests/english-regressions.php local/mu-plugins/eventexpo-english-regressions.
 trap 'rm -f local/mu-plugins/eventexpo-english-regressions.php' EXIT HUP INT TERM
 docker --context desktop-linux compose --env-file .env.local -f compose.local.yaml exec -T wordpress php /var/www/html/wp-content/plugins/eventexpo-b2b-core/tools/i18n-audit.php
 python3 tools/check-translations.py
-for suite in removed-notifications registration-email company-registration-setup company-signup mvp-workflows event-details company-registration company-participation b2b-meetings administration-portal company-approval; do
+for suite in removed-notifications admin-event-workspace registration-email company-registration-setup company-signup mvp-workflows event-details company-registration company-participation b2b-meetings administration-portal company-approval; do
     ./local/wp.sh eval-file - < "tests/$suite.php"
 done
 for suite in event-management company-signup event-visibility company-registration company-participation b2b-meetings landing administration-portal company-approval events-home; do

@@ -15,17 +15,17 @@ WordPress persistence. Templates receive prepared context.
 | `companies/companies.php` | Non-public company CPT and industry taxonomy; native company administration requires `manage_options`. |
 | `companies/company-service.php` | Company creation from signup values, tax ID normalisation, lookup and locking, link recovery, profile persistence, media uploads and internal reads. |
 | `companies/company-profile.php` | Signed-in owner checks, profile validation, rendering and company-setup retry. |
-| `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, HTTP 403 for unauthorized workspace pages, and private app cache headers. |
+| `companies/companies-directory.php` | Retired shortcode response, HTTP 410 for directory pages, and private app cache headers. |
 | `events/events.php` | Event CPT (no REST, excluded from search) with administrator-only write capabilities; admin-only event types and their seed. |
 | `events/event-admin.php` | Event details meta box, validation on save (draft, publish and live-update rules), cancellation, list columns and the no-delete-with-registrations rule. |
 | `events/event-service.php` | Event data in site time with UTC timestamps, validation, lifecycle status, cancellation, registration check, administrator-only access and manageable-event query. |
 | `events/event-access.php` | Who can see events (PRD §9.1): request guard with login redirect, 404s for feeds, embeds and unauthorised users, oEmbed and sitemap exclusion. |
 | `events/event-list.php` | `[b2b_events]` list for companies: upcoming events, type and date filters, 12 per page. Guest login redirect and one-time setup for the company pages (Events, My registrations, My meetings). |
 | `events/event-public-profile.php` | Event page for companies and administrators, including status and cancellation; the participant list and participant profiles (`?participant=`), with a 404 guard. |
-| `events/manage-event.php` | Administrator-only workspace: registered companies (status filter, CSV link), historical registrations and the field builder. No frontend event lifecycle or detail writes. |
+| `admin/events-admin.php` | Canonical event admin links, grouped menu and event row actions, event-scoped registrations/meetings screens, pre-output form handling and read-only legacy URL redirects. |
 | `registrations/event-registrations.php` | Administrator-only native registration administration, authorized reads/status changes and retained internal writer orchestration. |
 | `registrations/event-registration-fields.php` | Admin-only field mutation, stable field identities, snapshots and historical answers. |
-| `registrations/registration-requests.php` | Authorized status POSTs and admin-only field-builder POSTs. |
+| `registrations/registration-requests.php` | Status and field-builder validation called only by the WP Admin screen loader; successful writes redirect with HTTP 303. |
 | `registrations/email-identity.php` | Retained legacy normalization, identity index and atomic writer. |
 | `registrations/email-migration.php` | Retained legacy inference, migration and result recording. |
 | `registrations/registration-tools.php` | Administrator/CLI historical email migration and review. |

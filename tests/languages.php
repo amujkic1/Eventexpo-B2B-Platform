@@ -3,7 +3,7 @@
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || 'local' !== wp_get_environment_type() ) { throw new RuntimeException( 'Local tests only.' ); }
 $check = static function ( $ok, $label ) { if ( ! $ok ) { throw new RuntimeException( $label ); } WP_CLI::log( 'PASS: ' . $label ); };
 $users = array(); $companies = array(); $event = 0; $term = 0; $mail = array();
-$original_user = get_current_user_id(); $landing = get_option( B2B_LANDING_OPTION ); $cookie = $_COOKIE['b2b_language'] ?? null;
+$original_get = $_GET; $original_user = get_current_user_id(); $landing = get_option( B2B_LANDING_OPTION ); $cookie = $_COOKIE['b2b_language'] ?? null;
 $capture = static function ( $result, $atts ) use ( &$mail ) { $mail[] = $atts; return true; };
 add_filter( 'pre_wp_mail', $capture, 10, 2 );
 global $wpdb;
@@ -97,7 +97,20 @@ try {
     $check( get_the_title( $event ) === 'Untranslated authored event', 'admin-authored event content is preserved' );
     delete_option( B2B_LANDING_OPTION );
     $check( b2b_with_locale( 'en_US', static function () { return b2b_landing_content( false )['headline']; } ) === 'Mjesto gdje kompanije pronalaze prave partnere', 'English administrators edit Bosnian main-field defaults' );
+    wp_set_current_user( get_user_by( 'login', 'localadmin' )->ID );
+    foreach ( array( 'bs_BA' => array( 'Prijavljene kompanije', 'Ranije prijave', 'Obrazac za prijavu', 'B2B sastanci' ), 'en_US' => array( 'Registered companies', 'Historical registrations', 'Registration form', 'B2B meetings' ) ) as $locale => $labels ) {
+        $check( b2b_with_locale( $locale, static function () use ( $event, $labels ) {
+            foreach ( array( 'companies', 'historical', 'fields', 'meetings' ) as $section ) {
+                parse_str( wp_parse_url( b2b_get_admin_event_url( $event, $section ), PHP_URL_QUERY ), $_GET );
+                ob_start(); b2b_admin_event_page(); $html = ob_get_clean();
+                foreach ( $labels as $label ) { if ( ! str_contains( $html, $label ) ) { return false; } }
+                if ( ! str_contains( $html, 'Untranslated authored event' ) ) { return false; }
+            }
+            return true;
+        } ), 'WP Admin event tabs and authored content render in ' . $locale );
+    }
 } finally {
+    $_GET = $original_get;
     remove_filter( 'pre_wp_mail', $capture, 10 );
     if ( $event ) {
         $wpdb->delete( b2b_meeting_table(), array( 'event_id' => $event ) );

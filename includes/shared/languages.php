@@ -113,7 +113,6 @@ add_filter( 'document_title_parts', function ( $parts ) {
         'b2b_landing' => __( 'Home', 'eventexpo' ), 'b2b_events' => __( 'Events', 'eventexpo' ),
         'b2b_my_company' => __( 'My company', 'eventexpo' ), 'b2b_my_registrations' => __( 'My registrations', 'eventexpo' ),
         'b2b_my_meetings' => __( 'My meetings', 'eventexpo' ),
-        'b2b_manage_event' => __( 'Event administration', 'eventexpo' ),
     );
     foreach ( $titles as $shortcode => $title ) {
         if ( has_shortcode( $page->post_content, $shortcode ) ) { $parts['title'] = $title; }
