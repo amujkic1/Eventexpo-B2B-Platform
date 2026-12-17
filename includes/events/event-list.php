@@ -64,6 +64,8 @@ function b2b_event_summary( $event_id, $user_id ) {
         'type'         => $types && ! is_wp_error( $types ) ? b2b_term_name( $types[0] ) : '',
         'short'        => $data['short_description'],
         'date_label'   => b2b_format_event_range( $data['start_at'], $data['end_at'] ),
+        'date_short'   => b2b_format_event_span( $data['start_at'], $data['end_at'] ),
+        'image'        => has_post_thumbnail( $event_id ) ? get_the_post_thumbnail( $event_id, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 760px) 100vw, 240px' ) ) : '',
         'date_parts'   => b2b_date_parts( $data['start_date'] ),
         'format'       => $data['format'],
         'format_label' => $formats[ $data['format'] ] ?? '',

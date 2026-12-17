@@ -15,16 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 $filtered = $filters['type'] || $filters['from'] || $filters['to'];
 ?>
 <div class="ee-page-heading">
-    <div>
-        <h1><?php echo esc_html__( 'Events', 'eventexpo' ); ?></h1>
-        <p><?php echo esc_html( $is_company ? __( 'Upcoming events your company can register for.', 'eventexpo' ) : __( 'Upcoming published events.', 'eventexpo' ) ); ?></p>
-    </div>
+    <h1><?php echo esc_html__( 'Events', 'eventexpo' ); ?></h1>
 </div>
 <?php if ( $notice ) : ?>
     <div class="ee-notice<?php echo $notice['error'] ? ' ee-notice-error' : ' ee-notice-success'; ?>" role="<?php echo $notice['error'] ? 'alert' : 'status'; ?>"><?php echo esc_html( $notice['message'] ); ?></div>
 <?php endif; ?>
-<form method="get" class="ee-event-filters" aria-label="<?php echo esc_attr__( 'Filter events', 'eventexpo' ); ?>">
-    <label><span><?php echo esc_html__( 'Event type', 'eventexpo' ); ?></span>
+<form method="get" class="ee-event-filters ee-elist-filters" aria-label="<?php echo esc_attr__( 'Filter events', 'eventexpo' ); ?>">
+    <label class="ee-elist-type"><span><?php echo esc_html__( 'Event type', 'eventexpo' ); ?></span>
         <select name="event_type">
             <option value=""><?php echo esc_html__( 'All types', 'eventexpo' ); ?></option>
             <?php foreach ( is_array( $types ) ? $types : array() as $type ) : ?>
@@ -32,31 +29,39 @@ $filtered = $filters['type'] || $filters['from'] || $filters['to'];
             <?php endforeach; ?>
         </select>
     </label>
-    <label><span><?php echo esc_html__( 'Starting from', 'eventexpo' ); ?></span><input type="date" name="from" value="<?php echo esc_attr( $filters['from'] ); ?>"></label>
-    <label><span><?php echo esc_html__( 'Starting by', 'eventexpo' ); ?></span><input type="date" name="to" value="<?php echo esc_attr( $filters['to'] ); ?>"></label>
+    <fieldset class="ee-elist-range">
+        <legend><?php echo esc_html__( 'Start date', 'eventexpo' ); ?></legend>
+        <div>
+            <label><span class="screen-reader-text"><?php echo esc_html__( 'From', 'eventexpo' ); ?></span><input type="date" name="from" value="<?php echo esc_attr( $filters['from'] ); ?>"></label>
+            <span aria-hidden="true">–</span>
+            <label><span class="screen-reader-text"><?php echo esc_html__( 'To', 'eventexpo' ); ?></span><input type="date" name="to" value="<?php echo esc_attr( $filters['to'] ); ?>"></label>
+        </div>
+    </fieldset>
     <div class="ee-actions">
-        <button class="ee-button" type="submit"><?php echo esc_html__( 'Filter', 'eventexpo' ); ?></button>
-        <?php if ( $filtered ) : ?><a class="ee-button ee-button-outline" href="<?php echo esc_url( strtok( $page_url, '?' ) ); ?>"><?php echo esc_html__( 'Clear', 'eventexpo' ); ?></a><?php endif; ?>
+        <button class="ee-button" type="submit"><?php echo esc_html__( 'Apply filters', 'eventexpo' ); ?></button>
+        <?php if ( $filtered ) : ?><a class="ee-elist-clear" href="<?php echo esc_url( strtok( $page_url, '?' ) ); ?>"><?php echo esc_html__( 'Clear', 'eventexpo' ); ?></a><?php endif; ?>
     </div>
 </form>
-<p class="ee-result-count" role="status"><?php echo esc_html( sprintf( _n( '%s event', '%s events', $total, 'eventexpo' ), number_format_i18n( $total ) ) ); ?></p>
+<p class="ee-result-count screen-reader-text" role="status"><?php echo esc_html( sprintf( _n( '%s event', '%s events', $total, 'eventexpo' ), number_format_i18n( $total ) ) ); ?></p>
 <?php if ( $events ) : ?>
-    <div class="ee-event-cards">
+    <div class="ee-elist">
         <?php foreach ( $events as $event ) : ?>
-            <article class="ee-event-card" id="ee-event-<?php echo esc_attr( $event['id'] ); ?>">
-                <div class="ee-date"><span><?php echo esc_html( $event['date_parts']['month'] ); ?></span><strong><?php echo esc_html( $event['date_parts']['day'] ); ?></strong></div>
-                <div class="ee-event-card-body">
+            <article class="ee-elist-card" id="ee-event-<?php echo esc_attr( $event['id'] ); ?>">
+                <a class="ee-elist-media<?php echo $event['image'] ? '' : ' is-empty'; ?>" href="<?php echo esc_url( $event['url'] ); ?>" tabindex="-1" aria-hidden="true">
+                    <?php echo $event['image'] ?: b2b_icon( 'image' ); ?>
+                    <span class="ee-elist-date"><span><?php echo esc_html( $event['date_parts']['month'] ); ?></span><strong><?php echo esc_html( $event['date_parts']['day'] ); ?></strong></span>
+                </a>
+                <div class="ee-elist-body">
                     <?php if ( $event['type'] ) : ?><p class="ee-eyebrow"><?php echo esc_html( $event['type'] ); ?></p><?php endif; ?>
                     <h2><a href="<?php echo esc_url( $event['url'] ); ?>"><?php echo esc_html( $event['title'] ); ?></a></h2>
-                    <?php if ( $event['short'] ) : ?><p class="ee-event-card-summary"><?php echo esc_html( $event['short'] ); ?></p><?php endif; ?>
-                    <div class="ee-meta">
-                        <span><?php echo b2b_icon( 'calendar-days' ); ?><?php echo esc_html( $event['date_label'] ); ?></span>
+                    <?php if ( $event['short'] ) : ?><p class="ee-elist-summary"><?php echo esc_html( $event['short'] ); ?></p><?php endif; ?>
+                    <div class="ee-meta ee-elist-meta">
+                        <span><?php echo b2b_icon( 'calendar-days' ); ?><time><?php echo esc_html( $event['date_short'] ); ?></time></span>
                         <span><?php echo b2b_icon( 'online' === $event['format'] ? 'globe' : 'map-pin' ); ?><?php echo esc_html( $event['location'] ?: __( 'Location to be announced', 'eventexpo' ) ); ?></span>
-                        <?php if ( $event['format_label'] && 'online' !== $event['format'] ) : ?><span><?php echo esc_html( $event['format_label'] ); ?></span><?php endif; ?>
-                        <?php if ( $event['deadline'] && in_array( $event['registration']['state'], array( 'open', 'full' ), true ) ) : ?><span><?php echo esc_html__( 'Register by', 'eventexpo' ); ?> <?php echo esc_html( $event['deadline'] ); ?></span><?php endif; ?>
+                        <?php if ( $event['format_label'] && 'online' !== $event['format'] ) : ?><span><?php echo b2b_icon( 'users' ); ?><?php echo esc_html( $event['format_label'] ); ?></span><?php endif; ?>
                     </div>
                 </div>
-                <div class="ee-event-card-action">
+                <div class="ee-elist-side">
                     <?php echo b2b_render_template( 'events/registration-action', array( 'event' => $event, 'return_to' => $page_url ) ); ?>
                 </div>
             </article>

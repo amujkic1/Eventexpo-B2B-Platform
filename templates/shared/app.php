@@ -9,13 +9,13 @@ $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'registe
     <header class="ee-header">
         <div class="ee-header-in">
             <a class="ee-brand" href="<?php echo esc_url( b2b_page_url( 'b2b_events', 'events' ) ); ?>"><span class="ee-mark">EE</span><span>EventExpo</span><small>B2B</small></a>
-            <?php echo b2b_language_switcher(); ?>
             <button class="ee-icon-button ee-menu-toggle" type="button" aria-label="<?php echo esc_attr__( 'Toggle navigation', 'eventexpo' ); ?>" aria-expanded="false" data-ee-menu><?php echo b2b_icon( 'menu' ); ?></button>
             <nav class="ee-nav" aria-label="EventExpo">
                 <?php foreach ( $navigation as $key => $item ) : ?>
                     <a href="<?php echo esc_url( $item['url'] ); ?>" <?php echo $active === $key ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?></a>
                 <?php endforeach; ?>
             </nav>
+            <?php echo b2b_language_switcher(); ?>
             <?php if ( is_user_logged_in() ) : ?>
                 <a class="ee-user" href="<?php echo esc_url( $profile_url ); ?>" aria-label="<?php echo esc_attr__( 'My company profile', 'eventexpo' ); ?>"><span class="ee-account-name"><?php echo esc_html( $account_name ); ?></span><span class="ee-avatar"><?php echo esc_html( b2b_initials( $account_name ) ); ?></span></a>
             <?php else : ?>
