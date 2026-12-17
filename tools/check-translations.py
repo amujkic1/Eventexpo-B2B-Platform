@@ -32,7 +32,9 @@ def key(entry):
 
 
 def placeholders(value):
-    return sorted(re.findall(r'%(?!%)(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[bcdeEfFgGosuxX]', value))
+    # Match '%%' first so an escaped percent sign is skipped, not read as the start of '% o'.
+    found = re.findall(r'%%|%(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[bcdeEfFgGosuxX]', value)
+    return sorted(token for token in found if token != '%%')
 
 
 for domain in ('eventexpo', 'ultimate-member'):
