@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** Handle the existing status POST from the event workspace. */
 function b2b_handle_registration_status_request( $event_id ) {
     $message = '';
+    $GLOBALS['b2b_registration_status_updated'] = false;
+    if ( ! current_user_can( 'manage_options' ) || ! b2b_user_can_manage_event( get_current_user_id(), $event_id ) ) { return __( 'Access denied.', 'eventexpo' ); }
     if (
         isset( $_SERVER['REQUEST_METHOD'] ) &&
         'POST' === $_SERVER['REQUEST_METHOD'] &&
@@ -43,6 +45,7 @@ function b2b_handle_registration_status_request( $event_id ) {
                 $new_status
             );
 
+            $GLOBALS['b2b_registration_status_updated'] = ! is_wp_error( $result );
             $message = is_wp_error( $result )
                 ? $result->get_error_message()
                 : __( 'Registration status updated successfully.', 'eventexpo' );
@@ -55,6 +58,7 @@ function b2b_handle_registration_status_request( $event_id ) {
 /** Process builder POSTs before output, then redirect on success (PRG). */
 function b2b_handle_registration_field_request() {
     if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['b2b_field_action'] ) ) { return; }
+    if ( ! is_admin() || ! current_user_can( 'manage_options' ) ) { return; }
     $event_value = $_GET['event_id'] ?? '';
     $event_id = is_string( $event_value ) && preg_match( '/^[1-9][0-9]*$/D', $event_value ) ? (int) $event_value : 0;
     $action = isset( $_POST['b2b_field_action'] ) && is_string( $_POST['b2b_field_action'] ) ? wp_unslash( $_POST['b2b_field_action'] ) : '';
@@ -86,7 +90,6 @@ function b2b_handle_registration_field_request() {
         return;
     }
     $results = array( 'add' => 'added', 'edit' => 'updated', 'delete' => 'deleted' );
-    wp_safe_redirect( add_query_arg( 'field_result', $results[ $action ], b2b_get_manage_event_url( $event_id ) ) . '#ee-registration-fields', 303 );
+    wp_safe_redirect( add_query_arg( 'field_result', $results[ $action ], b2b_admin_event_return_url( $event_id, 'fields', $_GET ) ) . '#ee-registration-fields', 303 );
     exit;
 }
-add_action( 'template_redirect', 'b2b_handle_registration_field_request' );

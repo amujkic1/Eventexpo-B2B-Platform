@@ -25,7 +25,7 @@ $field_failure = $field_failure ?? array();
                             <div class="ee-field"><label for="<?php echo esc_attr( $input_id ); ?>-type"><?php echo esc_html__( 'Field type', 'eventexpo' ); ?></label><select id="<?php echo esc_attr( $input_id ); ?>-type" name="field_type" <?php disabled( ! empty( $field['system'] ) ); ?>><?php foreach ( array( 'text', 'email', 'number' ) as $type ) : ?><option value="<?php echo esc_attr( $type ); ?>" <?php selected( $edit['type'], $type ); ?>><?php echo esc_html( b2b_display_label( $type ) ); ?></option><?php endforeach; ?></select><?php if ( ! empty( $field['system'] ) ) : ?><input type="hidden" name="field_type" value="email"><?php endif; ?></div>
                             <label class="ee-check"><input type="checkbox" name="field_required" value="1" <?php checked( ! empty( $edit['required'] ) ); ?> <?php disabled( ! empty( $field['system'] ) ); ?>><?php echo esc_html__( 'Required', 'eventexpo' ); ?></label><?php if ( ! empty( $field['system'] ) ) : ?><input type="hidden" name="field_required" value="1"><p class="ee-muted ee-small"><?php echo esc_html__( 'System attendee email: label can be edited; type and required status are fixed.', 'eventexpo' ); ?></p><?php endif; ?>
                             <p class="ee-muted ee-small"><?php echo esc_html__( 'Type and required changes affect new submissions only. Historical answers keep their original values.', 'eventexpo' ); ?></p>
-                            <button type="submit" class="ee-button"><?php echo esc_html__( 'Save field', 'eventexpo' ); ?></button>
+                            <button type="submit" class="button button-primary"><?php echo esc_html__( 'Save field', 'eventexpo' ); ?></button>
                         </form>
                     </details>
                     <?php if ( empty( $field['system'] ) ) : ?><details class="ee-field-delete" <?php echo ( $field_failure['name'] ?? '' ) === $name && 'delete' === ( $field_failure['action'] ?? '' ) ? 'open' : ''; ?>>
@@ -36,13 +36,13 @@ $field_failure = $field_failure ?? array();
                             <input type="hidden" name="field_name" value="<?php echo esc_attr( $name ); ?>">
                             <p><?php echo esc_html( sprintf( __( 'Remove “%s” from future registrations? Existing answers will remain available.', 'eventexpo' ), $field['label'] ) ); ?></p>
                             <label class="ee-check"><input type="checkbox" name="confirm_delete" value="1" required><?php echo esc_html__( 'I confirm deletion of this field.', 'eventexpo' ); ?></label>
-                            <button type="submit" class="ee-button"><?php echo esc_html__( 'Delete field', 'eventexpo' ); ?></button>
+                            <button type="submit" class="button button-primary"><?php echo esc_html__( 'Delete field', 'eventexpo' ); ?></button>
                         </form>
                     </details><?php endif; ?>
                 </div><?php endif; ?>
             </li>
             <?php endforeach; ?>
-        </ul><?php else : ?><div class="ee-empty"><?php echo b2b_icon( 'plus' ); ?><h2><?php echo esc_html__( 'No fields yet', 'eventexpo' ); ?></h2><p><?php echo esc_html__( 'No registration fields have been added.', 'eventexpo' ); ?></p></div><?php endif; ?>
+        </ul><?php else : ?><div class="ee-empty"><h2><?php echo esc_html__( 'No fields yet', 'eventexpo' ); ?></h2><p><?php echo esc_html__( 'No registration fields have been added.', 'eventexpo' ); ?></p></div><?php endif; ?>
     </section>
     <?php if ( $can_edit_fields ) : $add = 'add' === ( $field_failure['action'] ?? '' ) ? $field_failure['values'] : array( 'label' => '', 'type' => 'text', 'required' => false ); ?>
     <aside class="ee-card"><h2><?php echo esc_html__( 'Add a field', 'eventexpo' ); ?></h2><form method="post" action="#ee-registration-fields" class="ee-form ee-builder-add">
@@ -51,7 +51,7 @@ $field_failure = $field_failure ?? array();
         <div class="ee-field"><label for="field_label"><?php echo esc_html__( 'Field label', 'eventexpo' ); ?> <span aria-hidden="true">*</span></label><input type="text" id="field_label" name="field_label" value="<?php echo esc_attr( $add['label'] ); ?>" required></div>
         <div class="ee-field"><label for="field_type"><?php echo esc_html__( 'Field type', 'eventexpo' ); ?></label><select id="field_type" name="field_type"><?php foreach ( array( 'text', 'email', 'number' ) as $type ) : ?><option value="<?php echo esc_attr( $type ); ?>" <?php selected( $add['type'], $type ); ?>><?php echo esc_html( b2b_display_label( $type ) ); ?></option><?php endforeach; ?></select></div>
         <label class="ee-check"><input type="checkbox" name="field_required" value="1" <?php checked( ! empty( $add['required'] ) ); ?>><?php echo esc_html__( 'Required', 'eventexpo' ); ?></label>
-        <button class="ee-button" type="submit"><?php echo b2b_icon( 'plus' ); ?><?php echo esc_html__( 'Add field', 'eventexpo' ); ?></button>
+        <button class="button button-primary" type="submit"><?php echo esc_html__( 'Add field', 'eventexpo' ); ?></button>
     </form></aside>
     <?php endif; ?>
 </div>

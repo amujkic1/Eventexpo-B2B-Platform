@@ -79,7 +79,7 @@ function b2b_handle_meeting_action() {
     $return = b2b_my_meetings_url( $id );
     if ( ! is_user_logged_in() ) { wp_safe_redirect( b2b_event_login_url( $return ) ); exit; }
     $meeting = b2b_get_meeting( $id );
-    if ( $meeting && current_user_can( 'manage_options' ) && 'cancel' === $action ) { $return = b2b_get_manage_event_url( $meeting->event_id ) . '#ee-meetings'; }
+    if ( $meeting && current_user_can( 'manage_options' ) && 'cancel' === $action ) { $return = b2b_admin_event_return_url( $meeting->event_id, 'meetings', $_POST ); }
     if ( ! wp_verify_nonce( b2b_meeting_scalar( $_POST, 'b2b_meeting_nonce' ), 'b2b_meeting_' . $action . '_' . $id ) || '1' !== b2b_meeting_scalar( $_POST, 'confirm' ) ) { $result = b2b_meeting_error( 'confirmation' ); }
     else { $result = b2b_act_on_meeting( get_current_user_id(), $id, $action, b2b_meeting_scalar( $_POST, 'value' ) ); }
     $token = wp_generate_password( 24, false );

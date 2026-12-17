@@ -59,7 +59,7 @@ function b2b_handle_export_registrations() {
     $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
     if ( ! current_user_can( 'manage_options' ) || ! b2b_user_can_manage_event( get_current_user_id(), $event_id )
         || ! wp_verify_nonce( $nonce, 'b2b_export_registrations_' . $event_id ) ) {
-        wp_die( esc_html( __( 'You are not allowed to export these registrations.', 'eventexpo' ) ), 403 );
+        wp_die( esc_html( __( 'You are not allowed to export these registrations.', 'eventexpo' ) ), '', array( 'response' => 403 ) );
     }
     $status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
     $rows = b2b_get_event_registration_rows( $event_id, $status );
@@ -80,3 +80,4 @@ function b2b_handle_export_registrations() {
     exit;
 }
 add_action( 'admin_post_b2b_export_registrations', 'b2b_handle_export_registrations' );
+add_action( 'admin_post_nopriv_b2b_export_registrations', 'b2b_handle_export_registrations' );

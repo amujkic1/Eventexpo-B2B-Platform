@@ -30,7 +30,6 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-access.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-list.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/company-home.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/events/event-public-profile.php';
-require_once plugin_dir_path( __FILE__ ) . 'includes/events/manage-event.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/registration-requests.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/event-registration-fields.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/registrations/notifications.php';
@@ -65,5 +64,6 @@ register_deactivation_hook( __FILE__, function () {
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/company-status.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/companies-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/overview.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/admin/events-admin.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/auth/company-approval.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/admin/company-review.php';

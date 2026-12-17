@@ -305,7 +305,7 @@ function b2b_user_can_edit_event( $user_id, $event_id ) {
 }
 
 function b2b_get_manage_event_url( $event_id ) {
-    return add_query_arg( 'event_id', absint( $event_id ), b2b_page_url( 'b2b_manage_event', 'manage-event' ) );
+    return b2b_get_admin_event_url( $event_id );
 }
 
 function b2b_get_manageable_events( $user_id ) {

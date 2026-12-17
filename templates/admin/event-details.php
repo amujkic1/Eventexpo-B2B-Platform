@@ -124,4 +124,4 @@ $timezone = wp_timezone_string();
     <?php if ( $has_registrations ) : ?><?php echo esc_html__( 'This event has registrations, so it can be cancelled but not deleted.', 'eventexpo' ); ?><?php endif; ?>
 </p>
 <?php echo $error( 'cancel' ); ?>
-<p><a href="<?php echo esc_url( b2b_get_manage_event_url( $event_id ) ); ?>"><?php echo esc_html__( 'Manage historical registrations and registration fields', 'eventexpo' ); ?></a></p>
+<p><a href="<?php echo esc_url( b2b_get_admin_event_url( $event_id, 'historical' ) ); ?>"><?php echo esc_html__( 'Manage historical registrations and registration fields', 'eventexpo' ); ?></a></p>

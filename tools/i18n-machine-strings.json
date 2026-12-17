@@ -133,6 +133,7 @@
   "aria-current=\"step\"": "HTML/CSS, form name, or shortcode syntax",
   "aria-invalid=\"true\" aria-describedby=\"b2b-error-": "HTML/CSS, form name, or shortcode syntax",
   "aria-label=\"": "HTML/CSS, form name, or shortcode syntax",
+  "button button-primary": "Native WordPress button CSS classes, selected for administrator forms",
   "class=\"ee-app ee-view-": "HTML/CSS, form name, or shortcode syntax",
   "class=\"ee-app ee-view-auth ee-view-": "HTML/CSS, form name, or shortcode syntax",
   "class=\"ee-app ee-view-landing\">": "HTML/CSS, form name, or shortcode syntax",

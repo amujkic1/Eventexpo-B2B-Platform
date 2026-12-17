@@ -11,6 +11,7 @@ $base = b2b_get_manage_event_url( $event_id );
 ?>
 <div class="ee-panel">
     <form method="get" action="<?php echo esc_url( strtok( $base, '?' ) ); ?>#ee-companies" class="ee-registration-toolbar">
+        <input type="hidden" name="page" value="b2b-event-registrations"><input type="hidden" name="section" value="companies">
         <input type="hidden" name="event_id" value="<?php echo esc_attr( $event_id ); ?>">
         <label><span class="screen-reader-text"><?php echo esc_html__( 'Registration status', 'eventexpo' ); ?></span>
             <select name="company_status">
@@ -19,12 +20,12 @@ $base = b2b_get_manage_event_url( $event_id );
                 <?php endforeach; ?>
             </select>
         </label>
-        <button class="ee-button ee-button-outline" type="submit"><?php echo esc_html__( 'Show', 'eventexpo' ); ?></button>
-        <a class="ee-button" href="<?php echo esc_url( b2b_registration_export_url( $event_id, 'all' === $company_status ? '' : $company_status ) ); ?>"><?php echo b2b_icon( 'download' ); ?><?php echo esc_html__( 'Export CSV', 'eventexpo' ); ?></a>
+        <button class="button" type="submit"><?php echo esc_html__( 'Show', 'eventexpo' ); ?></button>
+        <a class="button button-primary" href="<?php echo esc_url( b2b_registration_export_url( $event_id, 'all' === $company_status ? '' : $company_status ) ); ?>"><?php echo esc_html__( 'Export CSV', 'eventexpo' ); ?></a>
     </form>
     <?php if ( $company_rows ) : ?>
         <div class="ee-table-scroll" tabindex="0" role="region" aria-label="<?php echo esc_attr__( 'Registered companies', 'eventexpo' ); ?>">
-            <table class="ee-table">
+            <table class="widefat striped">
                 <thead><tr><th><?php echo esc_html__( 'Company', 'eventexpo' ); ?></th><th><?php echo esc_html__( 'Contact person', 'eventexpo' ); ?></th><th><?php echo esc_html__( 'Email', 'eventexpo' ); ?></th><th><?php echo esc_html__( 'Phone', 'eventexpo' ); ?></th><th><?php echo esc_html__( 'Status', 'eventexpo' ); ?></th><th><?php echo esc_html__( 'Registered', 'eventexpo' ); ?></th></tr></thead>
                 <tbody>
                 <?php foreach ( $company_rows as $row ) : ?>
@@ -41,6 +42,6 @@ $base = b2b_get_manage_event_url( $event_id );
             </table>
         </div>
     <?php else : ?>
-        <div class="ee-empty"><?php echo b2b_icon( 'users' ); ?><h2><?php echo esc_html__( 'No companies here yet', 'eventexpo' ); ?></h2><p><?php echo esc_html__( 'Companies appear here when they register for this event.', 'eventexpo' ); ?></p></div>
+        <div class="ee-empty"><h2><?php echo esc_html__( 'No companies here yet', 'eventexpo' ); ?></h2><p><?php echo esc_html__( 'Companies appear here when they register for this event.', 'eventexpo' ); ?></p></div>
     <?php endif; ?>
 </div>
