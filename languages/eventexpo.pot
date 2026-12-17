@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: EventExpo B2B Core 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eventexpo-b2b-core\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T16:48:38+00:00\n"
+"POT-Creation-Date: 2026-12-17T17:19:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -67,7 +67,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:12
 #: includes/admin/companies-admin.php:145
 #: templates/auth/check-email.php:5
-#: templates/events/registration-action.php:13
+#: templates/events/registration-action.php:16
 #: templates/registrations/my-registrations.php:12
 #: templates/registrations/my-registrations.php:15
 #: templates/registrations/my-registrations.php:16
@@ -79,14 +79,14 @@ msgstr ""
 
 #: includes/admin/companies-admin.php:12
 #: includes/admin/companies-admin.php:95
-#: includes/events/event-list.php:105
+#: includes/events/event-list.php:107
 #: includes/events/events.php:13
 #: includes/events/events.php:20
 #: includes/shared/languages.php:113
 #: includes/shared/presentation.php:131
 #: templates/admin/event-workspace.php:4
 #: templates/companies/company-profile.php:5
-#: templates/events/event-list.php:19
+#: templates/events/event-list.php:18
 #: templates/events/event-participants.php:15
 #: templates/events/event-public.php:33
 #: templates/landing/landing.php:24
@@ -230,7 +230,6 @@ msgstr ""
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
 #: includes/shared/presentation.php:187
-#: templates/events/registration-action.php:13
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 #: templates/registrations/registered-companies.php:38
@@ -992,7 +991,7 @@ msgstr ""
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
-#: templates/shared/app.php:22
+#: templates/shared.php:22
 msgid "Register company"
 msgstr ""
 
@@ -1006,7 +1005,7 @@ msgstr ""
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
-#: templates/shared/app.php:22
+#: templates/shared.php:22
 msgid "Log in"
 msgstr ""
 
@@ -1268,7 +1267,7 @@ msgstr ""
 msgid "Event status"
 msgstr ""
 
-#: includes/events/event-list.php:70
+#: includes/events/event-list.php:72
 #: includes/events/event-public-profile.php:79
 #: includes/events/event-service.php:12
 #: includes/notifications/event-notifications.php:72
@@ -1284,18 +1283,18 @@ msgstr ""
 msgid "Online"
 msgstr ""
 
-#: includes/events/event-list.php:81
+#: includes/events/event-list.php:83
 msgid "Events are available to registered companies. Please log in."
 msgstr ""
 
-#: includes/events/event-list.php:106
+#: includes/events/event-list.php:108
 #: includes/shared/languages.php:114
 #: includes/shared/presentation.php:136
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr ""
 
-#: includes/events/event-list.php:107
+#: includes/events/event-list.php:109
 #: includes/shared/languages.php:115
 #: includes/shared/presentation.php:135
 #: templates/meetings/my-meetings.php:2
@@ -1434,6 +1433,7 @@ msgid "Only a published or running event can be cancelled."
 msgstr ""
 
 #: includes/events/event-service.php:288
+#: includes/events/event-service.php:305
 #: includes/shared/presentation.php:172
 msgid "Date to be announced"
 msgstr ""
@@ -1961,6 +1961,7 @@ msgid "To be announced"
 msgstr ""
 
 #: includes/notifications/event-notifications.php:84
+#: templates/events/registration-action.php:19
 #: templates/events/registration-card.php:20
 #: templates/registrations/my-registrations.php:15
 msgid "Event cancelled"
@@ -2364,7 +2365,7 @@ msgstr ""
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "My company"
 msgstr ""
 
@@ -2609,6 +2610,7 @@ msgid "Edit event"
 msgstr ""
 
 #: templates/admin/event-workspace.php:4
+#: templates/events/registration-action.php:54
 msgid "View event"
 msgstr ""
 
@@ -2762,12 +2764,12 @@ msgid "%s form"
 msgstr ""
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Footer"
 msgstr ""
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Privacy"
 msgstr ""
 
@@ -2828,78 +2830,70 @@ msgstr ""
 msgid "No company profile is connected to your account."
 msgstr ""
 
-#: templates/events/event-list.php:20
-msgid "Upcoming events your company can register for."
-msgstr ""
-
-#: templates/events/event-list.php:20
-msgid "Upcoming published events."
-msgstr ""
-
-#: templates/events/event-list.php:26
+#: templates/events/event-list.php:23
 msgid "Filter events"
 msgstr ""
 
-#: templates/events/event-list.php:27
+#: templates/events/event-list.php:24
 msgid "Event type"
 msgstr ""
 
-#: templates/events/event-list.php:29
+#: templates/events/event-list.php:26
 #: templates/meetings/admin-list.php:8
 msgid "All types"
 msgstr ""
 
+#: templates/events/event-list.php:33
+msgid "Start date"
+msgstr ""
+
 #: templates/events/event-list.php:35
-msgid "Starting from"
+msgid "From"
 msgstr ""
 
-#: templates/events/event-list.php:36
-msgid "Starting by"
+#: templates/events/event-list.php:37
+msgid "To"
 msgstr ""
 
-#: templates/events/event-list.php:38
-msgid "Filter"
+#: templates/events/event-list.php:41
+msgid "Apply filters"
 msgstr ""
 
-#: templates/events/event-list.php:39
+#: templates/events/event-list.php:42
 #: templates/events/participants.php:29
 msgid "Clear"
 msgstr ""
 
-#: templates/events/event-list.php:42
+#: templates/events/event-list.php:45
 #, php-format
 msgid "%s event"
 msgid_plural "%s events"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/events/event-list.php:54
+#: templates/events/event-list.php:60
 #: templates/events/event-public.php:61
 #: templates/registrations/my-registrations.php:26
 msgid "Location to be announced"
 msgstr ""
 
-#: templates/events/event-list.php:56
-msgid "Register by"
-msgstr ""
-
-#: templates/events/event-list.php:66
+#: templates/events/event-list.php:71
 msgid "Event pages"
 msgstr ""
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "No events match these filters"
 msgstr ""
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "No upcoming events"
 msgstr ""
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "Try another type or date range."
 msgstr ""
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "New events appear here when they are published."
 msgstr ""
 
@@ -2999,35 +2993,60 @@ msgstr ""
 msgid "No companies have registered yet."
 msgstr ""
 
-#: templates/events/registration-action.php:13
+#: templates/events/registration-action.php:15
+msgid "Open"
+msgstr ""
+
+#: templates/events/registration-action.php:17
 msgid "Full"
 msgstr ""
 
-#: templates/events/registration-action.php:13
-msgid "Closed"
+#: templates/events/registration-action.php:18
+#: templates/events/registration-card.php:19
+msgid "Registration closed"
 msgstr ""
 
-#: templates/events/registration-action.php:22
+#: templates/events/registration-action.php:32
+msgid "No places left"
+msgstr ""
+
+#. translators: 1: places left, 2: capacity
+#: templates/events/registration-action.php:34
+#, php-format
+msgid "<strong>%1$s</strong> of %2$s place left"
+msgid_plural "<strong>%1$s</strong> of %2$s places left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/events/registration-action.php:36
+#, php-format
+msgid "%s%% of places taken"
+msgstr ""
+
+#: templates/events/registration-action.php:40
+#, php-format
+msgid "Registration closes %s"
+msgstr ""
+
+#: templates/events/registration-action.php:49
 #: templates/events/registration-card.php:52
 #, php-format
 msgid "Register for %s"
 msgstr ""
 
-#: templates/events/registration-action.php:22
+#: templates/events/registration-action.php:49
 #: templates/events/registration-card.php:52
 msgid "Register"
 msgstr ""
 
-#: templates/events/registration-action.php:28
-msgid "No places left"
+#: templates/events/registration-action.php:52
+msgid "Registration full"
 msgstr ""
 
-#: templates/events/registration-action.php:28
+#: templates/events/registration-action.php:54
 #, php-format
-msgid "%s place left"
-msgid_plural "%s places left"
-msgstr[0] ""
-msgstr[1] ""
+msgid "View event: %s"
+msgstr ""
 
 #: templates/events/registration-card.php:16
 #: templates/events/registration-card.php:34
@@ -3040,10 +3059,6 @@ msgstr ""
 
 #: templates/events/registration-card.php:18
 msgid "Fully booked"
-msgstr ""
-
-#: templates/events/registration-card.php:19
-msgid "Registration closed"
 msgstr ""
 
 #: templates/events/registration-card.php:26
@@ -3077,7 +3092,7 @@ msgid "Skip to content"
 msgstr ""
 
 #: templates/landing/landing.php:50
-#: templates/shared/app.php:13
+#: templates/shared.php:12
 msgid "Toggle navigation"
 msgstr ""
 
@@ -3649,10 +3664,10 @@ msgstr ""
 msgid "Companies appear here when they register for this event."
 msgstr ""
 
-#: templates/shared/app.php:20
+#: templates/shared.php:20
 msgid "My company profile"
 msgstr ""
 
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Log out"
 msgstr ""

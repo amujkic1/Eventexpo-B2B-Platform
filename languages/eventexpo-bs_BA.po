@@ -1,6 +1,17 @@
-# Bosnian Latin, ijekavian. Draft translation: native speaker review is required.
 msgid ""
-msgstr "Project-Id-Version: EventExpo B2B Core 1.0.0\nPO-Revision-Date: 2026-12-17 00:00+0100\nLanguage: bs_BA\nLanguage-Team: Bosnian\nLast-Translator: EventExpo draft (native review pending)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\nX-Domain: eventexpo\n"
+msgstr ""
+"Project-Id-Version: EventExpo B2B Core 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: EventExpo draft (native review pending)\n"
+"Language-Team: Bosnian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T17:19:15+00:00\n"
+"PO-Revision-Date: 2026-12-17 00:00+0100\n"
+"Language: bs_BA\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: eventexpo\n"
 
 #. Plugin Name of the plugin
 #: eventexpo-b2b-core.php
@@ -55,7 +66,7 @@ msgstr "Status računa"
 #: includes/admin/companies-admin.php:12
 #: includes/admin/companies-admin.php:145
 #: templates/auth/check-email.php:5
-#: templates/events/registration-action.php:13
+#: templates/events/registration-action.php:16
 #: templates/registrations/my-registrations.php:12
 #: templates/registrations/my-registrations.php:15
 #: templates/registrations/my-registrations.php:16
@@ -67,14 +78,14 @@ msgstr "Prijavljeno"
 
 #: includes/admin/companies-admin.php:12
 #: includes/admin/companies-admin.php:95
-#: includes/events/event-list.php:105
+#: includes/events/event-list.php:107
 #: includes/events/events.php:13
 #: includes/events/events.php:20
 #: includes/shared/languages.php:113
 #: includes/shared/presentation.php:131
 #: templates/admin/event-workspace.php:4
 #: templates/companies/company-profile.php:5
-#: templates/events/event-list.php:19
+#: templates/events/event-list.php:18
 #: templates/events/event-participants.php:15
 #: templates/events/event-public.php:33
 #: templates/landing/landing.php:24
@@ -218,7 +229,6 @@ msgstr "(obrisani događaj)"
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
 #: includes/shared/presentation.php:187
-#: templates/events/registration-action.php:13
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 #: templates/registrations/registered-companies.php:38
@@ -562,8 +572,14 @@ msgstr "Prijave koje ispunjavaju uslove su obnovljene. Otkazani sastanci nisu ob
 
 #: includes/admin/company-status.php:147
 #, php-format
-msgid "\n\nReason: %s"
-msgstr "\n\nRazlog: %s"
+msgid ""
+"\n"
+"\n"
+"Reason: %s"
+msgstr ""
+"\n"
+"\n"
+"Razlog: %s"
 
 #: includes/admin/company-status.php:150
 #: includes/auth/company-approval.php:118
@@ -871,8 +887,14 @@ msgid "Your company account is approved. You can now log in:"
 msgstr "Vaš račun kompanije je odobren. Sada se možete prijaviti:"
 
 #: includes/auth/company-approval.php:184
-msgid "Your application was not approved.\n\nReason:"
-msgstr "Vaša prijava nije odobrena.\n\nRazlog:"
+msgid ""
+"Your application was not approved.\n"
+"\n"
+"Reason:"
+msgstr ""
+"Vaša prijava nije odobrena.\n"
+"\n"
+"Razlog:"
 
 #: includes/auth/company-approval.php:186
 msgid "Your application has been reopened. We will email you when a decision is made."
@@ -974,7 +996,7 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
-#: templates/shared/app.php:22
+#: templates/shared.php:22
 msgid "Register company"
 msgstr "Registruj kompaniju"
 
@@ -988,7 +1010,7 @@ msgstr "Registruj kompaniju"
 #: templates/auth/layout.php:56
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
-#: templates/shared/app.php:22
+#: templates/shared.php:22
 msgid "Log in"
 msgstr "Prijavi se"
 
@@ -1015,8 +1037,24 @@ msgstr "Kompanija s ovim matičnim / poreznim brojem je već registrovana. Prija
 
 #: includes/auth/company-auth.php:222
 #, php-format
-msgid "A company account was created, but its company profile was not.\n\nUser ID: %d\nError: %s\n\n%s\n\n%s"
-msgstr "Račun kompanije je kreiran, ali profil kompanije nije.\n\nID korisnika: %d\nGreška: %s\n\n%s\n\n%s"
+msgid ""
+"A company account was created, but its company profile was not.\n"
+"\n"
+"User ID: %d\n"
+"Error: %s\n"
+"\n"
+"%s\n"
+"\n"
+"%s"
+msgstr ""
+"Račun kompanije je kreiran, ali profil kompanije nije.\n"
+"\n"
+"ID korisnika: %d\n"
+"Greška: %s\n"
+"\n"
+"%s\n"
+"\n"
+"%s"
 
 #: includes/auth/company-auth.php:231
 msgid "An administrator can retry company setup from this user's profile. The application cannot be approved until its company exists."
@@ -1242,7 +1280,7 @@ msgstr "Počinje"
 msgid "Event status"
 msgstr "Status događaja"
 
-#: includes/events/event-list.php:70
+#: includes/events/event-list.php:72
 #: includes/events/event-public-profile.php:79
 #: includes/events/event-service.php:12
 #: includes/notifications/event-notifications.php:72
@@ -1258,18 +1296,18 @@ msgstr "Status događaja"
 msgid "Online"
 msgstr "Online"
 
-#: includes/events/event-list.php:81
+#: includes/events/event-list.php:83
 msgid "Events are available to registered companies. Please log in."
 msgstr "Događaji su dostupni registrovanim kompanijama. Prijavite se."
 
-#: includes/events/event-list.php:106
+#: includes/events/event-list.php:108
 #: includes/shared/languages.php:114
 #: includes/shared/presentation.php:136
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr "Moje prijave"
 
-#: includes/events/event-list.php:107
+#: includes/events/event-list.php:109
 #: includes/shared/languages.php:115
 #: includes/shared/presentation.php:135
 #: templates/meetings/my-meetings.php:2
@@ -1408,6 +1446,7 @@ msgid "Only a published or running event can be cancelled."
 msgstr "Moguće je otkazati samo objavljen događaj ili događaj u toku."
 
 #: includes/events/event-service.php:288
+#: includes/events/event-service.php:305
 #: includes/shared/presentation.php:172
 msgid "Date to be announced"
 msgstr "Datum će biti objavljen naknadno"
@@ -1919,8 +1958,22 @@ msgstr "Prijava je potvrđena"
 
 #: includes/notifications/event-notifications.php:63
 #, php-format
-msgid "Your company %s is registered for %s.\n\nWhen: %s\nWhere: %s\n\nSee the event: %s\nYour registrations: %s"
-msgstr "Vaša kompanija %s je prijavljena na %s.\n\nVrijeme: %s\nMjesto: %s\n\nPogledajte događaj: %s\nVaše prijave: %s"
+msgid ""
+"Your company %s is registered for %s.\n"
+"\n"
+"When: %s\n"
+"Where: %s\n"
+"\n"
+"See the event: %s\n"
+"Your registrations: %s"
+msgstr ""
+"Vaša kompanija %s je prijavljena na %s.\n"
+"\n"
+"Vrijeme: %s\n"
+"Mjesto: %s\n"
+"\n"
+"Pogledajte događaj: %s\n"
+"Vaše prijave: %s"
 
 #: includes/notifications/event-notifications.php:72
 #: includes/notifications/event-notifications.php:147
@@ -1928,6 +1981,7 @@ msgid "To be announced"
 msgstr "Bit će objavljeno naknadno"
 
 #: includes/notifications/event-notifications.php:84
+#: templates/events/registration-action.php:19
 #: templates/events/registration-card.php:20
 #: templates/registrations/my-registrations.php:15
 msgid "Event cancelled"
@@ -1935,8 +1989,14 @@ msgstr "Događaj je otkazan"
 
 #: includes/notifications/event-notifications.php:85
 #, php-format
-msgid "%s has been cancelled. Your company's registration no longer applies.\n\nSee the event: %s"
-msgstr "%s je otkazan. Prijava vaše kompanije više ne važi.\n\nPogledajte događaj: %s"
+msgid ""
+"%s has been cancelled. Your company's registration no longer applies.\n"
+"\n"
+"See the event: %s"
+msgstr ""
+"%s je otkazan. Prijava vaše kompanije više ne važi.\n"
+"\n"
+"Pogledajte događaj: %s"
 
 #: includes/notifications/event-notifications.php:97
 msgid "name"
@@ -1956,8 +2016,22 @@ msgstr "Događaj je promijenjen"
 
 #: includes/notifications/event-notifications.php:139
 #, php-format
-msgid "%s has changed: %s.\n\nWhen: %s\nWhere: %s\nRegistration deadline: %s\n\nSee the event: %s"
-msgstr "Promjene za %s: %s.\n\nVrijeme: %s\nMjesto: %s\nRok za prijavu: %s\n\nPogledajte događaj: %s"
+msgid ""
+"%s has changed: %s.\n"
+"\n"
+"When: %s\n"
+"Where: %s\n"
+"Registration deadline: %s\n"
+"\n"
+"See the event: %s"
+msgstr ""
+"Promjene za %s: %s.\n"
+"\n"
+"Vrijeme: %s\n"
+"Mjesto: %s\n"
+"Rok za prijavu: %s\n"
+"\n"
+"Pogledajte događaj: %s"
 
 #: includes/notifications/event-notifications.php:148
 msgid "None"
@@ -2241,8 +2315,24 @@ msgstr "Vaša prijava je vraćena na pregled i čeka novu odluku. Trenutno nije 
 
 #: includes/registrations/notifications.php:29
 #, php-format
-msgid "Event: %s\nRegistration: #%d\n\n%s\n\n%s\n\nEventExpo B2B"
-msgstr "Događaj: %s\nPrijava: #%d\n\n%s\n\n%s\n\nEventExpo B2B"
+msgid ""
+"Event: %s\n"
+"Registration: #%d\n"
+"\n"
+"%s\n"
+"\n"
+"%s\n"
+"\n"
+"EventExpo B2B"
+msgstr ""
+"Događaj: %s\n"
+"Prijava: #%d\n"
+"\n"
+"%s\n"
+"\n"
+"%s\n"
+"\n"
+"EventExpo B2B"
 
 #: includes/registrations/registration-admin.php:30
 msgid "(deleted company)"
@@ -2313,7 +2403,7 @@ msgstr "Nevažeći jezik."
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "My company"
 msgstr "Moja kompanija"
 
@@ -2558,6 +2648,7 @@ msgid "Edit event"
 msgstr "Uredi događaj"
 
 #: templates/admin/event-workspace.php:4
+#: templates/events/registration-action.php:54
 msgid "View event"
 msgstr "Pogledaj događaj"
 
@@ -2711,12 +2802,12 @@ msgid "%s form"
 msgstr "Obrazac: %s"
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Footer"
 msgstr "Podnožje"
 
 #: templates/auth/layout.php:56
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Privacy"
 msgstr "Privatnost"
 
@@ -2777,45 +2868,25 @@ msgstr "Nema povezane kompanije"
 msgid "No company profile is connected to your account."
 msgstr "Nijedan profil kompanije nije povezan s vašim računom."
 
-#: templates/events/event-list.php:20
-msgid "Upcoming events your company can register for."
-msgstr "Predstojeći događaji na koje se vaša kompanija može prijaviti."
-
-#: templates/events/event-list.php:20
-msgid "Upcoming published events."
-msgstr "Predstojeći objavljeni događaji."
-
-#: templates/events/event-list.php:26
+#: templates/events/event-list.php:23
 msgid "Filter events"
 msgstr "Filtriraj događaje"
 
-#: templates/events/event-list.php:27
+#: templates/events/event-list.php:24
 msgid "Event type"
 msgstr "Vrsta događaja"
 
-#: templates/events/event-list.php:29
+#: templates/events/event-list.php:26
 #: templates/meetings/admin-list.php:8
 msgid "All types"
 msgstr "Sve vrste"
 
-#: templates/events/event-list.php:35
-msgid "Starting from"
-msgstr "Početak od"
-
-#: templates/events/event-list.php:36
-msgid "Starting by"
-msgstr "Početak do"
-
-#: templates/events/event-list.php:38
-msgid "Filter"
-msgstr "Filtriraj"
-
-#: templates/events/event-list.php:39
+#: templates/events/event-list.php:42
 #: templates/events/participants.php:29
 msgid "Clear"
 msgstr "Poništi"
 
-#: templates/events/event-list.php:42
+#: templates/events/event-list.php:45
 #, php-format
 msgid "%s event"
 msgid_plural "%s events"
@@ -2823,33 +2894,29 @@ msgstr[0] "%s događaj"
 msgstr[1] "%s događaja"
 msgstr[2] "%s događaja"
 
-#: templates/events/event-list.php:54
+#: templates/events/event-list.php:60
 #: templates/events/event-public.php:61
 #: templates/registrations/my-registrations.php:26
 msgid "Location to be announced"
 msgstr "Lokacija će biti objavljena naknadno"
 
-#: templates/events/event-list.php:56
-msgid "Register by"
-msgstr "Prijavite se do"
-
-#: templates/events/event-list.php:66
+#: templates/events/event-list.php:71
 msgid "Event pages"
 msgstr "Stranice događaja"
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "No events match these filters"
 msgstr "Nema događaja koji odgovaraju filterima"
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "No upcoming events"
 msgstr "Nema predstojećih događaja"
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "Try another type or date range."
 msgstr "Pokušajte odabrati drugu vrstu ili raspon datuma."
 
-#: templates/events/event-list.php:77
+#: templates/events/event-list.php:82
 msgid "New events appear here when they are published."
 msgstr "Novi događaji se ovdje pojavljuju nakon objavljivanja."
 
@@ -2950,36 +3017,24 @@ msgstr "Nema učesnika koji odgovaraju filterima."
 msgid "No companies have registered yet."
 msgstr "Još nema prijavljenih kompanija."
 
-#: templates/events/registration-action.php:13
+#: templates/events/registration-action.php:17
 msgid "Full"
 msgstr "Popunjeno"
 
-#: templates/events/registration-action.php:13
-msgid "Closed"
-msgstr "Zatvoreno"
-
-#: templates/events/registration-action.php:22
+#: templates/events/registration-action.php:49
 #: templates/events/registration-card.php:52
 #, php-format
 msgid "Register for %s"
 msgstr "Prijavi se na %s"
 
-#: templates/events/registration-action.php:22
+#: templates/events/registration-action.php:49
 #: templates/events/registration-card.php:52
 msgid "Register"
 msgstr "Prijavi kompaniju"
 
-#: templates/events/registration-action.php:28
+#: templates/events/registration-action.php:32
 msgid "No places left"
 msgstr "Nema slobodnih mjesta"
-
-#: templates/events/registration-action.php:28
-#, php-format
-msgid "%s place left"
-msgid_plural "%s places left"
-msgstr[0] "Još %s slobodno mjesto"
-msgstr[1] "Još %s slobodna mjesta"
-msgstr[2] "Još %s slobodnih mjesta"
 
 #: templates/events/registration-card.php:16
 #: templates/events/registration-card.php:34
@@ -2994,6 +3049,7 @@ msgstr "Prijavljeni ste"
 msgid "Fully booked"
 msgstr "Sva mjesta su popunjena"
 
+#: templates/events/registration-action.php:18
 #: templates/events/registration-card.php:19
 msgid "Registration closed"
 msgstr "Prijave su zatvorene"
@@ -3029,7 +3085,7 @@ msgid "Skip to content"
 msgstr "Preskoči na sadržaj"
 
 #: templates/landing/landing.php:50
-#: templates/shared/app.php:13
+#: templates/shared.php:12
 msgid "Toggle navigation"
 msgstr "Otvori ili zatvori navigaciju"
 
@@ -3602,10 +3658,58 @@ msgstr "Ovdje još nema kompanija"
 msgid "Companies appear here when they register for this event."
 msgstr "Kompanije se ovdje prikazuju nakon prijave na događaj."
 
-#: templates/shared/app.php:20
+#: templates/shared.php:20
 msgid "My company profile"
 msgstr "Profil moje kompanije"
 
-#: templates/shared/app.php:29
+#: templates/shared.php:29
 msgid "Log out"
 msgstr "Odjavi se"
+
+#: templates/events/event-list.php:33
+msgid "Start date"
+msgstr "Datum početka"
+
+#: templates/events/event-list.php:35
+msgid "From"
+msgstr "Od"
+
+#: templates/events/event-list.php:37
+msgid "To"
+msgstr "Do"
+
+#: templates/events/event-list.php:41
+msgid "Apply filters"
+msgstr "Primijeni filtere"
+
+#: templates/events/registration-action.php:15
+msgid "Open"
+msgstr "Otvoreno"
+
+#. translators: 1: places left, 2: capacity
+#: templates/events/registration-action.php:34
+#, php-format
+msgid "<strong>%1$s</strong> of %2$s place left"
+msgid_plural "<strong>%1$s</strong> of %2$s places left"
+msgstr[0] "<strong>%1$s</strong> od %2$s mjesta slobodno"
+msgstr[1] "<strong>%1$s</strong> od %2$s mjesta slobodna"
+msgstr[2] "<strong>%1$s</strong> od %2$s mjesta slobodno"
+
+#: templates/events/registration-action.php:36
+#, php-format
+msgid "%s%% of places taken"
+msgstr "Popunjeno %s%% mjesta"
+
+#: templates/events/registration-action.php:40
+#, php-format
+msgid "Registration closes %s"
+msgstr "Prijave se zatvaraju %s"
+
+#: templates/events/registration-action.php:52
+msgid "Registration full"
+msgstr "Mjesta su popunjena"
+
+#: templates/events/registration-action.php:54
+#, php-format
+msgid "View event: %s"
+msgstr "Pogledaj događaj: %s"

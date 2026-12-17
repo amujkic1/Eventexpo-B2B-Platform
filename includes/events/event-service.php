@@ -294,6 +294,30 @@ function b2b_format_event_range( $start_at, $end_at ) {
     return $label . ' – ' . ( $end->format( 'Y-m-d' ) === $start->format( 'Y-m-d' ) ? $end->format( 'H:i' ) : b2b_local_date( b2b_date_format( 'j M Y, H:i' ), $end->getTimestamp() ) );
 }
 
+/**
+ * Compact span for lists: "21–23 December 2026 · 09:00–16:00", "30 January – 2 February 2027 · …",
+ * or one day "14 March 2027 · 10:00–15:00". Bosnian formats come from b2b_date_format().
+ */
+function b2b_format_event_span( $start_at, $end_at ) {
+    $start = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $start_at, wp_timezone() );
+    $end   = DateTimeImmutable::createFromFormat( '!Y-m-d H:i', (string) $end_at, wp_timezone() );
+    if ( ! $start ) {
+        return __( 'Date to be announced', 'eventexpo' );
+    }
+    if ( ! $end ) {
+        return b2b_local_date( b2b_date_format( 'j M Y' ), $start->getTimestamp() ) . ' · ' . $start->format( 'H:i' );
+    }
+    $full = b2b_local_date( b2b_date_format( 'j M Y' ), $end->getTimestamp() );
+    if ( $start->format( 'Y-m-d' ) === $end->format( 'Y-m-d' ) ) {
+        $days = $full;
+    } elseif ( $start->format( 'Y-m' ) === $end->format( 'Y-m' ) ) {
+        $days = b2b_local_date( 'bs_BA' === determine_locale() ? 'j.' : 'j', $start->getTimestamp() ) . '–' . $full;
+    } else {
+        $days = b2b_local_date( $start->format( 'Y' ) === $end->format( 'Y' ) ? 'j F' : 'j M Y', $start->getTimestamp() ) . ' – ' . $full;
+    }
+    return $days . ' · ' . $start->format( 'H:i' ) . '–' . $end->format( 'H:i' );
+}
+
 /** Historical organizer metadata never grants event access. */
 function b2b_user_can_manage_event( $user_id, $event_id ) {
     return 'event' === get_post_type( $event_id ) && user_can( $user_id, 'manage_options' );

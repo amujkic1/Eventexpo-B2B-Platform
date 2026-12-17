@@ -120,7 +120,7 @@ try:
     status, _, html = request(one, fixture['list'] + '?from=&event_type=')
     forms = RegisterForms(html).forms
     check(status == 200 and '>Events</a>' in html and TITLE + ' open' in html and fixture['open'] in forms and fixture['last'] in forms
-          and fixture['closed'] not in forms and 'Closed' in html, 'companies see Events in the menu and a Register button on open events only')
+          and fixture['closed'] not in forms and 'Registration closed' in html, 'companies see Events in the menu and a Register button on open events only')
 
     status, url, html = register(one, forms[fixture['open']])
     check(status == 200 and url.startswith(fixture['list']) and 'b2b_registration=registered' in url
