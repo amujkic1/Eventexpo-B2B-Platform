@@ -13,3 +13,30 @@
 .ee-company-fields dd { margin: 4px 0 0; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 1100px) { .ee-admin-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ee-admin-figures { grid-template-columns: 1fr; } }
+
+/* Event tools use native WP Admin controls, with layout scoped to these screens. */
+.ee-admin-event { max-width: 1400px; }
+.ee-admin-event .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 4px; }
+.ee-admin-event .nav-tab { margin-left: 0; white-space: normal; }
+.ee-admin-event .ee-registration-toolbar, .ee-admin-event .ee-event-filters, .ee-admin-event .ee-actions, .ee-admin-event .ee-meeting-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; }
+.ee-admin-event .ee-actions { margin: 0; }
+.ee-admin-event .ee-actions form { margin: 0; }
+.ee-admin-event .ee-event-filters label, .ee-admin-event .ee-field { display: flex; flex-direction: column; gap: 5px; }
+.ee-admin-event .ee-table-scroll { overflow-x: auto; }
+.ee-admin-event .widefat td { vertical-align: top; overflow-wrap: anywhere; }
+.ee-admin-event .ee-answer { min-width: 160px; max-width: 360px; }
+.ee-admin-event .ee-answer p { margin: 0 0 6px; }
+.ee-admin-event .ee-badge { display: inline-block; padding: 3px 8px; background: #e9edf2; border-radius: 3px; }
+.ee-admin-event .ee-empty, .ee-admin-event .ee-card, .ee-admin-event .ee-field-list > li { background: #fff; border: 1px solid #c3c4c7; padding: 16px; margin: 16px 0; }
+.ee-admin-event .ee-two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 24px; }
+.ee-admin-event .ee-form { display: grid; gap: 12px; margin-top: 12px; }
+.ee-admin-event .ee-form .button { justify-self: start; }
+.ee-admin-event .ee-field-summary { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.ee-admin-event summary { cursor: pointer; margin: 12px 0; }
+.ee-admin-event .ee-meeting-action form, .ee-admin-event .ee-meeting-action label { display: grid; gap: 8px; max-width: 500px; }
+.ee-admin-event .ee-meeting-action .ee-meeting-confirm { display: block; }
+.ee-admin-event .ee-pagination { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.ee-admin-event .ee-pagination [aria-current] { font-weight: 700; }
+.ee-admin-event .ee-notice { padding: 10px 14px; margin: 16px 0; background: #fff; border-left: 4px solid #00a32a; }
+.ee-admin-event .ee-notice-error { border-left-color: #d63638; }
+@media (max-width: 782px) { .ee-admin-event .ee-two-column { grid-template-columns: minmax(0, 1fr); } .ee-admin-event input:not([type=checkbox]):not([type=hidden]), .ee-admin-event select, .ee-admin-event textarea { max-width: 100%; } }

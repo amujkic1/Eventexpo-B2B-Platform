@@ -18,7 +18,7 @@ function b2b_register_event_registration_cpt() {
 
         'public'             => false,
         'show_ui'            => true,
-        'show_in_menu'       => true,
+        'show_in_menu'       => false,
         'show_in_rest'       => false,
         'supports'           => array( 'title' ),
         'capability_type'    => array( 'b2b_registration', 'b2b_registrations' ),

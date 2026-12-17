@@ -37,6 +37,7 @@ function b2b_register_event_post_type() {
         'has_archive'  => false,
         'rewrite'      => array( 'slug' => 'events' ),
         'menu_icon'    => 'dashicons-calendar-alt',
+        'show_in_menu' => 'b2b-overview',
         // Event creation and editing are restricted to administrators.
         'capability_type' => array( 'b2b_event', 'b2b_events' ),
         'map_meta_cap' => true,
