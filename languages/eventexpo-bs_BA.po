@@ -43,7 +43,7 @@ msgstr "Kompanija"
 #: includes/companies/companies.php:61
 #: includes/registrations/registration-admin.php:73
 #: templates/companies/company-profile.php:18
-#: templates/events/participants.php:19
+#: templates/events/participants.php:21
 msgid "Industry"
 msgstr "Djelatnost"
 
@@ -94,7 +94,7 @@ msgid "Events"
 msgstr "Događaji"
 
 #: includes/admin/companies-admin.php:63
-#: templates/events/participants.php:21
+#: templates/events/participants.php:23
 msgid "All industries"
 msgstr "Sve djelatnosti"
 
@@ -1281,7 +1281,7 @@ msgid "Event status"
 msgstr "Status događaja"
 
 #: includes/events/event-list.php:72
-#: includes/events/event-public-profile.php:79
+#: includes/events/event-public-profile.php:80
 #: includes/events/event-service.php:12
 #: includes/notifications/event-notifications.php:72
 #: includes/notifications/event-notifications.php:147
@@ -2522,6 +2522,7 @@ msgid "Previous"
 msgstr "Prethodno"
 
 #: templates/admin/email-review.php:28
+#: templates/events/participants.php:75
 #: templates/registrations/event-registrations.php:42
 msgid "Next"
 msgstr "Sljedeće"
@@ -2882,7 +2883,7 @@ msgid "All types"
 msgstr "Sve vrste"
 
 #: templates/events/event-list.php:42
-#: templates/events/participants.php:29
+#: templates/events/participants.php:31
 msgid "Clear"
 msgstr "Poništi"
 
@@ -2957,7 +2958,6 @@ msgid "Format"
 msgstr "Format"
 
 #: templates/events/event-public.php:89
-#: templates/events/participants.php:32
 #, php-format
 msgid "%s company"
 msgid_plural "%s companies"
@@ -2966,7 +2966,7 @@ msgstr[1] "%s kompanije"
 msgstr[2] "%s kompanija"
 
 #: templates/events/participant-profile.php:18
-#: templates/events/participants.php:40
+#: templates/events/participants.php:50
 msgid "Your company"
 msgstr "Vaša kompanija"
 
@@ -2975,7 +2975,7 @@ msgid "(opens in a new tab)"
 msgstr "(otvara se u novoj kartici)"
 
 #: templates/events/participant-profile.php:27
-#: templates/events/participants.php:42
+#: templates/events/participants.php:63
 #: templates/meetings/request.php:7
 msgid "Request a meeting"
 msgstr "Zatraži sastanak"
@@ -3000,20 +3000,20 @@ msgstr "Lista učesnika"
 msgid "Filter participants"
 msgstr "Filtriraj učesnike"
 
-#: templates/events/participants.php:28
+#: templates/events/participants.php:30
 #: templates/registrations/event-registrations.php:11
 msgid "Search"
 msgstr "Pretraži"
 
-#: templates/events/participants.php:47
+#: templates/events/participants.php:71
 msgid "Participant pages"
 msgstr "Stranice učesnika"
 
-#: templates/events/participants.php:54
+#: templates/events/participants.php:79
 msgid "No participants match these filters."
 msgstr "Nema učesnika koji odgovaraju filterima."
 
-#: templates/events/participants.php:54
+#: templates/events/participants.php:79
 msgid "No companies have registered yet."
 msgstr "Još nema prijavljenih kompanija."
 
@@ -3354,6 +3354,7 @@ msgstr "Pregledaj podatke sastanka"
 msgid "Request a meeting with %s"
 msgstr "Zatraži sastanak s kompanijom %s"
 
+#: templates/events/participants.php:61
 #: templates/meetings/request.php:13
 msgid "View profile"
 msgstr "Pogledaj profil"
@@ -3713,3 +3714,25 @@ msgstr "Mjesta su popunjena"
 #, php-format
 msgid "View event: %s"
 msgstr "Pogledaj događaj: %s"
+
+#. translators: %s: event name, linked to the event page
+#: templates/events/event-participants.php:26
+#, php-format
+msgid "Companies registered for %s"
+msgstr "Kompanije prijavljene na %s"
+
+#: templates/events/participants.php:19
+msgid "Search companies"
+msgstr "Pretraži kompanije"
+
+#: templates/events/participants.php:34
+#, php-format
+msgid "<strong>%s</strong> company"
+msgid_plural "<strong>%s</strong> companies"
+msgstr[0] "<strong>%s</strong> kompanija"
+msgstr[1] "<strong>%s</strong> kompanije"
+msgstr[2] "<strong>%s</strong> kompanija"
+
+#: templates/events/participants.php:61
+msgid "View your profile"
+msgstr "Pogledaj svoj profil"

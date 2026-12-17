@@ -392,7 +392,8 @@ function b2b_user_can_view_participant( $user_id, $event_id, $company_id ) {
  * One page of an event's participants (REG-09), filtered by company name and industry.
  * Returns posts, total and pages.
  */
-function b2b_get_event_participants( $event_id, $search = '', $industry = 0, $page = 1, $per_page = 20 ) {
+/** $pin: a company listed first (the viewer's own), still subject to search, filters and paging. */
+function b2b_get_event_participants( $event_id, $search = '', $industry = 0, $page = 1, $per_page = 20, $pin = 0 ) {
     $ids = b2b_get_event_company_ids( $event_id );
     if ( ! $ids ) {
         return array( 'posts' => array(), 'total' => 0, 'pages' => 0 );
@@ -408,7 +409,16 @@ function b2b_get_event_participants( $event_id, $search = '', $industry = 0, $pa
     if ( $industry ) {
         $args['tax_query'] = array( array( 'taxonomy' => 'industry', 'terms' => (int) $industry ) );
     }
+    $pin = (int) $pin;
+    $pin_first = static function ( $orderby ) use ( $pin ) {
+        global $wpdb;
+        return $wpdb->prepare( "{$wpdb->posts}.ID = %d DESC, ", $pin ) . $orderby;
+    };
+    if ( $pin && in_array( $pin, array_map( 'intval', $ids ), true ) ) {
+        add_filter( 'posts_orderby', $pin_first );
+    }
     $query = new WP_Query( $args );
+    remove_filter( 'posts_orderby', $pin_first );
     return array( 'posts' => $query->posts, 'total' => (int) $query->found_posts, 'pages' => (int) $query->max_num_pages );
 }
 

@@ -41,7 +41,8 @@ function b2b_event_public_profile( $event_id ) {
         $search   = isset( $_GET['participant_search'] ) ? sanitize_text_field( wp_unslash( $_GET['participant_search'] ) ) : '';
         $industry = isset( $_GET['participant_industry'] ) ? absint( $_GET['participant_industry'] ) : 0;
         $page     = isset( $_GET['participant_page'] ) ? max( 1, (int) $_GET['participant_page'] ) : 1;
-        $result   = b2b_get_event_participants( $event_id, $search, $industry, $page );
+        $own      = b2b_get_user_company_id( $user_id );
+        $result   = b2b_get_event_participants( $event_id, $search, $industry, $page, 20, $own );
         return b2b_render_app( 'events/event-participants', array(
             'event_id'     => $event_id,
             'event_title'  => get_the_title( $event_id ),
@@ -51,7 +52,7 @@ function b2b_event_public_profile( $event_id ) {
                 'industry'   => $industry,
                 'page'       => $page,
                 'industries' => get_terms( array( 'taxonomy' => 'industry', 'hide_empty' => false ) ),
-                'own'        => b2b_get_user_company_id( $user_id ),
+                'own'        => $own,
                 'base_url'   => $base,
             ) ),
         ), 'events' );
