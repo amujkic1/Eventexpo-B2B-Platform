@@ -4,7 +4,6 @@ $in_person = '1' === get_post_meta( $event_id, 'meetings_in_person', true );
 $online = '1' === get_post_meta( $event_id, 'meetings_online', true );
 $profile_url = add_query_arg( 'participant', $receiver, get_permalink( $event_id ) );
 ?>
-<div class="ee-crumb ee-meeting-crumb"><a href="<?php echo esc_url( get_permalink( $event_id ) ); ?>"><?php echo esc_html( get_the_title( $event_id ) ); ?></a><?php echo b2b_icon( 'chevron-right' ); ?><a href="<?php echo esc_url( b2b_event_participants_url( $event_id ) ); ?>"><?php esc_html_e( 'Participants', 'eventexpo' ); ?></a><?php echo b2b_icon( 'chevron-right' ); ?><span><?php esc_html_e( 'Request a meeting', 'eventexpo' ); ?></span></div>
 <form method="post" action="<?php echo esc_url( b2b_meeting_request_url( $event_id, $receiver ) ); ?>" class="ee-meeting-request" data-ee-meeting-request data-timezone-label="<?php echo esc_attr__( 'Sarajevo', 'eventexpo' ); ?>" data-online-label="<?php esc_attr_e( 'Online', 'eventexpo' ); ?>" data-person-label="<?php esc_attr_e( 'In person · B2B area', 'eventexpo' ); ?>" data-choose-online="<?php esc_attr_e( 'Choose a date and time', 'eventexpo' ); ?>" data-choose-slot="<?php esc_attr_e( 'Choose a time slot', 'eventexpo' ); ?>" data-free-label="<?php esc_attr_e( 'Free', 'eventexpo' ); ?>" data-selected-label="<?php esc_attr_e( 'Selected', 'eventexpo' ); ?>">
     <?php wp_nonce_field( 'b2b_send_meeting_' . $event_id . '_' . $receiver, 'b2b_meeting_nonce' ); ?>
     <input type="hidden" name="b2b_send_meeting" value="1">

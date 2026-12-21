@@ -46,7 +46,6 @@ function b2b_event_public_profile( $event_id ) {
         return b2b_render_app( 'events/event-participants', array(
             'event_id'     => $event_id,
             'event_title'  => get_the_title( $event_id ),
-            'events_url'   => b2b_page_url( 'b2b_events', 'events' ),
             'participants' => array_merge( $result, array(
                 'search'     => $search,
                 'industry'   => $industry,
@@ -74,7 +73,6 @@ function b2b_event_public_profile( $event_id ) {
             'status_label'  => b2b_event_status_labels()[ $data['status'] ],
             'format_label'  => $formats[ $data['format'] ] ?? '',
             'date_label'    => b2b_format_event_range( $data['start_at'], $data['end_at'] ),
-            'events_url'    => b2b_page_url( 'b2b_events', 'events' ),
             'deadline'      => $data['registration_deadline'] ? b2b_format_event_range( $data['registration_deadline'], '' ) : '',
             'deadline_passed' => ( b2b_event_timestamp( $event_id, 'deadline' ) ?? PHP_INT_MAX ) <= time(),
             'location'      => 'online' === $data['format'] ? __( 'Online', 'eventexpo' ) : implode( ', ', array_filter( array( $data['location'], $data['city'], $data['country'] ) ) ),
