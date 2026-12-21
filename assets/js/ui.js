@@ -109,7 +109,7 @@
       summaryType.textContent = type === 'online' ? form.dataset.onlineLabel : form.dataset.personLabel;
       form.querySelectorAll('.ee-meeting-slot').forEach(label => { label.querySelector('small').textContent = label.querySelector('input').checked ? form.dataset.selectedLabel : form.dataset.freeLabel; });
       const slot = form.querySelector('[name="slot"]:checked');
-      const date = form.querySelector('[name="date"]')?.value, time = form.querySelector('[name="time"]')?.value;
+      const dateInput = form.querySelector('[name="date"]'), date = dateInput?.dataset.eeLabel || dateInput?.value, time = form.querySelector('[name="time"]')?.value;
       summaryWhen.textContent = type === 'online' ? (date && time ? `${date}, ${time} · ${form.dataset.timezoneLabel}` : form.dataset.chooseOnline) : (slot?.dataset.summary || form.dataset.chooseSlot);
     };
     form.addEventListener('change', update);

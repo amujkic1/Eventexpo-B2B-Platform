@@ -198,7 +198,7 @@ function b2b_ui_language_attributes() {
     $labels = array(
         'showPassword' => __( 'Show password', 'eventexpo' ), 'hidePassword' => __( 'Hide password', 'eventexpo' ),
         'logo' => __( 'Selected company logo', 'eventexpo' ), 'timezone' => __( 'Sarajevo', 'eventexpo' ),
-        // Filter dropdown and start-date picker (assets/js/filters.js).
+        // Dropdown and date pickers (assets/js/filters.js).
         'anyDate' => __( 'Any date', 'eventexpo' ), 'thisMonth' => __( 'This month', 'eventexpo' ),
         'nextMonth' => __( 'Next month', 'eventexpo' ), 'nextThreeMonths' => __( 'Next 3 months', 'eventexpo' ),
         'previousMonthView' => __( 'Previous month', 'eventexpo' ), 'nextMonthView' => __( 'Following month', 'eventexpo' ),
@@ -206,7 +206,7 @@ function b2b_ui_language_attributes() {
         'fromDate' => __( 'From %s', 'eventexpo' ),
         /* translators: %s: a date */
         'untilDate' => __( 'Until %s', 'eventexpo' ),
-        'clearDates' => __( 'Clear dates', 'eventexpo' ), 'clear' => __( 'Clear', 'eventexpo' ), 'apply' => __( 'Apply', 'eventexpo' ),
+        'chooseDate' => __( 'Select a date', 'eventexpo' ), 'clearDates' => __( 'Clear dates', 'eventexpo' ), 'clear' => __( 'Clear', 'eventexpo' ), 'apply' => __( 'Apply', 'eventexpo' ),
     );
     // Browsers ship little or no Bosnian date data, so the picker takes WordPress's names (Monday first).
     if ( 'bs_BA' === determine_locale() ) {
