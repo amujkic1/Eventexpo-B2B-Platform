@@ -3821,3 +3821,7 @@ msgstr "Poništi datume"
 #: includes/shared/presentation.php:209
 msgid "Apply"
 msgstr "Primijeni"
+
+#: includes/shared/presentation.php:209
+msgid "Select a date"
+msgstr "Odaberite datum"

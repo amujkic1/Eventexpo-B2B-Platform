@@ -1,7 +1,8 @@
 /**
- * Filter controls: a styled dropdown for [data-ee-select] and a start-date range picker for
- * fieldsets marked [data-ee-daterange]. Both enhance the native fields, which stay in the form
- * and keep the submitted values; without JavaScript the native controls are used as before.
+ * Form controls: a styled dropdown for select[data-ee-select], a date range picker for fieldsets
+ * marked [data-ee-daterange] and a single-date picker for input[type=date][data-ee-date]. They
+ * enhance the native fields, which stay in the form (hidden) and keep the submitted values;
+ * without JavaScript the native controls are used as before.
  */
 (() => {
   // English pages use day-first dates like the rest of the site (20 December 2026).
@@ -32,19 +33,68 @@
     if (openPopup && !openPopup.root.contains(event.target)) openPopup.close(false);
   });
 
+  /*
+   * Put a control's wrapper where the native field is. A wrapping <label> becomes the wrapper
+   * (a label around the popup would re-click the button on every click inside it); its text
+   * becomes the caption span. A separate <label for> stays where it is and focuses the button.
+   */
+  const mount = (field, className, focusTarget) => {
+    const root = document.createElement('div');
+    const wrap = field.parentElement.tagName === 'LABEL' ? field.parentElement : null;
+    let caption = null;
+    if (wrap) {
+      root.className = `${wrap.className ? wrap.className + ' ' : ''}${className}`;
+      caption = wrap.querySelector(':scope > span');
+      if (!caption) {
+        caption = document.createElement('span');
+        Array.from(wrap.childNodes).filter(node => node !== field).forEach(node => caption.append(node));
+      }
+      wrap.replaceWith(root);
+      root.append(caption);
+    } else {
+      root.className = className;
+      caption = field.labels?.[0] || null;
+      field.before(root);
+      caption?.addEventListener('click', event => { event.preventDefault(); focusTarget().focus(); });
+    }
+    if (caption) caption.id = caption.id || nextId('label');
+    field.hidden = true;
+    field.tabIndex = -1;
+    root.append(field);
+    return { root, caption };
+  };
+  let focusing = false;
+  // A hidden required field cannot show the browser's message, so show it under the control.
+  const validate = (fields, root, button) => {
+    const error = document.createElement('p');
+    error.className = 'ee-control-error';
+    error.id = nextId('error');
+    error.hidden = true;
+    root.append(error);
+    fields.forEach(field => field.addEventListener('invalid', event => {
+      event.preventDefault();
+      error.textContent = field.validationMessage;
+      error.hidden = false;
+      root.classList.add('is-invalid');
+      button.setAttribute('aria-invalid', 'true');
+      button.setAttribute('aria-describedby', error.id);
+      // Invalid events fire for every field in one go; focus only the first.
+      if (!focusing) { focusing = true; button.focus(); setTimeout(() => { focusing = false; }); }
+    }));
+    return () => {
+      error.hidden = true;
+      root.classList.remove('is-invalid');
+      button.removeAttribute('aria-invalid');
+      button.removeAttribute('aria-describedby');
+    };
+  };
+
   /* Dropdown: a button and a listbox in place of the native select. */
   const enhanceSelect = select => {
-    const label = select.closest('label');
-    const root = document.createElement('div');
-    root.className = `${label ? label.className + ' ' : ''}ee-select`;
-    const caption = label?.querySelector('span');
-    if (caption) { caption.id = caption.id || nextId('select-label'); root.append(caption); }
-    if (label) label.replaceWith(root); else select.before(root);
-    select.hidden = true;
-    select.tabIndex = -1;
-    root.append(select);
+    let button = null;
+    const { root, caption } = mount(select, 'ee-select', () => button);
 
-    const button = document.createElement('button');
+    button = document.createElement('button');
     button.type = 'button';
     button.className = 'ee-select-button';
     button.setAttribute('aria-haspopup', 'listbox');
@@ -74,6 +124,7 @@
     });
     root.append(button, list);
 
+    const clearError = validate([select], root, button);
     let active = select.selectedIndex;
     const sync = () => {
       value.textContent = select.options[select.selectedIndex]?.textContent || '';
@@ -109,6 +160,7 @@
         select.selectedIndex = index;
         select.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      clearError();
       sync();
       popup.close();
     };
@@ -143,19 +195,33 @@
     sync();
   };
 
-  /* Start-date range: one field opening two months, presets, Clear and Apply. */
-  const enhanceRange = (fieldset, labels) => {
-    const [fromInput, toInput] = fieldset.querySelectorAll('input[type="date"]');
-    if (!fromInput || !toInput) return;
-    const legend = fieldset.querySelector('legend');
-    if (legend) legend.id = legend.id || nextId('range-label');
-    const natives = fromInput.closest('div');
-    if (natives) natives.hidden = true;
-    fieldset.classList.add('ee-range');
+  /*
+   * Dates: one field opening a calendar. A range (two inputs in a fieldset) has presets, two
+   * months, Clear and Apply; a single date has one month and is picked with one click.
+   */
+  const enhanceDate = (fromInput, toInput, labels) => {
+    const single = !toInput;
+    let button = null;
+    let fieldset;
+    let legend;
+    if (single) {
+      ({ root: fieldset, caption: legend } = mount(fromInput, 'ee-range ee-datefield', () => button));
+    } else {
+      fieldset = fromInput.closest('fieldset');
+      legend = fieldset.querySelector('legend');
+      if (legend) legend.id = legend.id || nextId('range-label');
+      const natives = fromInput.closest('div');
+      if (natives) natives.hidden = true;
+      fieldset.classList.add('ee-range');
+    }
+    const inputs = [fromInput, toInput].filter(Boolean);
+    const min = parse(fromInput.min);
+    const max = parse((toInput || fromInput).max);
+    const clamp = day => (min && day < min ? min : max && day > max ? max : day);
 
     const field = document.createElement('div');
     field.className = 'ee-range-field';
-    const button = document.createElement('button');
+    button = document.createElement('button');
     button.type = 'button';
     button.className = 'ee-range-button';
     button.setAttribute('aria-haspopup', 'dialog');
@@ -171,35 +237,39 @@
     clearButton.className = 'ee-range-clear';
     clearButton.setAttribute('aria-label', labels.eeClearDates);
     clearButton.innerHTML = icon(ICONS.x);
-    field.append(button, clearButton);
+    field.append(button);
+    if (!single) field.append(clearButton);
 
     const panel = document.createElement('div');
     panel.className = 'ee-range-panel';
     panel.setAttribute('role', 'dialog');
     if (legend) panel.setAttribute('aria-labelledby', legend.id);
     panel.hidden = true;
+    if (single) panel.classList.add('is-single');
     panel.innerHTML = `
-      <div class="ee-range-presets"></div>
+      ${single ? '' : '<div class="ee-range-presets"></div>'}
       <div class="ee-range-main">
         <div class="ee-range-months">
           <button type="button" class="ee-range-nav is-prev">${icon(ICONS.left)}</button>
           <button type="button" class="ee-range-nav is-next">${icon(ICONS.right)}</button>
           <div class="ee-range-grids"></div>
         </div>
-        <div class="ee-range-footer">
+        ${single ? '' : `<div class="ee-range-footer">
           <span class="ee-range-summary" aria-live="polite"></span>
           <span class="ee-range-actions">
             <button type="button" class="ee-range-reset"></button>
             <button type="button" class="ee-button ee-range-apply"></button>
           </span>
-        </div>
+        </div>`}
       </div>`;
     fieldset.append(field, panel);
     // Translated labels go in as text, never as markup.
     panel.querySelector('.is-prev').setAttribute('aria-label', labels.eePreviousMonthView);
     panel.querySelector('.is-next').setAttribute('aria-label', labels.eeNextMonthView);
-    panel.querySelector('.ee-range-reset').textContent = labels.eeClear;
-    panel.querySelector('.ee-range-apply').textContent = labels.eeApply;
+    if (!single) {
+      panel.querySelector('.ee-range-reset').textContent = labels.eeClear;
+      panel.querySelector('.ee-range-apply').textContent = labels.eeApply;
+    }
     const grids = panel.querySelector('.ee-range-grids');
     const summary = panel.querySelector('.ee-range-summary');
 
@@ -223,6 +293,7 @@
       weekdays = daysShort;
     }
     const describe = (start, end) => {
+      if (single) return start ? shortDate.format(start) : '';
       if (start && end) return shortDate.formatRange ? shortDate.formatRange(start, end) : `${shortDate.format(start)} – ${shortDate.format(end)}`;
       if (start) return labels.eeFromDate.replace('%s', shortDate.format(start));
       if (end) return labels.eeUntilDate.replace('%s', shortDate.format(end));
@@ -234,21 +305,25 @@
     let end = null;
     let view = null;
     let focusDay = null;
-    const committed = () => [parse(fromInput.value), parse(toInput.value)];
+    const clearError = validate(inputs, fieldset, button);
+    const committed = () => [parse(fromInput.value), toInput ? parse(toInput.value) : null];
     const showValue = () => {
       const [from, to] = committed();
       const label = describe(from, to);
-      text.textContent = label || labels.eeAnyDate;
+      // Other scripts (the meeting summary) can show the same localized text.
+      fromInput.dataset.eeLabel = label;
+      text.textContent = label || (single ? labels.eeChooseDate : labels.eeAnyDate);
       field.classList.toggle('has-value', Boolean(label));
       clearButton.hidden = !label;
     };
     const commit = (from, to) => {
       fromInput.value = from ? iso(from) : '';
-      toInput.value = to ? iso(to) : '';
-      [fromInput, toInput].forEach(input => input.dispatchEvent(new Event('change', { bubbles: true })));
+      if (toInput) toInput.value = to ? iso(to) : '';
       showValue();
+      if (from || to) clearError();
+      inputs.forEach(input => input.dispatchEvent(new Event('change', { bubbles: true })));
     };
-    const twoMonths = () => !window.matchMedia('(max-width: 760px)').matches;
+    const twoMonths = () => !single && !window.matchMedia('(max-width: 760px)').matches;
 
     const presets = [
       [labels.eeAnyDate, () => [null, null]],
@@ -257,7 +332,7 @@
       [labels.eeNextThreeMonths, () => [today, addDays(new Date(today.getFullYear(), today.getMonth() + 3, today.getDate()), -1)]],
     ];
     const presetBox = panel.querySelector('.ee-range-presets');
-    presets.forEach(([name, range]) => {
+    if (presetBox) presets.forEach(([name, range]) => {
       const preset = document.createElement('button');
       preset.type = 'button';
       preset.textContent = name;
@@ -318,6 +393,7 @@
             dayButton.setAttribute('aria-label', dayLabel.format(day));
             dayButton.tabIndex = sameDay(day, focusDay) ? 0 : -1;
             if (edge) dayButton.classList.add('is-selected');
+            if ((min && day < min) || (max && day > max)) dayButton.disabled = true;
             if (sameDay(day, today)) { dayButton.classList.add('is-today'); dayButton.setAttribute('aria-current', 'date'); }
             cell.append(dayButton);
           }
@@ -326,8 +402,11 @@
         month.append(title, grid);
         grids.append(month);
       }
-      summary.textContent = describe(start, end) || labels.eeAnyDate;
-      if (!grids.querySelector('.ee-range-day[tabindex="0"]')) grids.querySelector('.ee-range-day')?.setAttribute('tabindex', '0');
+      // No paging into months that are entirely before min or after max.
+      panel.querySelector('.is-prev').disabled = Boolean(min && view <= new Date(min.getFullYear(), min.getMonth(), 1));
+      panel.querySelector('.is-next').disabled = Boolean(max && addMonths(view, count) > max);
+      if (summary) summary.textContent = describe(start, end) || labels.eeAnyDate;
+      if (!grids.querySelector('.ee-range-day[tabindex="0"]')) grids.querySelector('.ee-range-day:not(:disabled)')?.setAttribute('tabindex', '0');
       if (focus) grids.querySelector('.ee-range-day[tabindex="0"]')?.focus();
     };
 
@@ -337,7 +416,7 @@
         if (openPopup && openPopup !== popup) openPopup.close(false);
         openPopup = popup;
         [start, end] = committed();
-        focusDay = start || today;
+        focusDay = start || clamp(today);
         view = new Date(focusDay.getFullYear(), focusDay.getMonth(), 1);
         panel.hidden = false;
         button.setAttribute('aria-expanded', 'true');
@@ -354,12 +433,14 @@
       },
     };
     const pick = day => {
+      if (single) { commit(day, null); popup.close(); return; }
       if (!start || end || day < start) { start = day; end = null; }
       else { end = day; }
       focusDay = day;
       render(true);
     };
-    const moveFocus = day => {
+    const moveFocus = target => {
+      const day = clamp(target);
       focusDay = day;
       const last = addMonths(view, twoMonths() ? 2 : 1);
       if (day < view) view = new Date(day.getFullYear(), day.getMonth(), 1);
@@ -371,8 +452,8 @@
     clearButton.addEventListener('click', () => { commit(null, null); popup.close(); });
     panel.querySelector('.is-prev').addEventListener('click', () => { view = addMonths(view, -1); render(); });
     panel.querySelector('.is-next').addEventListener('click', () => { view = addMonths(view, 1); render(); });
-    panel.querySelector('.ee-range-reset').addEventListener('click', () => { commit(null, null); popup.close(); });
-    panel.querySelector('.ee-range-apply').addEventListener('click', () => { commit(start, end); popup.close(); });
+    panel.querySelector('.ee-range-reset')?.addEventListener('click', () => { commit(null, null); popup.close(); });
+    panel.querySelector('.ee-range-apply')?.addEventListener('click', () => { commit(start, end); popup.close(); });
     grids.addEventListener('click', event => {
       const day = event.target.closest('.ee-range-day');
       if (day) pick(parse(day.dataset.date));
@@ -404,7 +485,11 @@
   const initialize = () => {
     document.querySelectorAll('.ee-app').forEach(app => {
       app.querySelectorAll('select[data-ee-select]').forEach(enhanceSelect);
-      app.querySelectorAll('fieldset[data-ee-daterange]').forEach(fieldset => enhanceRange(fieldset, app.dataset));
+      app.querySelectorAll('fieldset[data-ee-daterange]').forEach(fieldset => {
+        const [from, to] = fieldset.querySelectorAll('input[type="date"]');
+        if (from && to) enhanceDate(from, to, app.dataset);
+      });
+      app.querySelectorAll('input[type="date"][data-ee-date]').forEach(input => enhanceDate(input, null, app.dataset));
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
