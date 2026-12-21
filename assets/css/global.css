@@ -260,17 +260,8 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-registration { justify-items: start; }
 }
 
-/* Event page (Furniro design): breadcrumb band, cover image beside the summary, centred description, registration receipt. */
+/* Event page (Furniro design): cover image beside the summary, centred description, registration receipt. */
 .ee-app { overflow-x: clip; }
-.ee-event-band {
-  /* Full-bleed band inside the centred main column. */
-  margin: -32px calc(50% - 50vw) 48px; padding: 32px max(24px, calc(50vw - 556px));
-  background: var(--ee-tint);
-}
-.ee-event-band-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 16px; color: var(--ee-muted); }
-.ee-app .ee-event-band a { color: var(--ee-muted); }
-.ee-event-band .ee-icon { width: 16px; height: 16px; color: var(--ee-ink); }
-.ee-event-band [aria-current] { padding-left: 16px; border-left: 2px solid #9f9f9f; color: var(--ee-ink); overflow-wrap: anywhere; }
 .ee-event-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; align-items: center; }
 .ee-event-cover { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--ee-radius); overflow: hidden; background: var(--ee-tint); }
 .ee-event-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -329,7 +320,6 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-app .ee-event-intro h1 { font-size: 32px; }
 }
 @media (max-width: 760px) {
-  .ee-event-band { margin-top: -28px; margin-bottom: 32px; padding: 24px 18px; }
   .ee-event-when { font-size: 16px; }
   .ee-registration-receipt { padding: 32px 24px; }
   .ee-app .ee-registration-receipt h3 { font-size: 26px; }
@@ -497,7 +487,6 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 }
 
 /* Meetings follow the supplied request mockup and the existing app tokens. */
-.ee-meeting-crumb { background: var(--ee-tint); padding: 28px 24px; margin: -32px -24px 44px; flex-wrap: wrap; }
 .ee-meeting-request { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 56px; }
 .ee-meeting-fields { display: grid; gap: 36px; min-width: 0; }
 .ee-meeting-company { display: flex; gap: 18px; align-items: center; }
@@ -730,12 +719,7 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-header .ee-language-switcher { margin-left: auto; }
 }
 
-/* Event participants: breadcrumb list, search toolbar, two-column company cards. */
-.ee-plist-crumbs { padding-top: 16px; padding-bottom: 16px; border-bottom: 1px solid #efe4d2; }
-.ee-plist-crumbs .ee-event-band-in { margin: 0 auto; max-width: 1112px; padding: 0; list-style: none; gap: 8px; font-size: 14px; }
-.ee-plist-crumbs li { display: flex; align-items: center; min-width: 0; }
-.ee-plist-crumbs .ee-icon { width: 14px; height: 14px; color: #a8956f; }
-.ee-event-band.ee-plist-crumbs [aria-current] { padding-left: 0; border-left: 0; font-weight: 500; }
+/* Event participants: search toolbar, two-column company cards. */
 .ee-participants-page { display: grid; gap: 0; }
 .ee-app .ee-participants-page h1 { margin: 0; font-size: 36px; line-height: 1.2; font-weight: 600; color: var(--ee-ink); }
 .ee-app .ee-participants-event { margin: 8px 0 28px; font-size: 16px; color: var(--ee-muted); overflow-wrap: anywhere; }
@@ -784,7 +768,6 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-plist-next { display: inline-flex; align-items: center; gap: 6px; width: auto !important; padding: 0 16px; }
 .ee-plist-empty { padding: 40px 24px; background: #fff; border: 1px dashed #e2d8c7; border-radius: 16px; text-align: center; color: var(--ee-muted); }
 @media (max-width: 760px) {
-  .ee-plist-crumbs { padding-top: 14px; padding-bottom: 14px; }
   .ee-app .ee-plist { grid-template-columns: minmax(0, 1fr); }
   .ee-app .ee-participants-page h1 { font-size: 28px; }
   .ee-plist-card { padding: 20px; }

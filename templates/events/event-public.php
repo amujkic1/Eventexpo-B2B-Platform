@@ -1,7 +1,7 @@
 <?php
 /**
  * Event page for registered companies and administrators, laid out as in the
- * Furniro design: cream breadcrumb band, cover image beside the title, date,
+ * Furniro design: cover image beside the title, date,
  * place, summary and the link to the participants, then the description and
  * the registration card beside the event details.
  *
@@ -12,7 +12,6 @@
  * @var string $status_label
  * @var string $format_label
  * @var string $date_label
- * @var string $events_url
  * @var string $deadline
  * @var bool   $deadline_passed
  * @var string $location
@@ -28,13 +27,6 @@ $status = $data['status'];
 $type   = ! empty( $event_types ) && ! is_wp_error( $event_types ) ? b2b_term_name( $event_types[0] ) : '';
 $meetings = implode( ' ' . _x( 'and', 'meeting formats', 'eventexpo' ) . ' ', array_filter( array( $data['meetings_in_person'] ? __( 'In person', 'eventexpo' ) : '', $data['meetings_online'] ? __( 'Online', 'eventexpo' ) : '' ) ) );
 ?>
-<nav class="ee-event-band" aria-label="<?php echo esc_attr__( 'Breadcrumb', 'eventexpo' ); ?>">
-    <div class="ee-event-band-in">
-        <a href="<?php echo esc_url( $events_url ); ?>"><?php echo esc_html__( 'Events', 'eventexpo' ); ?></a>
-        <?php echo b2b_icon( 'chevron-right' ); ?>
-        <span aria-current="page"><?php echo esc_html( $event->post_title ); ?></span>
-    </div>
-</nav>
 <?php if ( 'cancelled' === $status ) : ?>
     <div class="ee-notice ee-notice-error" role="status"><?php echo esc_html__( 'This event has been cancelled.', 'eventexpo' ); ?></div>
 <?php endif; ?>
