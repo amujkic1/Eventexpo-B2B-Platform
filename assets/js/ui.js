@@ -90,7 +90,7 @@
       days.forEach(day => { day.hidden = day.dataset.day !== selectedDay; });
       picker?.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.day === selectedDay)));
     };
-    if (picker) {
+    if (picker && days.length > 1) {
       picker.hidden = false;
       days.forEach(day => {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'ee-meeting-day-button';
@@ -100,6 +100,8 @@
       });
       updateDays();
     }
+    const hint = form.querySelector('[data-meeting-hint]');
+    const submit = form.querySelector('[type="submit"]');
     const update = () => {
       const type = form.querySelector('[name="type"]:checked')?.value;
       groups.forEach(group => {
@@ -107,16 +109,20 @@
         group.querySelectorAll('input, select').forEach(input => { input.disabled = !active; input.required = active; });
       });
       summaryType.textContent = type === 'online' ? form.dataset.onlineLabel : form.dataset.personLabel;
-      form.querySelectorAll('.ee-meeting-slot').forEach(label => { label.querySelector('small').textContent = label.querySelector('input').checked ? form.dataset.selectedLabel : form.dataset.freeLabel; });
       const slot = form.querySelector('[name="slot"]:checked');
       const dateInput = form.querySelector('[name="date"]'), date = dateInput?.dataset.eeLabel || dateInput?.value, time = form.querySelector('[name="time"]')?.value;
-      summaryWhen.textContent = type === 'online' ? (date && time ? `${date}, ${time} · ${form.dataset.timezoneLabel}` : form.dataset.chooseOnline) : (slot?.dataset.summary || form.dataset.chooseSlot);
+      const when = type === 'online' ? (date && time ? `${date} · ${time} · ${form.dataset.timezoneLabel}` : '') : (slot?.dataset.summary || '');
+      summaryWhen.textContent = when || form.dataset.emptyLabel;
+      summaryWhen.classList.toggle('is-empty', !when);
+      if (submit.getAttribute('aria-busy') !== 'true') submit.disabled = !when;
+      hint.hidden = !!when;
+      hint.textContent = type === 'online' ? form.dataset.hintOnline : form.dataset.hintSlot;
     };
     form.addEventListener('change', update);
     const message = form.querySelector('[name="message"]');
     message.addEventListener('input', () => { form.querySelector('[data-message-count]').textContent = `${[...message.value].length} / 500`; });
-    form.addEventListener('submit', () => { if (form.checkValidity()) { const button = form.querySelector('[type="submit"]'); button.disabled = true; button.setAttribute('aria-busy', 'true'); } });
-    window.addEventListener('pageshow', () => { const button = form.querySelector('[type="submit"]'); button.disabled = false; button.removeAttribute('aria-busy'); });
+    form.addEventListener('submit', () => { if (form.checkValidity()) { submit.disabled = true; submit.setAttribute('aria-busy', 'true'); } });
+    window.addEventListener('pageshow', () => { submit.removeAttribute('aria-busy'); update(); });
     update();
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
