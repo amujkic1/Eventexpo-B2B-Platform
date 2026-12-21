@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T17:18:24+00:00\n"
+"POT-Creation-Date: 2026-12-21T17:52:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -83,12 +83,10 @@ msgstr ""
 #: includes/events/events.php:13
 #: includes/events/events.php:20
 #: includes/shared/languages.php:113
-#: includes/shared/presentation.php:131
+#: includes/shared/presentation.php:132
 #: templates/admin/event-workspace.php:4
 #: templates/companies/company-profile.php:5
 #: templates/events/event-list.php:18
-#: templates/events/event-participants.php:15
-#: templates/events/event-public.php:33
 #: templates/landing/landing.php:24
 #: templates/landing/landing.php:207
 msgid "Events"
@@ -166,7 +164,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:107
 #: includes/landing/landing-admin.php:171
 #: includes/registrations/registration-admin.php:74
-#: includes/shared/presentation.php:191
+#: includes/shared/presentation.php:192
 #: templates/landing/landing.php:30
 #: templates/registrations/registered-companies.php:29
 msgid "Email"
@@ -200,7 +198,7 @@ msgstr ""
 #: includes/admin/overview.php:87
 #: includes/events/events.php:14
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:35
+#: templates/meetings/request.php:34
 msgid "Event"
 msgstr ""
 
@@ -211,7 +209,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:145
 #: includes/meetings/meeting-admin.php:38
 #: includes/registrations/registration-admin.php:74
-#: templates/events/event-public.php:85
+#: templates/events/event-public.php:77
 #: templates/meetings/admin-list.php:7
 #: templates/registrations/event-registrations.php:14
 #: templates/registrations/registered-companies.php:29
@@ -229,7 +227,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:149
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:187
+#: includes/shared/presentation.php:188
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 #: templates/registrations/registered-companies.php:38
@@ -257,12 +255,12 @@ msgid "No reason given."
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:189
+#: includes/shared/presentation.php:190
 msgid "Deactivate"
 msgstr ""
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:189
+#: includes/shared/presentation.php:190
 msgid "Reactivate"
 msgstr ""
 
@@ -460,7 +458,7 @@ msgid "Reject company applications individually in EventExpo → Companies, prov
 msgstr ""
 
 #: includes/admin/company-status.php:21
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:187
 msgid "Active"
 msgstr ""
 
@@ -469,7 +467,7 @@ msgid "Awaiting email confirmation"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:188
+#: includes/shared/presentation.php:189
 msgid "Deactivated"
 msgstr ""
 
@@ -478,7 +476,7 @@ msgid "No account"
 msgstr ""
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:187
 #: templates/registrations/event-registrations.php:10
 msgid "Rejected"
 msgstr ""
@@ -713,7 +711,7 @@ msgid "Next events"
 msgstr ""
 
 #: includes/admin/overview.php:87
-#: templates/meetings/request.php:28
+#: templates/meetings/request.php:27
 #: templates/registrations/event-registrations.php:14
 msgid "Date"
 msgstr ""
@@ -1268,17 +1266,17 @@ msgid "Event status"
 msgstr ""
 
 #: includes/events/event-list.php:72
-#: includes/events/event-public-profile.php:80
+#: includes/events/event-public-profile.php:78
 #: includes/events/event-service.php:12
 #: includes/notifications/event-notifications.php:72
 #: includes/notifications/event-notifications.php:147
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:15
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:14
+#: templates/meetings/request.php:35
 #: templates/meetings/row.php:10
 msgid "Online"
 msgstr ""
@@ -1289,14 +1287,14 @@ msgstr ""
 
 #: includes/events/event-list.php:108
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:136
+#: includes/shared/presentation.php:137
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr ""
 
 #: includes/events/event-list.php:109
 #: includes/shared/languages.php:115
-#: includes/shared/presentation.php:135
+#: includes/shared/presentation.php:136
 #: templates/meetings/my-meetings.php:2
 msgid "My meetings"
 msgstr ""
@@ -1314,11 +1312,11 @@ msgid "Participants are shown to companies registered for this event."
 msgstr ""
 
 #: includes/events/event-service.php:12
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:15
+#: templates/meetings/request.php:14
 #: templates/meetings/row.php:10
 msgid "In person"
 msgstr ""
@@ -1328,12 +1326,12 @@ msgid "Hybrid"
 msgstr ""
 
 #: includes/events/event-service.php:17
-#: includes/shared/presentation.php:178
+#: includes/shared/presentation.php:179
 msgid "Draft"
 msgstr ""
 
 #: includes/events/event-service.php:18
-#: includes/shared/presentation.php:178
+#: includes/shared/presentation.php:179
 msgid "Published"
 msgstr ""
 
@@ -1434,7 +1432,7 @@ msgstr ""
 
 #: includes/events/event-service.php:288
 #: includes/events/event-service.php:305
-#: includes/shared/presentation.php:172
+#: includes/shared/presentation.php:173
 msgid "Date to be announced"
 msgstr ""
 
@@ -1637,9 +1635,9 @@ msgstr ""
 
 #: includes/landing/landing-admin.php:152
 #: includes/meetings/meeting-admin.php:38
-#: templates/events/event-public.php:86
+#: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:35
 msgid "Type"
 msgstr ""
 
@@ -1758,7 +1756,7 @@ msgid "Place or link"
 msgstr ""
 
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:31
+#: templates/meetings/request.php:30
 msgid "Message"
 msgstr ""
 
@@ -1915,8 +1913,8 @@ msgid "Meeting intervals must not overlap."
 msgstr ""
 
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:178
-#: includes/shared/presentation.php:185
+#: includes/shared/presentation.php:179
+#: includes/shared/presentation.php:186
 #: templates/registrations/event-registrations.php:10
 msgid "Pending"
 msgstr ""
@@ -2020,7 +2018,7 @@ msgid "This event is not available."
 msgstr ""
 
 #: includes/registrations/company-registrations.php:119
-#: templates/events/event-public.php:39
+#: templates/events/event-public.php:31
 #: templates/events/registration-card.php:24
 msgid "This event has been cancelled."
 msgstr ""
@@ -2361,7 +2359,7 @@ msgid "Invalid language."
 msgstr ""
 
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:133
+#: includes/shared/presentation.php:134
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
@@ -2381,52 +2379,102 @@ msgstr ""
 msgid "Template not found:"
 msgstr ""
 
-#: includes/shared/presentation.php:172
+#: includes/shared/presentation.php:173
 msgid "TBA"
 msgstr ""
 
-#: includes/shared/presentation.php:185
+#: includes/shared/presentation.php:186
 #: templates/registrations/event-registrations.php:10
 msgid "Approved"
 msgstr ""
 
-#: includes/shared/presentation.php:187
+#: includes/shared/presentation.php:188
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 msgid "Paused"
 msgstr ""
 
-#: includes/shared/presentation.php:188
+#: includes/shared/presentation.php:189
 msgid "Reactivated"
 msgstr ""
 
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:191
 msgid "Review reopened"
 msgstr ""
 
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:191
 msgid "Text"
 msgstr ""
 
-#: includes/shared/presentation.php:191
+#: includes/shared/presentation.php:192
 msgid "Number"
 msgstr ""
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:199
 msgid "Show password"
 msgstr ""
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:199
 msgid "Hide password"
 msgstr ""
 
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:200
 msgid "Selected company logo"
 msgstr ""
 
-#: includes/shared/presentation.php:199
-#: templates/meetings/request.php:8
+#: includes/shared/presentation.php:200
+#: templates/meetings/request.php:7
 msgid "Sarajevo"
+msgstr ""
+
+#: includes/shared/presentation.php:202
+msgid "Any date"
+msgstr ""
+
+#: includes/shared/presentation.php:202
+msgid "This month"
+msgstr ""
+
+#: includes/shared/presentation.php:203
+msgid "Next month"
+msgstr ""
+
+#: includes/shared/presentation.php:203
+msgid "Next 3 months"
+msgstr ""
+
+#: includes/shared/presentation.php:204
+msgid "Previous month"
+msgstr ""
+
+#: includes/shared/presentation.php:204
+msgid "Following month"
+msgstr ""
+
+#. translators: %s: a date
+#: includes/shared/presentation.php:206
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#. translators: %s: a date
+#: includes/shared/presentation.php:208
+#, php-format
+msgid "Until %s"
+msgstr ""
+
+#: includes/shared/presentation.php:209
+msgid "Clear dates"
+msgstr ""
+
+#: includes/shared/presentation.php:209
+#: templates/events/event-list.php:42
+#: templates/events/participants.php:31
+msgid "Clear"
+msgstr ""
+
+#: includes/shared/presentation.php:209
+msgid "Apply"
 msgstr ""
 
 #: templates/admin/email-review.php:3
@@ -2504,7 +2552,7 @@ msgid "Ends"
 msgstr ""
 
 #: templates/admin/event-details.php:49
-#: templates/events/event-public.php:87
+#: templates/events/event-public.php:79
 msgid "Registration deadline"
 msgstr ""
 
@@ -2554,7 +2602,7 @@ msgstr ""
 #: templates/admin/event-details.php:99
 #: templates/admin/event-details.php:101
 #: templates/admin/event-workspace.php:6
-#: templates/events/event-public.php:90
+#: templates/events/event-public.php:82
 #: templates/meetings/admin-list.php:2
 msgid "B2B meetings"
 msgstr ""
@@ -2597,7 +2645,7 @@ msgid "Manage historical registrations and registration fields"
 msgstr ""
 
 #: templates/admin/event-workspace.php:4
-#: templates/events/event-public.php:93
+#: templates/events/event-public.php:85
 msgid "Edit event"
 msgstr ""
 
@@ -2620,7 +2668,7 @@ msgid "Registration form"
 msgstr ""
 
 #: templates/admin/event-workspace.php:12
-#: templates/events/event-public.php:89
+#: templates/events/event-public.php:81
 msgid "Places"
 msgstr ""
 
@@ -2802,8 +2850,6 @@ msgid "Back to home"
 msgstr ""
 
 #: templates/auth/layout.php:59
-#: templates/events/event-participants.php:13
-#: templates/events/event-public.php:31
 msgid "Breadcrumb"
 msgstr ""
 
@@ -2908,11 +2954,6 @@ msgstr ""
 msgid "Apply filters"
 msgstr ""
 
-#: templates/events/event-list.php:42
-#: templates/events/participants.php:31
-msgid "Clear"
-msgstr ""
-
 #: templates/events/event-list.php:45
 #, php-format
 msgid "%s event"
@@ -2921,7 +2962,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/events/event-list.php:60
-#: templates/events/event-public.php:61
+#: templates/events/event-public.php:53
 #: templates/registrations/my-registrations.php:26
 msgid "Location to be announced"
 msgstr ""
@@ -2946,49 +2987,47 @@ msgstr ""
 msgid "New events appear here when they are published."
 msgstr ""
 
-#: templates/events/event-participants.php:19
-#: templates/events/event-participants.php:23
+#: templates/events/event-participants.php:13
 #: templates/events/participant-profile.php:13
-#: templates/meetings/request.php:7
 msgid "Participants"
 msgstr ""
 
 #. translators: %s: event name, linked to the event page
-#: templates/events/event-participants.php:26
+#: templates/events/event-participants.php:16
 #, php-format
 msgid "Companies registered for %s"
 msgstr ""
 
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 msgctxt "meeting formats"
 msgid "and"
 msgstr ""
 
-#: templates/events/event-public.php:65
+#: templates/events/event-public.php:57
 msgid "See participants"
 msgstr ""
 
-#: templates/events/event-public.php:71
+#: templates/events/event-public.php:63
 msgid "About this event"
 msgstr ""
 
-#: templates/events/event-public.php:72
+#: templates/events/event-public.php:64
 msgid "No event description provided."
 msgstr ""
 
-#: templates/events/event-public.php:76
+#: templates/events/event-public.php:68
 msgid "Event registration"
 msgstr ""
 
-#: templates/events/event-public.php:87
+#: templates/events/event-public.php:79
 msgid "(passed)"
 msgstr ""
 
-#: templates/events/event-public.php:88
+#: templates/events/event-public.php:80
 msgid "Format"
 msgstr ""
 
-#: templates/events/event-public.php:89
+#: templates/events/event-public.php:81
 #, php-format
 msgid "%s company"
 msgid_plural "%s companies"
@@ -3006,7 +3045,6 @@ msgstr ""
 
 #: templates/events/participant-profile.php:27
 #: templates/events/participants.php:63
-#: templates/meetings/request.php:7
 msgid "Request a meeting"
 msgstr ""
 
@@ -3051,7 +3089,7 @@ msgid "View your profile"
 msgstr ""
 
 #: templates/events/participants.php:61
-#: templates/meetings/request.php:13
+#: templates/meetings/request.php:12
 msgid "View profile"
 msgstr ""
 
@@ -3396,100 +3434,100 @@ msgstr ""
 msgid "Browse events"
 msgstr ""
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:35
 msgid "In person · B2B area"
 msgstr ""
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:27
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:26
 msgid "Choose a date and time"
 msgstr ""
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:19
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:18
 msgid "Choose a time slot"
 msgstr ""
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:23
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:22
 msgid "Free"
 msgstr ""
 
-#: templates/meetings/request.php:8
+#: templates/meetings/request.php:7
 msgid "Selected"
 msgstr ""
 
-#: templates/meetings/request.php:12
+#: templates/meetings/request.php:11
 msgid "Review meeting details"
 msgstr ""
 
-#: templates/meetings/request.php:13
+#: templates/meetings/request.php:12
 #, php-format
 msgid "Request a meeting with %s"
 msgstr ""
 
-#: templates/meetings/request.php:14
+#: templates/meetings/request.php:13
 msgid "Meeting type"
 msgstr ""
 
-#: templates/meetings/request.php:16
+#: templates/meetings/request.php:15
 msgid "At the B2B meeting area, in one of the event's time slots"
 msgstr ""
 
-#: templates/meetings/request.php:16
+#: templates/meetings/request.php:15
 msgid "Any future time; one of you adds the meeting link"
 msgstr ""
 
-#: templates/meetings/request.php:20
+#: templates/meetings/request.php:19
 msgid "No free in-person slots remain. Check again later or choose online if available."
 msgstr ""
 
-#: templates/meetings/request.php:25
+#: templates/meetings/request.php:24
 msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
 msgstr ""
 
-#: templates/meetings/request.php:29
+#: templates/meetings/request.php:28
 msgid "Start time"
 msgstr ""
 
-#: templates/meetings/request.php:30
+#: templates/meetings/request.php:29
 msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
 msgstr ""
 
-#: templates/meetings/request.php:31
+#: templates/meetings/request.php:30
 msgid "(optional)"
 msgstr ""
 
-#: templates/meetings/request.php:33
+#: templates/meetings/request.php:32
 msgid "Meeting summary"
 msgstr ""
 
-#: templates/meetings/request.php:34
+#: templates/meetings/request.php:33
 msgid "With"
 msgstr ""
 
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:36
 msgid "Duration"
 msgstr ""
 
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:36
 msgid "30 minutes"
 msgstr ""
 
-#: templates/meetings/request.php:38
+#: templates/meetings/request.php:37
 msgid "When"
 msgstr ""
 
-#: templates/meetings/request.php:38
+#: templates/meetings/request.php:37
 msgid "Choose a time"
 msgstr ""
 
-#: templates/meetings/request.php:39
+#: templates/meetings/request.php:38
 msgid "Send invitation"
 msgstr ""
 
-#: templates/meetings/request.php:39
+#: templates/meetings/request.php:38
 #, php-format
 msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
 msgstr ""

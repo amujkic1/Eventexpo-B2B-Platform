@@ -82,12 +82,10 @@ msgstr "Prijavljeno"
 #: includes/events/events.php:13
 #: includes/events/events.php:20
 #: includes/shared/languages.php:113
-#: includes/shared/presentation.php:131
+#: includes/shared/presentation.php:132
 #: templates/admin/event-workspace.php:4
 #: templates/companies/company-profile.php:5
 #: templates/events/event-list.php:18
-#: templates/events/event-participants.php:15
-#: templates/events/event-public.php:33
 #: templates/landing/landing.php:24
 #: templates/landing/landing.php:207
 msgid "Events"
@@ -165,7 +163,7 @@ msgstr "Web-stranica"
 #: includes/admin/companies-admin.php:107
 #: includes/landing/landing-admin.php:171
 #: includes/registrations/registration-admin.php:74
-#: includes/shared/presentation.php:191
+#: includes/shared/presentation.php:192
 #: templates/landing/landing.php:30
 #: templates/registrations/registered-companies.php:29
 msgid "Email"
@@ -199,7 +197,7 @@ msgstr "Datum registracije:"
 #: includes/admin/overview.php:87
 #: includes/events/events.php:14
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:35
+#: templates/meetings/request.php:34
 msgid "Event"
 msgstr "Događaj"
 
@@ -210,7 +208,7 @@ msgstr "Datumi"
 #: includes/admin/companies-admin.php:145
 #: includes/meetings/meeting-admin.php:38
 #: includes/registrations/registration-admin.php:74
-#: templates/events/event-public.php:85
+#: templates/events/event-public.php:77
 #: templates/meetings/admin-list.php:7
 #: templates/registrations/event-registrations.php:14
 #: templates/registrations/registered-companies.php:29
@@ -228,7 +226,7 @@ msgstr "(obrisani događaj)"
 #: includes/admin/companies-admin.php:149
 #: includes/events/event-service.php:21
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:187
+#: includes/shared/presentation.php:188
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 #: templates/registrations/registered-companies.php:38
@@ -256,12 +254,12 @@ msgid "No reason given."
 msgstr "Razlog nije naveden."
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:189
+#: includes/shared/presentation.php:190
 msgid "Deactivate"
 msgstr "Deaktiviraj"
 
 #: includes/admin/companies-admin.php:169
-#: includes/shared/presentation.php:189
+#: includes/shared/presentation.php:190
 msgid "Reactivate"
 msgstr "Ponovo aktiviraj"
 
@@ -459,7 +457,7 @@ msgid "Reject company applications individually in EventExpo → Companies, prov
 msgstr "Prijave kompanija odbijajte pojedinačno u EventExpo → Kompanije, uz navođenje razloga."
 
 #: includes/admin/company-status.php:21
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:187
 msgid "Active"
 msgstr "Aktivno"
 
@@ -468,7 +466,7 @@ msgid "Awaiting email confirmation"
 msgstr "Čeka potvrdu emaila"
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:188
+#: includes/shared/presentation.php:189
 msgid "Deactivated"
 msgstr "Deaktivirano"
 
@@ -477,7 +475,7 @@ msgid "No account"
 msgstr "Nema računa"
 
 #: includes/admin/company-status.php:22
-#: includes/shared/presentation.php:186
+#: includes/shared/presentation.php:187
 #: templates/registrations/event-registrations.php:10
 msgid "Rejected"
 msgstr "Odbijeno"
@@ -715,7 +713,7 @@ msgid "Next events"
 msgstr "Naredni događaji"
 
 #: includes/admin/overview.php:87
-#: templates/meetings/request.php:28
+#: templates/meetings/request.php:27
 #: templates/registrations/event-registrations.php:14
 msgid "Date"
 msgstr "Datum"
@@ -1281,17 +1279,17 @@ msgid "Event status"
 msgstr "Status događaja"
 
 #: includes/events/event-list.php:72
-#: includes/events/event-public-profile.php:80
+#: includes/events/event-public-profile.php:78
 #: includes/events/event-service.php:12
 #: includes/notifications/event-notifications.php:72
 #: includes/notifications/event-notifications.php:147
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:15
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:14
+#: templates/meetings/request.php:35
 #: templates/meetings/row.php:10
 msgid "Online"
 msgstr "Online"
@@ -1302,14 +1300,14 @@ msgstr "Događaji su dostupni registrovanim kompanijama. Prijavite se."
 
 #: includes/events/event-list.php:108
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:136
+#: includes/shared/presentation.php:137
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr "Moje prijave"
 
 #: includes/events/event-list.php:109
 #: includes/shared/languages.php:115
-#: includes/shared/presentation.php:135
+#: includes/shared/presentation.php:136
 #: templates/meetings/my-meetings.php:2
 msgid "My meetings"
 msgstr "Moji sastanci"
@@ -1327,11 +1325,11 @@ msgid "Participants are shown to companies registered for this event."
 msgstr "Učesnici su prikazani kompanijama prijavljenim na ovaj događaj."
 
 #: includes/events/event-service.php:12
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:15
+#: templates/meetings/request.php:14
 #: templates/meetings/row.php:10
 msgid "In person"
 msgstr "Uživo"
@@ -1341,12 +1339,12 @@ msgid "Hybrid"
 msgstr "Hibridno"
 
 #: includes/events/event-service.php:17
-#: includes/shared/presentation.php:178
+#: includes/shared/presentation.php:179
 msgid "Draft"
 msgstr "Nacrt"
 
 #: includes/events/event-service.php:18
-#: includes/shared/presentation.php:178
+#: includes/shared/presentation.php:179
 msgid "Published"
 msgstr "Objavljeno"
 
@@ -1447,7 +1445,7 @@ msgstr "Moguće je otkazati samo objavljen događaj ili događaj u toku."
 
 #: includes/events/event-service.php:288
 #: includes/events/event-service.php:305
-#: includes/shared/presentation.php:172
+#: includes/shared/presentation.php:173
 msgid "Date to be announced"
 msgstr "Datum će biti objavljen naknadno"
 
@@ -1650,9 +1648,9 @@ msgstr "Ostavite naslov prazan da sakrijete karticu."
 
 #: includes/landing/landing-admin.php:152
 #: includes/meetings/meeting-admin.php:38
-#: templates/events/event-public.php:86
+#: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:35
 msgid "Type"
 msgstr "Vrsta"
 
@@ -1771,7 +1769,7 @@ msgid "Place or link"
 msgstr "Mjesto ili link"
 
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:31
+#: templates/meetings/request.php:30
 msgid "Message"
 msgstr "Poruka"
 
@@ -1928,8 +1926,8 @@ msgid "Meeting intervals must not overlap."
 msgstr "Intervali sastanaka ne smiju se preklapati."
 
 #: includes/meetings/meeting-storage.php:101
-#: includes/shared/presentation.php:178
-#: includes/shared/presentation.php:185
+#: includes/shared/presentation.php:179
+#: includes/shared/presentation.php:186
 #: templates/registrations/event-registrations.php:10
 msgid "Pending"
 msgstr "Na čekanju"
@@ -2050,7 +2048,7 @@ msgid "This event is not available."
 msgstr "Ovaj događaj nije dostupan."
 
 #: includes/registrations/company-registrations.php:119
-#: templates/events/event-public.php:39
+#: templates/events/event-public.php:31
 #: templates/events/registration-card.php:24
 msgid "This event has been cancelled."
 msgstr "Ovaj događaj je otkazan."
@@ -2399,7 +2397,7 @@ msgid "Invalid language."
 msgstr "Nevažeći jezik."
 
 #: includes/shared/languages.php:114
-#: includes/shared/presentation.php:133
+#: includes/shared/presentation.php:134
 #: templates/companies/company-profile.php:5
 #: templates/companies/company-profile.php:6
 #: templates/companies/company-setup.php:5
@@ -2419,34 +2417,34 @@ msgstr "Nevažeći naziv predloška."
 msgid "Template not found:"
 msgstr "Predložak nije pronađen:"
 
-#: includes/shared/presentation.php:172
+#: includes/shared/presentation.php:173
 msgid "TBA"
 msgstr "Naknadno"
 
-#: includes/shared/presentation.php:185
+#: includes/shared/presentation.php:186
 #: templates/registrations/event-registrations.php:10
 msgid "Approved"
 msgstr "Odobreno"
 
-#: includes/shared/presentation.php:187
+#: includes/shared/presentation.php:188
 #: templates/registrations/registered-companies.php:18
 #: templates/registrations/registered-companies.php:37
 msgid "Paused"
 msgstr "Pauzirano"
 
-#: includes/shared/presentation.php:188
+#: includes/shared/presentation.php:189
 msgid "Reactivated"
 msgstr "Ponovo aktivirano"
 
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:191
 msgid "Review reopened"
 msgstr "Pregled je ponovo otvoren"
 
-#: includes/shared/presentation.php:190
+#: includes/shared/presentation.php:191
 msgid "Text"
 msgstr "Tekst"
 
-#: includes/shared/presentation.php:191
+#: includes/shared/presentation.php:192
 msgid "Number"
 msgstr "Broj"
 
@@ -2454,20 +2452,20 @@ msgstr "Broj"
 msgid "Show"
 msgstr "Prikaži"
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:199
 msgid "Show password"
 msgstr "Prikaži lozinku"
 
-#: includes/shared/presentation.php:198
+#: includes/shared/presentation.php:199
 msgid "Hide password"
 msgstr "Sakrij lozinku"
 
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:200
 msgid "Selected company logo"
 msgstr "Odabrani logotip kompanije"
 
-#: includes/shared/presentation.php:199
-#: templates/meetings/request.php:8
+#: includes/shared/presentation.php:200
+#: templates/meetings/request.php:7
 msgid "Sarajevo"
 msgstr "Sarajevo"
 
@@ -2546,7 +2544,7 @@ msgid "Ends"
 msgstr "Završava"
 
 #: templates/admin/event-details.php:49
-#: templates/events/event-public.php:87
+#: templates/events/event-public.php:79
 msgid "Registration deadline"
 msgstr "Rok za prijavu"
 
@@ -2596,7 +2594,7 @@ msgstr "Mjesto održavanja, grad i država su obavezni osim za online događaje.
 #: templates/admin/event-details.php:99
 #: templates/admin/event-details.php:101
 #: templates/admin/event-workspace.php:6
-#: templates/events/event-public.php:90
+#: templates/events/event-public.php:82
 #: templates/meetings/admin-list.php:2
 msgid "B2B meetings"
 msgstr "B2B sastanci"
@@ -2639,7 +2637,7 @@ msgid "Manage historical registrations and registration fields"
 msgstr "Upravljaj ranijim prijavama i poljima za prijavu"
 
 #: templates/admin/event-workspace.php:4
-#: templates/events/event-public.php:93
+#: templates/events/event-public.php:85
 msgid "Edit event"
 msgstr "Uredi događaj"
 
@@ -2662,7 +2660,7 @@ msgid "Registration form"
 msgstr "Obrazac za prijavu"
 
 #: templates/admin/event-workspace.php:12
-#: templates/events/event-public.php:89
+#: templates/events/event-public.php:81
 msgid "Places"
 msgstr "Mjesta"
 
@@ -2776,8 +2774,6 @@ msgid "Back to home"
 msgstr "Nazad na početnu"
 
 #: templates/auth/layout.php:59
-#: templates/events/event-participants.php:13
-#: templates/events/event-public.php:31
 msgid "Breadcrumb"
 msgstr "Putanja stranice"
 
@@ -2866,6 +2862,7 @@ msgstr "Vrsta događaja"
 msgid "All types"
 msgstr "Sve vrste"
 
+#: includes/shared/presentation.php:209
 #: templates/events/event-list.php:42
 #: templates/events/participants.php:31
 msgid "Clear"
@@ -2880,7 +2877,7 @@ msgstr[1] "%s događaja"
 msgstr[2] "%s događaja"
 
 #: templates/events/event-list.php:60
-#: templates/events/event-public.php:61
+#: templates/events/event-public.php:53
 #: templates/registrations/my-registrations.php:26
 msgid "Location to be announced"
 msgstr "Lokacija će biti objavljena naknadno"
@@ -2905,43 +2902,41 @@ msgstr "Pokušajte odabrati drugu vrstu ili raspon datuma."
 msgid "New events appear here when they are published."
 msgstr "Novi događaji se ovdje pojavljuju nakon objavljivanja."
 
-#: templates/events/event-participants.php:19
-#: templates/events/event-participants.php:23
+#: templates/events/event-participants.php:13
 #: templates/events/participant-profile.php:13
-#: templates/meetings/request.php:7
 msgid "Participants"
 msgstr "Učesnici"
 
-#: templates/events/event-public.php:29
+#: templates/events/event-public.php:28
 msgctxt "meeting formats"
 msgid "and"
 msgstr "i"
 
-#: templates/events/event-public.php:65
+#: templates/events/event-public.php:57
 msgid "See participants"
 msgstr "Pogledaj učesnike"
 
-#: templates/events/event-public.php:71
+#: templates/events/event-public.php:63
 msgid "About this event"
 msgstr "O događaju"
 
-#: templates/events/event-public.php:72
+#: templates/events/event-public.php:64
 msgid "No event description provided."
 msgstr "Opis događaja nije unesen."
 
-#: templates/events/event-public.php:76
+#: templates/events/event-public.php:68
 msgid "Event registration"
 msgstr "Prijava na događaj"
 
-#: templates/events/event-public.php:87
+#: templates/events/event-public.php:79
 msgid "(passed)"
 msgstr "(istekao)"
 
-#: templates/events/event-public.php:88
+#: templates/events/event-public.php:80
 msgid "Format"
 msgstr "Format"
 
-#: templates/events/event-public.php:89
+#: templates/events/event-public.php:81
 #, php-format
 msgid "%s company"
 msgid_plural "%s companies"
@@ -2960,7 +2955,6 @@ msgstr "(otvara se u novoj kartici)"
 
 #: templates/events/participant-profile.php:27
 #: templates/events/participants.php:63
-#: templates/meetings/request.php:7
 msgid "Request a meeting"
 msgstr "Zatraži sastanak"
 
@@ -3306,105 +3300,105 @@ msgstr "Zatražite sastanak s liste učesnika događaja ili provjerite drugu kar
 msgid "Browse events"
 msgstr "Pregledaj događaje"
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:36
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:35
 msgid "In person · B2B area"
 msgstr "Uživo · B2B prostor"
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:27
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:26
 msgid "Choose a date and time"
 msgstr "Odaberite datum i vrijeme"
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:19
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:18
 msgid "Choose a time slot"
 msgstr "Odaberite termin"
 
-#: templates/meetings/request.php:8
-#: templates/meetings/request.php:23
+#: templates/meetings/request.php:7
+#: templates/meetings/request.php:22
 msgid "Free"
 msgstr "Slobodno"
 
-#: templates/meetings/request.php:8
+#: templates/meetings/request.php:7
 msgid "Selected"
 msgstr "Odabrano"
 
-#: templates/meetings/request.php:12
+#: templates/meetings/request.php:11
 msgid "Review meeting details"
 msgstr "Pregledaj podatke sastanka"
 
-#: templates/meetings/request.php:13
+#: templates/meetings/request.php:12
 #, php-format
 msgid "Request a meeting with %s"
 msgstr "Zatraži sastanak s kompanijom %s"
 
 #: templates/events/participants.php:61
-#: templates/meetings/request.php:13
+#: templates/meetings/request.php:12
 msgid "View profile"
 msgstr "Pogledaj profil"
 
-#: templates/meetings/request.php:14
+#: templates/meetings/request.php:13
 msgid "Meeting type"
 msgstr "Vrsta sastanka"
 
-#: templates/meetings/request.php:16
+#: templates/meetings/request.php:15
 msgid "At the B2B meeting area, in one of the event's time slots"
 msgstr "U prostoru za B2B sastanke, u jednom od termina događaja"
 
-#: templates/meetings/request.php:16
+#: templates/meetings/request.php:15
 msgid "Any future time; one of you adds the meeting link"
 msgstr "Bilo koji budući termin; neko od vas dodaje link sastanka"
 
-#: templates/meetings/request.php:20
+#: templates/meetings/request.php:19
 msgid "No free in-person slots remain. Check again later or choose online if available."
 msgstr "Nema slobodnih termina za sastanke uživo. Provjerite kasnije ili odaberite online ako je dostupno."
 
-#: templates/meetings/request.php:25
+#: templates/meetings/request.php:24
 msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
 msgstr "Prikazani su samo slobodni termini. Pozivi na čekanju ne rezervišu vrijeme. Vrijeme je u zoni Europe/Sarajevo."
 
-#: templates/meetings/request.php:29
+#: templates/meetings/request.php:28
 msgid "Start time"
 msgstr "Vrijeme početka"
 
-#: templates/meetings/request.php:30
+#: templates/meetings/request.php:29
 msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
 msgstr "Vrijeme Europe/Sarajevo (CET/CEST). Početak na puni sat ili pola sata, 08:00–20:00. Sastanak traje 30 minuta."
 
-#: templates/meetings/request.php:31
+#: templates/meetings/request.php:30
 msgid "(optional)"
 msgstr "(nije obavezno)"
 
-#: templates/meetings/request.php:33
+#: templates/meetings/request.php:32
 msgid "Meeting summary"
 msgstr "Sažetak sastanka"
 
-#: templates/meetings/request.php:34
+#: templates/meetings/request.php:33
 msgid "With"
 msgstr "S kompanijom"
 
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:36
 msgid "Duration"
 msgstr "Trajanje"
 
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:36
 msgid "30 minutes"
 msgstr "30 minuta"
 
-#: templates/meetings/request.php:38
+#: templates/meetings/request.php:37
 msgid "When"
 msgstr "Kada"
 
-#: templates/meetings/request.php:38
+#: templates/meetings/request.php:37
 msgid "Choose a time"
 msgstr "Odaberite vrijeme"
 
-#: templates/meetings/request.php:39
+#: templates/meetings/request.php:38
 msgid "Send invitation"
 msgstr "Pošalji poziv"
 
-#: templates/meetings/request.php:39
+#: templates/meetings/request.php:38
 #, php-format
 msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
 msgstr "%s može prihvatiti ili odbiti poziv do početka sastanka. Termin se rezerviše tek nakon prihvatanja."
@@ -3701,7 +3695,7 @@ msgid "View event: %s"
 msgstr "Pogledaj događaj: %s"
 
 #. translators: %s: event name, linked to the event page
-#: templates/events/event-participants.php:26
+#: templates/events/event-participants.php:16
 #, php-format
 msgid "Companies registered for %s"
 msgstr "Kompanije prijavljene na %s"
@@ -3783,3 +3777,47 @@ msgstr "Koristite poslovni email s kojim ste se registrovali."
 #, php-format
 msgid "Trouble logging in? Write to %s"
 msgstr "Imate problem s prijavom? Pišite na %s"
+
+#: includes/shared/presentation.php:202
+msgid "Any date"
+msgstr "Bilo koji datum"
+
+#: includes/shared/presentation.php:202
+msgid "This month"
+msgstr "Ovaj mjesec"
+
+#: includes/shared/presentation.php:203
+msgid "Next month"
+msgstr "Sljedeći mjesec"
+
+#: includes/shared/presentation.php:203
+msgid "Next 3 months"
+msgstr "Sljedeća 3 mjeseca"
+
+#: includes/shared/presentation.php:204
+msgid "Previous month"
+msgstr "Prethodni mjesec"
+
+#: includes/shared/presentation.php:204
+msgid "Following month"
+msgstr "Naredni mjesec"
+
+#. translators: %s: a date
+#: includes/shared/presentation.php:206
+#, php-format
+msgid "From %s"
+msgstr "Od %s"
+
+#. translators: %s: a date
+#: includes/shared/presentation.php:208
+#, php-format
+msgid "Until %s"
+msgstr "Do %s"
+
+#: includes/shared/presentation.php:209
+msgid "Clear dates"
+msgstr "Poništi datume"
+
+#: includes/shared/presentation.php:209
+msgid "Apply"
+msgstr "Primijeni"

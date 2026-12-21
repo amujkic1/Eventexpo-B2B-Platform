@@ -19,7 +19,7 @@ $page_link = static function ( $page ) use ( $p ) {
             <span class="ee-plist-search-field"><?php echo b2b_icon( 'search' ); ?><input type="search" name="participant_search" value="<?php echo esc_attr( $p['search'] ); ?>" placeholder="<?php echo esc_attr__( 'Search companies', 'eventexpo' ); ?>"></span>
         </label>
         <label class="ee-plist-industry"><span><?php echo esc_html__( 'Industry', 'eventexpo' ); ?></span>
-            <select name="participant_industry">
+            <select name="participant_industry" data-ee-select>
                 <option value=""><?php echo esc_html__( 'All industries', 'eventexpo' ); ?></option>
                 <?php foreach ( is_array( $p['industries'] ) ? $p['industries'] : array() as $term ) : ?>
                     <option value="<?php echo esc_attr( $term->term_id ); ?>" <?php selected( $p['industry'], $term->term_id ); ?>><?php echo esc_html( wp_specialchars_decode( b2b_term_name( $term ) ) ); ?></option>

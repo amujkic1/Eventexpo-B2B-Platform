@@ -22,14 +22,14 @@ $filtered = $filters['type'] || $filters['from'] || $filters['to'];
 <?php endif; ?>
 <form method="get" class="ee-event-filters ee-elist-filters" aria-label="<?php echo esc_attr__( 'Filter events', 'eventexpo' ); ?>">
     <label class="ee-elist-type"><span><?php echo esc_html__( 'Event type', 'eventexpo' ); ?></span>
-        <select name="event_type">
+        <select name="event_type" data-ee-select>
             <option value=""><?php echo esc_html__( 'All types', 'eventexpo' ); ?></option>
             <?php foreach ( is_array( $types ) ? $types : array() as $type ) : ?>
                 <option value="<?php echo esc_attr( $type->term_id ); ?>" <?php selected( $filters['type'], $type->term_id ); ?>><?php echo esc_html( b2b_term_name( $type ) ); ?></option>
             <?php endforeach; ?>
         </select>
     </label>
-    <fieldset class="ee-elist-range">
+    <fieldset class="ee-elist-range" data-ee-daterange>
         <legend><?php echo esc_html__( 'Start date', 'eventexpo' ); ?></legend>
         <div>
             <label><span class="screen-reader-text"><?php echo esc_html__( 'From', 'eventexpo' ); ?></span><input type="date" name="from" value="<?php echo esc_attr( $filters['from'] ); ?>"></label>

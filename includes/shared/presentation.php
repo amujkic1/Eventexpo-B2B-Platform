@@ -56,6 +56,7 @@ function b2b_enqueue_assets() {
     wp_enqueue_style( 'eventexpo-b2b', b2b_asset_url( 'css/ui.css' ), array(), filemtime( dirname( __DIR__, 2 ) . '/assets/css/ui.css' ) );
     wp_enqueue_style( 'eventexpo-global', b2b_asset_url( 'css/global.css' ), array( 'eventexpo-b2b' ), filemtime( dirname( __DIR__, 2 ) . '/assets/css/global.css' ) );
     wp_enqueue_script( 'eventexpo-b2b', b2b_asset_url( 'js/ui.js' ), array(), filemtime( dirname( __DIR__, 2 ) . '/assets/js/ui.js' ), true );
+    wp_enqueue_script( 'eventexpo-filters', b2b_asset_url( 'js/filters.js' ), array(), filemtime( dirname( __DIR__, 2 ) . '/assets/js/filters.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'b2b_enqueue_assets' );
 
@@ -197,7 +198,31 @@ function b2b_ui_language_attributes() {
     $labels = array(
         'showPassword' => __( 'Show password', 'eventexpo' ), 'hidePassword' => __( 'Hide password', 'eventexpo' ),
         'logo' => __( 'Selected company logo', 'eventexpo' ), 'timezone' => __( 'Sarajevo', 'eventexpo' ),
+        // Filter dropdown and start-date picker (assets/js/filters.js).
+        'anyDate' => __( 'Any date', 'eventexpo' ), 'thisMonth' => __( 'This month', 'eventexpo' ),
+        'nextMonth' => __( 'Next month', 'eventexpo' ), 'nextThreeMonths' => __( 'Next 3 months', 'eventexpo' ),
+        'previousMonthView' => __( 'Previous month', 'eventexpo' ), 'nextMonthView' => __( 'Following month', 'eventexpo' ),
+        /* translators: %s: a date */
+        'fromDate' => __( 'From %s', 'eventexpo' ),
+        /* translators: %s: a date */
+        'untilDate' => __( 'Until %s', 'eventexpo' ),
+        'clearDates' => __( 'Clear dates', 'eventexpo' ), 'clear' => __( 'Clear', 'eventexpo' ), 'apply' => __( 'Apply', 'eventexpo' ),
     );
+    // Browsers ship little or no Bosnian date data, so the picker takes WordPress's names (Monday first).
+    if ( 'bs_BA' === determine_locale() ) {
+        $names = array( array(), array(), array(), array() );
+        for ( $i = 0; $i < 12; $i++ ) {
+            $time = gmmktime( 12, 0, 0, $i + 1, 1, 2026 );
+            $names[0][] = mb_strtolower( b2b_local_date( 'F', $time, new DateTimeZone( 'UTC' ) ) );
+            $names[1][] = mb_strtolower( wp_date( 'M', $time, new DateTimeZone( 'UTC' ) ) );
+        }
+        for ( $i = 0; $i < 7; $i++ ) {
+            $time = gmmktime( 12, 0, 0, 1, 5 + $i, 2026 );
+            $names[2][] = mb_strtolower( wp_date( 'l', $time, new DateTimeZone( 'UTC' ) ) );
+            $names[3][] = mb_strtolower( wp_date( 'D', $time, new DateTimeZone( 'UTC' ) ) );
+        }
+        $labels['dateNames'] = implode( '|', array_map( function ( $list ) { return implode( ',', $list ); }, $names ) );
+    }
     $attributes = array();
     foreach ( $labels as $name => $label ) { $attributes[] = 'data-ee-' . strtolower( preg_replace( '/([A-Z])/', '-$1', $name ) ) . '="' . esc_attr( $label ) . '"'; }
     return implode( ' ', $attributes );
