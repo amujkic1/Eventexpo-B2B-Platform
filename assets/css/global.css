@@ -475,13 +475,14 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-auth-form .um .um-col-alt-b { padding-top: 20px; text-align: left !important; }
 .ee-app .ee-auth-form .um a.um-link-alt { color: var(--ee-primary) !important; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .ee-auth-form .um-toggle-password { display: none; }
-.ee-app .ee-auth-form .um input[data-key=user_password] { padding-right: 76px !important; }
+.ee-app .ee-auth-form .um input[data-key=user_password] { padding-right: 56px !important; }
+/* Eye icon button inside the password field, no background. */
 .ee-app .ee-password-toggle {
-  position: absolute; top: 0; right: 8px; min-width: 56px; height: 56px;
-  padding: 0 8px; border: 0; background: transparent; color: var(--ee-primary);
-  font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  position: absolute; top: 0; right: 4px; display: grid; place-items: center; width: 48px; height: 56px;
+  padding: 0; border: 0; background: transparent; color: var(--ee-muted); cursor: pointer;
 }
-.ee-app .ee-password-toggle:hover { color: var(--ee-primary-hover); }
+.ee-app .ee-password-toggle:hover { color: var(--ee-ink); }
+.ee-password-toggle .ee-icon { width: 20px; height: 20px; }
 @media (max-width: 900px) {
   .ee-auth-layout, .ee-view-login .ee-auth-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
@@ -787,4 +788,59 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-app .ee-plist { grid-template-columns: minmax(0, 1fr); }
   .ee-app .ee-participants-page h1 { font-size: 28px; }
   .ee-plist-card { padding: 20px; }
+}
+
+/* Login: one card on white, form beside the signup pitch; both buttons end on the same line. */
+.ee-view-login .ee-header { border-bottom: 1px solid var(--ee-line); }
+.ee-view-auth .ee-main.ee-login-main { max-width: 1088px; padding: 64px 24px 96px; }
+.ee-login-card {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); overflow: hidden;
+  background: #fff; border: 1px solid #efe7dc; border-radius: 20px; box-shadow: 0 16px 40px rgba(91, 66, 20, .07);
+}
+.ee-login-form, .ee-auth-aside.ee-login-aside { display: flex; flex-direction: column; gap: 24px; padding: 56px 52px 48px; }
+.ee-login-heading { display: grid; gap: 8px; }
+.ee-app .ee-login-heading h1, .ee-app .ee-login-aside h2 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; color: var(--ee-ink); }
+.ee-app .ee-login-form .ee-auth-intro { margin: 0; font-size: 16px; color: var(--ee-muted); }
+.ee-login-notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.55; }
+.ee-login-notice .ee-icon { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.ee-app .ee-login-notice p { margin: 0; }
+.ee-login-notice.is-info { background: #eaf6f3; color: #17483f; }
+.ee-login-notice.is-info .ee-icon { color: #17665a; }
+.ee-login-notice.is-error { background: var(--ee-danger-tint); color: var(--ee-danger); }
+.ee-login-form.ee-has-notice .um .um-notice.err { display: none; }
+.ee-login-form > .um, .ee-app .ee-login-form .um { flex: 1; display: flex; flex-direction: column; margin: 0 !important; }
+.ee-login-form .um .um-form, .ee-login-form .um form { flex: 1; display: flex; flex-direction: column; }
+.ee-login-form .um .um-row { margin: 0 0 20px !important; }
+.ee-login-form .um .um-col-1 { gap: 20px; }
+.ee-login-form .um .um-field-label { margin-bottom: 8px; }
+.ee-login-form .um .ee-login-password-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ee-login-form .um .ee-login-password-label .um-clear { display: none; }
+.ee-app .ee-login-form .um .ee-login-password-label a.um-link-alt { font-size: 14px; text-decoration: none; }
+.ee-app .ee-login-form .um .ee-login-password-label a.um-link-alt:hover { text-decoration: underline; }
+.ee-login-form .um .um-col-alt { flex: 1; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 20px; margin: 0; }
+.ee-login-form .um-col-alt > .um-left.um-half { margin-top: auto; }
+.ee-app .ee-login-form .um .um-button { width: 100%; min-width: 0 !important; min-height: 52px; font-size: 16px; font-weight: 500; }
+.ee-login-form .um .um-col-alt-b { padding-top: 16px; text-align: center !important; }
+.ee-auth-aside.ee-login-aside { border-radius: 0; background: #fbf6ee; border-left: 1px solid #f1e8da; }
+.ee-login-aside-text { display: grid; gap: 8px; }
+.ee-app .ee-login-aside p { font-size: 15px; line-height: 1.6; color: var(--ee-body); }
+.ee-login-steps { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: ee-login-step; }
+.ee-login-steps li { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; counter-increment: ee-login-step; }
+.ee-login-steps li::before {
+  content: counter(ee-login-step); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; box-sizing: border-box;
+  border: 1px solid #e2d3b8; border-radius: 50%; background: #fff; color: var(--ee-primary); font-size: 13px; font-weight: 600;
+}
+.ee-login-steps strong { font-size: 15px; font-weight: 600; color: var(--ee-ink); }
+.ee-login-steps span { font-size: 14px; line-height: 1.5; color: var(--ee-muted); }
+.ee-app .ee-login-aside .ee-login-register { justify-self: stretch; justify-content: center; gap: 8px; min-height: 52px; margin-top: auto; }
+.ee-login-register .ee-icon { width: 16px; height: 16px; }
+.ee-app .ee-login-help { margin: 24px 0 0; text-align: center; font-size: 14px; color: var(--ee-muted); }
+.ee-app .ee-login-help a { color: var(--ee-primary); font-weight: 500; }
+@media (max-width: 860px) {
+  .ee-login-card { grid-template-columns: minmax(0, 1fr); }
+  .ee-auth-aside.ee-login-aside { border-left: 0; border-top: 1px solid #f1e8da; }
+}
+@media (max-width: 560px) {
+  .ee-view-auth .ee-main.ee-login-main { padding: 32px 16px 64px; }
+  .ee-login-form, .ee-auth-aside.ee-login-aside { padding: 32px 24px; }
 }

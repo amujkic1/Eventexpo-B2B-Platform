@@ -195,7 +195,6 @@ function b2b_display_label( $value ) {
 
 function b2b_ui_language_attributes() {
     $labels = array(
-        'show' => __( 'Show', 'eventexpo' ), 'hide' => __( 'Hide', 'eventexpo' ),
         'showPassword' => __( 'Show password', 'eventexpo' ), 'hidePassword' => __( 'Hide password', 'eventexpo' ),
         'logo' => __( 'Selected company logo', 'eventexpo' ), 'timezone' => __( 'Sarajevo', 'eventexpo' ),
     );
