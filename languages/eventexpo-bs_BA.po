@@ -196,7 +196,7 @@ msgstr "Datum registracije:"
 #: includes/admin/overview.php:87
 #: includes/events/events.php:14
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:34
+#: templates/meetings/request.php:54
 msgid "Event"
 msgstr "Događaj"
 
@@ -712,7 +712,7 @@ msgid "Next events"
 msgstr "Naredni događaji"
 
 #: includes/admin/overview.php:87
-#: templates/meetings/request.php:27
+#: templates/meetings/request.php:42
 #: templates/registrations/event-registrations.php:14
 msgid "Date"
 msgstr "Datum"
@@ -1287,9 +1287,7 @@ msgstr "Status događaja"
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:14
-#: templates/meetings/request.php:35
+#: templates/meetings/request.php:12
 #: templates/meetings/row.php:10
 msgid "Online"
 msgstr "Online"
@@ -1329,7 +1327,7 @@ msgstr "Učesnici su prikazani kompanijama prijavljenim na ovaj događaj."
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:14
+#: templates/meetings/request.php:11
 #: templates/meetings/row.php:10
 msgid "In person"
 msgstr "Uživo"
@@ -1650,7 +1648,6 @@ msgstr "Ostavite naslov prazan da sakrijete karticu."
 #: includes/meetings/meeting-admin.php:38
 #: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
-#: templates/meetings/request.php:35
 msgid "Type"
 msgstr "Vrsta"
 
@@ -1769,7 +1766,7 @@ msgid "Place or link"
 msgstr "Mjesto ili link"
 
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:30
+#: templates/meetings/request.php:46
 msgid "Message"
 msgstr "Poruka"
 
@@ -2464,7 +2461,6 @@ msgid "Selected company logo"
 msgstr "Odabrani logotip kompanije"
 
 #: includes/shared/presentation.php:200
-#: templates/meetings/request.php:7
 msgid "Sarajevo"
 msgstr "Sarajevo"
 
@@ -2920,6 +2916,7 @@ msgid "(passed)"
 msgstr "(istekao)"
 
 #: templates/events/event-public.php:80
+#: templates/meetings/request.php:55
 msgid "Format"
 msgstr "Format"
 
@@ -3287,108 +3284,50 @@ msgstr "Zatražite sastanak s liste učesnika događaja ili provjerite drugu kar
 msgid "Browse events"
 msgstr "Pregledaj događaje"
 
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:35
-msgid "In person · B2B area"
-msgstr "Uživo · B2B prostor"
-
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:26
+#: templates/meetings/request.php:41
 msgid "Choose a date and time"
 msgstr "Odaberite datum i vrijeme"
 
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:18
+#: templates/meetings/request.php:33
 msgid "Choose a time slot"
 msgstr "Odaberite termin"
 
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:22
-msgid "Free"
-msgstr "Slobodno"
-
-#: templates/meetings/request.php:7
-msgid "Selected"
-msgstr "Odabrano"
-
-#: templates/meetings/request.php:11
+#: templates/meetings/request.php:19
 msgid "Review meeting details"
 msgstr "Pregledaj podatke sastanka"
 
-#: templates/meetings/request.php:12
-#, php-format
-msgid "Request a meeting with %s"
-msgstr "Zatraži sastanak s kompanijom %s"
-
 #: templates/events/participants.php:61
-#: templates/meetings/request.php:12
+#: templates/meetings/request.php:25
 msgid "View profile"
 msgstr "Pogledaj profil"
 
-#: templates/meetings/request.php:13
+#: templates/meetings/request.php:28
 msgid "Meeting type"
 msgstr "Vrsta sastanka"
 
-#: templates/meetings/request.php:15
-msgid "At the B2B meeting area, in one of the event's time slots"
-msgstr "U prostoru za B2B sastanke, u jednom od termina događaja"
-
-#: templates/meetings/request.php:15
-msgid "Any future time; one of you adds the meeting link"
-msgstr "Bilo koji budući termin; neko od vas dodaje link sastanka"
-
-#: templates/meetings/request.php:19
+#: templates/meetings/request.php:34
 msgid "No free in-person slots remain. Check again later or choose online if available."
 msgstr "Nema slobodnih termina za sastanke uživo. Provjerite kasnije ili odaberite online ako je dostupno."
 
-#: templates/meetings/request.php:24
-msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
-msgstr "Prikazani su samo slobodni termini. Pozivi na čekanju ne rezervišu vrijeme. Vrijeme je u zoni Europe/Sarajevo."
-
-#: templates/meetings/request.php:28
+#: templates/meetings/request.php:43
 msgid "Start time"
 msgstr "Vrijeme početka"
 
-#: templates/meetings/request.php:29
-msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
-msgstr "Vrijeme Europe/Sarajevo (CET/CEST). Početak na puni sat ili pola sata, 08:00–20:00. Sastanak traje 30 minuta."
-
-#: templates/meetings/request.php:30
+#: templates/meetings/request.php:46
 msgid "(optional)"
 msgstr "(nije obavezno)"
 
-#: templates/meetings/request.php:32
+#: templates/meetings/request.php:51
 msgid "Meeting summary"
 msgstr "Sažetak sastanka"
 
-#: templates/meetings/request.php:33
+#: templates/meetings/request.php:52
 msgid "With"
 msgstr "S kompanijom"
 
-#: templates/meetings/request.php:36
-msgid "Duration"
-msgstr "Trajanje"
-
-#: templates/meetings/request.php:36
-msgid "30 minutes"
-msgstr "30 minuta"
-
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:56
 msgid "When"
 msgstr "Kada"
-
-#: templates/meetings/request.php:37
-msgid "Choose a time"
-msgstr "Odaberite vrijeme"
-
-#: templates/meetings/request.php:38
-msgid "Send invitation"
-msgstr "Pošalji poziv"
-
-#: templates/meetings/request.php:38
-#, php-format
-msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
-msgstr "%s može prihvatiti ili odbiti poziv do početka sastanka. Termin se rezerviše tek nakon prihvatanja."
 
 #: templates/meetings/row.php:8
 msgid "Former participant"
@@ -3638,6 +3577,7 @@ msgid "Start date"
 msgstr "Datum početka"
 
 #: templates/events/event-list.php:35
+#: templates/meetings/request.php:53
 msgid "From"
 msgstr "Od"
 
@@ -3828,3 +3768,65 @@ msgstr "Za izmjenu kontaktirajte EventExpo."
 #: templates/companies/company-profile.php:65
 msgid "Preferences"
 msgstr "Postavke"
+
+#: templates/meetings/request.php:11
+msgid "At the event's B2B meeting area"
+msgstr "U B2B zoni za sastanke na događaju"
+
+#: templates/meetings/request.php:11
+msgid "In person · B2B meeting area · 30 min"
+msgstr "Uživo · B2B zona za sastanke · 30 min"
+
+#: templates/meetings/request.php:12
+msgid "Video call; one of you adds the link"
+msgstr "Video poziv; jedna strana dodaje link"
+
+#: templates/meetings/request.php:12
+msgid "Online · video call · 30 min"
+msgstr "Online · video poziv · 30 min"
+
+#: templates/meetings/request.php:15
+msgid "Sarajevo time"
+msgstr "sarajevsko vrijeme"
+
+#: templates/meetings/request.php:15
+#: templates/meetings/request.php:56
+msgid "Not chosen yet"
+msgstr "Još nije odabrano"
+
+#: templates/meetings/request.php:15
+msgid "Choose a time slot to continue"
+msgstr "Odaberite termin za nastavak"
+
+#: templates/meetings/request.php:15
+msgid "Choose a date to continue"
+msgstr "Odaberite datum za nastavak"
+
+#: templates/meetings/request.php:23
+msgid "Request a meeting with"
+msgstr "Zatražite sastanak s kompanijom"
+
+#: templates/meetings/request.php:36
+#, php-format
+msgid "Sarajevo time (%s)"
+msgstr "sarajevsko vrijeme (%s)"
+
+#: templates/meetings/request.php:39
+msgid "Only open slots are shown. The time is reserved only once they accept."
+msgstr "Prikazani su samo slobodni termini. Termin se rezerviše tek kada prihvate."
+
+#: templates/meetings/request.php:44
+msgid "Sarajevo time, on the hour or half hour between 08:00 and 20:00. The meeting lasts 30 minutes."
+msgstr "Sarajevsko vrijeme, na puni sat ili pola sata između 08:00 i 20:00. Sastanak traje 30 minuta."
+
+#: templates/meetings/request.php:47
+msgid "Introduce your company and say what you would like to discuss."
+msgstr "Predstavite svoju kompaniju i navedite o čemu biste željeli razgovarati."
+
+#: templates/meetings/request.php:57
+msgid "Send meeting request"
+msgstr "Pošalji zahtjev za sastanak"
+
+#: templates/meetings/request.php:58
+msgid "They can accept or decline until the meeting starts. We will email you if they accept, and you can follow the status in My meetings."
+msgstr "Mogu prihvatiti ili odbiti do početka sastanka. Poslat ćemo vam email ako prihvate, a status možete pratiti u Mojim sastancima."

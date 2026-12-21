@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T18:27:53+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:48:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -197,7 +197,7 @@ msgstr ""
 #: includes/admin/overview.php:87
 #: includes/events/events.php:14
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:34
+#: templates/meetings/request.php:54
 msgid "Event"
 msgstr ""
 
@@ -710,7 +710,7 @@ msgid "Next events"
 msgstr ""
 
 #: includes/admin/overview.php:87
-#: templates/meetings/request.php:27
+#: templates/meetings/request.php:42
 #: templates/registrations/event-registrations.php:14
 msgid "Date"
 msgstr ""
@@ -1274,9 +1274,7 @@ msgstr ""
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:14
-#: templates/meetings/request.php:35
+#: templates/meetings/request.php:12
 #: templates/meetings/row.php:10
 msgid "Online"
 msgstr ""
@@ -1316,7 +1314,7 @@ msgstr ""
 #: templates/meetings/admin-list.php:8
 #: templates/meetings/admin-list.php:16
 #: templates/meetings/calendar.php:21
-#: templates/meetings/request.php:14
+#: templates/meetings/request.php:11
 #: templates/meetings/row.php:10
 msgid "In person"
 msgstr ""
@@ -1637,7 +1635,6 @@ msgstr ""
 #: includes/meetings/meeting-admin.php:38
 #: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
-#: templates/meetings/request.php:35
 msgid "Type"
 msgstr ""
 
@@ -1756,7 +1753,7 @@ msgid "Place or link"
 msgstr ""
 
 #: includes/meetings/meeting-admin.php:38
-#: templates/meetings/request.php:30
+#: templates/meetings/request.php:46
 msgid "Message"
 msgstr ""
 
@@ -2422,7 +2419,6 @@ msgid "Selected company logo"
 msgstr ""
 
 #: includes/shared/presentation.php:200
-#: templates/meetings/request.php:7
 msgid "Sarajevo"
 msgstr ""
 
@@ -2950,6 +2946,7 @@ msgid "Start date"
 msgstr ""
 
 #: templates/events/event-list.php:35
+#: templates/meetings/request.php:53
 msgid "From"
 msgstr ""
 
@@ -3031,6 +3028,7 @@ msgid "(passed)"
 msgstr ""
 
 #: templates/events/event-public.php:80
+#: templates/meetings/request.php:55
 msgid "Format"
 msgstr ""
 
@@ -3096,7 +3094,7 @@ msgid "View your profile"
 msgstr ""
 
 #: templates/events/participants.php:61
-#: templates/meetings/request.php:12
+#: templates/meetings/request.php:25
 msgid "View profile"
 msgstr ""
 
@@ -3441,102 +3439,106 @@ msgstr ""
 msgid "Browse events"
 msgstr ""
 
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:35
-msgid "In person · B2B area"
-msgstr ""
-
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:26
-msgid "Choose a date and time"
-msgstr ""
-
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:18
-msgid "Choose a time slot"
-msgstr ""
-
-#: templates/meetings/request.php:7
-#: templates/meetings/request.php:22
-msgid "Free"
-msgstr ""
-
-#: templates/meetings/request.php:7
-msgid "Selected"
+#: templates/meetings/request.php:11
+msgid "At the event's B2B meeting area"
 msgstr ""
 
 #: templates/meetings/request.php:11
-msgid "Review meeting details"
+msgid "In person · B2B meeting area · 30 min"
 msgstr ""
 
 #: templates/meetings/request.php:12
-#, php-format
-msgid "Request a meeting with %s"
+msgid "Video call; one of you adds the link"
 msgstr ""
 
-#: templates/meetings/request.php:13
-msgid "Meeting type"
-msgstr ""
-
-#: templates/meetings/request.php:15
-msgid "At the B2B meeting area, in one of the event's time slots"
+#: templates/meetings/request.php:12
+msgid "Online · video call · 30 min"
 msgstr ""
 
 #: templates/meetings/request.php:15
-msgid "Any future time; one of you adds the meeting link"
+msgid "Sarajevo time"
+msgstr ""
+
+#: templates/meetings/request.php:15
+#: templates/meetings/request.php:56
+msgid "Not chosen yet"
+msgstr ""
+
+#: templates/meetings/request.php:15
+msgid "Choose a time slot to continue"
+msgstr ""
+
+#: templates/meetings/request.php:15
+msgid "Choose a date to continue"
 msgstr ""
 
 #: templates/meetings/request.php:19
-msgid "No free in-person slots remain. Check again later or choose online if available."
+msgid "Review meeting details"
 msgstr ""
 
-#: templates/meetings/request.php:24
-msgid "Only free slots are shown. Pending invitations do not reserve time. Times use Europe/Sarajevo."
+#: templates/meetings/request.php:23
+msgid "Request a meeting with"
 msgstr ""
 
 #: templates/meetings/request.php:28
-msgid "Start time"
-msgstr ""
-
-#: templates/meetings/request.php:29
-msgid "Europe/Sarajevo time (CET/CEST). Start times on the hour or half hour, 08:00–20:00. The meeting lasts 30 minutes."
-msgstr ""
-
-#: templates/meetings/request.php:30
-msgid "(optional)"
-msgstr ""
-
-#: templates/meetings/request.php:32
-msgid "Meeting summary"
+msgid "Meeting type"
 msgstr ""
 
 #: templates/meetings/request.php:33
+msgid "Choose a time slot"
+msgstr ""
+
+#: templates/meetings/request.php:34
+msgid "No free in-person slots remain. Check again later or choose online if available."
+msgstr ""
+
+#: templates/meetings/request.php:36
+#, php-format
+msgid "Sarajevo time (%s)"
+msgstr ""
+
+#: templates/meetings/request.php:39
+msgid "Only open slots are shown. The time is reserved only once they accept."
+msgstr ""
+
+#: templates/meetings/request.php:41
+msgid "Choose a date and time"
+msgstr ""
+
+#: templates/meetings/request.php:43
+msgid "Start time"
+msgstr ""
+
+#: templates/meetings/request.php:44
+msgid "Sarajevo time, on the hour or half hour between 08:00 and 20:00. The meeting lasts 30 minutes."
+msgstr ""
+
+#: templates/meetings/request.php:46
+msgid "(optional)"
+msgstr ""
+
+#: templates/meetings/request.php:47
+msgid "Introduce your company and say what you would like to discuss."
+msgstr ""
+
+#: templates/meetings/request.php:51
+msgid "Meeting summary"
+msgstr ""
+
+#: templates/meetings/request.php:52
 msgid "With"
 msgstr ""
 
-#: templates/meetings/request.php:36
-msgid "Duration"
-msgstr ""
-
-#: templates/meetings/request.php:36
-msgid "30 minutes"
-msgstr ""
-
-#: templates/meetings/request.php:37
+#: templates/meetings/request.php:56
 msgid "When"
 msgstr ""
 
-#: templates/meetings/request.php:37
-msgid "Choose a time"
+#: templates/meetings/request.php:57
+msgid "Send meeting request"
 msgstr ""
 
-#: templates/meetings/request.php:38
-msgid "Send invitation"
-msgstr ""
-
-#: templates/meetings/request.php:38
-#, php-format
-msgid "%s can accept or decline until the meeting starts. The time is held only once they accept."
+#: templates/meetings/request.php:58
+msgid "They can accept or decline until the meeting starts. We will email you if they accept, and you can follow the status in My meetings."
 msgstr ""
 
 #: templates/meetings/row.php:8
