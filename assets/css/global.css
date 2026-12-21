@@ -827,3 +827,96 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-view-auth .ee-main.ee-login-main { padding: 32px 16px 64px; }
   .ee-login-form, .ee-auth-aside.ee-login-aside { padding: 32px 24px; }
 }
+
+/* Filter controls (assets/js/filters.js): styled dropdown and start-date range picker. */
+.ee-select [hidden], .ee-range [hidden] { display: none !important; }
+.ee-select { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ee-select > span:first-child { font-size: 13px; font-weight: 500; color: var(--ee-body); }
+.ee-app .ee-select-button, .ee-app .ee-range-button {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid var(--ee-line-strong); border-radius: 10px; background: #fff; color: var(--ee-ink);
+  font: inherit; font-size: 15px; font-weight: 400; text-align: left; cursor: pointer; min-width: 0;
+}
+.ee-app .ee-select-button:hover, .ee-app .ee-range-button:hover { border-color: #a89c86; }
+.ee-select.is-open .ee-select-button, .ee-range-field.is-open .ee-range-button,
+.ee-app .ee-select-button:focus-visible, .ee-app .ee-range-button:focus-visible {
+  outline: 0; border-color: var(--ee-primary); box-shadow: 0 0 0 3px rgba(184, 142, 47, .18);
+}
+.ee-select-value, .ee-range-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ee-select-button .ee-icon { flex: none; width: 18px; height: 18px; color: var(--ee-muted); transition: transform .15s; }
+.ee-select.is-open .ee-select-button .ee-icon { transform: rotate(180deg); }
+.ee-select-list, .ee-range-panel {
+  position: absolute; top: calc(100% + 8px); z-index: 20; box-sizing: border-box;
+  background: #fff; border: 1px solid #eae4da; border-radius: 14px; box-shadow: 0 18px 40px rgba(42, 33, 16, .14);
+}
+.ee-app .ee-select-list { left: 0; right: 0; max-height: 320px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; }
+/* Focus is shown on the active option, not around the list. */
+.ee-app .ee-select-list:focus, .ee-app .ee-select-list:focus-visible { outline: none; }
+.ee-select-list [role="option"] {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 12px;
+  border-radius: 8px; color: var(--ee-ink); font-size: 15px; cursor: pointer;
+}
+.ee-select-list [role="option"].is-active { background: #f9f1e7; }
+.ee-select-list [role="option"][aria-selected="true"] { font-weight: 600; }
+.ee-select-list [role="option"] .ee-icon { flex: none; width: 16px; height: 16px; color: var(--ee-primary); stroke-width: 2.2; visibility: hidden; }
+.ee-select-list [role="option"][aria-selected="true"] .ee-icon { visibility: visible; }
+
+.ee-elist-range.ee-range { position: relative; }
+.ee-elist-range > .ee-range-field, .ee-range-field { position: relative; display: block; }
+.ee-range-button .ee-icon { flex: none; width: 18px; height: 18px; color: var(--ee-primary); }
+.ee-range-field:not(.has-value) .ee-range-value { color: var(--ee-muted); }
+.ee-range-field.has-value .ee-range-button { padding-right: 44px; }
+.ee-app .ee-range-clear {
+  position: absolute; top: 50%; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  transform: translateY(-50%); border: 0; border-radius: 8px; background: transparent; color: var(--ee-muted); cursor: pointer;
+}
+.ee-app .ee-range-clear:hover { color: var(--ee-ink); background: #f6f2ec; }
+.ee-range-clear .ee-icon { width: 16px; height: 16px; }
+.ee-elist-range > .ee-range-panel, .ee-range-panel { right: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: stretch; gap: 0; width: 760px; max-width: calc(100vw - 32px); color: var(--ee-ink); }
+.ee-range-presets { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 16px 12px; border-right: 1px solid #f1ece3; }
+.ee-app .ee-range-presets button {
+  padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ee-ink);
+  font: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer;
+}
+.ee-app .ee-range-presets button:hover { background: #f9f1e7; }
+.ee-range-main { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 16px; min-width: 0; }
+.ee-range-months { position: relative; }
+.ee-app .ee-range-nav {
+  position: absolute; top: -6px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid #eae4da; border-radius: 10px; background: #fff; color: var(--ee-ink); cursor: pointer;
+}
+.ee-range-nav.is-prev { left: 0; }
+.ee-range-nav.is-next { right: 0; }
+.ee-app .ee-range-nav:hover { border-color: var(--ee-primary); }
+.ee-range-nav .ee-icon { width: 18px; height: 18px; }
+.ee-range-grids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.ee-range-grids:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.ee-app .ee-range-title { margin: 0 0 12px; text-align: center; font-size: 15px; font-weight: 600; color: var(--ee-ink); text-transform: capitalize; line-height: 24px; }
+.ee-range-grid { display: grid; row-gap: 2px; }
+.ee-range-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.ee-range-row.is-head span { padding: 6px 0; text-align: center; font-size: 12px; font-weight: 600; color: #8a8a8a; text-transform: capitalize; }
+.ee-range-row [role="gridcell"] { display: flex; justify-content: center; padding: 2px 0; }
+.ee-range-row .is-in-range, .ee-range-row .is-start, .ee-range-row .is-end { background: #f6eedf; }
+.ee-range-row .is-start { border-radius: 999px 0 0 999px; }
+.ee-range-row .is-end { border-radius: 0 999px 999px 0; }
+.ee-app .ee-range-day {
+  width: 38px; height: 38px; padding: 0; border: 0; border-radius: 999px; background: transparent;
+  color: var(--ee-ink); font: inherit; font-size: 14px; font-weight: 400; cursor: pointer;
+}
+.ee-app .ee-range-day:hover { box-shadow: inset 0 0 0 1px var(--ee-primary); }
+.ee-app .ee-range-day:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ee-app .ee-range-day.is-today { font-weight: 600; box-shadow: inset 0 0 0 1px #c9b48a; }
+.ee-app .ee-range-day.is-selected { background: var(--ee-primary); color: #fff; font-weight: 600; box-shadow: none; }
+.ee-range-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid #f1ece3; }
+.ee-range-summary { font-size: 14px; color: var(--ee-muted); }
+.ee-range-actions { display: flex; gap: 10px; }
+.ee-app .ee-range-reset { height: 40px; padding: 0 16px; border: 0; background: transparent; color: var(--ee-body); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.ee-app .ee-range-reset:hover { color: var(--ee-ink); text-decoration: underline; }
+.ee-app .ee-range-apply { min-height: 40px; height: 40px; padding: 0 20px; border-radius: 12px; font-size: 14px; }
+@media (max-width: 760px) {
+  .ee-elist-range > .ee-range-panel, .ee-range-panel { left: 0; right: auto; grid-template-columns: minmax(0, 1fr); width: auto; max-width: none; min-width: 100%; }
+  .ee-range-presets { flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 12px 12px 0; border-right: 0; }
+  .ee-app .ee-range-presets button { padding: 6px 10px; border: 1px solid #eae4da; border-radius: 999px; font-size: 13px; }
+  .ee-range-main { padding: 16px 12px 12px; }
+  .ee-app .ee-range-day { width: 36px; height: 36px; }
+}
