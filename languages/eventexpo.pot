@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T18:10:26+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:27:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -43,7 +43,7 @@ msgstr ""
 #: includes/auth/company-auth.php:50
 #: includes/companies/companies.php:61
 #: includes/registrations/registration-admin.php:73
-#: templates/companies/company-profile.php:18
+#: templates/companies/company-profile.php:38
 #: templates/events/participants.php:21
 msgid "Industry"
 msgstr ""
@@ -55,7 +55,7 @@ msgstr ""
 #: includes/auth/company-auth.php:52
 #: includes/registrations/registration-admin.php:73
 #: templates/admin/event-details.php:91
-#: templates/companies/company-profile.php:23
+#: templates/companies/company-profile.php:49
 msgid "Country"
 msgstr ""
 
@@ -85,7 +85,6 @@ msgstr ""
 #: includes/shared/languages.php:113
 #: includes/shared/presentation.php:132
 #: templates/admin/event-workspace.php:4
-#: templates/companies/company-profile.php:5
 #: templates/events/event-list.php:18
 #: templates/landing/landing.php:24
 #: templates/landing/landing.php:207
@@ -123,18 +122,18 @@ msgstr ""
 
 #: includes/admin/companies-admin.php:103
 #: includes/landing/landing-admin.php:155
-#: templates/companies/company-profile.php:16
+#: templates/companies/company-profile.php:40
 msgid "Description"
 msgstr ""
 
 #: includes/admin/companies-admin.php:105
-#: templates/companies/company-profile.php:20
+#: templates/companies/company-profile.php:42
 #: templates/events/participant-profile.php:35
 msgid "Business activities"
 msgstr ""
 
 #: includes/admin/companies-admin.php:105
-#: templates/companies/company-profile.php:17
+#: templates/companies/company-profile.php:41
 #: templates/events/participant-profile.php:32
 msgid "Products and services"
 msgstr ""
@@ -144,20 +143,20 @@ msgstr ""
 #: includes/auth/company-auth.php:148
 #: includes/registrations/registration-admin.php:73
 #: templates/admin/event-details.php:86
-#: templates/companies/company-profile.php:23
+#: templates/companies/company-profile.php:49
 msgid "City"
 msgstr ""
 
 #: includes/admin/companies-admin.php:106
 #: includes/landing/landing-admin.php:168
 #: includes/landing/landing-admin.php:169
-#: templates/companies/company-profile.php:23
+#: templates/companies/company-profile.php:49
 #: templates/landing/landing.php:28
 msgid "Address"
 msgstr ""
 
 #: includes/admin/companies-admin.php:107
-#: templates/companies/company-profile.php:19
+#: templates/companies/company-profile.php:39
 msgid "Website"
 msgstr ""
 
@@ -173,7 +172,7 @@ msgstr ""
 #: includes/admin/companies-admin.php:107
 #: includes/landing/landing-admin.php:170
 #: includes/registrations/registration-admin.php:74
-#: templates/companies/company-profile.php:30
+#: templates/companies/company-profile.php:60
 #: templates/landing/landing.php:29
 #: templates/registrations/registered-companies.php:29
 msgid "Phone"
@@ -181,7 +180,7 @@ msgstr ""
 
 #: includes/admin/companies-admin.php:108
 #: includes/registrations/registration-admin.php:73
-#: templates/companies/company-profile.php:15
+#: templates/companies/company-profile.php:37
 msgid "Company ID / tax number"
 msgstr ""
 
@@ -318,7 +317,7 @@ msgstr ""
 
 #: includes/admin/companies-admin.php:186
 #: includes/admin/company-review.php:52
-#: templates/companies/company-profile.php:35
+#: templates/companies/company-profile.php:72
 msgid "Cancel"
 msgstr ""
 
@@ -907,7 +906,7 @@ msgstr ""
 
 #: includes/auth/company-auth.php:47
 #: includes/auth/company-auth.php:148
-#: templates/companies/company-profile.php:14
+#: templates/companies/company-profile.php:36
 #: templates/events/participants.php:18
 msgid "Company name"
 msgstr ""
@@ -921,7 +920,7 @@ msgid "Your company registration or tax number. One account is allowed per compa
 msgstr ""
 
 #: includes/auth/company-auth.php:51
-#: templates/companies/company-profile.php:18
+#: templates/companies/company-profile.php:38
 msgid "Select industry"
 msgstr ""
 
@@ -968,7 +967,7 @@ msgid "I accept the terms of use and privacy policy"
 msgstr ""
 
 #: includes/auth/company-auth.php:71
-#: templates/companies/company-profile.php:13
+#: templates/companies/company-profile.php:34
 msgid "Company information"
 msgstr ""
 
@@ -1101,6 +1100,7 @@ msgstr ""
 
 #: includes/auth/language-integration.php:47
 #: includes/landing/landing-admin.php:166
+#: templates/companies/company-profile.php:57
 #: templates/landing/landing.php:26
 msgid "Contact"
 msgstr ""
@@ -2360,8 +2360,7 @@ msgstr ""
 
 #: includes/shared/languages.php:114
 #: includes/shared/presentation.php:134
-#: templates/companies/company-profile.php:5
-#: templates/companies/company-profile.php:6
+#: templates/companies/company-profile.php:12
 #: templates/companies/company-setup.php:5
 #: templates/shared.php:29
 msgid "My company"
@@ -2872,40 +2871,44 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: templates/companies/company-profile.php:10
+#: templates/companies/company-profile.php:17
+msgid "Company logo"
+msgstr ""
+
+#: templates/companies/company-profile.php:27
+msgid "Upload logo"
+msgstr ""
+
+#: templates/companies/company-profile.php:29
+msgid "Square image, PNG or JPG"
+msgstr ""
+
+#: templates/companies/company-profile.php:37
+msgid "Contact EventExpo to change it."
+msgstr ""
+
+#: templates/companies/company-profile.php:42
+msgid "For example: furniture production, export, contract manufacturing."
+msgstr ""
+
+#: templates/companies/company-profile.php:47
+msgid "Location"
+msgstr ""
+
+#: templates/companies/company-profile.php:59
+msgid "Company email"
+msgstr ""
+
+#: templates/companies/company-profile.php:65
+msgid "Preferences"
+msgstr ""
+
+#: templates/companies/company-profile.php:67
 #: templates/shared/language-switcher.php:4
 msgid "Language"
 msgstr ""
 
-#: templates/companies/company-profile.php:15
-msgid "Contact EventExpo to change your company ID."
-msgstr ""
-
-#: templates/companies/company-profile.php:20
-msgid "For example: furniture production, export, contract manufacturing."
-msgstr ""
-
-#: templates/companies/company-profile.php:22
-msgid "Location"
-msgstr ""
-
-#: templates/companies/company-profile.php:28
-msgid "Contact information"
-msgstr ""
-
-#: templates/companies/company-profile.php:29
-msgid "Company email"
-msgstr ""
-
-#: templates/companies/company-profile.php:33
-msgid "Company logo"
-msgstr ""
-
-#: templates/companies/company-profile.php:33
-msgid "Logo image"
-msgstr ""
-
-#: templates/companies/company-profile.php:35
+#: templates/companies/company-profile.php:73
 msgid "Save changes"
 msgstr ""
 

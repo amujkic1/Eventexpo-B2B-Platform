@@ -933,3 +933,52 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-app .ee-meeting-request :is(.ee-select-button, .ee-range-button) { height: 54px; padding: 0 16px; }
 .ee-app .ee-form .ee-select-button { height: 44px; padding: 0 12px; font-size: 14px; border-radius: var(--ee-radius); }
 .ee-app .ee-range-nav:disabled { opacity: .4; cursor: default; border-color: #eae4da; }
+
+/* My company (templates/companies/company-profile.php): logo card, titled sections, sticky save bar. */
+.ee-main:has(.ee-company-form) { padding-bottom: 0; }
+.ee-view-company .ee-page-heading { margin-bottom: 28px; }
+.ee-app .ee-view-company .ee-page-heading h1, .ee-view-company .ee-page-heading h1 { font-size: 36px; }
+.ee-company-form { display: block; }
+.ee-company-id { display: flex; align-items: center; gap: 24px; padding: 24px 28px; margin-bottom: 12px; border: 1px solid #efe7dc; border-radius: 16px; background: #fbf6ee; }
+.ee-company-id .ee-logo-large { flex: none; width: 88px; height: 88px; border: 1px solid #e8dcc6; border-radius: 16px; background: #fff; color: var(--ee-primary); font-size: 28px; font-weight: 600; overflow: hidden; }
+.ee-company-id-text { min-width: 0; }
+.ee-app .ee-company-id-name { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ee-ink); overflow-wrap: anywhere; }
+.ee-app .ee-company-id-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 0; font-size: 14px; color: var(--ee-muted); }
+.ee-company-id-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.ee-company-id-meta .ee-icon { width: 15px; height: 15px; }
+.ee-company-id-upload { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; }
+.ee-app .ee-company-id-upload .ee-button { gap: 8px; height: 44px; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #fff; font-size: 14px; cursor: pointer; }
+.ee-company-id-upload .ee-icon { width: 16px; height: 16px; }
+/* The file input stays in the form and keyboard-reachable; the label is its visible button. */
+.ee-app .ee-company-id-upload input[type=file] { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.ee-company-id-upload:has(input:focus-visible) .ee-button { outline: 2px solid var(--ee-primary); outline-offset: 2px; }
+.ee-company-id-upload small { font-size: 12px; color: var(--ee-muted); }
+.ee-company-section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding: 36px 0; border-top: 1px solid #f1ece3; }
+.ee-company-id + .ee-company-section { border-top: 0; }
+.ee-app .ee-company-section h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ee-ink); }
+.ee-company-section .ee-fields { gap: 22px 20px; }
+.ee-company-form .ee-field { gap: 8px; }
+.ee-company-form .ee-field > label { font-size: 14px; font-weight: 500; color: var(--ee-ink); }
+.ee-company-form .ee-required { color: var(--ee-danger); }
+.ee-app .ee-company-form :is(input:not([type=file]), textarea) { box-sizing: border-box; width: 100%; border: 1px solid var(--ee-line-strong); border-radius: 10px; font-size: 15px; color: var(--ee-ink); background: #fff; }
+.ee-app .ee-company-form input:not([type=file]) { height: 48px; padding: 0 14px; }
+.ee-app .ee-company-form textarea { padding: 12px 14px; line-height: 1.6; resize: vertical; }
+.ee-app .ee-company-form input[readonly] { background: #f7f5f1; color: var(--ee-muted); }
+.ee-app .ee-company-form .ee-select-button { height: 48px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
+.ee-app .ee-field-help { margin: 0; font-size: 13px; line-height: 1.5; color: #7a7a7a; }
+.ee-company-actions { position: sticky; bottom: 0; z-index: 5; margin: 12px -24px 0; border-top: 1px solid var(--ee-line); background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); }
+.ee-company-actions-in { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 24px; }
+.ee-app .ee-company-cancel { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; color: var(--ee-body); font-size: 15px; font-weight: 500; text-decoration: none; }
+.ee-app .ee-company-cancel:hover { color: var(--ee-ink); text-decoration: underline; }
+.ee-app .ee-company-actions .ee-button { gap: 8px; height: 48px; min-height: 48px; padding: 0 24px; border-radius: 12px; font-size: 15px; }
+.ee-company-actions .ee-icon { width: 16px; height: 16px; }
+@media (max-width: 900px) {
+  .ee-company-section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 760px) {
+  .ee-app .ee-view-company .ee-page-heading h1, .ee-view-company .ee-page-heading h1 { font-size: 28px; }
+  .ee-company-id { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .ee-company-id-upload { align-items: flex-start; margin-left: 0; }
+  .ee-company-actions { margin: 12px -18px 0; }
+  .ee-company-actions-in { padding: 14px 18px; }
+}

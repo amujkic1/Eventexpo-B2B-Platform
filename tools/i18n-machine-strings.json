@@ -145,6 +145,7 @@
   "days": "Timezone or DateTime parsing syntax",
   "days ago": "Timezone or DateTime parsing syntax",
   "ee-event-cover-empty": "HTML/CSS, form name, or shortcode syntax",
+  "ee-field-full": "HTML/CSS, form name, or shortcode syntax",
   "ee-has-notice": "HTML/CSS, form name, or shortcode syntax",
   "ee-landing-contact-single": "HTML/CSS, form name, or shortcode syntax",
   "ee-notice-error": "HTML/CSS, form name, or shortcode syntax",
