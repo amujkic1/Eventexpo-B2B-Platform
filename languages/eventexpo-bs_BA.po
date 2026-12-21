@@ -990,10 +990,10 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:13
+#: templates/auth/company-login.php:43
 #: templates/auth/company-signup.php:31
-#: templates/auth/layout.php:29
-#: templates/auth/layout.php:56
+#: templates/auth/layout.php:34
+#: templates/auth/layout.php:75
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
 #: templates/shared.php:22
@@ -1004,10 +1004,10 @@ msgstr "Registruj kompaniju"
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:19
+#: templates/auth/company-login.php:48
 #: templates/auth/company-signup.php:26
-#: templates/auth/layout.php:27
-#: templates/auth/layout.php:56
+#: templates/auth/layout.php:32
+#: templates/auth/layout.php:75
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
 #: templates/shared.php:22
@@ -1738,7 +1738,7 @@ msgstr "Neformalne večeri za upoznavanje ljudi iz drugih kompanija."
 
 #: includes/landing/landing.php:132
 #: includes/shared/languages.php:113
-#: templates/auth/layout.php:41
+#: templates/auth/layout.php:60
 msgid "Home"
 msgstr "Početna"
 
@@ -2450,28 +2450,23 @@ msgstr "Tekst"
 msgid "Number"
 msgstr "Broj"
 
-#: includes/shared/presentation.php:198
 #: templates/registrations/registered-companies.php:23
 msgid "Show"
 msgstr "Prikaži"
 
 #: includes/shared/presentation.php:198
-msgid "Hide"
-msgstr "Sakrij"
-
-#: includes/shared/presentation.php:199
 msgid "Show password"
 msgstr "Prikaži lozinku"
 
-#: includes/shared/presentation.php:199
+#: includes/shared/presentation.php:198
 msgid "Hide password"
 msgstr "Sakrij lozinku"
 
-#: includes/shared/presentation.php:200
+#: includes/shared/presentation.php:199
 msgid "Selected company logo"
 msgstr "Odabrani logotip kompanije"
 
-#: includes/shared/presentation.php:200
+#: includes/shared/presentation.php:199
 #: templates/meetings/request.php:8
 msgid "Sarajevo"
 msgstr "Sarajevo"
@@ -2693,6 +2688,7 @@ msgid "No answers available."
 msgstr "Nema dostupnih odgovora."
 
 #: templates/auth/check-email.php:6
+#: templates/auth/company-login.php:39
 #: templates/auth/company-signup.php:19
 msgid "Confirm your email"
 msgstr "Potvrdite email"
@@ -2727,29 +2723,17 @@ msgstr "(završeno)"
 msgid "No email? Check your spam folder or write to"
 msgstr "Nema emaila? Provjerite neželjenu poštu ili pišite na"
 
-#: templates/auth/company-login.php:5
+#: templates/auth/company-login.php:7
 msgid "Your email is verified. Your company account is awaiting administrator approval."
 msgstr "Vaš email je potvrđen. Račun kompanije čeka odobrenje administratora."
 
-#: templates/auth/company-login.php:6
+#: templates/auth/company-login.php:8
 msgid "Email verification could not be completed. Please try your verification link again or contact info@eventexpo.ba."
 msgstr "Potvrda emaila nije završena. Pokušajte ponovo otvoriti link za potvrdu ili kontaktirajte info@eventexpo.ba."
 
-#: templates/auth/company-login.php:10
+#: templates/auth/company-login.php:34
 msgid "New to EventExpo?"
 msgstr "Prvi put ste na EventExpo?"
-
-#: templates/auth/company-login.php:11
-msgid "Register your company to see published events, sign up for them and meet other companies."
-msgstr "Registrujte kompaniju da vidite objavljene događaje, prijavite se na njih i upoznate druge kompanije."
-
-#: templates/auth/company-login.php:15
-msgid "Just registered? Verify your email and wait for administrator approval before logging in."
-msgstr "Upravo ste se registrovali? Potvrdite email i sačekajte odobrenje administratora prije prijave."
-
-#: templates/auth/company-login.php:20
-msgid "Log in with the business email you registered with."
-msgstr "Prijavite se poslovnim emailom koji ste koristili pri registraciji."
 
 #: templates/auth/company-signup.php:17
 msgid "After you register"
@@ -2787,27 +2771,27 @@ msgstr "Već ste registrovani?"
 msgid "One account per company. Website and description are optional; everything else is required."
 msgstr "Jedan račun po kompaniji. Web-stranica i opis nisu obavezni; svi ostali podaci jesu."
 
-#: templates/auth/layout.php:24
+#: templates/auth/layout.php:29
 msgid "Back to home"
 msgstr "Nazad na početnu"
 
-#: templates/auth/layout.php:40
+#: templates/auth/layout.php:59
 #: templates/events/event-participants.php:13
 #: templates/events/event-public.php:31
 msgid "Breadcrumb"
 msgstr "Putanja stranice"
 
-#: templates/auth/layout.php:48
+#: templates/auth/layout.php:67
 #, php-format
 msgid "%s form"
 msgstr "Obrazac: %s"
 
-#: templates/auth/layout.php:56
+#: templates/auth/layout.php:75
 #: templates/shared.php:29
 msgid "Footer"
 msgstr "Podnožje"
 
-#: templates/auth/layout.php:56
+#: templates/auth/layout.php:75
 #: templates/shared.php:29
 msgid "Privacy"
 msgstr "Privatnost"
@@ -3093,6 +3077,7 @@ msgstr "Otvori ili zatvori navigaciju"
 msgid "Page sections"
 msgstr "Odjeljci stranice"
 
+#: templates/auth/company-login.php:38
 #: templates/landing/landing.php:75
 #: templates/landing/landing.php:121
 msgid "Register your company"
@@ -3736,3 +3721,65 @@ msgstr[2] "<strong>%s</strong> kompanija"
 #: templates/events/participants.php:61
 msgid "View your profile"
 msgstr "Pogledaj svoj profil"
+
+#: templates/auth/company-login.php:9
+msgid "This confirmation link was already used or has expired. If you have confirmed your email, log in below."
+msgstr "Ovaj link za potvrdu je već iskorišten ili je istekao. Ako ste potvrdili email, prijavite se ispod."
+
+#: templates/auth/company-login.php:10
+msgid "This confirmation link has expired. Write to info@eventexpo.ba and we will send you a new one."
+msgstr "Ovaj link za potvrdu je istekao. Pišite na info@eventexpo.ba i poslat ćemo vam novi."
+
+#: templates/auth/company-login.php:11
+msgid "Confirm your email first: open the link we sent to your business email."
+msgstr "Prvo potvrdite email: otvorite link koji smo poslali na vaš poslovni email."
+
+#: templates/auth/company-login.php:12
+msgid "Your company account is awaiting administrator approval. We will email you when it is approved."
+msgstr "Račun vaše kompanije čeka odobrenje administratora. Javit ćemo vam emailom kada bude odobren."
+
+#: templates/auth/company-login.php:13
+msgid "Your company registration was not approved. Write to info@eventexpo.ba if you have questions."
+msgstr "Registracija vaše kompanije nije odobrena. Pišite na info@eventexpo.ba ako imate pitanja."
+
+#: templates/auth/company-login.php:14
+msgid "This account is deactivated. Write to info@eventexpo.ba if you think this is a mistake."
+msgstr "Ovaj račun je deaktiviran. Pišite na info@eventexpo.ba ako mislite da je riječ o grešci."
+
+#: templates/auth/company-login.php:15
+msgid "Your session expired. Please log in again."
+msgstr "Vaša sesija je istekla. Molimo prijavite se ponovo."
+
+#: templates/auth/company-login.php:35
+msgid "Register your company to join published events and meet other companies."
+msgstr "Registrujte kompaniju da se prijavljujete na objavljene događaje i upoznate druge kompanije."
+
+#: templates/auth/company-login.php:37
+msgid "How access works"
+msgstr "Kako dobiti pristup"
+
+#: templates/auth/company-login.php:38
+msgid "Company details and a contact person."
+msgstr "Podaci o kompaniji i kontakt osoba."
+
+#: templates/auth/company-login.php:39
+msgid "Open the link we send you."
+msgstr "Otvorite link koji vam pošaljemo."
+
+#: templates/auth/company-login.php:40
+msgid "Get approved"
+msgstr "Sačekajte odobrenje"
+
+#: templates/auth/company-login.php:40
+msgid "An administrator reviews your company."
+msgstr "Administrator pregleda vašu kompaniju."
+
+#: templates/auth/company-login.php:49
+msgid "Use the business email you registered with."
+msgstr "Koristite poslovni email s kojim ste se registrovali."
+
+#. translators: %s: support email address, linked
+#: templates/auth/company-login.php:55
+#, php-format
+msgid "Trouble logging in? Write to %s"
+msgstr "Imate problem s prijavom? Pišite na %s"
