@@ -22,7 +22,24 @@ foreach ( array( 'b2b_review', 'err' ) as $param ) {
     }
 }
 $notice = '';
-if ( $code ) {
+if ( is_user_logged_in() ) {
+    // The form stays below: UM logs the current account out before logging another one in.
+    $current = wp_get_current_user();
+    if ( current_user_can( 'manage_options' ) ) {
+        $continue = array( admin_url( 'admin.php?page=b2b-overview' ), __( 'Continue to the admin portal', 'eventexpo' ) );
+    } else {
+        $continue = array( b2b_page_url( 'b2b_events', 'events' ), __( 'Continue to events', 'eventexpo' ) );
+    }
+    $login_page = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'login' ) : '';
+    $notice = '<div class="ee-login-notice is-info" role="status">' . b2b_icon( 'check' ) . '<p><strong>'
+        . esc_html( sprintf( __( "You're already logged in as %s.", 'eventexpo' ), $current->display_name ) ) . '</strong> '
+        . sprintf(
+            /* translators: 1: link to continue, 2: log out link */
+            esc_html__( '%1$s or %2$s to use another account.', 'eventexpo' ),
+            '<a href="' . esc_url( $continue[0] ) . '">' . esc_html( $continue[1] ) . '</a>',
+            '<a href="' . esc_url( wp_logout_url( $login_page ?: wp_login_url() ) ) . '">' . esc_html__( 'log out', 'eventexpo' ) . '</a>'
+        ) . '</p></div>';
+} elseif ( $code ) {
     list( $type, $message ) = $notices[ $code ];
     $notice = '<div class="ee-login-notice is-' . esc_attr( $type ) . '" role="' . ( 'error' === $type ? 'alert' : 'status' ) . '">' . b2b_icon( 'error' === $type ? 'x' : 'check' ) . '<p>' . esc_html( $message ) . '</p></div>';
 }

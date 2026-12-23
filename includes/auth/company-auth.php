@@ -307,3 +307,38 @@ function b2b_login_secondary_button( $word ) {
     return __( 'Register company', 'eventexpo' );
 }
 add_filter( 'um_login_form_button_two', 'b2b_login_secondary_button' );
+
+/** On the login page UM swaps the form for its "logged in" box; keep the form so another account can log in (UM logs the current one out first). */
+add_filter( 'um_shortcode_args_filter', function ( $args ) {
+    if ( isset( $args['mode'], $args['template'] ) && 'login' === $args['mode'] && 'logout' === $args['template']
+        && function_exists( 'um_is_core_page' ) && um_is_core_page( 'login' ) ) {
+        $args['template'] = 'login';
+    }
+    return $args;
+}, 100 );
+
+/**
+ * Switching accounts from that form: UM logs the current account out before it checks the
+ * form nonce, which was made for that account, so the check would always fail. Check it here
+ * first, while still logged in, and let UM skip its own check only when this one passed.
+ */
+function b2b_login_switch_nonce_verified( $set = null ) {
+    static $verified = false;
+    if ( null !== $set ) { $verified = (bool) $set; }
+    return $verified;
+}
+add_action( 'template_redirect', function () {
+    if ( ! is_user_logged_in() || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || empty( $_POST['form_id'] ) || ! is_numeric( $_POST['form_id'] ) ) { return; }
+    $form_id = absint( $_POST['form_id'] );
+    if ( 'um_form' !== get_post_type( $form_id ) || 'login' !== get_post_meta( $form_id, '_um_mode', true ) ) { return; }
+    $nonce = isset( $_POST['_wpnonce'] ) && is_string( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+    if ( ! $nonce || ! wp_verify_nonce( $nonce, 'um_login_form' . $form_id ) ) {
+        // Stop here, before UM would log the current account out for a request that then fails.
+        wp_safe_redirect( add_query_arg( 'err', 'invalid_nonce', wp_get_referer() ?: ( function_exists( 'um_get_core_page' ) ? um_get_core_page( 'login' ) : wp_login_url() ) ) );
+        exit;
+    }
+    b2b_login_switch_nonce_verified( true );
+}, 1 );
+add_filter( 'um_login_allow_nonce_verification', function ( $allow ) {
+    return b2b_login_switch_nonce_verified() ? false : $allow;
+} );
