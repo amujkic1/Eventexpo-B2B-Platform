@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T19:48:18+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:23:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -982,7 +982,7 @@ msgstr ""
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:43
+#: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
 #: templates/auth/layout.php:75
@@ -996,7 +996,7 @@ msgstr ""
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:48
+#: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
 #: templates/auth/layout.php:75
@@ -2693,7 +2693,7 @@ msgid "No answers available."
 msgstr ""
 
 #: templates/auth/check-email.php:6
-#: templates/auth/company-login.php:39
+#: templates/auth/company-login.php:56
 #: templates/auth/company-signup.php:19
 msgid "Confirm your email"
 msgstr ""
@@ -2764,46 +2764,69 @@ msgstr ""
 msgid "Your session expired. Please log in again."
 msgstr ""
 
-#: templates/auth/company-login.php:34
-msgid "New to EventExpo?"
+#: templates/auth/company-login.php:29
+msgid "Continue to the admin portal"
+msgstr ""
+
+#: templates/auth/company-login.php:31
+msgid "Continue to events"
 msgstr ""
 
 #: templates/auth/company-login.php:35
+#, php-format
+msgid "You're already logged in as %s."
+msgstr ""
+
+#. translators: 1: link to continue, 2: log out link
+#: templates/auth/company-login.php:38
+#, php-format
+msgid "%1$s or %2$s to use another account."
+msgstr ""
+
+#: templates/auth/company-login.php:40
+msgid "log out"
+msgstr ""
+
+#: templates/auth/company-login.php:51
+msgid "New to EventExpo?"
+msgstr ""
+
+#: templates/auth/company-login.php:52
 msgid "Register your company to join published events and meet other companies."
 msgstr ""
 
-#: templates/auth/company-login.php:37
+#: templates/auth/company-login.php:54
 msgid "How access works"
 msgstr ""
 
-#: templates/auth/company-login.php:38
+#: templates/auth/company-login.php:55
 #: templates/landing/landing.php:75
 #: templates/landing/landing.php:121
 msgid "Register your company"
 msgstr ""
 
-#: templates/auth/company-login.php:38
+#: templates/auth/company-login.php:55
 msgid "Company details and a contact person."
 msgstr ""
 
-#: templates/auth/company-login.php:39
+#: templates/auth/company-login.php:56
 msgid "Open the link we send you."
 msgstr ""
 
-#: templates/auth/company-login.php:40
+#: templates/auth/company-login.php:57
 msgid "Get approved"
 msgstr ""
 
-#: templates/auth/company-login.php:40
+#: templates/auth/company-login.php:57
 msgid "An administrator reviews your company."
 msgstr ""
 
-#: templates/auth/company-login.php:49
+#: templates/auth/company-login.php:66
 msgid "Use the business email you registered with."
 msgstr ""
 
 #. translators: %s: support email address, linked
-#: templates/auth/company-login.php:55
+#: templates/auth/company-login.php:72
 #, php-format
 msgid "Trouble logging in? Write to %s"
 msgstr ""

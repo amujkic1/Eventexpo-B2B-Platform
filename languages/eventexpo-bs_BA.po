@@ -987,7 +987,7 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:43
+#: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
 #: templates/auth/layout.php:75
@@ -1001,7 +1001,7 @@ msgstr "Registruj kompaniju"
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
 #: includes/shared/languages.php:121
-#: templates/auth/company-login.php:48
+#: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
 #: templates/auth/layout.php:75
@@ -2681,7 +2681,7 @@ msgid "No answers available."
 msgstr "Nema dostupnih odgovora."
 
 #: templates/auth/check-email.php:6
-#: templates/auth/company-login.php:39
+#: templates/auth/company-login.php:56
 #: templates/auth/company-signup.php:19
 msgid "Confirm your email"
 msgstr "Potvrdite email"
@@ -2724,7 +2724,7 @@ msgstr "Vaš email je potvrđen. Račun kompanije čeka odobrenje administratora
 msgid "Email verification could not be completed. Please try your verification link again or contact info@eventexpo.ba."
 msgstr "Potvrda emaila nije završena. Pokušajte ponovo otvoriti link za potvrdu ili kontaktirajte info@eventexpo.ba."
 
-#: templates/auth/company-login.php:34
+#: templates/auth/company-login.php:51
 msgid "New to EventExpo?"
 msgstr "Prvi put ste na EventExpo?"
 
@@ -3055,7 +3055,7 @@ msgstr "Otvori ili zatvori navigaciju"
 msgid "Page sections"
 msgstr "Odjeljci stranice"
 
-#: templates/auth/company-login.php:38
+#: templates/auth/company-login.php:55
 #: templates/landing/landing.php:75
 #: templates/landing/landing.php:121
 msgid "Register your company"
@@ -3671,36 +3671,36 @@ msgstr "Ovaj račun je deaktiviran. Pišite na info@eventexpo.ba ako mislite da 
 msgid "Your session expired. Please log in again."
 msgstr "Vaša sesija je istekla. Molimo prijavite se ponovo."
 
-#: templates/auth/company-login.php:35
+#: templates/auth/company-login.php:52
 msgid "Register your company to join published events and meet other companies."
 msgstr "Registrujte kompaniju da se prijavljujete na objavljene događaje i upoznate druge kompanije."
 
-#: templates/auth/company-login.php:37
+#: templates/auth/company-login.php:54
 msgid "How access works"
 msgstr "Kako dobiti pristup"
 
-#: templates/auth/company-login.php:38
+#: templates/auth/company-login.php:55
 msgid "Company details and a contact person."
 msgstr "Podaci o kompaniji i kontakt osoba."
 
-#: templates/auth/company-login.php:39
+#: templates/auth/company-login.php:56
 msgid "Open the link we send you."
 msgstr "Otvorite link koji vam pošaljemo."
 
-#: templates/auth/company-login.php:40
+#: templates/auth/company-login.php:57
 msgid "Get approved"
 msgstr "Sačekajte odobrenje"
 
-#: templates/auth/company-login.php:40
+#: templates/auth/company-login.php:57
 msgid "An administrator reviews your company."
 msgstr "Administrator pregleda vašu kompaniju."
 
-#: templates/auth/company-login.php:49
+#: templates/auth/company-login.php:66
 msgid "Use the business email you registered with."
 msgstr "Koristite poslovni email s kojim ste se registrovali."
 
 #. translators: %s: support email address, linked
-#: templates/auth/company-login.php:55
+#: templates/auth/company-login.php:72
 #, php-format
 msgid "Trouble logging in? Write to %s"
 msgstr "Imate problem s prijavom? Pišite na %s"
@@ -3830,3 +3830,26 @@ msgstr "Pošalji zahtjev za sastanak"
 #: templates/meetings/request.php:58
 msgid "They can accept or decline until the meeting starts. We will email you if they accept, and you can follow the status in My meetings."
 msgstr "Mogu prihvatiti ili odbiti do početka sastanka. Poslat ćemo vam email ako prihvate, a status možete pratiti u Mojim sastancima."
+
+#: templates/auth/company-login.php:29
+msgid "Continue to the admin portal"
+msgstr "Nastavite na administratorski portal"
+
+#: templates/auth/company-login.php:31
+msgid "Continue to events"
+msgstr "Nastavite na događaje"
+
+#: templates/auth/company-login.php:35
+#, php-format
+msgid "You're already logged in as %s."
+msgstr "Već ste prijavljeni kao %s."
+
+#. translators: 1: link to continue, 2: log out link
+#: templates/auth/company-login.php:38
+#, php-format
+msgid "%1$s or %2$s to use another account."
+msgstr "%1$s ili se %2$s da biste koristili drugi račun."
+
+#: templates/auth/company-login.php:40
+msgid "log out"
+msgstr "odjavite"

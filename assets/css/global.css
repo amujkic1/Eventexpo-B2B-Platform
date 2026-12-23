@@ -808,6 +808,8 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-app .ee-login-notice p { margin: 0; }
 .ee-login-notice.is-info { background: #eaf6f3; color: #17483f; }
 .ee-login-notice.is-info .ee-icon { color: #17665a; }
+.ee-login-notice strong { font-weight: 600; }
+body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .ee-login-notice.is-error { background: var(--ee-danger-tint); color: var(--ee-danger); }
 .ee-login-form.ee-has-notice .um .um-notice.err { display: none; }
 .ee-login-form > .um, .ee-app .ee-login-form .um { flex: 1; display: flex; flex-direction: column; margin: 0 !important; }
