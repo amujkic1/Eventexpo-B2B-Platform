@@ -196,8 +196,8 @@
   };
 
   /*
-   * Dates: one field opening a calendar. A range (two inputs in a fieldset) has presets, two
-   * months, Clear and Apply; a single date has one month and is picked with one click.
+   * Dates: one field opening a one-month calendar. A range (two inputs in a fieldset) has presets,
+   * Clear and Apply; a single date is picked with one click.
    */
   const enhanceDate = (fromInput, toInput, labels) => {
     const single = !toInput;
@@ -323,8 +323,6 @@
       if (from || to) clearError();
       inputs.forEach(input => input.dispatchEvent(new Event('change', { bubbles: true })));
     };
-    const twoMonths = () => !single && !window.matchMedia('(max-width: 760px)').matches;
-
     const presets = [
       [labels.eeAnyDate, () => [null, null]],
       [labels.eeThisMonth, () => [today, new Date(today.getFullYear(), today.getMonth() + 1, 0)]],
@@ -347,9 +345,8 @@
 
     const render = (focus = false) => {
       grids.replaceChildren();
-      const count = twoMonths() ? 2 : 1;
-      for (let m = 0; m < count; m++) {
-        const first = addMonths(view, m);
+      {
+        const first = view;
         const month = document.createElement('div');
         month.className = 'ee-range-month';
         const title = document.createElement('p');
@@ -404,7 +401,7 @@
       }
       // No paging into months that are entirely before min or after max.
       panel.querySelector('.is-prev').disabled = Boolean(min && view <= new Date(min.getFullYear(), min.getMonth(), 1));
-      panel.querySelector('.is-next').disabled = Boolean(max && addMonths(view, count) > max);
+      panel.querySelector('.is-next').disabled = Boolean(max && addMonths(view, 1) > max);
       if (summary) summary.textContent = describe(start, end) || labels.eeAnyDate;
       if (!grids.querySelector('.ee-range-day[tabindex="0"]')) grids.querySelector('.ee-range-day:not(:disabled)')?.setAttribute('tabindex', '0');
       if (focus) grids.querySelector('.ee-range-day[tabindex="0"]')?.focus();
@@ -442,9 +439,7 @@
     const moveFocus = target => {
       const day = clamp(target);
       focusDay = day;
-      const last = addMonths(view, twoMonths() ? 2 : 1);
-      if (day < view) view = new Date(day.getFullYear(), day.getMonth(), 1);
-      else if (day >= last) view = addMonths(new Date(day.getFullYear(), day.getMonth(), 1), twoMonths() ? -1 : 0);
+      if (day < view || day >= addMonths(view, 1)) view = new Date(day.getFullYear(), day.getMonth(), 1);
       render(true);
     };
 
