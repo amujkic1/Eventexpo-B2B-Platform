@@ -893,7 +893,7 @@ body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; 
 }
 .ee-app .ee-range-clear:hover { color: var(--ee-ink); background: #f6f2ec; }
 .ee-range-clear .ee-icon { width: 16px; height: 16px; }
-.ee-elist-range > .ee-range-panel, .ee-range-panel { right: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: stretch; gap: 0; width: 760px; max-width: calc(100vw - 32px); color: var(--ee-ink); }
+.ee-elist-range > .ee-range-panel, .ee-range-panel { right: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: stretch; gap: 0; width: 520px; max-width: calc(100vw - 32px); color: var(--ee-ink); }
 .ee-range-presets { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 16px 12px; border-right: 1px solid #f1ece3; }
 .ee-app .ee-range-presets button {
   padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ee-ink);
@@ -910,8 +910,6 @@ body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; 
 .ee-range-nav.is-next { right: 0; }
 .ee-app .ee-range-nav:hover { border-color: var(--ee-primary); }
 .ee-range-nav .ee-icon { width: 18px; height: 18px; }
-.ee-range-grids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.ee-range-grids:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .ee-app .ee-range-title { margin: 0 0 12px; text-align: center; font-size: 15px; font-weight: 600; color: var(--ee-ink); text-transform: capitalize; line-height: 24px; }
 .ee-range-grid { display: grid; row-gap: 2px; }
 .ee-range-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -934,7 +932,7 @@ body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; 
 .ee-app .ee-range-reset { height: 40px; padding: 0 16px; border: 0; background: transparent; color: var(--ee-body); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 .ee-app .ee-range-reset:hover { color: var(--ee-ink); text-decoration: underline; }
 .ee-app .ee-range-apply { min-height: 40px; height: 40px; padding: 0 20px; border-radius: 12px; font-size: 14px; }
-@media (max-width: 760px) {
+@media (max-width: 600px) {
   .ee-elist-range > .ee-range-panel, .ee-range-panel { left: 0; right: auto; grid-template-columns: minmax(0, 1fr); width: auto; max-width: none; min-width: 100%; }
   .ee-range-presets { flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 12px 12px 0; border-right: 0; }
   .ee-app .ee-range-presets button { padding: 6px 10px; border: 1px solid #eae4da; border-radius: 999px; font-size: 13px; }
