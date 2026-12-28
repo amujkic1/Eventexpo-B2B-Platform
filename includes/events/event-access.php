@@ -48,7 +48,8 @@ function b2b_is_event_request() {
 
 function b2b_event_login_url( $redirect_to ) {
     $login = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'login' ) : '';
-    return $login ? add_query_arg( 'redirect_to', rawurlencode( $redirect_to ), $login ) : wp_login_url( $redirect_to );
+    if ( ! $login ) { return wp_login_url( $redirect_to ); }
+    return '' === (string) $redirect_to ? $login : add_query_arg( 'redirect_to', rawurlencode( $redirect_to ), $login );
 }
 
 function b2b_guard_event_requests() {

@@ -49,7 +49,7 @@ function b2b_company_signup_fields() {
             array( 'help' => __( 'Your company registration or tax number. One account is allowed per company.', 'eventexpo' ) ) ),
         'company_industry' => $custom( 'company_industry', 'select', __( 'Industry', 'eventexpo' ), true,
             array( 'options' => b2b_industry_options(), 'placeholder' => __( 'Select industry', 'eventexpo' ) ) ),
-        'country' => array_merge( $country, array( 'label' => __( 'Country', 'eventexpo' ), 'required' => 1, 'public' => 0 ) ),
+        'country' => array_merge( $country, array( 'label' => __( 'Country', 'eventexpo' ), 'placeholder' => __( 'Select country', 'eventexpo' ), 'required' => 1, 'public' => 0 ) ),
         'company_city' => $custom( 'company_city', 'text', __( 'City', 'eventexpo' ), true ),
         'company_website' => $custom( 'company_website', 'url', __( 'Company website', 'eventexpo' ), false,
             array( 'validate' => 'url', 'url_target' => '_blank', 'placeholder' => 'https://example.com' ) ),

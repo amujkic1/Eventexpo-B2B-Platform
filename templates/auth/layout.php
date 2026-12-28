@@ -1,14 +1,14 @@
 <?php
 /**
  * Public layout for the login and company signup pages:
- * header, cream banner with breadcrumb, the UM form beside a short aside, and footer.
+ * header, the UM form (with its heading) beside a short aside, and footer.
  *
  * @var string $view    login|signup
  * @var string $title   Page heading.
  * @var string $intro   One line under the heading.
  * @var string $form    UM form markup (already filtered page content).
  * @var string $aside   Aside markup.
- * @var string $panel   Optional: a single centred panel shown instead of the banner, form and aside.
+ * @var string $panel   Optional: a single centred panel shown instead of the form and aside.
  * @var bool   $notice  Optional: the form starts with our own notice, so UM's duplicate error is hidden.
  * @var string $help    Optional, login only: one line of escaped markup under the card.
  */
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 $login_url  = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'login' ) : '';
 $login_url  = $login_url ?: wp_login_url();
 $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'register' ) : '';
-// Login is one card (form beside the signup pitch) with no banner or header buttons.
+// Login is one card (form beside the signup pitch) with no header buttons.
 $is_card    = 'login' === $view && empty( $panel );
 ?>
 <div <?php echo b2b_ui_language_attributes(); ?> class="ee-app ee-view-auth ee-view-<?php echo esc_attr( $view ); ?>">
@@ -54,18 +54,13 @@ $is_card    = 'login' === $view && empty( $panel );
         <?php if ( ! empty( $help ) ) : ?><p class="ee-login-help"><?php echo $help; ?></p><?php endif; ?>
     </main>
     <?php else : ?>
-    <section class="ee-banner" aria-labelledby="ee-auth-heading">
-        <h1 id="ee-auth-heading"><?php echo esc_html( $title ); ?></h1>
-        <nav class="ee-breadcrumb" aria-label="<?php echo esc_attr__( 'Breadcrumb', 'eventexpo' ); ?>">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html__( 'Home', 'eventexpo' ); ?></a>
-            <?php echo b2b_icon( 'chevron-right' ); ?>
-            <span aria-current="page"><?php echo esc_html( $title ); ?></span>
-        </nav>
-    </section>
     <main class="ee-main">
         <div class="ee-auth-layout">
-            <section class="ee-auth-form" aria-label="<?php echo esc_attr( sprintf( __( '%s form', 'eventexpo' ), $title ) ); ?>">
-                <p class="ee-auth-intro"><?php echo esc_html( $intro ); ?></p>
+            <section class="ee-auth-form" aria-labelledby="ee-auth-heading">
+                <div class="ee-auth-heading">
+                    <h1 id="ee-auth-heading"><?php echo esc_html( $title ); ?></h1>
+                    <p class="ee-auth-intro"><?php echo esc_html( $intro ); ?></p>
+                </div>
                 <?php echo $form; ?>
             </section>
             <aside class="ee-auth-aside"><?php echo $aside; ?></aside>

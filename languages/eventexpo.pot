@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T17:23:35+00:00\n"
+"POT-Creation-Date: 2026-12-27T20:25:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -924,6 +924,10 @@ msgstr ""
 msgid "Select industry"
 msgstr ""
 
+#: includes/auth/company-auth.php:52
+msgid "Select country"
+msgstr ""
+
 #: includes/auth/company-auth.php:54
 msgid "Company website"
 msgstr ""
@@ -985,7 +989,7 @@ msgstr ""
 #: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
 #: templates/shared.php:22
@@ -999,7 +1003,7 @@ msgstr ""
 #: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
 #: templates/shared.php:22
@@ -1720,7 +1724,6 @@ msgstr ""
 
 #: includes/landing/landing.php:132
 #: includes/shared/languages.php:113
-#: templates/auth/layout.php:60
 msgid "Home"
 msgstr ""
 
@@ -1776,12 +1779,16 @@ msgstr ""
 msgid "%d confirmed meetings fall outside the proposed times. Existing meetings are kept; review and cancel them in the event workspace if needed."
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:25
 msgid "New B2B invitation"
 msgstr ""
 
-#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:25
 msgid "Invitation accepted"
+msgstr ""
+
+#: includes/meetings/meeting-notifications.php:26
+msgid "Invitation declined"
 msgstr ""
 
 #: includes/meetings/meeting-notifications.php:27
@@ -2871,21 +2878,12 @@ msgstr ""
 msgid "Back to home"
 msgstr ""
 
-#: templates/auth/layout.php:59
-msgid "Breadcrumb"
-msgstr ""
-
-#: templates/auth/layout.php:67
-#, php-format
-msgid "%s form"
-msgstr ""
-
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/shared.php:29
 msgid "Footer"
 msgstr ""
 
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/shared.php:29
 msgid "Privacy"
 msgstr ""

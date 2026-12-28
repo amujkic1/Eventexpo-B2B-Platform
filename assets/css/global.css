@@ -337,21 +337,14 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-section + .ee-section { margin-top: 40px; }
 .ee-stack > .ee-section { margin-top: 0; }
 
-/* Login and company signup: public header, cream banner, UM form beside an aside.
+/* Login and company signup: public header, UM form beside an aside.
  * UM's own forms, validation, nonces and honeypot stay intact; UM's CSS loads
  * after ours, so form rules are scoped under .ee-auth-form and some need !important.
  */
 .ee-view-auth .ee-header { border-bottom: 0; }
 .ee-view-auth .ee-header-in { justify-content: space-between; }
-.ee-banner {
-  display: grid; justify-items: center; gap: 8px; padding: 56px 24px;
-  background: var(--ee-tint); text-align: center;
-}
-.ee-app .ee-banner h1 { font-size: 40px; font-weight: 500; color: var(--ee-ink); }
-.ee-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ee-ink); }
-.ee-app .ee-breadcrumb a { color: var(--ee-ink); font-weight: 500; }
-.ee-breadcrumb .ee-icon { width: 16px; height: 16px; }
-.ee-breadcrumb [aria-current] { font-weight: 300; }
+.ee-auth-heading { display: grid; gap: 8px; }
+.ee-auth-heading .ee-auth-intro { margin: 0; }
 .ee-view-auth .ee-main { max-width: 1160px; padding: 64px 24px 80px; }
 .ee-auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 64px; align-items: start; }
 .ee-view-login .ee-auth-layout { max-width: 920px; margin: 0 auto; grid-template-columns: minmax(0, 480px) minmax(240px, 1fr); }
@@ -477,8 +470,6 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   .ee-auth-layout, .ee-view-login .ee-auth-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 @media (max-width: 600px) {
-  .ee-banner { padding: 40px 16px; }
-  .ee-app .ee-banner h1 { font-size: 32px; }
   .ee-view-auth .ee-main { padding: 32px 16px 56px; }
   .ee-auth-aside { padding: 24px; }
   .ee-auth-form .um .um-col-1 { grid-template-columns: minmax(0, 1fr); }

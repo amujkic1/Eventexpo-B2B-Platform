@@ -990,7 +990,7 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 #: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/landing/landing.php:39
 #: templates/landing/landing.php:210
 #: templates/shared.php:22
@@ -1004,7 +1004,7 @@ msgstr "Registruj kompaniju"
 #: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/landing/landing.php:37
 #: templates/landing/landing.php:209
 #: templates/shared.php:22
@@ -1733,7 +1733,6 @@ msgstr "Neformalne večeri za upoznavanje ljudi iz drugih kompanija."
 
 #: includes/landing/landing.php:132
 #: includes/shared/languages.php:113
-#: templates/auth/layout.php:60
 msgid "Home"
 msgstr "Početna"
 
@@ -1789,11 +1788,11 @@ msgstr "Posljednjih %d minuta nije iskorišteno."
 msgid "%d confirmed meetings fall outside the proposed times. Existing meetings are kept; review and cancel them in the event workspace if needed."
 msgstr "%d potvrđenih sastanaka je izvan predloženih termina. Postojeći sastanci su sačuvani; po potrebi ih pregledajte i otkažite u radnom prostoru događaja."
 
-#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:25
 msgid "New B2B invitation"
 msgstr "Novi B2B poziv"
 
-#: includes/meetings/meeting-notifications.php:26
+#: includes/meetings/meeting-notifications.php:25
 msgid "Invitation accepted"
 msgstr "Poziv je prihvaćen"
 
@@ -2768,21 +2767,12 @@ msgstr "Jedan račun po kompaniji. Web-stranica i opis nisu obavezni; svi ostali
 msgid "Back to home"
 msgstr "Nazad na početnu"
 
-#: templates/auth/layout.php:59
-msgid "Breadcrumb"
-msgstr "Putanja stranice"
-
-#: templates/auth/layout.php:67
-#, php-format
-msgid "%s form"
-msgstr "Obrazac: %s"
-
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/shared.php:29
 msgid "Footer"
 msgstr "Podnožje"
 
-#: templates/auth/layout.php:75
+#: templates/auth/layout.php:70
 #: templates/shared.php:29
 msgid "Privacy"
 msgstr "Privatnost"
@@ -3853,3 +3843,11 @@ msgstr "%1$s ili se %2$s da biste koristili drugi račun."
 #: templates/auth/company-login.php:40
 msgid "log out"
 msgstr "odjavite"
+
+#: includes/meetings/meeting-notifications.php:26
+msgid "Invitation declined"
+msgstr "Poziv je odbijen"
+
+#: includes/auth/company-auth.php:52
+msgid "Select country"
+msgstr "Odaberite državu"
