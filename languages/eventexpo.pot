@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T17:23:18+00:00\n"
+"POT-Creation-Date: 2026-12-28T17:54:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -82,7 +82,7 @@ msgstr ""
 #: includes/events/event-list.php:107
 #: includes/events/events.php:13
 #: includes/events/events.php:20
-#: includes/shared/languages.php:113
+#: includes/shared/languages.php:133
 #: includes/shared/presentation.php:132
 #: templates/admin/event-workspace.php:4
 #: templates/events/event-list.php:18
@@ -109,7 +109,7 @@ msgid "Company details"
 msgstr ""
 
 #: includes/admin/companies-admin.php:94
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/landing/landing.php:205
 #: templates/shared/document.php:31
 msgid "Account"
@@ -985,7 +985,7 @@ msgstr ""
 
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
@@ -999,7 +999,7 @@ msgstr ""
 #: includes/auth/company-auth.php:112
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
@@ -1085,7 +1085,7 @@ msgid "Your company account is ready. Log in to join events and arrange B2B meet
 msgstr ""
 
 #: includes/auth/language-integration.php:46
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/shared/document.php:31
 msgid "Reset your password"
 msgstr ""
@@ -1288,14 +1288,14 @@ msgid "Events are available to registered companies. Please log in."
 msgstr ""
 
 #: includes/events/event-list.php:108
-#: includes/shared/languages.php:114
+#: includes/shared/languages.php:134
 #: includes/shared/presentation.php:137
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr ""
 
 #: includes/events/event-list.php:109
-#: includes/shared/languages.php:115
+#: includes/shared/languages.php:135
 #: includes/shared/presentation.php:136
 #: templates/meetings/my-meetings.php:2
 msgid "My meetings"
@@ -1723,7 +1723,7 @@ msgid "Informal evenings to meet people from other companies."
 msgstr ""
 
 #: includes/landing/landing.php:132
-#: includes/shared/languages.php:113
+#: includes/shared/languages.php:133
 msgid "Home"
 msgstr ""
 
@@ -2358,7 +2358,7 @@ msgstr ""
 msgid "Registration email review"
 msgstr ""
 
-#: includes/shared/account-privacy.php:50
+#: includes/shared/account-privacy.php:58
 msgid "The email, username or password is incorrect."
 msgstr ""
 
@@ -2366,7 +2366,7 @@ msgstr ""
 msgid "Invalid language."
 msgstr ""
 
-#: includes/shared/languages.php:114
+#: includes/shared/languages.php:134
 #: includes/shared/presentation.php:134
 #: templates/companies/company-profile.php:12
 #: templates/companies/company-setup.php:5
@@ -2374,7 +2374,7 @@ msgstr ""
 msgid "My company"
 msgstr ""
 
-#: includes/shared/languages.php:141
+#: includes/shared/languages.php:161
 msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails."
 msgstr ""
 
@@ -3424,10 +3424,6 @@ msgstr ""
 
 #: templates/meetings/calendar.php:23
 msgid "No meetings"
-msgstr ""
-
-#: templates/meetings/my-meetings.php:2
-msgid "Invitations and meetings across all your events. Times use Europe/Sarajevo."
 msgstr ""
 
 #: templates/meetings/my-meetings.php:4
