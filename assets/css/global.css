@@ -336,6 +336,8 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
 .ee-app .ee-event-card h3 a { color: var(--ee-ink); }
 .ee-section + .ee-section { margin-top: 40px; }
 .ee-stack > .ee-section { margin-top: 0; }
+/* My registrations: only the event rows keep their lines; section headings have none. */
+.ee-view-registrations .ee-section { border-top: 0; }
 
 /* Login and company signup: public header, UM form beside an aside.
  * UM's own forms, validation, nonces and honeypot stay intact; UM's CSS loads
