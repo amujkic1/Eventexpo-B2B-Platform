@@ -32,10 +32,16 @@
 .ee-landing-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 12px; }
 .ee-landing-hero-actions a { font-weight: 500; color: var(--ee-ink); text-decoration: underline; text-underline-offset: 3px; }
 .ee-app .ee-landing-hero-actions .ee-landing-hero-cta {
-  padding: 22px 52px; background: var(--ee-primary); color: #fff; font-weight: 700;
-  letter-spacing: .06em !important; text-transform: uppercase; text-decoration: none;
+  padding: 16px 32px; background: var(--ee-primary); color: #fff; font-size: 16px; font-weight: 600;
+  border-radius: var(--ee-radius); text-decoration: none;
 }
 .ee-app .ee-landing-hero-actions .ee-landing-hero-cta:hover { background: var(--ee-primary-hover); color: #fff; }
+
+/* Hero without a photo: the card sits centred on the tinted band. */
+.ee-landing-hero-plain { min-height: 0; }
+.ee-landing-hero-plain .ee-landing-hero-in { justify-content: center; padding-top: 88px; padding-bottom: 88px; }
+.ee-landing-hero-plain .ee-landing-hero-card { max-width: 760px; justify-items: center; text-align: center; }
+.ee-landing-hero-plain .ee-landing-hero-actions { justify-content: center; }
 
 /* About */
 .ee-landing-about { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 80px; padding-top: 96px; padding-bottom: 96px; }
@@ -45,6 +51,8 @@
 .ee-landing-about-text .ee-landing-eyebrow { color: var(--ee-primary); }
 .ee-app .ee-landing-about-text h2 { font-size: 40px; line-height: 1.25; font-weight: 700; color: #3a3a3a; }
 .ee-landing-about-text p:not(.ee-landing-eyebrow) { font-size: 17px; line-height: 1.8; color: var(--ee-muted); }
+.ee-landing-about-plain { justify-content: center; text-align: center; }
+.ee-landing-about-plain .ee-landing-about-text { flex: 0 1 760px; }
 
 /* Shared section heading */
 .ee-landing-heading { display: grid; justify-items: center; gap: 10px; text-align: center; }
@@ -57,6 +65,7 @@
 .ee-landing-type { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: var(--ee-radius); }
 .ee-landing-type .ee-landing-media { height: 240px; border-radius: 0; }
 .ee-landing-type-text { display: grid; gap: 8px; padding: 24px 24px 28px; }
+.ee-landing-type:not(:has(.ee-landing-media)) { border-top: 3px solid var(--ee-accent); }
 .ee-app .ee-landing-type h3 { font-size: 22px; color: #000; }
 .ee-landing-type p { font-size: 15px; line-height: 1.6; color: var(--ee-muted); }
 
@@ -126,7 +135,8 @@
   .ee-landing-hero-in { padding-top: 0; padding-bottom: 0; }
   .ee-landing-hero-card { margin: -40px 0 32px; padding: 32px 24px; }
   .ee-app .ee-landing-hero h1 { font-size: 34px; }
-  .ee-landing-hero:not(:has(.ee-landing-hero-image)) .ee-landing-hero-card { margin-top: 32px; }
+  .ee-landing-hero-plain .ee-landing-hero-in { padding-top: 32px; padding-bottom: 32px; }
+  .ee-landing-hero-plain .ee-landing-hero-card { margin: 0; }
   .ee-landing-about { padding-top: 56px; gap: 32px; }
   .ee-landing-about > .ee-landing-media { min-height: 260px; }
   .ee-app .ee-landing-about-text h2, .ee-app .ee-landing-heading h2, .ee-app .ee-landing-center { font-size: 30px; }

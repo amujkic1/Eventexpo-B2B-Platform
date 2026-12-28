@@ -18,6 +18,7 @@ function b2b_landing_defaults() {
         'headline'    => __( 'Where companies meet the right partners', 'eventexpo' ),
         'intro'       => __( 'We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants.', 'eventexpo' ),
         'hero_image'  => 0,
+        'about_heading' => __( 'Connecting companies across the region', 'eventexpo' ),
         'about'       => '',
         'about_image' => 0,
         'types'       => array(
@@ -39,7 +40,7 @@ function b2b_landing_content( $localized = true ) {
     $english_defaults = b2b_with_locale( 'en_US', 'b2b_landing_defaults' );
     $stored = get_option( B2B_LANDING_OPTION, array() );
     $stored = is_array( $stored ) ? $stored : array();
-    foreach ( array( 'headline', 'intro', 'about', 'address', 'hours' ) as $key ) {
+    foreach ( array( 'headline', 'intro', 'about_heading', 'about', 'address', 'hours' ) as $key ) {
         $defaults[ $key . '_en' ] = $stored[ $key ] ?? $english_defaults[ $key ];
     }
     $content = array_merge( $defaults, is_array( $stored ) ? array_intersect_key( $stored, $defaults ) : array() );
@@ -55,7 +56,7 @@ function b2b_landing_content( $localized = true ) {
     }
     $content['gallery'] = array_values( array_filter( array_map( 'absint', (array) $content['gallery'] ) ) );
     if ( $localized && 'en_US' === determine_locale() ) {
-        foreach ( array( 'headline', 'intro', 'about', 'address', 'hours' ) as $key ) {
+        foreach ( array( 'headline', 'intro', 'about_heading', 'about', 'address', 'hours' ) as $key ) {
             if ( '' !== $content[ $key . '_en' ] ) { $content[ $key ] = $content[ $key . '_en' ]; }
         }
     }

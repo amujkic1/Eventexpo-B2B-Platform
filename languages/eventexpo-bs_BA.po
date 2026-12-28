@@ -86,7 +86,7 @@ msgstr "Prijavljeno"
 #: templates/admin/event-workspace.php:4
 #: templates/events/event-list.php:18
 #: templates/landing/landing.php:24
-#: templates/landing/landing.php:207
+#: templates/landing/landing.php:210
 msgid "Events"
 msgstr "Događaji"
 
@@ -109,7 +109,7 @@ msgstr "Podaci o kompaniji"
 
 #: includes/admin/companies-admin.php:94
 #: includes/shared/languages.php:141
-#: templates/landing/landing.php:205
+#: templates/landing/landing.php:208
 #: templates/shared/document.php:31
 msgid "Account"
 msgstr "Račun"
@@ -120,7 +120,7 @@ msgid "History"
 msgstr "Historija"
 
 #: includes/admin/companies-admin.php:103
-#: includes/landing/landing-admin.php:155
+#: includes/landing/landing-admin.php:159
 #: templates/companies/company-profile.php:40
 msgid "Description"
 msgstr "Opis"
@@ -147,8 +147,8 @@ msgid "City"
 msgstr "Grad"
 
 #: includes/admin/companies-admin.php:106
-#: includes/landing/landing-admin.php:168
-#: includes/landing/landing-admin.php:169
+#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:173
 #: templates/companies/company-profile.php:49
 #: templates/landing/landing.php:28
 msgid "Address"
@@ -160,7 +160,7 @@ msgid "Website"
 msgstr "Web-stranica"
 
 #: includes/admin/companies-admin.php:107
-#: includes/landing/landing-admin.php:171
+#: includes/landing/landing-admin.php:175
 #: includes/registrations/registration-admin.php:74
 #: includes/shared/presentation.php:192
 #: templates/landing/landing.php:30
@@ -169,7 +169,7 @@ msgid "Email"
 msgstr "Email"
 
 #: includes/admin/companies-admin.php:107
-#: includes/landing/landing-admin.php:170
+#: includes/landing/landing-admin.php:174
 #: includes/registrations/registration-admin.php:74
 #: templates/companies/company-profile.php:60
 #: templates/landing/landing.php:29
@@ -992,7 +992,7 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 #: templates/auth/layout.php:34
 #: templates/auth/layout.php:70
 #: templates/landing/landing.php:39
-#: templates/landing/landing.php:210
+#: templates/landing/landing.php:213
 #: templates/shared.php:22
 msgid "Register company"
 msgstr "Registruj kompaniju"
@@ -1006,7 +1006,7 @@ msgstr "Registruj kompaniju"
 #: templates/auth/layout.php:32
 #: templates/auth/layout.php:70
 #: templates/landing/landing.php:37
-#: templates/landing/landing.php:209
+#: templates/landing/landing.php:212
 #: templates/shared.php:22
 msgid "Log in"
 msgstr "Prijavi se"
@@ -1112,7 +1112,7 @@ msgid "Your account password has been changed. If you did not make this change, 
 msgstr "Lozinka vašeg računa je promijenjena. Ako niste izvršili ovu promjenu, kontaktirajte EventExpo."
 
 #: includes/auth/language-integration.php:47
-#: includes/landing/landing-admin.php:166
+#: includes/landing/landing-admin.php:170
 #: templates/companies/company-profile.php:57
 #: templates/landing/landing.php:26
 msgid "Contact"
@@ -1536,7 +1536,7 @@ msgid "Networking event"
 msgstr "Događaj umrežavanja"
 
 #: includes/landing/landing-admin.php:7
-#: includes/landing/landing-admin.php:125
+#: includes/landing/landing-admin.php:127
 msgid "Landing page"
 msgstr "Početna stranica"
 
@@ -1548,146 +1548,147 @@ msgstr "Link mape nije sačuvan. Koristite link za ugrađivanje iz Google Maps (
 msgid "The email address was not saved because it is not valid."
 msgstr "Email adresa nije sačuvana jer nije važeća."
 
-#: includes/landing/landing-admin.php:96
+#: includes/landing/landing-admin.php:98
 msgid "Remove"
 msgstr "Ukloni"
 
-#: includes/landing/landing-admin.php:101
+#: includes/landing/landing-admin.php:103
 msgid "Choose photos"
 msgstr "Odaberi fotografije"
 
-#: includes/landing/landing-admin.php:101
+#: includes/landing/landing-admin.php:103
 msgid "Choose photo"
 msgstr "Odaberi fotografiju"
 
-#: includes/landing/landing-admin.php:103
+#: includes/landing/landing-admin.php:105
 msgid "Choose gallery photos"
 msgstr "Odaberi fotografije galerije"
 
-#: includes/landing/landing-admin.php:103
+#: includes/landing/landing-admin.php:105
 msgid "Choose a photo"
 msgstr "Odaberi fotografiju"
 
-#: includes/landing/landing-admin.php:126
+#: includes/landing/landing-admin.php:128
 #, php-format
 msgid "The public home page of the site. The association name is the site title (%s). Sections without content are not shown; events are never listed publicly."
 msgstr "Javna početna stranica. Naziv udruženja je naslov stranice (%s). Odjeljci bez sadržaja se ne prikazuju; događaji se nikada ne prikazuju javno."
 
-#: includes/landing/landing-admin.php:126
+#: includes/landing/landing-admin.php:128
 msgid "Settings → General"
 msgstr "Postavke → Općenito"
 
-#: includes/landing/landing-admin.php:128
+#: includes/landing/landing-admin.php:130
 #, php-format
 msgid "The landing page is not the site’s front page. Choose the page with %1$s under %2$s."
 msgstr "Odredišna stranica nije početna stranica web-stranice. Odaberite stranicu s %1$s u %2$s."
 
-#: includes/landing/landing-admin.php:128
+#: includes/landing/landing-admin.php:130
 msgid "Settings → Reading"
 msgstr "Postavke → Čitanje"
 
-#: includes/landing/landing-admin.php:132
+#: includes/landing/landing-admin.php:134
 msgid "Main text fields are Bosnian. English fields fall back to the main text when left empty. Photos and contact details are shared."
 msgstr "Glavna tekstualna polja su na bosanskom. Ako su engleska polja prazna, koristi se glavni tekst. Fotografije i kontakt podaci su zajednički."
 
-#: includes/landing/landing-admin.php:133
+#: includes/landing/landing-admin.php:135
 msgid "Hero"
 msgstr "Uvodni dio"
 
-#: includes/landing/landing-admin.php:135
-#: includes/landing/landing-admin.php:136
+#: includes/landing/landing-admin.php:137
+#: includes/landing/landing-admin.php:138
 msgid "Headline"
 msgstr "Glavni naslov"
 
-#: includes/landing/landing-admin.php:136
 #: includes/landing/landing-admin.php:138
-#: includes/landing/landing-admin.php:144
-#: includes/landing/landing-admin.php:169
+#: includes/landing/landing-admin.php:140
+#: includes/landing/landing-admin.php:146
+#: includes/landing/landing-admin.php:148
 #: includes/landing/landing-admin.php:173
+#: includes/landing/landing-admin.php:177
 #, php-format
 msgid "%s (English)"
 msgstr "%s (engleski)"
 
-#: includes/landing/landing-admin.php:137
-#: includes/landing/landing-admin.php:138
+#: includes/landing/landing-admin.php:139
+#: includes/landing/landing-admin.php:140
 msgid "Introduction"
 msgstr "Uvod"
 
-#: includes/landing/landing-admin.php:139
+#: includes/landing/landing-admin.php:141
 msgid "Background photo"
 msgstr "Pozadinska fotografija"
 
-#: includes/landing/landing-admin.php:141
+#: includes/landing/landing-admin.php:143
 #: templates/landing/landing.php:23
-#: templates/landing/landing.php:87
+#: templates/landing/landing.php:88
 msgid "About us"
 msgstr "O nama"
 
-#: includes/landing/landing-admin.php:143
-#: includes/landing/landing-admin.php:144
+#: includes/landing/landing-admin.php:147
+#: includes/landing/landing-admin.php:148
 msgid "About the association"
 msgstr "O udruženju"
 
-#: includes/landing/landing-admin.php:143
+#: includes/landing/landing-admin.php:147
 msgid "One paragraph per line: when it was founded, who its members are, which region it serves."
 msgstr "Jedan odlomak po redu: kada je osnovano, ko su članovi, koju regiju pokriva."
 
-#: includes/landing/landing-admin.php:145
+#: includes/landing/landing-admin.php:149
 msgid "Photo"
 msgstr "Fotografija"
 
-#: includes/landing/landing-admin.php:147
+#: includes/landing/landing-admin.php:151
 msgid "Event types"
 msgstr "Vrste događaja"
 
-#: includes/landing/landing-admin.php:148
+#: includes/landing/landing-admin.php:152
 msgid "Leave a title empty to hide that card."
 msgstr "Ostavite naslov prazan da sakrijete karticu."
 
-#: includes/landing/landing-admin.php:152
+#: includes/landing/landing-admin.php:156
 #: includes/meetings/meeting-admin.php:38
 #: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
 msgid "Type"
 msgstr "Vrsta"
 
-#: includes/landing/landing-admin.php:154
+#: includes/landing/landing-admin.php:158
 msgid "Title"
 msgstr "Naslov"
 
-#: includes/landing/landing-admin.php:156
+#: includes/landing/landing-admin.php:160
 msgid "Title (English)"
 msgstr "Naslov (engleski)"
 
-#: includes/landing/landing-admin.php:157
+#: includes/landing/landing-admin.php:161
 msgid "Description (English)"
 msgstr "Opis (engleski)"
 
-#: includes/landing/landing-admin.php:163
+#: includes/landing/landing-admin.php:167
 #: templates/landing/landing.php:25
-#: templates/landing/landing.php:131
+#: templates/landing/landing.php:133
 msgid "Gallery"
 msgstr "Galerija"
 
-#: includes/landing/landing-admin.php:164
+#: includes/landing/landing-admin.php:168
 msgid "Photos from past events, up to 24. The photo caption from the media library is shown under each photo."
 msgstr "Fotografije s ranijih događaja, najviše 24. Opis fotografije iz medijske biblioteke prikazuje se ispod svake fotografije."
 
-#: includes/landing/landing-admin.php:172
-#: includes/landing/landing-admin.php:173
+#: includes/landing/landing-admin.php:176
+#: includes/landing/landing-admin.php:177
 #: templates/landing/landing.php:31
 msgid "Working hours"
 msgstr "Radno vrijeme"
 
-#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:176
 msgid "For example: Monday–Friday, 9:00–17:00"
 msgstr "Naprimjer: ponedjeljak–petak, 9:00–17:00"
 
-#: includes/landing/landing-admin.php:174
+#: includes/landing/landing-admin.php:178
 msgid "Map embed link"
 msgstr "Link za ugrađivanje mape"
 
-#: includes/landing/landing-admin.php:174
+#: includes/landing/landing-admin.php:178
 msgid "Optional. In Google Maps choose Share → Embed a map and paste the link from the src=\"…\" part."
 msgstr "Nije obavezno. U Google Maps odaberite Podijeli → Ugradi mapu i zalijepite link iz dijela src=\"…\"."
 
@@ -1699,39 +1700,39 @@ msgstr "Mjesto gdje kompanije pronalaze prave partnere"
 msgid "We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants."
 msgstr "Organizujemo sajmove, konferencije, poslovne forume i događaje umrežavanja. Registrujte kompaniju jednom, učestvujte na našim događajima i dogovarajte B2B sastanke s drugim učesnicima."
 
-#: includes/landing/landing.php:24
+#: includes/landing/landing.php:25
 msgid "Trade fairs"
 msgstr "Sajmovi"
 
-#: includes/landing/landing.php:24
+#: includes/landing/landing.php:25
 msgid "Exhibit your products and meet buyers and suppliers face to face."
 msgstr "Predstavite proizvode i upoznajte kupce i dobavljače uživo."
 
-#: includes/landing/landing.php:25
+#: includes/landing/landing.php:26
 msgid "Conferences"
 msgstr "Konferencije"
 
-#: includes/landing/landing.php:25
+#: includes/landing/landing.php:26
 msgid "Talks and panels on the topics that shape your industry."
 msgstr "Predavanja i paneli o temama koje oblikuju vašu djelatnost."
 
-#: includes/landing/landing.php:26
+#: includes/landing/landing.php:27
 msgid "Business forums"
 msgstr "Poslovni forumi"
 
-#: includes/landing/landing.php:26
+#: includes/landing/landing.php:27
 msgid "Focused discussions between companies, institutions and experts."
 msgstr "Usmjerene diskusije između kompanija, institucija i stručnjaka."
 
-#: includes/landing/landing.php:27
+#: includes/landing/landing.php:28
 msgid "Networking events"
 msgstr "Događaji umrežavanja"
 
-#: includes/landing/landing.php:27
+#: includes/landing/landing.php:28
 msgid "Informal evenings to meet people from other companies."
 msgstr "Neformalne večeri za upoznavanje ljudi iz drugih kompanija."
 
-#: includes/landing/landing.php:132
+#: includes/landing/landing.php:133
 #: includes/shared/languages.php:133
 msgid "Home"
 msgstr "Početna"
@@ -3046,7 +3047,7 @@ msgstr "Odjeljci stranice"
 
 #: templates/auth/company-login.php:55
 #: templates/landing/landing.php:75
-#: templates/landing/landing.php:121
+#: templates/landing/landing.php:123
 msgid "Register your company"
 msgstr "Registrujte kompaniju"
 
@@ -3054,84 +3055,84 @@ msgstr "Registrujte kompaniju"
 msgid "Already registered? Log in"
 msgstr "Već ste registrovani? Prijavite se"
 
-#: templates/landing/landing.php:92
+#: templates/landing/landing.php:93
 msgid "Throughout the year we bring companies together at trade fairs, conferences, business forums and networking events, and help them find suppliers, customers and partners."
 msgstr "Tokom cijele godine povezujemo kompanije na sajmovima, konferencijama, poslovnim forumima i događajima umrežavanja te im pomažemo da pronađu dobavljače, kupce i partnere."
 
-#: templates/landing/landing.php:100
+#: templates/landing/landing.php:101
 msgid "Events we organise"
 msgstr "Događaji koje organizujemo"
 
-#: templates/landing/landing.php:101
+#: templates/landing/landing.php:102
 msgid "Registered companies see the full programme, dates and participants after logging in."
 msgstr "Registrovane kompanije nakon prijave vide cijeli program, datume i učesnike."
 
-#: templates/landing/landing.php:119
+#: templates/landing/landing.php:121
 msgid "How it works"
 msgstr "Kako funkcioniše"
 
-#: templates/landing/landing.php:121
+#: templates/landing/landing.php:123
 msgid "Fill in your company details once and confirm your email address. Your company profile is ready straight away."
 msgstr "Unesite podatke kompanije jednom i potvrdite email adresu. Profil kompanije je odmah spreman."
 
-#: templates/landing/landing.php:122
+#: templates/landing/landing.php:124
 msgid "Join our events"
 msgstr "Učestvujte na našim događajima"
 
-#: templates/landing/landing.php:122
+#: templates/landing/landing.php:124
 msgid "See upcoming events and register with one click. Your place is confirmed immediately."
 msgstr "Pogledajte predstojeće događaje i prijavite se jednim klikom. Mjesto se potvrđuje odmah."
 
-#: templates/landing/landing.php:123
+#: templates/landing/landing.php:125
 msgid "Arrange B2B meetings"
 msgstr "Dogovorite B2B sastanke"
 
-#: templates/landing/landing.php:123
+#: templates/landing/landing.php:125
 msgid "See who else is taking part and invite them to 30-minute meetings, in person at the event or online."
 msgstr "Pogledajte ko još učestvuje i pozovite ih na sastanke od 30 minuta, uživo na događaju ili online."
 
-#: templates/landing/landing.php:130
+#: templates/landing/landing.php:132
 msgid "From our past events"
 msgstr "S naših ranijih događaja"
 
-#: templates/landing/landing.php:150
+#: templates/landing/landing.php:152
 msgid "Ready to meet new business partners?"
 msgstr "Spremni za nove poslovne partnere?"
 
-#: templates/landing/landing.php:151
+#: templates/landing/landing.php:153
 msgid "Registration is free and takes a few minutes."
 msgstr "Registracija je besplatna i traje nekoliko minuta."
 
-#: templates/landing/landing.php:161
+#: templates/landing/landing.php:163
 msgid "Get in touch with us"
 msgstr "Kontaktirajte nas"
 
-#: templates/landing/landing.php:162
+#: templates/landing/landing.php:164
 msgid "Questions about our events or your company account? Write or call us."
 msgstr "Imate pitanja o događajima ili računu kompanije? Pišite nam ili nas nazovite."
 
-#: templates/landing/landing.php:185
+#: templates/landing/landing.php:187
 #, php-format
 msgid "Map: %s"
 msgstr "Mapa: %s"
 
-#: templates/landing/landing.php:198
+#: templates/landing/landing.php:201
 msgid "Footer sections"
 msgstr "Odjeljci podnožja"
 
-#: templates/landing/landing.php:199
+#: templates/landing/landing.php:202
 msgid "Links"
 msgstr "Linkovi"
 
-#: templates/landing/landing.php:204
+#: templates/landing/landing.php:207
 msgid "Footer account"
 msgstr "Račun u podnožju"
 
-#: templates/landing/landing.php:212
+#: templates/landing/landing.php:215
 msgid "Privacy policy"
 msgstr "Politika privatnosti"
 
-#: templates/landing/landing.php:215
+#: templates/landing/landing.php:218
 msgid "EventExpo B2B. All rights reserved."
 msgstr "EventExpo B2B. Sva prava zadržana."
 
@@ -3850,3 +3851,12 @@ msgstr "Odaberite državu"
 #: includes/shared/account-privacy.php:58
 msgid "The email, username or password is incorrect."
 msgstr "Email, korisničko ime ili lozinka nisu tačni."
+
+#: includes/landing/landing-admin.php:145
+#: includes/landing/landing-admin.php:146
+msgid "Heading"
+msgstr "Naslov"
+
+#: includes/landing/landing.php:21
+msgid "Connecting companies across the region"
+msgstr "Povezujemo kompanije širom regiona"

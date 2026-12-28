@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T18:56:03+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:12:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eventexpo\n"
@@ -87,7 +87,7 @@ msgstr ""
 #: templates/admin/event-workspace.php:4
 #: templates/events/event-list.php:18
 #: templates/landing/landing.php:24
-#: templates/landing/landing.php:207
+#: templates/landing/landing.php:210
 msgid "Events"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 
 #: includes/admin/companies-admin.php:94
 #: includes/shared/languages.php:141
-#: templates/landing/landing.php:205
+#: templates/landing/landing.php:208
 #: templates/shared/document.php:31
 msgid "Account"
 msgstr ""
@@ -121,7 +121,7 @@ msgid "History"
 msgstr ""
 
 #: includes/admin/companies-admin.php:103
-#: includes/landing/landing-admin.php:155
+#: includes/landing/landing-admin.php:159
 #: templates/companies/company-profile.php:40
 msgid "Description"
 msgstr ""
@@ -148,8 +148,8 @@ msgid "City"
 msgstr ""
 
 #: includes/admin/companies-admin.php:106
-#: includes/landing/landing-admin.php:168
-#: includes/landing/landing-admin.php:169
+#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:173
 #: templates/companies/company-profile.php:49
 #: templates/landing/landing.php:28
 msgid "Address"
@@ -161,7 +161,7 @@ msgid "Website"
 msgstr ""
 
 #: includes/admin/companies-admin.php:107
-#: includes/landing/landing-admin.php:171
+#: includes/landing/landing-admin.php:175
 #: includes/registrations/registration-admin.php:74
 #: includes/shared/presentation.php:192
 #: templates/landing/landing.php:30
@@ -170,7 +170,7 @@ msgid "Email"
 msgstr ""
 
 #: includes/admin/companies-admin.php:107
-#: includes/landing/landing-admin.php:170
+#: includes/landing/landing-admin.php:174
 #: includes/registrations/registration-admin.php:74
 #: templates/companies/company-profile.php:60
 #: templates/landing/landing.php:29
@@ -991,7 +991,7 @@ msgstr ""
 #: templates/auth/layout.php:34
 #: templates/auth/layout.php:70
 #: templates/landing/landing.php:39
-#: templates/landing/landing.php:210
+#: templates/landing/landing.php:213
 #: templates/shared.php:22
 msgid "Register company"
 msgstr ""
@@ -1005,7 +1005,7 @@ msgstr ""
 #: templates/auth/layout.php:32
 #: templates/auth/layout.php:70
 #: templates/landing/landing.php:37
-#: templates/landing/landing.php:209
+#: templates/landing/landing.php:212
 #: templates/shared.php:22
 msgid "Log in"
 msgstr ""
@@ -1103,7 +1103,7 @@ msgid "Your account password has been changed. If you did not make this change, 
 msgstr ""
 
 #: includes/auth/language-integration.php:47
-#: includes/landing/landing-admin.php:166
+#: includes/landing/landing-admin.php:170
 #: templates/companies/company-profile.php:57
 #: templates/landing/landing.php:26
 msgid "Contact"
@@ -1527,7 +1527,7 @@ msgid "Networking event"
 msgstr ""
 
 #: includes/landing/landing-admin.php:7
-#: includes/landing/landing-admin.php:125
+#: includes/landing/landing-admin.php:127
 msgid "Landing page"
 msgstr ""
 
@@ -1539,146 +1539,152 @@ msgstr ""
 msgid "The email address was not saved because it is not valid."
 msgstr ""
 
-#: includes/landing/landing-admin.php:96
+#: includes/landing/landing-admin.php:98
 msgid "Remove"
 msgstr ""
 
-#: includes/landing/landing-admin.php:101
+#: includes/landing/landing-admin.php:103
 msgid "Choose photos"
 msgstr ""
 
-#: includes/landing/landing-admin.php:101
+#: includes/landing/landing-admin.php:103
 msgid "Choose photo"
 msgstr ""
 
-#: includes/landing/landing-admin.php:103
+#: includes/landing/landing-admin.php:105
 msgid "Choose gallery photos"
 msgstr ""
 
-#: includes/landing/landing-admin.php:103
+#: includes/landing/landing-admin.php:105
 msgid "Choose a photo"
 msgstr ""
 
-#: includes/landing/landing-admin.php:126
+#: includes/landing/landing-admin.php:128
 #, php-format
 msgid "The public home page of the site. The association name is the site title (%s). Sections without content are not shown; events are never listed publicly."
 msgstr ""
 
-#: includes/landing/landing-admin.php:126
+#: includes/landing/landing-admin.php:128
 msgid "Settings → General"
 msgstr ""
 
-#: includes/landing/landing-admin.php:128
+#: includes/landing/landing-admin.php:130
 #, php-format
 msgid "The landing page is not the site’s front page. Choose the page with %1$s under %2$s."
 msgstr ""
 
-#: includes/landing/landing-admin.php:128
+#: includes/landing/landing-admin.php:130
 msgid "Settings → Reading"
 msgstr ""
 
-#: includes/landing/landing-admin.php:132
+#: includes/landing/landing-admin.php:134
 msgid "Main text fields are Bosnian. English fields fall back to the main text when left empty. Photos and contact details are shared."
 msgstr ""
 
-#: includes/landing/landing-admin.php:133
-msgid "Hero"
-msgstr ""
-
 #: includes/landing/landing-admin.php:135
-#: includes/landing/landing-admin.php:136
-msgid "Headline"
-msgstr ""
-
-#: includes/landing/landing-admin.php:136
-#: includes/landing/landing-admin.php:138
-#: includes/landing/landing-admin.php:144
-#: includes/landing/landing-admin.php:169
-#: includes/landing/landing-admin.php:173
-#, php-format
-msgid "%s (English)"
+msgid "Hero"
 msgstr ""
 
 #: includes/landing/landing-admin.php:137
 #: includes/landing/landing-admin.php:138
-msgid "Introduction"
+msgid "Headline"
+msgstr ""
+
+#: includes/landing/landing-admin.php:138
+#: includes/landing/landing-admin.php:140
+#: includes/landing/landing-admin.php:146
+#: includes/landing/landing-admin.php:148
+#: includes/landing/landing-admin.php:173
+#: includes/landing/landing-admin.php:177
+#, php-format
+msgid "%s (English)"
 msgstr ""
 
 #: includes/landing/landing-admin.php:139
-msgid "Background photo"
+#: includes/landing/landing-admin.php:140
+msgid "Introduction"
 msgstr ""
 
 #: includes/landing/landing-admin.php:141
+msgid "Background photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:143
 #: templates/landing/landing.php:23
-#: templates/landing/landing.php:87
+#: templates/landing/landing.php:88
 msgid "About us"
 msgstr ""
 
-#: includes/landing/landing-admin.php:143
-#: includes/landing/landing-admin.php:144
-msgid "About the association"
-msgstr ""
-
-#: includes/landing/landing-admin.php:143
-msgid "One paragraph per line: when it was founded, who its members are, which region it serves."
-msgstr ""
-
 #: includes/landing/landing-admin.php:145
-msgid "Photo"
+#: includes/landing/landing-admin.php:146
+msgid "Heading"
 msgstr ""
 
 #: includes/landing/landing-admin.php:147
+#: includes/landing/landing-admin.php:148
+msgid "About the association"
+msgstr ""
+
+#: includes/landing/landing-admin.php:147
+msgid "One paragraph per line: when it was founded, who its members are, which region it serves."
+msgstr ""
+
+#: includes/landing/landing-admin.php:149
+msgid "Photo"
+msgstr ""
+
+#: includes/landing/landing-admin.php:151
 msgid "Event types"
 msgstr ""
 
-#: includes/landing/landing-admin.php:148
+#: includes/landing/landing-admin.php:152
 msgid "Leave a title empty to hide that card."
 msgstr ""
 
-#: includes/landing/landing-admin.php:152
+#: includes/landing/landing-admin.php:156
 #: includes/meetings/meeting-admin.php:38
 #: templates/events/event-public.php:78
 #: templates/meetings/admin-list.php:8
 msgid "Type"
 msgstr ""
 
-#: includes/landing/landing-admin.php:154
+#: includes/landing/landing-admin.php:158
 msgid "Title"
 msgstr ""
 
-#: includes/landing/landing-admin.php:156
+#: includes/landing/landing-admin.php:160
 msgid "Title (English)"
 msgstr ""
 
-#: includes/landing/landing-admin.php:157
+#: includes/landing/landing-admin.php:161
 msgid "Description (English)"
 msgstr ""
 
-#: includes/landing/landing-admin.php:163
+#: includes/landing/landing-admin.php:167
 #: templates/landing/landing.php:25
-#: templates/landing/landing.php:131
+#: templates/landing/landing.php:133
 msgid "Gallery"
 msgstr ""
 
-#: includes/landing/landing-admin.php:164
+#: includes/landing/landing-admin.php:168
 msgid "Photos from past events, up to 24. The photo caption from the media library is shown under each photo."
 msgstr ""
 
-#: includes/landing/landing-admin.php:172
-#: includes/landing/landing-admin.php:173
+#: includes/landing/landing-admin.php:176
+#: includes/landing/landing-admin.php:177
 #: templates/landing/landing.php:31
 msgid "Working hours"
 msgstr ""
 
-#: includes/landing/landing-admin.php:172
+#: includes/landing/landing-admin.php:176
 msgid "For example: Monday–Friday, 9:00–17:00"
 msgstr ""
 
-#: includes/landing/landing-admin.php:174
+#: includes/landing/landing-admin.php:178
 msgid "Map embed link"
 msgstr ""
 
-#: includes/landing/landing-admin.php:174
+#: includes/landing/landing-admin.php:178
 msgid "Optional. In Google Maps choose Share → Embed a map and paste the link from the src=\"…\" part."
 msgstr ""
 
@@ -1690,39 +1696,43 @@ msgstr ""
 msgid "We organise trade fairs, conferences, business forums and networking events. Register your company once, join our events and arrange B2B meetings with other participants."
 msgstr ""
 
-#: includes/landing/landing.php:24
+#: includes/landing/landing.php:21
+msgid "Connecting companies across the region"
+msgstr ""
+
+#: includes/landing/landing.php:25
 msgid "Trade fairs"
 msgstr ""
 
-#: includes/landing/landing.php:24
+#: includes/landing/landing.php:25
 msgid "Exhibit your products and meet buyers and suppliers face to face."
 msgstr ""
 
-#: includes/landing/landing.php:25
+#: includes/landing/landing.php:26
 msgid "Conferences"
 msgstr ""
 
-#: includes/landing/landing.php:25
+#: includes/landing/landing.php:26
 msgid "Talks and panels on the topics that shape your industry."
 msgstr ""
 
-#: includes/landing/landing.php:26
+#: includes/landing/landing.php:27
 msgid "Business forums"
 msgstr ""
 
-#: includes/landing/landing.php:26
+#: includes/landing/landing.php:27
 msgid "Focused discussions between companies, institutions and experts."
 msgstr ""
 
-#: includes/landing/landing.php:27
+#: includes/landing/landing.php:28
 msgid "Networking events"
 msgstr ""
 
-#: includes/landing/landing.php:27
+#: includes/landing/landing.php:28
 msgid "Informal evenings to meet people from other companies."
 msgstr ""
 
-#: includes/landing/landing.php:132
+#: includes/landing/landing.php:133
 #: includes/shared/languages.php:133
 msgid "Home"
 msgstr ""
@@ -2811,7 +2821,7 @@ msgstr ""
 
 #: templates/auth/company-login.php:55
 #: templates/landing/landing.php:75
-#: templates/landing/landing.php:121
+#: templates/landing/landing.php:123
 msgid "Register your company"
 msgstr ""
 
@@ -3245,84 +3255,84 @@ msgstr ""
 msgid "Already registered? Log in"
 msgstr ""
 
-#: templates/landing/landing.php:92
+#: templates/landing/landing.php:93
 msgid "Throughout the year we bring companies together at trade fairs, conferences, business forums and networking events, and help them find suppliers, customers and partners."
 msgstr ""
 
-#: templates/landing/landing.php:100
+#: templates/landing/landing.php:101
 msgid "Events we organise"
 msgstr ""
 
-#: templates/landing/landing.php:101
+#: templates/landing/landing.php:102
 msgid "Registered companies see the full programme, dates and participants after logging in."
 msgstr ""
 
-#: templates/landing/landing.php:119
+#: templates/landing/landing.php:121
 msgid "How it works"
 msgstr ""
 
-#: templates/landing/landing.php:121
+#: templates/landing/landing.php:123
 msgid "Fill in your company details once and confirm your email address. Your company profile is ready straight away."
 msgstr ""
 
-#: templates/landing/landing.php:122
+#: templates/landing/landing.php:124
 msgid "Join our events"
 msgstr ""
 
-#: templates/landing/landing.php:122
+#: templates/landing/landing.php:124
 msgid "See upcoming events and register with one click. Your place is confirmed immediately."
 msgstr ""
 
-#: templates/landing/landing.php:123
+#: templates/landing/landing.php:125
 msgid "Arrange B2B meetings"
 msgstr ""
 
-#: templates/landing/landing.php:123
+#: templates/landing/landing.php:125
 msgid "See who else is taking part and invite them to 30-minute meetings, in person at the event or online."
 msgstr ""
 
-#: templates/landing/landing.php:130
+#: templates/landing/landing.php:132
 msgid "From our past events"
 msgstr ""
 
-#: templates/landing/landing.php:150
+#: templates/landing/landing.php:152
 msgid "Ready to meet new business partners?"
 msgstr ""
 
-#: templates/landing/landing.php:151
+#: templates/landing/landing.php:153
 msgid "Registration is free and takes a few minutes."
 msgstr ""
 
-#: templates/landing/landing.php:161
+#: templates/landing/landing.php:163
 msgid "Get in touch with us"
 msgstr ""
 
-#: templates/landing/landing.php:162
+#: templates/landing/landing.php:164
 msgid "Questions about our events or your company account? Write or call us."
 msgstr ""
 
-#: templates/landing/landing.php:185
+#: templates/landing/landing.php:187
 #, php-format
 msgid "Map: %s"
 msgstr ""
 
-#: templates/landing/landing.php:198
+#: templates/landing/landing.php:201
 msgid "Footer sections"
 msgstr ""
 
-#: templates/landing/landing.php:199
+#: templates/landing/landing.php:202
 msgid "Links"
 msgstr ""
 
-#: templates/landing/landing.php:204
+#: templates/landing/landing.php:207
 msgid "Footer account"
 msgstr ""
 
-#: templates/landing/landing.php:212
+#: templates/landing/landing.php:215
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/landing/landing.php:215
+#: templates/landing/landing.php:218
 msgid "EventExpo B2B. All rights reserved."
 msgstr ""
 

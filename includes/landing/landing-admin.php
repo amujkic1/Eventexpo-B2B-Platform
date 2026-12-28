@@ -67,12 +67,14 @@ function b2b_sanitize_landing_content( $input ) {
     return array(
         'headline_en' => $text( 'headline_en', 120 ),
         'intro_en' => $area( 'intro_en' ),
+        'about_heading_en' => $text( 'about_heading_en', 120 ),
         'about_en' => $area( 'about_en' ),
         'address_en' => $area( 'address_en' ),
         'hours_en' => $text( 'hours_en', 120 ),
         'headline'    => $text( 'headline', 120 ),
         'intro'       => $area( 'intro' ),
         'hero_image'  => b2b_landing_image_id( $input['hero_image'] ?? 0 ),
+        'about_heading' => $text( 'about_heading', 120 ),
         'about'       => $area( 'about' ),
         'about_image' => b2b_landing_image_id( $input['about_image'] ?? 0 ),
         'types'       => $types,
@@ -140,6 +142,8 @@ function b2b_landing_settings_page() {
             </table>
             <h2><?php echo esc_html__( 'About us', 'eventexpo' ); ?></h2>
             <table class="form-table" role="presentation">
+                <?php $text( 'about_heading', __( 'Heading', 'eventexpo' ) ); ?>
+                <?php $text( 'about_heading_en', sprintf( __( '%s (English)', 'eventexpo' ), __( 'Heading', 'eventexpo' ) ) ); ?>
                 <?php $area( 'about', __( 'About the association', 'eventexpo' ), __( 'One paragraph per line: when it was founded, who its members are, which region it serves.', 'eventexpo' ) ); ?>
                 <?php $area( 'about_en', sprintf( __( '%s (English)', 'eventexpo' ), __( 'About the association', 'eventexpo' ) ) ); ?>
                 <tr><th scope="row"><?php echo esc_html__( 'Photo', 'eventexpo' ); ?></th><td><?php b2b_landing_image_field( $o . '[about_image]', $c['about_image'] ); ?></td></tr>

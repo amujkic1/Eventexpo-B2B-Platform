@@ -58,7 +58,7 @@ $account_links = static function ( $class = '' ) use ( $events_url, $login_url, 
     </header>
 
     <main id="ee-landing-main" tabindex="-1">
-        <section class="ee-landing-hero" aria-labelledby="ee-landing-heading">
+        <section aria-labelledby="ee-landing-heading" class="ee-landing-hero<?php echo $hero ? '' : ' ee-landing-hero-plain'; ?>">
             <?php echo $hero; ?>
             <div class="ee-landing-hero-in">
                 <div class="ee-landing-hero-card">
@@ -81,11 +81,12 @@ $account_links = static function ( $class = '' ) use ( $events_url, $login_url, 
             </div>
         </section>
 
-        <section id="about" class="ee-landing-about ee-landing-wrap" aria-labelledby="ee-landing-about-heading">
-            <div class="ee-landing-media"><?php echo $image( $content['about_image'], 'large', '(max-width: 1000px) 100vw, 560px' ); ?></div>
+        <?php $about_image = $image( $content['about_image'], 'large', '(max-width: 1000px) 100vw, 560px' ); ?>
+        <section id="about" aria-labelledby="ee-landing-about-heading" class="ee-landing-about ee-landing-wrap<?php echo $about_image ? '' : ' ee-landing-about-plain'; ?>">
+            <?php if ( $about_image ) : ?><div class="ee-landing-media"><?php echo $about_image; ?></div><?php endif; ?>
             <div class="ee-landing-about-text">
                 <p class="ee-landing-eyebrow"><?php echo esc_html__( 'About us', 'eventexpo' ); ?></p>
-                <h2 id="ee-landing-about-heading"><?php echo esc_html( $name ); ?></h2>
+                <h2 id="ee-landing-about-heading"><?php echo esc_html( '' !== trim( $content['about_heading'] ) ? $content['about_heading'] : $name ); ?></h2>
                 <?php foreach ( b2b_landing_lines( $content['about'] ) as $paragraph ) : ?>
                     <p><?php echo esc_html( $paragraph ); ?></p>
                 <?php endforeach; ?>
@@ -102,8 +103,9 @@ $account_links = static function ( $class = '' ) use ( $events_url, $login_url, 
                     </div>
                     <div class="ee-landing-types">
                         <?php foreach ( $types as $type ) : ?>
+                            <?php $type_image = $image( $type['image'], 'medium_large', '(max-width: 600px) 100vw, 300px' ); ?>
                             <article class="ee-landing-type">
-                                <div class="ee-landing-media"><?php echo $image( $type['image'], 'medium_large', '(max-width: 600px) 100vw, 300px' ); ?></div>
+                                <?php if ( $type_image ) : ?><div class="ee-landing-media"><?php echo $type_image; ?></div><?php endif; ?>
                                 <div class="ee-landing-type-text">
                                     <h3><?php echo esc_html( $type['title'] ); ?></h3>
                                     <?php if ( '' !== trim( (string) $type['text'] ) ) : ?><p><?php echo esc_html( $type['text'] ); ?></p><?php endif; ?>
@@ -193,7 +195,8 @@ $account_links = static function ( $class = '' ) use ( $events_url, $login_url, 
         <div class="ee-landing-wrap ee-landing-footer-in">
             <div>
                 <p class="ee-landing-footer-name">EventExpo B2B</p>
-                <p><?php echo esc_html( $name ); ?><?php if ( isset( $contact['address'] ) ) : ?><br><?php echo nl2br( esc_html( $contact['address'] ) ); ?><?php endif; ?></p>
+                <?php $footer_lines = array_filter( array( 'EventExpo B2B' !== $name ? esc_html( $name ) : '', isset( $contact['address'] ) ? nl2br( esc_html( $contact['address'] ) ) : '' ) ); ?>
+                <?php if ( $footer_lines ) : ?><p><?php echo implode( '<br>', $footer_lines ); ?></p><?php endif; ?>
             </div>
             <nav aria-label="<?php echo esc_attr__( 'Footer sections', 'eventexpo' ); ?>">
                 <span><?php echo esc_html__( 'Links', 'eventexpo' ); ?></span>
