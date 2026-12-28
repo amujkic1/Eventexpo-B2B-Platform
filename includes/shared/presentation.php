@@ -214,12 +214,12 @@ function b2b_ui_language_attributes() {
         for ( $i = 0; $i < 12; $i++ ) {
             $time = gmmktime( 12, 0, 0, $i + 1, 1, 2026 );
             $names[0][] = mb_strtolower( b2b_local_date( 'F', $time, new DateTimeZone( 'UTC' ) ) );
-            $names[1][] = mb_strtolower( wp_date( 'M', $time, new DateTimeZone( 'UTC' ) ) );
+            $names[1][] = mb_strtolower( b2b_local_date( 'M', $time, new DateTimeZone( 'UTC' ) ) );
         }
         for ( $i = 0; $i < 7; $i++ ) {
             $time = gmmktime( 12, 0, 0, 1, 5 + $i, 2026 );
-            $names[2][] = mb_strtolower( wp_date( 'l', $time, new DateTimeZone( 'UTC' ) ) );
-            $names[3][] = mb_strtolower( wp_date( 'D', $time, new DateTimeZone( 'UTC' ) ) );
+            $names[2][] = mb_strtolower( b2b_local_date( 'l', $time, new DateTimeZone( 'UTC' ) ) );
+            $names[3][] = mb_strtolower( b2b_local_date( 'D', $time, new DateTimeZone( 'UTC' ) ) );
         }
         $labels['dateNames'] = implode( '|', array_map( function ( $list ) { return implode( ',', $list ); }, $names ) );
     }

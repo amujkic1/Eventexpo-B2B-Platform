@@ -94,15 +94,35 @@ function b2b_date_format( $format ) {
 
 function b2b_local_date( $format, $timestamp = null, $timezone = null ) {
     $format = b2b_date_format( $format );
-    $date = wp_date( $format, $timestamp, $timezone );
-    if ( 'bs_BA' === determine_locale() && false !== strpos( $format, 'F' ) ) {
-        $date = strtr( $date, array(
-            'Januara' => 'januar', 'Februara' => 'februar', 'Marta' => 'mart', 'Aprila' => 'april',
-            'Maja' => 'maj', 'Juna' => 'juni', 'Jula' => 'juli', 'Augusta' => 'august',
-            'Septembra' => 'septembar', 'Oktobra' => 'oktobar', 'Novembra' => 'novembar', 'Decembra' => 'decembar',
-        ) );
+    if ( 'bs_BA' === determine_locale() && preg_match( '/[FMlD]/', $format ) ) {
+        $format = b2b_bs_date_names( $format, $timestamp ?? time(), $timezone );
     }
-    return $date;
+    return wp_date( $format, $timestamp, $timezone );
+}
+
+/**
+ * Bosnian month and day names come from WordPress's core bs_BA language pack, which a
+ * site may not have installed; the app spells them out itself so dates never fall back
+ * to English. Replaces F, M, l and D with escaped literals; escaped characters stay as they are.
+ */
+function b2b_bs_date_names( $format, $timestamp, $timezone = null ) {
+    static $names = array(
+        'F' => array( 'januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar' ),
+        'M' => array( 'jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec' ),
+        'l' => array( 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota', 'Nedjelja' ),
+        'D' => array( 'pon', 'uto', 'sri', 'čet', 'pet', 'sub', 'ned' ),
+    );
+    $month = (int) wp_date( 'n', $timestamp, $timezone ) - 1;
+    $day = (int) wp_date( 'N', $timestamp, $timezone ) - 1;
+    $out = '';
+    for ( $i = 0, $length = strlen( $format ); $i < $length; $i++ ) {
+        $char = $format[ $i ];
+        if ( '\\' === $char ) { $out .= $char . ( $format[ ++$i ] ?? '' ); continue; }
+        if ( ! isset( $names[ $char ] ) ) { $out .= $char; continue; }
+        $name = $names[ $char ][ in_array( $char, array( 'F', 'M' ), true ) ? $month : $day ];
+        $out .= '\\' . implode( '\\', preg_split( '//u', $name, -1, PREG_SPLIT_NO_EMPTY ) );
+    }
+    return $out;
 }
 
 /** Shortcode page titles are application chrome; event and company titles remain authored content. */
