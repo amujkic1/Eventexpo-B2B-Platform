@@ -963,8 +963,7 @@ body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; 
 .ee-app .ee-company-id-upload input[type=file] { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 .ee-company-id-upload:has(input:focus-visible) .ee-button { outline: 2px solid var(--ee-primary); outline-offset: 2px; }
 .ee-company-id-upload small { font-size: 12px; color: var(--ee-muted); }
-.ee-company-section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding: 36px 0; border-top: 1px solid #f1ece3; }
-.ee-company-id + .ee-company-section { border-top: 0; }
+.ee-company-section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding: 36px 0; }
 .ee-app .ee-company-section h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ee-ink); }
 .ee-company-section .ee-fields { gap: 22px 20px; }
 .ee-company-form .ee-field { gap: 8px; }
@@ -976,7 +975,7 @@ body.ee-app-page .ee-app .ee-login-notice a { color: inherit; font-weight: 600; 
 .ee-app .ee-company-form input[readonly] { background: #f7f5f1; color: var(--ee-muted); }
 .ee-app .ee-company-form .ee-select-button { height: 48px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
 .ee-app .ee-field-help { margin: 0; font-size: 13px; line-height: 1.5; color: #7a7a7a; }
-.ee-company-actions { position: sticky; bottom: 0; z-index: 5; margin: 12px -24px 0; border-top: 1px solid var(--ee-line); background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); }
+.ee-company-actions { position: sticky; bottom: 0; z-index: 5; margin: 12px -24px 0; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); }
 .ee-company-actions-in { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 24px; }
 .ee-app .ee-company-cancel { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; color: var(--ee-body); font-size: 15px; font-weight: 500; text-decoration: none; }
 .ee-app .ee-company-cancel:hover { color: var(--ee-ink); text-decoration: underline; }
