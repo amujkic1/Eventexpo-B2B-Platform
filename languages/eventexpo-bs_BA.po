@@ -81,7 +81,7 @@ msgstr "Prijavljeno"
 #: includes/events/event-list.php:107
 #: includes/events/events.php:13
 #: includes/events/events.php:20
-#: includes/shared/languages.php:113
+#: includes/shared/languages.php:133
 #: includes/shared/presentation.php:132
 #: templates/admin/event-workspace.php:4
 #: templates/events/event-list.php:18
@@ -108,7 +108,7 @@ msgid "Company details"
 msgstr "Podaci o kompaniji"
 
 #: includes/admin/companies-admin.php:94
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/landing/landing.php:205
 #: templates/shared/document.php:31
 msgid "Account"
@@ -986,7 +986,7 @@ msgstr "EventExpo nije mogao preimenovati stranicu za registraciju. Provjerite k
 
 #: includes/auth/company-auth.php:110
 #: includes/auth/company-auth.php:307
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/auth/company-login.php:60
 #: templates/auth/company-signup.php:31
 #: templates/auth/layout.php:34
@@ -1000,7 +1000,7 @@ msgstr "Registruj kompaniju"
 #: includes/auth/company-auth.php:112
 #: includes/auth/company-auth.php:302
 #: includes/auth/language-integration.php:45
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/auth/company-login.php:65
 #: templates/auth/company-signup.php:26
 #: templates/auth/layout.php:32
@@ -1094,7 +1094,7 @@ msgid "Your company account is ready. Log in to join events and arrange B2B meet
 msgstr "Vaš račun kompanije je spreman. Prijavite se za učešće na događajima i dogovaranje B2B sastanaka."
 
 #: includes/auth/language-integration.php:46
-#: includes/shared/languages.php:121
+#: includes/shared/languages.php:141
 #: templates/shared/document.php:31
 msgid "Reset your password"
 msgstr "Obnovite lozinku"
@@ -1297,14 +1297,14 @@ msgid "Events are available to registered companies. Please log in."
 msgstr "Događaji su dostupni registrovanim kompanijama. Prijavite se."
 
 #: includes/events/event-list.php:108
-#: includes/shared/languages.php:114
+#: includes/shared/languages.php:134
 #: includes/shared/presentation.php:137
 #: templates/registrations/my-registrations.php:45
 msgid "My registrations"
 msgstr "Moje prijave"
 
 #: includes/events/event-list.php:109
-#: includes/shared/languages.php:115
+#: includes/shared/languages.php:135
 #: includes/shared/presentation.php:136
 #: templates/meetings/my-meetings.php:2
 msgid "My meetings"
@@ -1732,7 +1732,7 @@ msgid "Informal evenings to meet people from other companies."
 msgstr "Neformalne večeri za upoznavanje ljudi iz drugih kompanija."
 
 #: includes/landing/landing.php:132
-#: includes/shared/languages.php:113
+#: includes/shared/languages.php:133
 msgid "Home"
 msgstr "Početna"
 
@@ -2392,7 +2392,7 @@ msgstr "Pregled emailova prijava"
 msgid "Invalid language."
 msgstr "Nevažeći jezik."
 
-#: includes/shared/languages.php:114
+#: includes/shared/languages.php:134
 #: includes/shared/presentation.php:134
 #: templates/companies/company-profile.php:12
 #: templates/companies/company-setup.php:5
@@ -2400,7 +2400,7 @@ msgstr "Nevažeći jezik."
 msgid "My company"
 msgstr "Moja kompanija"
 
-#: includes/shared/languages.php:141
+#: includes/shared/languages.php:161
 msgid "Install the Bosnian WordPress language pack in Settings → General before enabling Bosnian emails."
 msgstr "Instalirajte bosanski jezički paket za WordPress u Postavke → Općenito prije omogućavanja emailova na bosanskom."
 
@@ -3236,10 +3236,6 @@ msgstr "Potvrđeni sastanci · Europe/Sarajevo · redovi od 30 minuta"
 msgid "No meetings"
 msgstr "Nema sastanaka"
 
-#: templates/meetings/my-meetings.php:2
-msgid "Invitations and meetings across all your events. Times use Europe/Sarajevo."
-msgstr "Pozivi i sastanci sa svih vaših događaja. Vrijeme je u zoni Europe/Sarajevo."
-
 #: templates/meetings/my-meetings.php:4
 msgid "Meeting lists"
 msgstr "Liste sastanaka"
@@ -3852,6 +3848,6 @@ msgstr "Poziv je odbijen"
 msgid "Select country"
 msgstr "Odaberite državu"
 
-#: includes/shared/account-privacy.php:50
+#: includes/shared/account-privacy.php:58
 msgid "The email, username or password is incorrect."
 msgstr "Email, korisničko ime ili lozinka nisu tačni."
