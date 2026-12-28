@@ -3851,3 +3851,7 @@ msgstr "Poziv je odbijen"
 #: includes/auth/company-auth.php:52
 msgid "Select country"
 msgstr "Odaberite državu"
+
+#: includes/shared/account-privacy.php:50
+msgid "The email, username or password is incorrect."
+msgstr "Email, korisničko ime ili lozinka nisu tačni."

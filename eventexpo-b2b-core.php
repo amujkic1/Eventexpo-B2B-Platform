@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'includes/shared/presentation.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/shared/languages.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/shared/language-content.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/shared/account-privacy.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/auth/language-integration.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/companies.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/companies/company-service.php';
