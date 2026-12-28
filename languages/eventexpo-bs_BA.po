@@ -2396,7 +2396,6 @@ msgstr "Nevažeći jezik."
 #: includes/shared/presentation.php:134
 #: templates/companies/company-profile.php:12
 #: templates/companies/company-setup.php:5
-#: templates/shared.php:29
 msgid "My company"
 msgstr "Moja kompanija"
 
@@ -3554,7 +3553,7 @@ msgstr "Kompanije se ovdje prikazuju nakon prijave na događaj."
 msgid "My company profile"
 msgstr "Profil moje kompanije"
 
-#: templates/shared.php:29
+#: templates/shared.php:20
 msgid "Log out"
 msgstr "Odjavi se"
 

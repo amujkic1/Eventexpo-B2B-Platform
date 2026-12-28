@@ -644,7 +644,18 @@ body.ee-app-page .ee-app :is(.ee-brand, .ee-user, .ee-button, .ee-nav a):hover {
   min-height: 0; padding: 4px 10px; border: 0; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ee-muted);
 }
 .ee-app .ee-header .ee-language-switcher button[aria-pressed="true"] { background: var(--ee-ink); color: #fff; }
-.ee-header .ee-language-switcher + .ee-user, .ee-header .ee-language-switcher + .ee-actions { margin-left: 0; }
+.ee-header .ee-language-switcher + .ee-account, .ee-header .ee-language-switcher + .ee-actions { margin-left: 0; }
+
+/* Account: avatar link to the company profile, then a quiet log-out icon. */
+.ee-header .ee-account { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ee-header .ee-account .ee-user { margin-left: 0; }
+.ee-app .ee-header .ee-logout { border: 0; background: transparent; color: var(--ee-muted); border-radius: 999px; }
+.ee-app .ee-header .ee-logout:hover, .ee-app .ee-header .ee-logout:focus-visible { background: var(--ee-tint); color: var(--ee-primary); }
+@media (max-width: 480px) {
+  .ee-header .ee-header-in { gap: 8px; }
+  .ee-header .ee-account { gap: 2px; }
+  .ee-app .ee-header .ee-logout { width: 36px; height: 36px; min-height: 36px; }
+}
 
 /* Event list: filter toolbar and cards (photo · details · registration column). */
 .ee-view-events .ee-page-heading { margin-bottom: 28px; }

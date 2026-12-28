@@ -17,7 +17,7 @@ $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'registe
             </nav>
             <?php echo b2b_language_switcher(); ?>
             <?php if ( is_user_logged_in() ) : ?>
-                <a class="ee-user" href="<?php echo esc_url( $profile_url ); ?>" aria-label="<?php echo esc_attr__( 'My company profile', 'eventexpo' ); ?>"><span class="ee-account-name"><?php echo esc_html( $account_name ); ?></span><span class="ee-avatar"><?php echo esc_html( b2b_initials( $account_name ) ); ?></span></a>
+                <div class="ee-account"><a class="ee-user" href="<?php echo esc_url( $profile_url ); ?>" aria-label="<?php echo esc_attr__( 'My company profile', 'eventexpo' ); ?>"><span class="ee-account-name"><?php echo esc_html( $account_name ); ?></span><span class="ee-avatar"><?php echo esc_html( b2b_initials( $account_name ) ); ?></span></a><a class="ee-icon-button ee-logout" href="<?php echo esc_url( wp_logout_url( $login_url ) ); ?>" aria-label="<?php echo esc_attr__( 'Log out', 'eventexpo' ); ?>" title="<?php echo esc_attr__( 'Log out', 'eventexpo' ); ?>"><?php echo b2b_icon( 'log-out' ); ?></a></div>
             <?php else : ?>
                 <div class="ee-actions"><a class="ee-button ee-button-outline" href="<?php echo esc_url( $login_url ); ?>"><?php echo esc_html__( 'Log in', 'eventexpo' ); ?></a><?php if ( $signup_url ) : ?><a class="ee-button" href="<?php echo esc_url( $signup_url ); ?>"><?php echo esc_html__( 'Register company', 'eventexpo' ); ?></a><?php endif; ?></div>
             <?php endif; ?>
@@ -26,5 +26,5 @@ $signup_url = function_exists( 'um_get_core_page' ) ? um_get_core_page( 'registe
     <div class="ee-main">
         <?php echo $content; ?>
     </div>
-    <footer class="ee-footer"><div class="ee-footer-in"><span>&copy; <?php echo esc_html( b2b_local_date( 'Y' ) ); ?> EventExpo B2B</span><nav aria-label="<?php echo esc_attr__( 'Footer', 'eventexpo' ); ?>"><a href="<?php echo esc_url( $profile_url ); ?>"><?php echo esc_html__( 'My company', 'eventexpo' ); ?></a><?php if ( get_privacy_policy_url() ) : ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php echo esc_html__( 'Privacy', 'eventexpo' ); ?></a><?php endif; ?><?php if ( is_user_logged_in() ) : ?><a href="<?php echo esc_url( wp_logout_url( $login_url ) ); ?>"><?php echo esc_html__( 'Log out', 'eventexpo' ); ?></a><?php endif; ?></nav></div></footer>
+    <footer class="ee-footer"><div class="ee-footer-in"><span>&copy; <?php echo esc_html( b2b_local_date( 'Y' ) ); ?> EventExpo B2B</span><nav aria-label="<?php echo esc_attr__( 'Footer', 'eventexpo' ); ?>"><?php if ( get_privacy_policy_url() ) : ?><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php echo esc_html__( 'Privacy', 'eventexpo' ); ?></a><?php endif; ?></nav></div></footer>
 </div>
